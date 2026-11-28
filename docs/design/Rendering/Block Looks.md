@@ -114,7 +114,7 @@ Base color comes from a graph, or for a texture no graph makes, is painted by ha
 - **Texture graphs make the maps.** Each block texture has a texture graph, `art/textures/block/<name>.texgraph.yml`, edited in the asset editor's Graph panel and baked with its Bake button or with `bin/buildTextures` (see Texture Sources). A graph's Output node takes base color, height, occlusion, roughness, metallic, emissive and mask for each face, and the bake writes `<name>.png`, `.normal.png`, `.height.png` (16-bit), `.orm.png`, `.emissive.png` and `.mask.png` for whichever are linked, laid out the way the look's model expects; the layout is read from the model's UVs. Maps whose pixels wouldn't change are left alone.
 - **Normals from height:** the bake makes the normal map from the height with a Sobel filter that wraps within each face's 16x16 tile, green up, after spreading the tile's heights to 0..1; see-through pixels don't count toward the height. How deep the bumps go is the Output's strength: stone 2.5, bark 1.5, dirt 1.6, grass 1.2, sand 1.2, concrete 0.8, metals 0.4, and glass and water none. The game reads the map from the texture's `.ika` and samples it pixel-sharp like the color, so each texel is its own small facet.
 - **Painted base color:** for a hand-painted texture, an Image node reads the painted PNG, and the graph makes the other maps around it. Where nothing better is painted, the height is the base color's brightness (the Image node's brightness output); a grayscale height painted by hand goes into an Image node of its own. Touch up the height, not the normal, and bake again.
-- **Roughness and metallic from a mask:** paint `<name>.mask.png`, where each color stands for a material named in the look file (for example rough stone, polished metal, glass). This may become choosing a whole material per pixel instead of writing an ORM map, since the G-buffer already holds a material index per pixel; it would also give a grass block's dirt sides dirt's material.
+- **Roughness and metallic from a mask:** paint a mask where each color stands for a material (for example rough stone, polished metal, glass), read it into the graph with an Image node, and turn it into roughness and metallic with a Mask to ORM node, whose setting lists each color with its roughness and metallic (`#808080:0.9:0 #c0c0c0:0.3:1`); a pixel takes the nearest listed color's. This may become choosing a whole material per pixel instead of writing an ORM map, since the G-buffer already holds a material index per pixel; it would also give a grass block's dirt sides dirt's material.
 
 ## Far Away
 
@@ -147,8 +147,6 @@ Many blocks aren't cubes and aren't very voxel-like either: chests, lecterns, to
 # Changes This Needs
 
 - **Factory-Client:** `BlockLooks` searches a list of folders, first match wins, but only Factory-Client's data folder is in it; resource packs and mods add theirs in front once they exist.
-- **Tools:** mask-to-ORM, as an asset editor or command line tool.
-- **Asset editor:** opening a whole look, putting its model, textures and materials together in the workbench to tune a material where it is used and save it back.
 
 # Open Questions
 
