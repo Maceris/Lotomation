@@ -1,0 +1,38 @@
+---
+status: draft
+---
+
+# Characters
+
+How players and creatures are drawn. Characters are built by Ikala-Characters from a design and what is equipped, the same way its editor builds them, so a character looks in the game as it does in the editor.
+
+# Appearance
+
+An entity drawn as a character has an `Appearance` (Factory-Core): its design's id and each equipment slot's item id. Only names are kept, never meshes, so the server can own, save and send appearances without loading Ikala-Graphics or Ikala-Characters. It is simulated state, changed by commands like any other, so equipping something happens on a frame and rolls back with it. The equipment is kept sorted by slot, since the simulation may not depend on hash order.
+
+Items keep only their id for now: no states (like a sheathed sword), no dyes and no "look as" another item.
+
+# Drawing
+
+`CharacterLooks` (Factory-Client) draws every entity that has an appearance and a movement. Each frame it:
+
+- Swaps in looks whose builds finished, if the appearance they were built for is still the one wanted.
+- Starts a build for each appearance that differs from the one shown, a few each frame so a crowd arriving at once doesn't stall.
+- Places each shown look at its entity: feet at the movement's position, facing its yaw, and moving or idling by its speed along the ground.
+- Closes the looks of entities that are gone or lost their appearance.
+
+Builds read files and build meshes off the render thread. A build hands back what creates the shown character, which runs on the render thread only if its look is still wanted: a build overtaken by another change is dropped before it takes anything on the GPU. The old look stays until the new one is ready, so equipping a helmet never makes a character blink out.
+
+The looks are kept by the system, not as local components on the entities. The ECS drops local components of entities that a rollback removes without telling anyone, which would leave their characters on the GPU.
+
+A look that fails to build, like one naming a design the client doesn't have, is logged once and not tried again until the appearance changes.
+
+# Facing
+
+Forward at yaw 0 is -Z, as for the player's walking, and characters face +Z at rest, so a character turns half a turn less its yaw.
+
+# Open Questions
+
+- Which entities get appearances: other players first, then creatures.
+- The rig reference file characters are moved onto comes from the Ikala-Characters editor's setting; the game needs its own.
+- The player's own body in first person: hidden, or drawn without the head.

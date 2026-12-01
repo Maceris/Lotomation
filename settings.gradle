@@ -13,6 +13,8 @@ include ':Ikala-Permissions'
 project(':Ikala-Permissions').projectDir = new File(pluginFolder + '/Ikala-Permissions')
 include ':EntityComponentSystem'
 project(':EntityComponentSystem').projectDir = new File(pluginFolder + '/EntityComponentSystem')
+include ':Ikala-Characters'
+project(':Ikala-Characters').projectDir = new File(pluginFolder + '/Ikala-Characters')
 include ':Ikala-Graphics'
 project(':Ikala-Graphics').projectDir = new File(pluginFolder + '/Ikala-Graphics')
 include ':Random'
