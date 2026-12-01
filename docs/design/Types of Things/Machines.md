@@ -346,16 +346,16 @@ A **network of a new energy**: cables and grades, and essence that converts to a
 
 **Leaving the ground**.
 
-| Machine | Track | Does | Storage |
-| --- | --- | --- | --- |
-| Launch Pad | Tech | Sends a payload to the orbital shipyard | Payload, fuel tanks |
-| Rocket Assembler | Tech | Builds rockets | Many inputs |
-| Cryo Refinery | Tech | Rocket fuels and liquid gases | Tanks |
-| Satellite Uplink | Tech | Satellites as passive bonuses | Satellite slots |
-| Observatory | Magic | Constellations; boosts sky rituals | Lens (Tool part) |
-| Starlight Collector | Magic | Renewable Starlight, like solar | Essence tank |
-| Levitation Platform | Magic | Sky rituals that lift loads | Hatches |
-| Sulfur Athanor | Magic | Sulfur, the catalyst principle | Tanks |
+| Machine             | Track | Does                                    | Storage                |
+| ------------------- | ----- | --------------------------------------- | ---------------------- |
+| Launch Pad          | Tech  | Sends a payload to orbit                | Payload, fuel tanks    |
+| Rocket Assembler    | Tech  | Builds rockets                          | Many inputs            |
+| Cryo Refinery       | Tech  | Rocket fuels and liquid gases           | Tanks                  |
+| Satellite Uplink    | Tech  | Satellites as passive bonuses           | Satellite slots        |
+| Observatory         | Magic | Constellations; boosts sky rituals      | Lens (Tool part)       |
+| Starlight Collector | Magic | Renewable Starlight, like solar         | Essence tank           |
+| Levitation Platform | Magic | Lifts a Veil anchor into the sky        | Payload, essence tanks |
+| Sulfur Athanor      | Magic | Sulfur, the catalyst principle          | Tanks                  |
 
 ## 11. Sunforge: Fusion Age and Summoning
 
@@ -380,7 +380,8 @@ A **network of a new energy**: cables and grades, and essence that converts to a
 | Null Reactor | C1 | Null compounds with exotic matter | Hatches |
 | Matter Replicator | C2 | Makes an element from power, base matter and its pattern | Pattern, input, output |
 | Great Athanor | C2 | Salt, Sulfur and Mercury into the Philosopher's Stone | Hatches |
-| Shipyard | All | Takes each era's capstone | Payload hatches |
+| Meridian Gate | Tech | The gate complex that opens a Threshold; takes each tech capstone | Payload hatches |
+| Veil Heart | Magic | The ward's anchor at the base; takes each magic capstone | Payload hatches, essence tanks |
 
 # What This Asks of Inventories
 
@@ -404,4 +405,3 @@ The machines above are what [Inventories](Inventories.md) is shaped around. That
 - **Heat loss**: how much a heat pipe loses per meter, and whether better pipes lose less.
 - **Infusions on a broken machine**: whether they count as what the machine is made of (kept, like quality) or as state (dropped). Dropping them would destroy the player's work, which the pillars avoid.
 - **Packing machines**: what item packs up a machine with its state, and when it unlocks.
-- **Magic capstones**: what a magic tier ends in ([Tiers](../Gameplay/Tiers.md#open-questions)), which may add machines to the shipyard.

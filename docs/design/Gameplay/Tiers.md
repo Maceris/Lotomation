@@ -73,34 +73,34 @@ After Arrival, progression splits into two tracks of 11 tiers each, **technology
 
 **Each magic tier mirrors the tech tier in the same row**: it brings the same *kind* of new problem, solved the magic way. Stone Age and Folk Magic are both "doing it by hand"; the Heat Age and Infusion both add a stat that gates recipes. That keeps the two tracks feeling like two halves of one game, and it means each row can share an era name.
 
-| #  | Era             | Tech tier                                      | Magic tier                                          | Shared concept                          | Power                      | Capstone (ship part)                    |
-| -- | --------------- | ---------------------------------------------- | --------------------------------------------------- | --------------------------------------- | -------------------------- | --------------------------------------- |
-| 0  | **Arrival**     |                                                |                                                     | Wake up with nothing but organic matter | None                       | (none, tutorial)                        |
-| 1  | **Hearth**      | [Stone Age](Tech%20Branch.md#tech-tiers)       | [Folk Magic](Magic%20Branch.md#magic-tiers)         | Doing it by hand                        | Muscle                     | Survey beacon (marks the shipyard site) |
-| 2  | **Crucible**    | [Bronze Age](Tech%20Branch.md#tech-tiers)      | [Essence Extraction](Magic%20Branch.md#magic-tiers) | First separation, hand-fed machines     | Burning fuel               | Shipyard foundation                     |
-| 3  | **Clockwork**   | [Steam Age](Tech%20Branch.md#tech-tiers)       | [Runecraft](Magic%20Branch.md#magic-tiers)          | Full automation, fluids                 | **Drip** (G0)              | Hull frame                              |
-| 4  | **Galvanic**    | [Electric Age](Tech%20Branch.md#tech-tiers)    | [Magitech](Magic%20Branch.md#magic-tiers)           | A network of a new kind of energy       | **Trickle** (G1)           | Wiring loom                             |
-| 5  | **Alembic**     | [Industrial Age](Tech%20Branch.md#tech-tiers)  | [Alchemy](Magic%20Branch.md#magic-tiers)            | Bulk reactions, byproducts              | **Stream** (G2)            | Hull plating                            |
-| 6  | **Athanor**     | [Heat Age](Tech%20Branch.md#tech-tiers)        | [Infusion](Magic%20Branch.md#magic-tiers)           | A stat that gates recipes               | **Current** (G3)           | Reactor housing                         |
-| 7  | **Prism**       | [Precision Age](Tech%20Branch.md#tech-tiers)   | [Warding](Magic%20Branch.md#magic-tiers)            | Clean, sealed rooms                     | **Rapids** (G4)            | Guidance computer                       |
-| 8  | **Nexus**       | [Atomic Age](Tech%20Branch.md#tech-tiers)      | [Geomancy](Magic%20Branch.md#magic-tiers)           | Placement puzzles around a core         | **Surge** (G5)             | Primary reactor                         |
-| 9  | **Oracle**      | [Information Age](Tech%20Branch.md#tech-tiers) | [Spellcraft](Magic%20Branch.md#magic-tiers)         | Information as a resource               | **Torrent** (G6)           | Ship AI core                            |
-| 10 | **Zenith**      | [Orbital Age](Tech%20Branch.md#tech-tiers)     | [Celestial](Magic%20Branch.md#magic-tiers)          | Leaving the ground                      | **Cascade** (G7)           | Launch first ship section               |
-| 11 | **Sunforge**    | [Fusion Age](Tech%20Branch.md#tech-tiers)      | [Summoning](Magic%20Branch.md#magic-tiers)          | Containing something enormous           | **Flood** (G8)             | Main drive                              |
-| C1 | **Paradox**     | Exotic Age                                     | Eldritch                                            | Matter and magic that shouldn't exist   | **Deluge** (G9)            | Shield generator, weapon                |
-| C2 | **Magnum Opus** | Transmutation Age                              | The Great Work                                      | Making anything                         | **Tempest** (G10)          | Jump drive                              |
-| C3 | **Exodus**      | Departure                                      | Departure                                           | Finish the ship                         | **Maelstrom** (G11)        | **Launch** (story ending)               |
-| ∞  | **Horizon**     | Post-game                                      | Planar                                              | Beyond the story                        | **Cataclysm** (G12) and up |                                         |
+| #  | Era             | Tech tier                                      | Magic tier                                          | Shared concept                          | Power                      | Tech capstone (Meridian Gate)       | Magic capstone (Veil)  |
+| -- | --------------- | ---------------------------------------------- | --------------------------------------------------- | --------------------------------------- | -------------------------- | ----------------------------------- | ---------------------- |
+| 0  | **Arrival**     |                                                |                                                     | Wake up with nothing but organic matter | None                       | (none, tutorial)                    | (none, tutorial)       |
+| 1  | **Hearth**      | [Stone Age](Tech%20Branch.md#tech-tiers)       | [Folk Magic](Magic%20Branch.md#magic-tiers)         | Doing it by hand                        | Muscle                     | Survey beacon (marks the Gate site) | Hearth charm           |
+| 2  | **Crucible**    | [Bronze Age](Tech%20Branch.md#tech-tiers)      | [Essence Extraction](Magic%20Branch.md#magic-tiers) | First separation, hand-fed machines     | Burning fuel               | Gate foundation                     | Boundary stones        |
+| 3  | **Clockwork**   | [Steam Age](Tech%20Branch.md#tech-tiers)       | [Runecraft](Magic%20Branch.md#magic-tiers)          | Full automation, fluids                 | **Drip** (G0)              | Coolant loop                        | Ward circle            |
+| 4  | **Galvanic**    | [Electric Age](Tech%20Branch.md#tech-tiers)    | [Magitech](Magic%20Branch.md#magic-tiers)           | A network of a new kind of energy       | **Trickle** (G1)           | Power trunk                         | Veil engine            |
+| 5  | **Alembic**     | [Industrial Age](Tech%20Branch.md#tech-tiers)  | [Alchemy](Magic%20Branch.md#magic-tiers)            | Bulk reactions, byproducts              | **Stream** (G2)            | Ring segments                       | Haze font              |
+| 6  | **Athanor**     | [Heat Age](Tech%20Branch.md#tech-tiers)        | [Infusion](Magic%20Branch.md#magic-tiers)           | A stat that gates recipes               | **Current** (G3)           | Field coils                         | Tempered pylons        |
+| 7  | **Prism**       | [Precision Age](Tech%20Branch.md#tech-tiers)   | [Warding](Magic%20Branch.md#magic-tiers)            | Clean, sealed rooms                     | **Rapids** (G4)            | The Sieve, first stage              | Mirage                 |
+| 8  | **Nexus**       | [Atomic Age](Tech%20Branch.md#tech-tiers)      | [Geomancy](Magic%20Branch.md#magic-tiers)           | Placement puzzles around a core         | **Surge** (G5)             | Gate reactor                        | Ley anchors            |
+| 9  | **Oracle**      | [Information Age](Tech%20Branch.md#tech-tiers) | [Spellcraft](Magic%20Branch.md#magic-tiers)         | Information as a resource               | **Torrent** (G6)           | Pattern buffer                      | Watchers               |
+| 10 | **Zenith**      | [Orbital Age](Tech%20Branch.md#tech-tiers)     | [Celestial](Magic%20Branch.md#magic-tiers)          | Leaving the ground                      | **Cascade** (G7)           | Relay constellation                 | Sky Veil               |
+| 11 | **Sunforge**    | [Fusion Age](Tech%20Branch.md#tech-tiers)      | [Summoning](Magic%20Branch.md#magic-tiers)          | Containing something enormous           | **Flood** (G8)             | Ignition core                       | The Warden             |
+| C1 | **Paradox**     | Exotic Age                                     | Eldritch                                            | Matter and magic that shouldn't exist   | **Deluge** (G9)            | The Sieve, final stage              | The Veil's edge        |
+| C2 | **Magnum Opus** | Transmutation Age                              | The Great Work                                      | Making anything                         | **Tempest** (G10)          | Reconstruction chamber              | The living Veil        |
+| C3 | **Exodus**      | Crossing                                       | Crossing                                            | Open the way home                       | **Maelstrom** (G11)        | **First crossing** (story ending)   | The Veil closes behind |
+| ∞  | **Horizon**     | Post-game                                      | Planar                                              | Beyond the story                        | **Cataclysm** (G12) and up |                                     |                        |
 
 The Era column is the name shared by both tracks in a row; each track keeps its own tier name for its tab. See [Name Ideas](Name%20Ideas.md#current-pick).
 
-Each tech tier and combined tier ends with a **capstone**: a component of the **ship** from [Story](../Story.md). See [The Ship as the Progress Bar](#the-ship-as-the-progress-bar). What a magic tier ends in is still open.
+Each tier ends with a **capstone**: tech tiers build the **Meridian Gate**, the device that opens a Threshold between worlds and brings the people of home across, and magic tiers grow the **Veil**, the ward that hides and protects the planet ([Story](../Story.md)). See [The Meridian Gate and the Veil](#the-meridian-gate-and-the-veil).
 
 ## Arrival
 
 - Introduces the [Story](../Story.md) premise: the player is reconstructed from organic matter only, so they arrive with nothing.
 - Very short. The first few quests from [Quests](Quests.md) (Welcome, Gather Wood).
-- A home-planet transmission explains the goal: build a ship in secret.
+- The players arrive knowing the plan: build a way for everyone else to follow, and keep this world hidden while you do. The quest book's first page says so.
 
 ## Combined tiers
 
@@ -111,7 +111,7 @@ The combined tiers need both tracks finished, and each needs tech and magic toge
 - **Containment** as a mechanic: exotic matter must stay in powered containment while it moves. Losing power means losing the matter in transit (but never the machines).
 - Antimatter as the ultimate power storage.
 - The first combined tier: the Exotic Age and Eldritch magic together ([Magic Branch](Magic%20Branch.md)). Exotic matter and Null compounds can both be "wrong" in a fun way.
-- The **weapon** capstone is a ship part. It is built and installed, never fired by the player, so it needs no combat to exist.
+- Both capstones turn against the swarm. The Sieve's final stage unmakes nanomachines down to the atom, using what Exploration learns from derelict fragments. The **Veil's edge** destroys any swarm probe that touches the Veil. Neither is ever aimed by the player, so neither needs combat to exist.
 
 ### C2. Magnum Opus: Transmutation Age and the Great Work
 
@@ -119,13 +119,15 @@ The combined tiers need both tracks finished, and each needs tech and magic toge
 - Makes every material available anywhere, so endgame scarcity is about **energy and logistics**, not geography.
 - Has to come late, or it trivializes everything before it (the ProjectE problem from [Modded Minecraft](../Prior%20Art/Modded%20Minecraft.md)).
 
-The **Philosopher's Stone** is made in Magnum Opus as magic's half of transmutation: tech supplies the energy, magic the Stone, and Computation the matter patterns. After Departure, the Stone could be a reusable catalyst for the post-game: the key that opens pocket planes, or the start of a second Great Work.
+The **Philosopher's Stone** is made in Magnum Opus as magic's half of transmutation: tech supplies the energy, magic the Stone, and Computation the matter patterns. After the Crossing, the Stone could be a reusable catalyst for the post-game: the key that opens pocket planes, or the start of a second Great Work.
 
-### C3. Exodus: Departure
+Transmutation also gives the Meridian Gate its **reconstruction chamber**: it can rebuild inorganic matter at this end from a pattern, so the people who cross can bring their belongings, not just their bodies. On the magic side, the Stone makes the Veil **living**: it sustains itself from the planet's own aura instead of the player's essence.
 
-- Final assembly. Every earlier capstone gets upgraded and installed.
-- The launch is a big set-piece event, and the end of the story: a **soft ending**, like launching the rocket in Factorio, building the Stargate in GregTech, or beating the Ender Dragon in Minecraft. The game is "finished", but the world is still there.
-- The player keeps their world. Launch is a celebration, not a reset, and it opens a new avenue to progress in (see [Post-Game: Functionally Infinite](#post-game-functionally-infinite)).
+### C3. Exodus: Crossing
+
+- Final assembly. Every earlier capstone on both tracks gets upgraded and brought online together.
+- The first crossing is a big set-piece event, and the end of the story: a **soft ending**, like launching the rocket in Factorio, building the Stargate in GregTech, or beating the Ender Dragon in Minecraft. The Meridian Gate opens a Threshold, the Sieve holds, the people of home step through, and the Veil closes behind them. The game is "finished", but the world is still there.
+- The player keeps their world. The crossing is a celebration, not a reset, and it opens a new avenue to progress in (see [Post-Game: Functionally Infinite](#post-game-functionally-infinite)).
 
 ---
 
@@ -145,25 +147,74 @@ Each branch is described in detail in [Side Branches](Side%20Branches.md). In sh
 | [Metallurgy](Side%20Branches.md#metallurgy)     | Crucible (T2, M2)             | Athanor (T6, M6)  | Coil alloys for heat, and Forge-tempered metal for infusion                               |
 | [Chemistry](Side%20Branches.md#chemistry)       | Alembic (T5, M5)              | Nexus (T8)        | Solvents for isotope separation; alchemy is the same skill on the magic side              |
 | [Electronics](Side%20Branches.md#electronics)   | Galvanic (T4, M4)             | Oracle (T9, M9)   | Processors for the advanced assembler, and Arcanum boards for Spell Engines               |
-| [Logistics](Side%20Branches.md#logistics)       | Clockwork (T3, M3)            | Zenith (T10, M10) | Launch logistics: rates to an orbital shipyard, and essence flow for sky rituals (Motion) |
+| [Logistics](Side%20Branches.md#logistics)       | Clockwork (T3, M3)            | Zenith (T10, M10) | Launch logistics: rates for the relay constellation, and essence flow for sky rituals (Motion) |
 | [Power](Side%20Branches.md#power)               | Clockwork (T3), Galvanic (M4) | Sunforge (T11)    | Startup power for a fusion reactor; magic's Steam and Lightning generators can supply it  |
-| [Exploration](Side%20Branches.md#exploration)   | Arrival                       | Paradox (C1)      | Derelict nanomachine fragments, reverse-engineered for the shield generator               |
+| [Exploration](Side%20Branches.md#exploration)   | Arrival                       | Paradox (C1)      | Derelict nanomachine fragments, studied so the Sieve's final stage knows what to unmake   |
 | [Computation](Side%20Branches.md#computation)   | Oracle (T9, M9)               | Magnum Opus (C2)  | Matter patterns: transmutation needs the data recipe of every element it makes            |
-| [Biology](Side%20Branches.md#biology)           | Crucible (T2), Alembic (M5)   | Exodus (C3)       | Crew systems: life support, food, grown organic parts (Vitality)                          |
+| [Biology](Side%20Branches.md#biology)           | Crucible (T2), Alembic (M5)   | Exodus (C3)       | Arrival systems: food, shelter and medicine for everyone who crosses, grown parts (Vitality) |
 | [Casino](Side%20Branches.md#casino)             | Arrival                       | never             | Optional                                                                                  |
 | [Combat](Side%20Branches.md#combat)             | Arrival                       | never             | Optional                                                                                  |
 
 ---
 
-# The Ship as the Progress Bar
+# The Meridian Gate and the Veil
 
-Satisfactory's Space Elevator and DSP's Dyson sphere show that a big, visible goal in the world is a great progress bar. In Lotomation that's the **ship** from [Story](../Story.md).
+Satisfactory's Space Elevator and DSP's Dyson sphere show that a big, visible goal in the world is a great progress bar. The Space Elevator adds a second lesson: **each delivery unlocks something**. Lotomation has two such goals, one per track, from [Story](../Story.md):
 
-- The **shipyard** is a structure the player builds in Stone Age (the survey beacon marks the site).
-- Each era's capstone is a ship component, installed physically in the shipyard. The player watches the ship grow from a frame into a warship over hundreds of hours.
+- **The Meridian Gate** (technology) brings the people of home across. It grows on the ground, at one site.
+- **The Veil** (magic) hides and protects the planet. It grows outward from the base and ends up in the sky.
+
+Both follow the same rules:
+
 - Capstones need a **mix of everything from that era**, like Factorio science packs, so they check that the player actually automated the era's new mechanic.
-- From the Orbital Age on, ship sections are launched to an orbital shipyard, visible in the night sky.
-- Decorating the ship is part of the [Mechanics](Mechanics.md) cosmetics layer: paint jobs, a name, interior design.
+- Every capstone **changes something** the player can see or use, not just a bar: the site grows and comes alive, or the world looks different.
+- Decorating both is part of the [Mechanics](Mechanics.md) cosmetics layer: the Meridian Gate's plaza and arch, the Veil's colors in the sky.
+
+## The Meridian Gate
+
+The site is marked in the Stone Age (the survey beacon) and the complex grows there for the rest of the game. The ring is the comically expensive centerpiece; most capstones are the infrastructure around it. **Nothing crosses until the Meridian Gate is complete**: no supplies, no people, no test crossings. Each capstone changes the site and what the player can do there instead.
+
+| Tier | Capstone | What it is | What changes |
+| --- | --- | --- | --- |
+| T1 | Survey beacon | Marks the site | The Meridian Gate tab opens in the quest book |
+| T2 | Gate foundation | The plaza and footings the ring will stand on | The site is visible from far away; a place to build the rest |
+| T3 | Coolant loop | The pumps and pipes that will carry the ring's heat away | Steam and fluids run through the site; the first part that moves on its own |
+| T4 | Power trunk | The feed that will one day open the ring | The site lights up at night; the trunk can lend spare power to the base |
+| T5 | Ring segments | The ring itself, cast and assembled in bulk | The ring stands, dark and empty |
+| T6 | Field coils | Line the ring; they take the heat of opening | The ring hums when powered |
+| T7 | The Sieve, first stage | A cleanroom filter that catches the swarm in organic matter | Tested on derelict swarm fragments found in the world |
+| T8 | Gate reactor | Steady power at the scale the ring needs | The ring can stay charged |
+| T9 | Pattern buffer | Holds a pattern safely while the Sieve works on it | The buffer and the Sieve run end to end on recorded patterns of local life |
+| T10 | Relay constellation | Satellites that aim the link across the sky | The constellation locks onto home's marker; a line of light in the night sky |
+| T11 | Ignition core | Fusion-fed; ignites a Threshold in the ring for the first time | The ring opens on home for a moment, with nothing crossing |
+| C1 | The Sieve, final stage | Unmakes nanomachines down to the atom | Proven on the worst swarm fragments the world holds |
+| C2 | Reconstruction chamber | Rebuilds inorganic matter from a pattern | People will arrive with their belongings, not just their bodies |
+| C3 | First crossing | Everything online at once | Everyone crosses |
+
+## The Veil
+
+The Veil starts over the first campfire and grows outward with every magic tier: the base, the region, the planet, the sky. Each capstone is a ward the player builds and places, and each one changes how the world looks.
+
+| Tier | Capstone | What it does | What the player sees |
+| --- | --- | --- | --- |
+| M1 | Hearth charm | Hides the camp's smoke and light | A shimmer over the camp at night |
+| M2 | Boundary stones | Hide the Gate site | Standing stones that glow faintly |
+| M3 | Ward circle | A rune ring that runs on its own | Runes in the ground around the base |
+| M4 | Veil engine | Powers the Veil from essence or the grid, out to the region | Humming pylons |
+| M5 | Haze font | Distills a haze that hides the region from above | A faint haze over the valley, thicker from outside |
+| M6 | Tempered pylons | The Veil holds against probing (infusion strength) | Pylons ringed with tempered metal |
+| M7 | Mirage | From outside, the region looks like empty wilderness (Distortion, Umbral) | Distant views waver at the Veil's edge |
+| M8 | Ley anchors | Ties the Veil into the ley lines: planetary scope | Light running along ley lines |
+| M9 | Watchers | Gnosis eyes in the Veil that notice probes | Watching lights in the sky; warnings as lore |
+| M10 | Sky Veil | Lifts the Veil into the sky and hides the planet from far away | An aurora over the whole world |
+| M11 | The Warden | A great spirit, bound to keep the Veil | A shape moving through the aurora |
+| C1 | The Veil's edge | Destroys any swarm probe that touches it | Flashes in the aurora when something tries |
+| C2 | The living Veil | The Stone lets the Veil sustain itself from the planet's aura | The aurora takes the planet's own colors |
+| C3 | The Veil closes behind | Seals the link behind the crossing | The aurora folds shut over the Meridian Gate |
+
+## How the two fit together
+
+Tech widens the link; magic decides how loud it can be. A proposal: the **Veil's strength caps how much the link may carry**. A wider link without a stronger Veil would be seen, so the Meridian Gate refuses to open past what the Veil covers, and says why. That keeps the two tracks needing each other the whole way, not just at the combined tiers. Like every gate in the game, it refuses rather than punishes: nothing attacks the base because the Veil is weak. The cost is freedom of order: a player who rushes one track ends up waiting on the other, so the cap should leave a tier or two of slack.
 
 ---
 
@@ -193,12 +244,14 @@ For reference, [Resource Gathering](../Prior%20Art/Resource%20Gathering.md) puts
 
 # Post-Game: Functionally Infinite
 
-After the ship launches, the game keeps going for anyone who wants it, without becoming numbers for their own sake. Each option attaches large numbers to a visible, novel goal.
+After the first crossing, the game keeps going for anyone who wants it, without becoming numbers for their own sake. Each option attaches large numbers to a visible, novel goal.
 
 **No prestige resets.** The game is far too long for Cookie Clicker-style restarts, as funny as that would be. The endgame is infinite by adding new frontiers to the same world, not by starting over. More endgame ideas are still needed.
 
 - **Infinite depth**: cubic chunks make the world vertically unbounded. Deeper bands get richer and stranger forever, with diminishing returns. A frontier that never runs out and never pushes the factory outward.
-- **Megaprojects**: projects that change the world or sky, like DSP's Dyson sphere: a Dyson swarm, a planetary shield, terraforming a biome, a space elevator. Each is long and visible.
+- **Megaprojects**: projects that change the world or sky, like DSP's Dyson sphere: a Dyson swarm, terraforming a biome, a space elevator. Each is long and visible.
+- **Going back**: with the Sieve proven, turn the link around. Clean the home world one region at a time, the same Sieve at a far larger scale.
+- **Settlers**: the people who crossed need towns, and they can take over jobs in the factory, as a late logistics layer.
 - **Infinite research**: Factorio-style repeating levels with rising costs. Opt-in.
 - **Grades beyond 11**: GregTech-style tiers past the story, each still introducing one new mechanic (or capped where ideas run out).
 - **Nanite tech**: reverse-engineer the enemy. Self-replicating machines as a late logistics and construction mechanic (ties to Refer a Robot in [Mechanics](Mechanics.md)).
@@ -218,15 +271,15 @@ The quest book, modeled on a Minecraft modpack quest book like GTNH's ([Quests](
 - **Reference tabs**:
   - **Tips** for non-obvious mechanics.
   - **Processing Lines**, like Nomifactory CEu: whole chains drawn as diagrams, unlocked as the player reaches them.
-  - **Ship**: the shipyard's state, which components are done, which are next.
+  - **Meridian Gate and Veil**: which capstones are done, which are next, and what each next one will let cross or change.
   - **Collections**: the [Mechanics](Mechanics.md) Collection Book.
 
 ## Revealing without spoiling
 
 - **Silhouettes**: the next era's tab shows up as a locked silhouette with a name and one teaser line, so the player sees there's more ahead (endowed progress, used kindly).
 - **Hidden quests**: some branch quests stay hidden until discovered, so exploration finds things.
-- **Era briefings**: each new era opens with a transmission from home (a lore log) that explains what's needed and why. Delivers [Story](../Story.md) in small pieces.
-- **Era capstone ceremony**: installing a ship component plays a short set-piece in the shipyard and unlocks the next era.
+- **Era briefings**: each tier's tab opens with a tagline under its name and a short page of plain information: what the tier introduces and its general goals, with simple checkmark quests to read through. No messages or contact from home; nothing reaches the players until the first crossing ([Story](../Story.md)).
+- **Era capstone ceremony**: installing a capstone plays a short set-piece (the ring lighting up, or the Veil spreading across the sky) and unlocks the next tier.
 - **Recipe browser**: undiscovered items can show as "???" by default, with a setting to show everything for players who want to plan ahead.
 
 ## Quest types to add
@@ -235,7 +288,7 @@ The quest book, modeled on a Minecraft modpack quest book like GTNH's ([Quests](
 
 - **Throughput**: produce N items per minute for a sustained time. Checks automation, not hand-crafting.
 - **Power**: generate or store a given amount.
-- **Delivery**: ship items to the shipyard (the capstone quests).
+- **Delivery**: deliver items to the Meridian Gate or a Veil site (the capstone quests).
 - **Build**: construct a multiblock or a cleanroom.
 - **Discover**: reach a depth band or find a structure.
 
@@ -323,7 +376,7 @@ flowchart TB
     Power["Power<br>(from Clockwork, Galvanic)"] ==>|fusion startup| T11
     Exploration["Exploration<br>(from Arrival)"] ==>|nanomachine fragments| C1
     Computation["Computation<br>(from Oracle)"] ==>|matter patterns| C2
-    Biology["Biology<br>(from Crucible, Alembic)"] ==>|crew systems| C3
+    Biology["Biology<br>(from Crucible, Alembic)"] ==>|arrival systems| C3
 ```
 
 Each thick arrow shows the tier where a branch becomes **required**, and what that tier needs from it, from [Side Branches](#side-branches). Tiers before 6 need nothing from the branches. Casino and Combat never become required.
@@ -332,7 +385,8 @@ Each thick arrow shows the tier where a branch becomes **required**, and what th
 
 # Open Questions
 
-- **Magic capstones**: tech tiers end in ship parts. What does a magic tier end in: enchantments or wards on the ship, or shared capstones that need both tracks?
+- **The Veil's cap on the link**: whether the Veil's strength should limit what the Meridian Gate can carry ([How the two fit together](#how-the-two-fit-together)), and how much slack to leave.
+- **A native civilization**: whether the planet is already inhabited, which changes who the Veil protects and where magic is learned. See [Story](../Story.md#a-native-civilization).
 - **Power grade names**: flow names are the current pick (see [Power Grades](Tech%20Branch.md#power-grades)). Celestial names might suit magic grades better.
 - **Which late piece of each branch is required**: the table in [Side Branches](#side-branches) is a first sketch.
-- **Endgame**: more ideas are needed for after Departure.
+- **Endgame**: more ideas are needed for after the Crossing.

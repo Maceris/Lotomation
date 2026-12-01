@@ -5,25 +5,25 @@ status: idea
 
 The technology track: tiers T1 to T11, from the Stone Age to the Fusion Age, and the systems that run through them. It runs in parallel with the [Magic Branch](Magic%20Branch.md) after Arrival, and both lead into the combined tiers in [Tiers](Tiers.md). Nothing here is decided.
 
-Each tech tier introduces one new mechanic (see the principles in [Tiers](Tiers.md#principles-that-come-out-of-this)), and ends with a **capstone**: a component of the ship from [Story](../Story.md). See [The Ship as the Progress Bar](Tiers.md#the-ship-as-the-progress-bar).
+Each tech tier introduces one new mechanic (see the principles in [Tiers](Tiers.md#principles-that-come-out-of-this)), and ends with a **capstone**: a piece of the Meridian Gate, the device that opens a Threshold between worlds and brings the people of home across ([Story](../Story.md)). See [The Meridian Gate and the Veil](Tiers.md#the-meridian-gate-and-the-veil).
 
 ---
 
 # Tech Tiers
 
-| #   | Era       | Tech tier           | Theme                         | Power                | New mechanic                                                                                           | Signature materials                 | Capstone (ship part)                    | Magic counterpart  |
-| --- | --------- | ------------------- | ----------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------- | --------------------------------------- | ------------------ |
-| T1  | Hearth    | **Stone Age**       | Hand tools, first workbench   | Muscle               | Crafting stations, kilns                                                                               | Stone, clay, flint                  | Survey beacon (marks the shipyard site) | Folk Magic         |
-| T2  | Crucible  | **Bronze Age**      | First metals, manual machines | Burning fuel         | Alloying, the first **manually fed** machines                                                          | Copper, tin, bronze                 | Shipyard foundation                     | Essence Extraction |
-| T3  | Clockwork | **Steam Age**       | Steam-powered automation      | Steam, **Drip** (G0) | **Full automation** with belts, fluids as a resource, pressure                                         | Bronze, iron, steel                 | Hull frame                              | Runecraft          |
-| T4  | Galvanic  | **Electric Age**    | First electricity             | **Trickle** (G1)     | Power networks, wire tiers, transformers, first circuits                                               | Steel, copper wire, rubber          | Wiring loom                             | Magitech           |
-| T5  | Alembic   | **Industrial Age**  | Oil, plastics, bulk chemistry | **Stream** (G2)      | Chemistry: distillation, reactions, **byproducts that must go somewhere**                              | Plastic, aluminum, sulfuric acid    | Hull plating                            | Alchemy            |
-| T6  | Athanor   | **Heat Age**        | High-temperature metallurgy   | **Current** (G3)     | **Heat** as a stat: coil materials, insulation, heat recovery                                          | Stainless steel, titanium, ceramics | Reactor housing                         | Infusion           |
-| T7  | Prism     | **Precision Age**   | Silicon and microelectronics  | **Rapids** (G4)      | **Cleanrooms**, lithography, wafers                                                                    | Silicon, gallium, gold              | Guidance computer                       | Warding            |
-| T8  | Nexus     | **Atomic Age**      | Fission and isotopes          | **Surge** (G5)       | Isotope separation, **radiation as a placement puzzle**, nuclear reactor design                        | Uranium, thorium, lead, zirconium   | Primary reactor                         | Geomancy           |
-| T9  | Oracle    | **Information Age** | Computation and data          | **Torrent** (G6)     | **Data as a resource**: research data, logic programs, the advanced assembler that needs data to craft | Optical fiber, rare earths          | Ship AI core                            | Spellcraft         |
-| T10 | Zenith    | **Orbital Age**     | Leaving the ground            | **Cascade** (G7)     | **Launches**: an orbital shipyard simulated in the factory network, not a loaded world                 | Carbon fiber, superalloys           | Launch first ship section               | Celestial          |
-| T11 | Sunforge  | **Fusion Age**      | Star power                    | **Flood** (G8)       | **Fusion reactors**, plasma handling, magnetic confinement                                             | Tritium, helium-3, superconductors  | Main drive                              | Summoning          |
+| #   | Era       | Tech tier           | Theme                         | Power                | New mechanic                                                                                           | Signature materials                 | Capstone (Meridian Gate)            | Magic counterpart  |
+| --- | --------- | ------------------- | ----------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------- | ----------------------------------- | ------------------ |
+| T1  | Hearth    | **Stone Age**       | Hand tools, first workbench   | Muscle               | Crafting stations, kilns                                                                               | Stone, clay, flint                  | Survey beacon (marks the Gate site) | Folk Magic         |
+| T2  | Crucible  | **Bronze Age**      | First metals, manual machines | Burning fuel         | Alloying, the first **manually fed** machines                                                          | Copper, tin, bronze                 | Gate foundation                     | Essence Extraction |
+| T3  | Clockwork | **Steam Age**       | Steam-powered automation      | Steam, **Drip** (G0) | **Full automation** with belts, fluids as a resource, pressure                                         | Bronze, iron, steel                 | Coolant loop                        | Runecraft          |
+| T4  | Galvanic  | **Electric Age**    | First electricity             | **Trickle** (G1)     | Power networks, wire tiers, transformers, first circuits                                               | Steel, copper wire, rubber          | Power trunk                         | Magitech           |
+| T5  | Alembic   | **Industrial Age**  | Oil, plastics, bulk chemistry | **Stream** (G2)      | Chemistry: distillation, reactions, **byproducts that must go somewhere**                              | Plastic, aluminum, sulfuric acid    | Ring segments                       | Alchemy            |
+| T6  | Athanor   | **Heat Age**        | High-temperature metallurgy   | **Current** (G3)     | **Heat** as a stat: coil materials, insulation, heat recovery                                          | Stainless steel, titanium, ceramics | Field coils                         | Infusion           |
+| T7  | Prism     | **Precision Age**   | Silicon and microelectronics  | **Rapids** (G4)      | **Cleanrooms**, lithography, wafers                                                                    | Silicon, gallium, gold              | The Sieve, first stage              | Warding            |
+| T8  | Nexus     | **Atomic Age**      | Fission and isotopes          | **Surge** (G5)       | Isotope separation, **radiation as a placement puzzle**, nuclear reactor design                        | Uranium, thorium, lead, zirconium   | Gate reactor                        | Geomancy           |
+| T9  | Oracle    | **Information Age** | Computation and data          | **Torrent** (G6)     | **Data as a resource**: research data, logic programs, the advanced assembler that needs data to craft | Optical fiber, rare earths          | Pattern buffer                      | Spellcraft         |
+| T10 | Zenith    | **Orbital Age**     | Leaving the ground            | **Cascade** (G7)     | **Launches**: a relay constellation simulated in the factory network, not a loaded world               | Carbon fiber, superalloys           | Relay constellation                 | Celestial          |
+| T11 | Sunforge  | **Fusion Age**      | Star power                    | **Flood** (G8)       | **Fusion reactors**, plasma handling, magnetic confinement                                             | Tritium, helium-3, superconductors  | Ignition core                       | Summoning          |
 
 The Era column is the name shared with the magic tier in the same row (see [Name Ideas](Name%20Ideas.md)).
 
@@ -91,7 +91,7 @@ The Era column is the name shared with the magic tier in the same row (see [Name
 
 ### T10. Orbital Age
 
-- The first launch. An **orbital shipyard** that isn't a loaded world: rockets carry parts up, and the shipyard exists as a progress screen plus a view through a telescope.
+- The first launch. The Meridian Gate's **relay constellation** isn't a loaded world: rockets carry satellites up, and the constellation exists as a progress screen plus lights moving across the night sky.
 - Launch logistics: fuel production, launch windows (but no Playing by Appointment, see *Dark Patterns*: windows come often).
 - Satellites that give passive bonuses: a weather satellite for solar, a survey satellite that reveals depth composition.
 
@@ -131,7 +131,7 @@ Power as water flow. The order is intuitive without memorizing anything (a trick
 | G8    | **Flood**        | FL   | 2.1 MW                        | T11 Fusion                                 |
 | G9    | **Deluge**       | DE   | 8.4 MW                        | C1 Exotic                                  |
 | G10   | **Tempest**      | TE   | 34 MW                         | C2 Transmutation                           |
-| G11   | **Maelstrom**    | MA   | 134 MW                        | C3 Departure                               |
+| G11   | **Maelstrom**    | MA   | 134 MW                        | C3 Crossing                                |
 | G12   | **Cataclysm**    | CY   | 537 MW                        | Post-game                                  |
 | G13   | **Apocalypse**   | AP   | 2.1 GW                        | Post-game                                  |
 | G14   | **Unreasonable** | UN   | 8.6 GW                        | Post-game (a nod to GregTech's joke names) |

@@ -12,28 +12,28 @@ Naming brainstorms for the progression: era and tier names, names for groups of 
 
 The tech tier names are placeholders from real-world history. Some alternatives, organized by theme. A name should say what the era *introduces*, and ideally fit both tracks, since each row has a tech tier and a magic tier. The current pick for the shared row names is the blend column ([Era Redesign](Tiers.md#the-progression)).
 
-| #   | Tech tier         | Magic tier         | Workplace     | Ship stage | Tech and magic blend       |
+| #   | Tech tier         | Magic tier         | Workplace     | Capstone   | Tech and magic blend       |
 | --- | ----------------- | ------------------ | ------------- | ---------- | -------------------------- |
 | 0   | Arrival           |                    | Campfire      | Landfall   | Awakening, Landfall        |
 | T1  | Stone Age         | Folk Magic         | Workbench     | Survey     | Hearth                     |
 | T2  | Bronze Age        | Essence Extraction | Anvil         | Foundation | Crucible                   |
-| T3  | Steam Age         | Runecraft          | Boiler        | Keel       | Clockwork, Engine          |
-| T4  | Electric Age      | Magitech           | Dynamo        | Wiring     | Galvanic, Spark            |
-| T5  | Industrial Age    | Alchemy            | Refinery      | Plating    | Alembic                    |
-| T6  | Heat Age          | Infusion           | Blast Furnace | Housing    | Athanor, Kiln              |
-| T7  | Precision Age     | Warding            | Cleanroom     | Guidance   | Prism, Lens                |
-| T8  | Atomic Age        | Geomancy           | Reactor       | Core       | Isotope, Decay             |
-| T9  | Information Age   | Spellcraft         | Mainframe     | Mind       | Oracle                     |
-| T10 | Orbital Age       | Celestial          | Launchpad     | Ascent     | Zenith, Ascent             |
-| T11 | Fusion Age        | Summoning          | Tokamak       | Drive      | Sunforge, Stellar          |
+| T3  | Steam Age         | Runecraft          | Boiler        | Coolant    | Clockwork, Engine          |
+| T4  | Electric Age      | Magitech           | Dynamo        | Trunk      | Galvanic, Spark            |
+| T5  | Industrial Age    | Alchemy            | Refinery      | Ring       | Alembic                    |
+| T6  | Heat Age          | Infusion           | Blast Furnace | Coils      | Athanor, Kiln              |
+| T7  | Precision Age     | Warding            | Cleanroom     | Sieve      | Prism, Lens                |
+| T8  | Atomic Age        | Geomancy           | Reactor       | Reactor    | Isotope, Decay             |
+| T9  | Information Age   | Spellcraft         | Mainframe     | Buffer     | Oracle                     |
+| T10 | Orbital Age       | Celestial          | Launchpad     | Relay      | Zenith, Ascent             |
+| T11 | Fusion Age        | Summoning          | Tokamak       | Ignition   | Sunforge, Stellar          |
 | C1  | Exotic Age        | Eldritch           | Containment   | Aegis      | Paradox, Anomaly           |
-| C2  | Transmutation Age | The Great Work     | Replicator    | Jump       | Magnum Opus, Opus          |
-| C3  | Departure         | Departure          | Shipyard      | Departure  | Exodus, Departure          |
+| C2  | Transmutation Age | The Great Work     | Replicator    | Remaking   | Magnum Opus, Opus          |
+| C3  | Crossing          | Crossing           | Meridian Gate | Crossing   | Exodus, Crossing           |
 | ∞   | Post-game         | Planar             | (anywhere)    | (none)     | Horizon, Afterglow, Beyond |
 
 **Workplace** names each era after its iconic machine or place: "the Dynamo era", "reaching the Cleanroom". Concrete and easy to remember, and the quest tab icon picks itself. Neutral between tech and magic.
 
-**Ship stage** names each era after the capstone, so the era name and the progress bar are the same thing. Strong on story, but it tells the player less about the new mechanic.
+**Capstone** names each era after its Meridian Gate capstone, so the era name and the progress bar are the same thing. Strong on story, but it tells the player less about the new mechanic.
 
 **Tech and magic blend** names fit both tracks at once, often by borrowing a word from alchemy or early science that sounds like both:
 
@@ -80,7 +80,7 @@ The Great Work fits unusually well: Albedo's purification lands on the Precision
 
 ## Current pick
 
-Each row has a **shared era name** (Hearth, Crucible...) for the row as a whole, used for the quest book section and the era briefing, and each track keeps its **own tier name** (Stone Age, Folk Magic) for its tab. The shared names are the alchemy and early science words from the blend column above, which fit both tracks:
+Each row has a **shared era name** (Hearth, Crucible...) for the row as a whole, used for the quest book section and its briefing page, and each track keeps its **own tier name** (Stone Age, Folk Magic) for its tab. The shared names are the alchemy and early science words from the blend column above, which fit both tracks:
 
 - **Hearth**: the first fire, folk charms.
 - **Crucible**: where metals are alloyed and essences first pulled out.
@@ -107,7 +107,7 @@ Alternatives to the flow names picked in [Tech Branch](Tech%20Branch.md#power-gr
 
 | Scheme | Example run | Pros | Cons |
 |---|---|---|---|
-| **Celestial** | Spark, Ember, Candle, Lantern, Beacon, Flare, Dawn, Sun, Giant, Nova, Supernova, Pulsar, Quasar, Magnetar, Singularity | Fits the space and ship story. Escalates well. | Light, not power, and the middle order (Dawn vs Sun vs Giant) is less obvious. **A great fit for magic grades instead**, see [Magic Branch](Magic%20Branch.md). |
+| **Celestial** | Spark, Ember, Candle, Lantern, Beacon, Flare, Dawn, Sun, Giant, Nova, Supernova, Pulsar, Quasar, Magnetar, Singularity | Fits the sky and the Veil. Escalates well. | Light, not power, and the middle order (Dawn vs Sun vs Giant) is less obvious. **A great fit for magic grades instead**, see [Magic Branch](Magic%20Branch.md). |
 | **Escalating adjectives** | Low, Medium, High, Extreme, Insane, Ludicrous... | The GregTech joke, instantly familiar. | Too close to GregTech to feel original. |
 | **Roman numerals** | Grade I, II, III... XV | Clear, neutral, no naming work. | No personality. |
 | **Era names** | Steam, Electric, Industrial... | Ties grades directly to eras. | Locks grades to eras forever, and the names get long. |

@@ -24,7 +24,7 @@ Casino and Combat are the exceptions: they stay optional for the whole game.
 # Logistics
 
 - **Exposed from**: Clockwork (T3, M3)
-- **Required by**: Zenith (T10, M10). Launch logistics on both tracks: rates to an orbital shipyard, and essence flow for sky rituals (Motion).
+- **Required by**: Zenith (T10, M10). Launch logistics on both tracks: rates for the relay constellation, and essence flow for sky rituals (Motion).
 - **Covers**: Belt and pipe tiers, splitters and filters ([Transport](../Types%20of%20Things/Transport.md)), trains, drones, late wireless with range and bandwidth limits.
 - **Feeds the tracks with**: Belts, pipes, trains and drones.
 - **Magic side**: Essences are fluids in the same pipes; Motion and Prana speed up flow; familiars (Summoning, M11) do small, awkward jobs.
@@ -61,7 +61,7 @@ Casino and Combat are the exceptions: they stay optional for the whole game.
 # Biology
 
 - **Exposed from**: Crucible (T2), Alembic (M5)
-- **Required by**: Exodus (C3). Crew systems: life support, food, grown organic parts (Vitality).
+- **Required by**: Exodus (C3). Arrival systems: food, shelter and medicine for everyone who crosses, and grown organic parts (Vitality).
 - **Covers**: Farms, tree farms, fungi, bacteria cultures, **bioleaching** (microbes pull metals from crushed rock), genetics. Tentative in [Ideas](Ideas.md).
 - **Feeds the tracks with**: A renewable alternate path for some metals and chemicals, and the organic goods the [Mechanics](Mechanics.md) lore uses.
 - **Magic side**: Wood, Life, Rot and Vitality essences, and [magical crops](Magic%20Branch.md#magical-crops), where Biology and Magic meet.
@@ -81,15 +81,15 @@ Casino and Combat are the exceptions: they stay optional for the whole game.
 - **Exposed from**: Arrival
 - **Required by**: Prism (T7, M7). Cleanrooms and warded rooms are both buildings: sealed walls, airlocks, ward stones.
 - **Covers**: Decorative blocks, building tools, structural materials, lighting.
-- **Feeds the tracks with**: Cleanroom walls, shielding, shipyard structures.
+- **Feeds the tracks with**: Cleanroom walls, shielding, the Meridian Gate's plaza and arch.
 - **Magic side**: Decoration raises magic's aura ([Beauty and Harmony](Magic%20Branch.md#beauty-and-harmony)), and wards are placed blocks.
 - Keeps the "freedom to build and decorate" pillar a real branch, with a functional reward.
 
 # Exploration
 
 - **Exposed from**: Arrival
-- **Required by**: Paradox (C1). Derelict nanomachine fragments, reverse-engineered for the shield generator.
-- **Covers**: Surveying, maps, derelicts, lore logs, relics ([Mechanics](Mechanics.md)).
+- **Required by**: Paradox (C1). Derelict nanomachine fragments, studied so the Sieve's final stage knows what to unmake.
+- **Covers**: Surveying, maps, derelicts, relics, the planet's history ([Mechanics](Mechanics.md)).
 - **Feeds the tracks with**: Alternate recipes found in the world (like Satisfactory hard drives), shortcuts.
 - **Magic side**: Ley lines and relics feed magic; high-aura places are found by exploring.
 
@@ -109,7 +109,7 @@ Casino and Combat are the exceptions: they stay optional for the whole game.
 - **Covers**: Weapons, armor, turrets, the Nanomachine Incursions from [Mechanics](Mechanics.md).
 - **Feeds the tracks with**: Nothing required. Combat only gates combat things.
 - **Magic side**: Wrath essence, which also has peaceful uses: demolition, shredding, cutting tools.
-- The ship's weapon capstone is built and installed, never fired by the player, so it needs no combat.
+- The Veil's edge (C1) destroys swarm probes on its own; the player never aims it, so it needs no combat.
 
 ---
 

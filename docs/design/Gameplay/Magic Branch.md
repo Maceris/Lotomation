@@ -72,37 +72,37 @@ The set borrows from several traditions:
 
 Compounds are made by combining two essences. Each pair makes at most one compound, so the recipe list stays learnable.
 
-| Compound       | Recipe         | Attributes                                 | Inspiration                       | Factory role                                                                              | Parallels tech axis             |
-| -------------- | -------------- | ------------------------------------------ | --------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------- |
-| **Steam**      | Fire + Water   | Pressure, power, transformation            | Pitta (transformation)            | Early magical power, pressure, speeding up processing                                     | Pressure / power                |
-| **Magma**      | Fire + Earth   | Molten heat, depth, melting                | Fire feeding Earth in Wu Xing     | Smelting, melting stone, heat at depth                                                    | Heat, Depth                     |
-| **Lightning**  | Fire + Air     | Energy, speed, sparks                      | Potentia                          | Converting essence to and from electric power                                             | Power grade                     |
-| **Forge**      | Fire + Metal   | Craft, alloying, tempering                 | Fire melting Metal in Wu Xing     | Alloying, tool and machine infusion, metalworking                                         | Heat                            |
-| **Binding**    | Water + Earth  | Cohesion, shape, holding                   | Kapha (structure, cohesion)       | Binding, structure, storage capacity, mortar for multiblocks                              | Scale                           |
-| **Life**       | Water + Wood   | Vigor, healing, fertility                  | Victus, Water nourishing Wood     | Healing, crop growth, keeping cultures alive                                              | Biology                         |
-| **Gravity**    | Earth + Dark   | Gravity, density, burden                   | Gravity, Earth's heaviness        | Compression, dense materials, holding things down                                         | Pressure / vacuum               |
-| **Magnetism**  | Metal + Air    | Attraction, polarity, pull                 | Lodestone                         | Magnetic separation, item magnets                                                         | Separation                      |
-| **Balance**    | Earth + Air    | Harmony, stillness, equilibrium            | Taiji, yin and yang               | Neutralizing Null, stabilizing unstable processes                                         | none (magic upkeep)             |
-| **Ice**        | Water + Order  | Cold, stillness, preservation              | Gelum                             | Cooling, freezing, cryogenics, superconductors                                            | Pressure / vacuum               |
-| **Motion**     | Wood + Metal   | Speed, momentum, travel                    | Motus                             | Belt and pipe speed, pumps, item routing                                                  | Logistics                       |
-| **Prana**      | Air + Aether   | Breath, flow, vital current                | Vata, Prana, Qi                   | Flow between machines, wireless transfer, ley line taps                                   | Logistics, Scale                |
-| **Crystal**    | Metal + Light  | Clarity, focus, lattice                    | Vitreus                           | Lenses, focusing, data storage                                                            | Purity / precision, Information |
-| **Mechanism**  | Metal + Order  | Gears, repetition, precision               | Machina, Instrumentum             | Machine speed, autocrafting, clockwork automation                                         | Scale, Logistics                |
-| **Arcanum**    | Metal + Aether | Enchantment, conduction, magitech          | Praecantatio                      | Magitech conductors: wire that carries essence and power together                         | Power grade                     |
-| **Lore**       | Wood + Dark    | Knowing, perception, sight                 | Cognitio                          | Divination as data, sensing, smarter filters                                              | Information                     |
-| **Starlight**  | Light + Dark   | Celestial, guidance, distance              | Astral Sorcery, celestial magic   | Renewable essence, celestial rituals                                                      | Purity / precision              |
-| **Exchange**   | Order + Chaos  | Trade, conversion, equivalence             | Permutatio                        | Converting surplus into what's short, fuel for the Transmutation Pool                     | Separation                      |
-| **Oblivion**   | Chaos + Null   | Death, decay                               | Breaking apart, into nothing      | Entropy, recycling, breaking anything down into its parts                                 | Separation                      |
-| **Gnosis**     | Light + Null   | Watching, knowledge                        | Sensing, into seeing everything   | Scanning, monitoring, scrying                                                             | Information                     |
-| **Synthesis**  | Aether + Null  | Catastrophe, upheaval, technology          | Magitech, into technology itself  | Data, machines, circuitry                                                                 | Information, Power grade        |
-| **Rot**        | Wood + Null    | Rot, disease, hives, return, compost       | Decay, into disease and hives     | Bacteria and fungal cultures, bioleaching, Breaking down organics, fertilizer             | Biology                         |
-| **Hollow**     | Air + Null     | Heights, sky, void, isolation              | Emptiness, into the void, vacuum  | Megastructures, launches, containment, sealing things away                                | Scale, Pressure / vacuum        |
-| **Ruin**       | Fire + Null    | Fire, destruction, pain, division          | Heat, into destruction            | Extreme heat, plasma, damage                                                              | Heat                            |
-| **Abyss**      | Earth + Null   | Pressure, depth, confinement               | Weight, into crushing depth       | Extreme compression, deep bores                                                           | Depth, Pressure / vacuum        |
-| **Umbral**     | Dark + Null    | The unseen, darkness                       | Hiding, into the unseen           | Stealth, hiding the shipyard                                                              | Containment                     |
-| **Wrath**      | Metal + Null   | Predators, weapons, violence               | Metalworking, into weapons        | Weapons for the player and ship, combat; peacefully: demolition, shredding, cutting tools | Separation, Depth               |
-| **Distortion** | Order + Null   | Illusion, madness, lies, masks, fate, luck | Conversion, into mimicry and lies | Mimicry, illusions, disguises, decoration, luck in gambling, manipulating enemies         | Logistics, Scale                |
-| **Vitality**   | Water + Null   | Plants, meat, life, growth                 | Life, into unchecked growth       | Grown organic machinery                                                                   | Biology                         |
+| Compound       | Recipe         | Attributes                                 | Inspiration                       | Factory role                                                                                  | Parallels tech axis             |
+| -------------- | -------------- | ------------------------------------------ | --------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------- |
+| **Steam**      | Fire + Water   | Pressure, power, transformation            | Pitta (transformation)            | Early magical power, pressure, speeding up processing                                         | Pressure / power                |
+| **Magma**      | Fire + Earth   | Molten heat, depth, melting                | Fire feeding Earth in Wu Xing     | Smelting, melting stone, heat at depth                                                        | Heat, Depth                     |
+| **Lightning**  | Fire + Air     | Energy, speed, sparks                      | Potentia                          | Converting essence to and from electric power                                                 | Power grade                     |
+| **Forge**      | Fire + Metal   | Craft, alloying, tempering                 | Fire melting Metal in Wu Xing     | Alloying, tool and machine infusion, metalworking                                             | Heat                            |
+| **Binding**    | Water + Earth  | Cohesion, shape, holding                   | Kapha (structure, cohesion)       | Binding, structure, storage capacity, mortar for multiblocks                                  | Scale                           |
+| **Life**       | Water + Wood   | Vigor, healing, fertility                  | Victus, Water nourishing Wood     | Healing, crop growth, keeping cultures alive                                                  | Biology                         |
+| **Gravity**    | Earth + Dark   | Gravity, density, burden                   | Gravity, Earth's heaviness        | Compression, dense materials, holding things down                                             | Pressure / vacuum               |
+| **Magnetism**  | Metal + Air    | Attraction, polarity, pull                 | Lodestone                         | Magnetic separation, item magnets                                                             | Separation                      |
+| **Balance**    | Earth + Air    | Harmony, stillness, equilibrium            | Taiji, yin and yang               | Neutralizing Null, stabilizing unstable processes                                             | none (magic upkeep)             |
+| **Ice**        | Water + Order  | Cold, stillness, preservation              | Gelum                             | Cooling, freezing, cryogenics, superconductors                                                | Pressure / vacuum               |
+| **Motion**     | Wood + Metal   | Speed, momentum, travel                    | Motus                             | Belt and pipe speed, pumps, item routing                                                      | Logistics                       |
+| **Prana**      | Air + Aether   | Breath, flow, vital current                | Vata, Prana, Qi                   | Flow between machines, wireless transfer, ley line taps                                       | Logistics, Scale                |
+| **Crystal**    | Metal + Light  | Clarity, focus, lattice                    | Vitreus                           | Lenses, focusing, data storage                                                                | Purity / precision, Information |
+| **Mechanism**  | Metal + Order  | Gears, repetition, precision               | Machina, Instrumentum             | Machine speed, autocrafting, clockwork automation                                             | Scale, Logistics                |
+| **Arcanum**    | Metal + Aether | Enchantment, conduction, magitech          | Praecantatio                      | Magitech conductors: wire that carries essence and power together                             | Power grade                     |
+| **Lore**       | Wood + Dark    | Knowing, perception, sight                 | Cognitio                          | Divination as data, sensing, smarter filters                                                  | Information                     |
+| **Starlight**  | Light + Dark   | Celestial, guidance, distance              | Astral Sorcery, celestial magic   | Renewable essence, celestial rituals                                                          | Purity / precision              |
+| **Exchange**   | Order + Chaos  | Trade, conversion, equivalence             | Permutatio                        | Converting surplus into what's short, fuel for the Transmutation Pool                         | Separation                      |
+| **Oblivion**   | Chaos + Null   | Death, decay                               | Breaking apart, into nothing      | Entropy, recycling, breaking anything down into its parts                                     | Separation                      |
+| **Gnosis**     | Light + Null   | Watching, knowledge                        | Sensing, into seeing everything   | Scanning, monitoring, scrying                                                                 | Information                     |
+| **Synthesis**  | Aether + Null  | Catastrophe, upheaval, technology          | Magitech, into technology itself  | Data, machines, circuitry                                                                     | Information, Power grade        |
+| **Rot**        | Wood + Null    | Rot, disease, hives, return, compost       | Decay, into disease and hives     | Bacteria and fungal cultures, bioleaching, Breaking down organics, fertilizer                 | Biology                         |
+| **Hollow**     | Air + Null     | Heights, sky, void, isolation              | Emptiness, into the void, vacuum  | Megastructures, launches, containment, sealing things away                                    | Scale, Pressure / vacuum        |
+| **Ruin**       | Fire + Null    | Fire, destruction, pain, division          | Heat, into destruction            | Extreme heat, plasma, damage                                                                  | Heat                            |
+| **Abyss**      | Earth + Null   | Pressure, depth, confinement               | Weight, into crushing depth       | Extreme compression, deep bores                                                               | Depth, Pressure / vacuum        |
+| **Umbral**     | Dark + Null    | The unseen, darkness                       | Hiding, into the unseen           | Stealth, hiding the Meridian Gate                                                             | Containment                     |
+| **Wrath**      | Metal + Null   | Predators, weapons, violence               | Metalworking, into weapons        | Weapons for the player and the Veil, combat; peacefully: demolition, shredding, cutting tools | Separation, Depth               |
+| **Distortion** | Order + Null   | Illusion, madness, lies, masks, fate, luck | Conversion, into mimicry and lies | Mimicry, illusions, disguises, decoration, luck in gambling, manipulating enemies             | Logistics, Scale                |
+| **Vitality**   | Water + Null   | Plants, meat, life, growth                 | Life, into unchecked growth       | Grown organic machinery                                                                       | Biology                         |
 
 For Eldritch compounds, the Inspiration column says what the base essence becomes when Null pushes it to its extreme.
 
@@ -204,8 +204,10 @@ The magic track has 11 tiers, each mirroring the tech tier in the same row of [T
 | 11   | **Summoning**          | Fusion Age        | Summoning and binding great spirits in containment circles; familiars that work             | Ruin, Abyss, Vitality, Mercury       |
 | C1   | **Eldritch**           | Exotic Age        | Null compounds at full strength, combined with exotic matter                                |                                      |
 | C2   | **The Great Work**     | Transmutation Age | The Philosopher's Stone from Salt, Sulfur and Mercury                                       |                                      |
-| C3   | **Departure**          | Departure         | Every essence feeds the ship                                                                |                                      |
+| C3   | **Crossing**           | Crossing          | Every essence feeds the Veil as it closes behind the crossing                               |                                      |
 | ∞    | **Planar**             | Post-game         | Pocket planes with their own rules                                                          |                                      |
+
+Each magic tier ends with a **capstone**: a piece of the Veil, the planetary ward from [Story](../Story.md). See [The Meridian Gate and the Veil](Tiers.md#the-meridian-gate-and-the-veil).
 
 Magitech (tier 4) is still the heart of the integration: the first point where magic and electricity convert into each other, so a player's magic wing can power their tech wing and vice versa. Embers (steampunk magic) is the closest prior art for the feel.
 
@@ -243,9 +245,9 @@ The combined tiers introduce no essences; they use all 44. The Philosopher's Sto
 [Story](../Story.md) gives magic a strong reason to exist.
 
 - **The planet is the source.** The home planet never discovered magic; it's a property of *this* world (the crystals, the ley lines). Part of why it was chosen, or a lucky accident.
-- **Nanomachines can't sense it.** Magic isn't technology, so the enemy can't detect or corrupt it. That makes it useful for the secrecy the ship needs: **Dark wards** hide the shipyard, **illusions** disguise the factory.
-- **The superweapon needs it.** The ship has to beat sentient nanomachines. A weapon they can't analyze or infect could be magitech. Magic is one of the two main tracks ([Tiers](Tiers.md#the-progression)): exposed early and optional to lean on, but required by the Exotic Age shield and weapon and by the Transmutation Age.
-- **Organic matter only.** The teleporter only carries organic matter ([Mechanics](Mechanics.md)). Herbs, seeds, and familiars travel well; it's a reason the home planet can send magical seeds but not magical machines.
+- **Nanomachines can't sense it.** Magic isn't technology, so the enemy can't detect or corrupt it. That makes it the right tool for hiding a world: **Dark wards** hide the Meridian Gate, **illusions** disguise the factory, and in the end the **Veil** hides the whole planet.
+- **The Veil is magic's goal.** The tech track builds the Meridian Gate to bring the people of home across; the magic track grows the Veil, the planetary ward that keeps the swarm from finding the link or following it. Each magic tier ends in a piece of the Veil ([The Meridian Gate and the Veil](Tiers.md#the-meridian-gate-and-the-veil)), and its last forms turn from hiding to defense: the Veil's edge destroys swarm probes that touch it.
+- **Nothing from home.** The Sling only carried the players, and nothing else crosses until the Meridian Gate is complete ([Mechanics](Mechanics.md#nothing-from-home)). Every herb, crystal and essence comes from this world, and so does the magic.
 
 ---
 
@@ -376,7 +378,7 @@ flowchart LR
 
     Infusion --> Tech[Main-line gates: heat, purity, containment...]
     Matter --> Tech
-    Eldritch -->|the weapon| Ship
+    Eldritch -->|the Veil's edge| Veil[The Veil]
 ```
 
 - **Shares inputs with tech**: the same bulk matter stream feeds both matter separation and essence extraction.

@@ -18,7 +18,7 @@ Nothing here is decided. Each entry says what it is, where it comes from, how it
 | Playing by appointment     | Defang                     | Events and timed things exist, but nothing is lost by missing them. Events can be replayed any time from an archive. |
 | Daily rewards              | Parody + defang            | The login calendar never resets, it just waits for you. See [Patient Login Calendar](#patient-login-calendar).       |
 | Grinding                   | Automate                   | The grind exists so a machine can do it.                                                                             |
-| Infinite treadmill         | Accept, opt-in             | Infinite research and prestige for people who want it. The story has a real ending (the ship launches).              |
+| Infinite treadmill         | Accept, opt-in             | Infinite research and prestige for people who want it. The story has a real ending (the first crossing).             |
 | Wait to play               | Parody                     | Timers exist and the factory makes the skips.                                                                        |
 | Gambling / loot boxes      | Embrace                    | The core of the parody.                                                                                              |
 | Anchoring tricks           | Parody                     | Absurd items in the shop, like the 9,999,999 currency Golden Toilet.                                                 |
@@ -38,13 +38,13 @@ Nothing here is decided. Each entry says what it is, where it comes from, how it
 
 Two ideas from [Story](../Story.md) that tie a lot of this together.
 
-## Organic-only shipments from home
+## Nothing from home
 
-The teleporter can only reconstruct **organic matter**. So anything the home planet sends must be organic: seeds, bacteria cultures, food, wood, leather, cloth, animals. That makes a great source for random rewards:
+The Sling could only reconstruct **organic matter**, and it was destroyed after sending the players. Nothing else comes from home until the Meridian Gate is complete ([Tiers](Tiers.md#the-meridian-gate)). So everything the player owns is found, grown, tamed or made on this world:
 
-- Supply drops are **organic only**, which explains why loot is seeds, pets, outfits, and cultures rather than machines.
-- Pets and outfits are natural cosmetics: they are what the teleporter can carry.
-- It feeds the **biology branch** from [Ideas](Ideas.md) (Tentative list) and [Resource Gathering](../Prior%20Art/Resource%20Gathering.md) suggestion 5.
+- Pets are local animals, tamed and bred. Outfits are made from local fibers, leather and dyes.
+- Random rewards come from the world and the factory (fishing, digging, derelicts, quest pools), never from home.
+- It feeds the **biology branch** from [Ideas](Ideas.md) (Tentative list) and [Resource Gathering](../Prior%20Art/Resource%20Gathering.md) suggestion 5: living things are the player's first and most flexible material.
 
 ## The nanomachines run the shop
 
@@ -95,13 +95,6 @@ The backbone that most other mechanics plug into. Several fake currencies, in th
 - **Fit**: Main quests keep fixed rewards so progression is never gated by luck. Side and repeatable quests use pools.
 - **Connects to**: [Contract Board](#contract-board), [Mystery Boxes](#mystery-boxes), [Quests](Quests.md).
 
-## Supply Drops from Home
-
-- **What**: Periodic drop pods from the home planet, containing a random assortment of organic goods: seeds, cultures, pets, outfits, food.
-- **Fit**: A trickle of variety that never requires gameplay. Could be triggered by milestones, by building a beacon, or by spending Credits on "shipping".
-- **Lore**: [Organic-only shipments from home](#organic-only-shipments-from-home).
-- **Connects to**: [Pets](#pets), [Outfits](#outfits), the biology branch.
-
 ## Mystery Boxes
 
 - **What**: Loot boxes, in tiers (wooden, iron, gold, "nanite"). Opened by hand with full fanfare, or by machine.
@@ -136,9 +129,9 @@ The backbone that most other mechanics plug into. Several fake currencies, in th
 
 ## Lucky Finds in the World
 
-- **What**: Worldgen places rare things to find while exploring: derelict caches from an earlier failed attempt, buried supply pods, fossilized organics, glowing geodes.
+- **What**: Worldgen places rare things to find while exploring: derelict caches from an earlier failed attempt, buried ruins, fossilized organics, glowing geodes.
 - **Fit**: A reason to explore the cubic-chunk world downward. Never required, so it doesn't push outward sprawl.
-- **Connects to**: [Badges](#badges) (exploration), [Lore Logs](#lore-logs).
+- **Connects to**: [Badges](#badges) (exploration and history).
 
 ## Fishing
 
@@ -160,7 +153,7 @@ The backbone that most other mechanics plug into. Several fake currencies, in th
 
 ## Collection Book
 
-- **What**: One book that tracks everything collectible: materials discovered, cards, pets, outfits, fish, lore logs, badges.
+- **What**: One book that tracks everything collectible: materials discovered, cards, pets, outfits, fish, badges.
 - **Set bonuses**: Completing a page gives a cosmetic, a title, or a small QoL perk (never something mandatory).
 - **Fit**: Turns the huge item counts of a GregTech-style game into a collection to complete.
 
@@ -171,7 +164,7 @@ Taken from City of Heroes, whose badge categories map onto a factory game well:
 | CoH category | Lotomation version |
 |---|---|
 | Exploration | Reach depth bands, biomes, special worldgen structures |
-| History | Read lore logs and home-planet transmissions |
+| History | Uncover this planet's history: ruins, derelicts, ley sites |
 | Accomplishment | Finish side quest chains, contracts |
 | Achievement | Milestones: first steel, first 1,000 circuits, first megawatt |
 | Accolade | Rare feats that unlock a small permanent perk |
@@ -183,11 +176,6 @@ Taken from City of Heroes, whose badge categories map onto a factory game well:
 
 - **Fit**: Badges are counters, so they are easy to make and easy to add hundreds of. Titles are the reward.
 - **Connects to**: [Titles](#titles), [Collection Book](#collection-book).
-
-## Lore Logs
-
-- **What**: Collectible audio/text logs from the home planet, the earlier failed attempt, and the nanomachines.
-- **Fit**: Delivers [Story](../Story.md) without cutscenes. Found in the world, in supply drops, and as quest rewards.
 
 ## Trophy Room
 
@@ -201,14 +189,14 @@ Taken from City of Heroes, whose badge categories map onto a factory game well:
 ## Pets
 
 - **What**: Companion animals that follow the player, live in the base, or sit on machines.
-- **Lore**: Organic, so the teleporter can send them. Also bred or grown via the biology branch.
+- **Lore**: Organic, so maybe could be bred or grown via the biology branch.
 - **Variants**: Vanity pets (purely cosmetic), and "buff" pets (City of Heroes) that give a tiny bonus, like a cat that naps on a furnace for +2% speed.
-- **Fit**: A big pool for gacha, drops, and breeding. Breeding pets for traits uses the same genetics system the biology branch would need anyway.
-- **Connects to**: [Supply Drops from Home](#supply-drops-from-home), [Pet Arena](#pet-arena).
+- **Fit**: A big pool for gacha, taming, and breeding. Breeding pets for traits uses the same genetics system the biology branch would need anyway.
+- **Connects to**: [Pet Arena](#pet-arena), the biology branch.
 
 ## Outfits
 
-- **What**: Clothing and armor appearances, dyes, hats, capes. Organic materials (cloth, leather) make them teleport-safe.
+- **What**: Clothing and armor appearances, dyes, hats, capes. Made from this world's cloth, leather and dyes.
 - **Fit**: Multiplayer identity. Craftable from factory textiles too, so it's not only a gacha reward.
 
 ## Machine Skins
@@ -360,7 +348,7 @@ flowchart LR
 - **Random rewards produce items, and items go on belts.** Every random mechanic becomes a logistics problem once automated (sorting by rarity, recycling dupes, storing collections).
 - **Cosmetics feed decorating, and decorating feeds collection.** Skins, pets, and trophies give the build-and-decorate pillar a reward stream and something to show off.
 - **Collection feeds back into small perks.** Badges, sets, and mastery give modest bonuses, which make the factory slightly better, which produces more currency.
-- **Biology connects lore to rewards.** Organic-only shipments, pets, breeding, fishing, and glow mushrooms all share one system.
+- **Biology connects lore to rewards.** Arriving with nothing but a body, taming pets, breeding, fishing, and glow mushrooms all share one system.
 - **The story connects the parody.** If the nanomachines are the shop, the whole gambling layer has a narrative arc with an ending: automate it until it breaks.
 
 ## Mechanics that reinforce the core
