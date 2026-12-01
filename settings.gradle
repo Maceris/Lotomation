@@ -11,8 +11,6 @@ include ':Factory-Server'
 project(':Factory-Server').projectDir = new File(pluginFolder + '/Factory-Server')
 include ':Ikala-Permissions'
 project(':Ikala-Permissions').projectDir = new File(pluginFolder + '/Ikala-Permissions')
-include ':Ikala-Attributes'
-project(':Ikala-Attributes').projectDir = new File(pluginFolder + '/Ikala-Attributes')
 include ':EntityComponentSystem'
 project(':EntityComponentSystem').projectDir = new File(pluginFolder + '/EntityComponentSystem')
 include ':Ikala-Graphics'
