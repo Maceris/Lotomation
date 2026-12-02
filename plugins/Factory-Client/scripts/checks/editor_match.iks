@@ -1,0 +1,70 @@
+// The game's half of the editor-to-game match: adds each test design as a bot in front of the
+// player and checks it draws what the character editor drew, from the fingerprints the editor's
+// half (the asset editor's plugins/Asset-Converter/scripts/checks/editor_match.iks) wrote into the
+// folder given as the argument. Saves a frame of each beside them. Run it from the install folder
+// after the editor's half, with the same test and gen content folders in the Ikala-Characters config:
+//   bin/runGame -Dikala.home=<scratch folder> -Dikala.test.exitAfterScript=true
+//       -Dikala.test.script=plugins/Factory-Client/scripts/checks/editor_match.iks
+//       -Dikala.test.scriptArgs=<the editor's fingerprint folder>
+// Each check logs "Check passed: ..." or "Check failed: ...", with the sections that differ; the
+// run exits with 1 if any failed. The last line is "Script: done".
+Object t = ui.test();
+// Where the fingerprints and frames go
+string folder = (string) args;
+game.check(game.newWorld("Editor match", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+// Hovering keeps the bots, who copy the player's game mode, off slopes and out of trees
+game.command("/gamemode spectator");
+game.sleep(1000);
+game.command("/time set noon");
+game.sleep(1000);
+
+game.command("/bot add Match0 test:design/mannequin_male");
+game.check(game.waitForShown(1, 60), "mannequin_male is drawn");
+await(t.frames(30));
+game.check(game.fingerprintMatches(0, folder + "/mannequin_male.txt"), "mannequin_male draws what the editor drew");
+await(t.saveFrame(folder + "/mannequin_male_game.png"));
+game.command("/bot remove Match0");
+game.check(game.waitForShown(0, 10), "mannequin_male was taken away");
+
+game.command("/bot add Match1 test:design/mannequin_female");
+game.check(game.waitForShown(1, 60), "mannequin_female is drawn");
+await(t.frames(30));
+game.check(game.fingerprintMatches(0, folder + "/mannequin_female.txt"), "mannequin_female draws what the editor drew");
+await(t.saveFrame(folder + "/mannequin_female_game.png"));
+game.command("/bot remove Match1");
+game.check(game.waitForShown(0, 10), "mannequin_female was taken away");
+
+game.command("/bot add Match2 test:design/fighter");
+game.check(game.waitForShown(1, 60), "fighter is drawn");
+await(t.frames(30));
+game.check(game.fingerprintMatches(0, folder + "/fighter.txt"), "fighter draws what the editor drew");
+await(t.saveFrame(folder + "/fighter_game.png"));
+game.command("/bot remove Match2");
+game.check(game.waitForShown(0, 10), "fighter was taken away");
+
+game.command("/bot add Match3 test:design/caster");
+game.check(game.waitForShown(1, 60), "caster is drawn");
+await(t.frames(30));
+game.check(game.fingerprintMatches(0, folder + "/caster.txt"), "caster draws what the editor drew");
+await(t.saveFrame(folder + "/caster_game.png"));
+game.command("/bot remove Match3");
+game.check(game.waitForShown(0, 10), "caster was taken away");
+
+game.command("/bot add Match4 test:design/winged");
+game.check(game.waitForShown(1, 60), "winged is drawn");
+await(t.frames(30));
+game.check(game.fingerprintMatches(0, folder + "/winged.txt"), "winged draws what the editor drew");
+await(t.saveFrame(folder + "/winged_game.png"));
+game.command("/bot remove Match4");
+game.check(game.waitForShown(0, 10), "winged was taken away");
+
+game.command("/bot add Match5 test:design/caped");
+game.check(game.waitForShown(1, 60), "caped is drawn");
+await(t.frames(30));
+game.check(game.fingerprintMatches(0, folder + "/caped.txt"), "caped draws what the editor drew");
+await(t.saveFrame(folder + "/caped_game.png"));
+game.command("/bot remove Match5");
+game.check(game.waitForShown(0, 10), "caped was taken away");
+
+game.log("done");

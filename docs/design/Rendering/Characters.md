@@ -46,6 +46,19 @@ The player's own head, and what is attached to it like hats, helmets and hair, a
 - **Shadow-only parts** are an Ikala-Graphics feature of skinned parts (`SkinnedPart.shadowOnly`): they get shadow draws and no camera draws, so the head is whole in the sun's and lamps' shadow maps.
 - **Characters are scaled to the player's size:** each is scaled about its feet so its eyes (the `eye.L` and `eye.R` bones at rest, or the head bone without them) are at the player's eye height, 1.62 m, which the camera and collisions use. Otherwise a tall design would see from inside its own neck.
 
+# Matching the Editor
+
+A character in the game draws what the character editor shows for the same design, though the editor builds every part it offers and the game only the worn ones. A shown character's fingerprint (`ShownCharacter.fingerprint`) describes what it draws at rest in its own space, so neither the order of parts, how they were split nor where it stands counts:
+
+- each visible triangle: where it is, to a tenth of a millimeter, its material, tint slots and fallback colors, and whether it takes the decal; hidden regions only take triangles out;
+- the tint colors, the decal, the proportions, the held items, and the effects with their bones, offsets and tints.
+
+The check has two halves. The asset editor's `plugins/Asset-Converter/scripts/checks/editor_match.iks` shows each test design and writes its fingerprint and a frame into a folder; then `plugins/Factory-Client/scripts/checks/editor_match.iks` here adds each design as a bot and checks its fingerprint against the file, logging the sections that differ, and saves a frame beside the editor's to look at. Both runs need the test and gen content folders in their Ikala-Characters config, and each takes the folder as `-Dikala.test.scriptArgs`. Poses aren't compared: the editor holds characters still, and the game idles them.
+
+Seam caps follow the worn parts on both sides: a cap shows where the worn part across its seam is open.
+
+Effects scale with the character, as its meshes do.
+
 # Open Questions
 
 - The rig reference file characters are moved onto comes from the Ikala-Characters editor's setting; the game needs its own, or none at all if parts and clips are moved onto each rig before they ship.
