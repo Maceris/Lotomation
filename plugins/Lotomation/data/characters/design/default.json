@@ -1,0 +1,26 @@
+// The look players start with
+{
+  "id": "lotomation:design/default",
+  "plan": "ikala:biped",
+  "variant": "male",
+  "parts": {
+    "foot.L": "lotomation:part/stand_in/foot.l",
+    "foot.R": "lotomation:part/stand_in/foot.r",
+    "hand.L": "lotomation:part/stand_in/hand.l",
+    "hand.R": "lotomation:part/stand_in/hand.r",
+    "head": "lotomation:part/stand_in/head",
+    "lowerArm.L": "lotomation:part/stand_in/lowerarm.l",
+    "lowerArm.R": "lotomation:part/stand_in/lowerarm.r",
+    "lowerLeg.L": "lotomation:part/stand_in/lowerleg.l",
+    "lowerLeg.R": "lotomation:part/stand_in/lowerleg.r",
+    "pelvis": "lotomation:part/stand_in/pelvis",
+    "torso": "lotomation:part/stand_in/torso",
+    "upperArm.L": "lotomation:part/stand_in/upperarm.l",
+    "upperArm.R": "lotomation:part/stand_in/upperarm.r",
+    "upperLeg.L": "lotomation:part/stand_in/upperleg.l",
+    "upperLeg.R": "lotomation:part/stand_in/upperleg.r"
+  },
+  "colors": {
+    "skin": "#c58c62"
+  }
+}

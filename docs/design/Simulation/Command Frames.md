@@ -134,6 +134,30 @@ Rollback only works if the client and server compute exactly the same result fro
 - **Drawing:** the camera interpolates between the last two predicted frames by how far the wall clock is into the current frame. After a mispredict, the jump between the old and new prediction fades out over about 0.1 s. The fade only affects what is drawn, never the simulation.
 - **Other players, and later NPCs,** aren't predicted. They are drawn interpolated between the server states they last received, a little in the past. Lag compensation on the server makes up for that delay.
 
+# Other Players
+
+- **Each frame's state carries the other players near the client:** those within the chunks it is sent, the nearest 24 at most so a state fits one packet, sorted by entity. Each carries the player's entity id and their movement: position, speed, yaw, pitch, move mode and whether they are on the ground. They are packed against the same player in the baseline state, so one standing still costs about two bytes and one walking about five.
+- **Looks are sent reliably** (`PlayerLook`), only when one changes or a player comes into range, the client's own included, so a frame's state never carries a design. `Joined` tells the client its own entity id.
+- **A player leaving range or the game** is missing from the next state; the client removes them when the newest state it has doesn't name them, and the server sends their look again if they come back.
+- **The client keeps other players in a world of its own,** apart from its prediction's, as entities with a `Movement` and an `Appearance`. It draws them two frames behind the newest state it has, interpolating between the two states around that time, and holds the last one if no newer one comes. A player who teleports or is new is placed, not slid.
+- **These entities are only ever drawn.** The client never simulates them; its own movement doesn't collide with them, and neither does the server's yet.
+
+## Fake Players
+
+Fake players ("bots") let one game test what other players do, without a second game or its rendering.
+
+- **A bot is a server player without a connection.** Its inputs come from a behavior on the server instead of from a client, one per frame, and it runs through the same movement, game modes, chunks for collision, appearance and sending to clients as any player. Nothing is sent to it: its chunks are only marked as its own, never encoded.
+- **Bots are made and steered with commands**, in chat or the server console, so test scripts can use them:
+  - `/bot add <name> [design]` puts one in front of the sender, facing them, in their game mode (from the console, in front of the first person who joined, or at the spawn with nobody on); the design is the default one unless named;
+  - `/bot remove <name|all>` and `/bot list`;
+  - `/bot equip <name> <slot> [item]`;
+  - `/bot do <name> <behavior>`: `idle`, `walk <forward|back|left|right>`, `circle <radius>`, `follow [player]`, or `replay <recording>`;
+  - `/bot record <recording>` and `/bot record stop` keep the sender's own inputs, frame by frame, for bots to replay. Recordings last until the server stops.
+- **Behaviors only make inputs:** buttons, yaw and pitch, as a player's keys and mouse would. They never set positions, so bots obey the same rules as players.
+- **Bots aren't saved** and don't count as people: a single-player world with only bots in it still pauses.
+- **They need `lotomation.command.bot`**, which operators have.
+- **A real second client** is still the test for the network itself: a game run with `-Dikala.headless=true -Dikala.connect=<host:port>` joins without showing a window (see Testing).
+
 # Lag Compensation
 
 **Core rule: a server frame is final once it has run.** The server runs each frame once, in order. Its history is only ever read, never rewritten, and nothing it has done is undone: not a player's action, not a block change, not a fire.
@@ -217,13 +241,15 @@ The first system. Its numbers are starting points to tune by feel.
 - **Under loss:** a headless walk over a simulated link with delay and loss ends with the client and server in the same place. The overlay's counters stay within bounds.
 - **Transport:** the packet layer over loopback with heavy simulated loss and reordering delivers every reliable message once and in order, and big chunks intact.
 - **Movement:** unit tests against small built worlds: falling onto a floor, walking into a wall, jumping onto a block, being blocked by a ceiling, standing at the edge of a missing chunk.
+- **Other players:** `plugins/Factory-Client/scripts/checks/bots.iks` makes a single player world with a fixed seed, then adds, steers, records for, and removes bots, checking each step as the client sees it: the chat reply, the other players it holds, where they are drawn, and how many are drawn as characters. Run it with `-Dikala.test.script=<it> -Dikala.test.exitAfterScript=true`; a failed check makes the run exit with 1.
+- **Two games:** `two_games.iks` and `two_games_walker.iks` in the same folder check a real second player over the network. Start a dedicated server, then a watching game and a headless walking game, each with its own `-Dikala.home` and `-Dikala.username` (every game joins as `Player` without it, until the join screen asks for a name), both with `-Dikala.connect=127.0.0.1:25640` and their script. The walker waits to see the watcher, walks forward for 3 seconds and leaves; the watcher checks the walker is near, drawn, walks 2 m, then leaves and stops being drawn. A dedicated server holds new accounts for an operator, so the first time, both names are accepted from the server console (`accept <name>`) and the games run again.
+- **Check scripts** reach the game through the `game` global (Factory-Client `GameScripts`): new worlds, commands as the player, waits on chat, joining and other players, and `game.check`.
 
 # Steps
 
-1. **Other players:** interpolated remote players, now that a second client can join over UDP.
-2. **Predicted placing and breaking.**
-3. **World frames:** the first things that aren't players, such as projectiles, and lag compensation with its cap.
-4. **Saving changed chunks,** so they can be dropped from memory again.
+1. **Predicted placing and breaking.**
+2. **World frames:** the first things that aren't players, such as projectiles, and lag compensation with its cap.
+3. **Saving changed chunks,** so they can be dropped from memory again.
 
 # Open Questions
 

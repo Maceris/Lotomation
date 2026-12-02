@@ -57,8 +57,11 @@ Content itself (blocks, recipes, worldgen) comes from the mod's data folder ([Co
 plugins/<Plugin>/data/
   blocks/  items/  tags/  materials/  recipes/  worldgen/   rules: read by the server and the client
   looks/  models/  textures/  render_materials/  sounds/    looks: read only by the client
+  characters/                                               character definitions: read only by the client
   overrides/<namespace>/...                                 replacing another plugin's files
 ```
+
+`characters/` is an Ikala-Characters content folder in the plugin's namespace (`characters/design/default.json` holds `lotomation:design/default`), with the meshes and clips its definitions name. A game hands these folders to Ikala-Characters while it runs; they load before any folders the Characters config lists.
 
 - **IDs come from paths,** as the worldgen data already does: `data/blocks/stone.kvt` is the block `lotomation:stone`, and `data/textures/block/stone.png` is the texture `lotomation:block/stone`. One file per thing, so a later plugin can replace a single block, and nothing has to merge one big table across mods.
 - **Rules and looks share the folder,** split by kind rather than by a top-level folder. A dedicated server skips the look kinds; a client reads both. A block's look is in the same namespace as the block, so they always travel together.

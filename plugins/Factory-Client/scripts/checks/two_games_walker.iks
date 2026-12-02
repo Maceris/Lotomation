@@ -1,0 +1,15 @@
+// The walking half of a two-game check (see two_games.iks): once it sees the watching game's
+// player, it walks forward for 3 seconds, then leaves by ending. Run it headless:
+//   bin/runGame -Dikala.headless=true -Dikala.home=<home b> -Dikala.username=Walker
+//       -Dikala.connect=127.0.0.1:25640 -Dikala.test.exitAfterScript=true
+//       -Dikala.test.script=plugins/Factory-Client/scripts/checks/two_games_walker.iks
+Object t = ui.test();
+game.check(game.waitForJoin(120), "joined the server");
+game.check(game.waitForOthers(1, 120), "the watching game's player is near");
+// Long enough for the watcher to draw this player before it moves
+game.sleep(5000);
+t.holdKey("w");
+game.sleep(3000);
+t.releaseKey("w");
+game.sleep(2000);
+game.log("done");

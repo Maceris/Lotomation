@@ -31,8 +31,21 @@ A look that fails to build, like one naming a design the client doesn't have, is
 
 Forward at yaw 0 is -Z, as for the player's walking, and characters face +Z at rest, so a character turns half a turn less its yaw.
 
+# Who Is Drawn
+
+The player and other players come first. NPCs wait for more of their design, and creatures for their body plans.
+
+Each player's appearance is kept in their player file. A new player gets the default design, `lotomation:design/default`, until a character creator exists. Its body is made of stand-in parts (`lotomation:part/stand_in/...`), copies of the reference body tinted with a skin color, with the reference body's idle and walk clips. They are replaced by the bare human parts from the shipped content plan, and nothing else may use them. Other players reach the client as described in [Other Players](../Simulation/Command%20Frames.md#other-players); fake players ("bots") are drawn the same way, which is how one game tests drawing many characters.
+
+# First Person
+
+The player's own head, and what is attached to it like hats, helmets and hair, are hidden from the camera's view but still cast shadows (and would show in reflections, once there are any). The rest of the body is drawn.
+
+- **The player is drawn with the others,** from a local entity placed each frame where the camera is (the predicted movement, between the last two frames), not two frames in the past like other players. Its look is the one the server sends for the player.
+- **Which parts are the head's** is worked out from the build: every part with more than half its skin weight on the head slot's bones or the bones below them (`CharacterBuilds.partsOnSlot`). That takes in hair, hats and helmets, skinned or on a head socket, with no list of them to keep.
+- **Shadow-only parts** are an Ikala-Graphics feature of skinned parts (`SkinnedPart.shadowOnly`): they get shadow draws and no camera draws, so the head is whole in the sun's and lamps' shadow maps.
+- **Characters are scaled to the player's size:** each is scaled about its feet so its eyes (the `eye.L` and `eye.R` bones at rest, or the head bone without them) are at the player's eye height, 1.62 m, which the camera and collisions use. Otherwise a tall design would see from inside its own neck.
+
 # Open Questions
 
-- Which entities get appearances: other players first, then creatures.
-- The rig reference file characters are moved onto comes from the Ikala-Characters editor's setting; the game needs its own.
-- The player's own body in first person: hidden, or drawn without the head.
+- The rig reference file characters are moved onto comes from the Ikala-Characters editor's setting; the game needs its own, or none at all if parts and clips are moved onto each rig before they ship.

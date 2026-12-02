@@ -1,0 +1,32 @@
+// How bipeds move, from the stand-in body's clips
+{
+  "id": "lotomation:anim/biped",
+  "plan": "ikala:biped",
+  "actions": {
+    "idle": {
+      "clips": [
+        {
+          "clip": "stand_in/male.glb#idle"
+        }
+      ]
+    },
+    "move": {
+      "clips": [
+        {
+          "clip": "stand_in/male.glb#walk",
+          "speed": 1.4,
+          "events": [
+            {
+              "at": 0.0,
+              "event": "foot.L.down"
+            },
+            {
+              "at": 0.5,
+              "event": "foot.R.down"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

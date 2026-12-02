@@ -1,0 +1,27 @@
+// The watching half of a two-game check: a real second player, from another game, joins the same
+// server, is drawn here, walks and leaves. Start a dedicated server, then this game and the walker
+// (two_games_walker.iks), each with its own home and username; see Command Frames, Testing:
+//   bin/runGame -Dikala.home=<home a> -Dikala.username=Watcher -Dikala.connect=127.0.0.1:25640
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/two_games.iks
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+game.check(game.waitForJoin(120), "joined the server");
+game.check(game.waitForOthers(1, 120), "the other game's player is near");
+game.check(game.waitForShown(1, 60), "the other player is drawn");
+
+double x = game.otherX(0);
+double z = game.otherZ(0);
+boolean moved = false;
+int looks = 0;
+while (!moved && looks < 300) {
+    game.sleep(100);
+    double dx = game.otherX(0) - x;
+    double dz = game.otherZ(0) - z;
+    moved = dx * dx + dz * dz > 4;
+    looks = looks + 1;
+}
+game.check(moved, "the other player walked 2 m");
+
+game.check(game.waitForOthers(0, 120), "the other player left");
+game.check(game.waitForShown(0, 10), "the other player is no longer drawn");
+game.log("done");

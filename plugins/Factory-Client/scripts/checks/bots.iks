@@ -1,0 +1,72 @@
+// A check of fake players: adding, drawing, steering, recording and removing them, in a new
+// single player world. Run it from the install folder with
+//   bin/runGame -Dikala.home=<a scratch folder> -Dikala.test.exitAfterScript=true
+//       -Dikala.test.script=plugins/Factory-Client/scripts/checks/bots.iks
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+
+// A fixed seed, so every run starts in the same place
+game.check(game.newWorld("Bot check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+// Hovering keeps the bots, who copy the player's game mode, off slopes and out of trees
+game.command("/gamemode spectator");
+game.sleep(1000);
+game.command("/time set noon");
+game.sleep(1000);
+
+game.command("/bot add Alpha");
+game.check(game.waitForChat("Added Alpha.", 5), "Alpha was added");
+game.check(game.waitForOthers(1, 5), "the client has Alpha");
+game.check(game.waitForShown(1, 30), "Alpha is drawn");
+double near = game.otherDistance(0);
+game.check(near > 1.5 && near < 2.5, "Alpha is 2 m in front, at " + near);
+
+double x = game.otherX(0);
+double z = game.otherZ(0);
+game.command("/bot do Alpha walk forward");
+game.check(game.waitForChat("Alpha will walk forward.", 5), "Alpha was told to walk");
+game.sleep(1000);
+double dx = game.otherX(0) - x;
+double dz = game.otherZ(0) - z;
+game.check(dx * dx + dz * dz > 1, "Alpha walked");
+
+game.command("/bot do Alpha follow");
+game.check(game.waitForChatStart("Alpha will follow", 5), "Alpha was told to follow");
+game.sleep(5000);
+double following = game.otherDistance(0);
+game.check(following < 3.5, "Alpha came back near the player, at " + following);
+
+game.command("/bot do Alpha circle 3");
+game.check(game.waitForChatStart("Alpha will circle", 5), "Alpha was told to circle");
+x = game.otherX(0);
+z = game.otherZ(0);
+game.sleep(500);
+dx = game.otherX(0) - x;
+dz = game.otherZ(0) - z;
+game.check(dx * dx + dz * dz > 0.25, "Alpha is circling");
+
+game.command("/bot add Beta lotomation:design/default");
+game.check(game.waitForChat("Added Beta.", 5), "Beta was added");
+game.check(game.waitForShown(2, 30), "both bots are drawn");
+game.command("/bot list");
+game.check(game.waitForChat("Bots: Alpha, Beta", 5), "the list names both bots");
+
+// The player stands still, so the recording is of standing still
+game.command("/bot record still");
+game.sleep(500);
+game.command("/bot record stop");
+game.check(game.waitForChatStart("Recorded ", 5), "the player's inputs were recorded");
+game.command("/bot do Beta replay still");
+game.check(game.waitForChat("Beta will replay still.", 5), "Beta replays the recording");
+game.command("/bot do Beta replay nothing");
+game.check(game.waitForChat("There's no recording named nothing.", 5), "a missing recording is named");
+game.command("/bot do Gamma idle");
+game.check(game.waitForChat("There's no bot named Gamma.", 5), "a missing bot is named");
+
+await(t.frames(60));
+game.command("/bot remove all");
+game.check(game.waitForChat("Removed 2 bots.", 5), "both bots were removed");
+game.check(game.waitForOthers(0, 5), "the client let them go");
+game.check(game.waitForShown(0, 10), "neither is drawn");
+game.log("done");
