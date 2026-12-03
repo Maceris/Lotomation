@@ -21,7 +21,7 @@ Items keep only their id for now: no states (like a sheathed sword), no dyes and
 - Places each shown look at its entity: feet at the movement's position, facing its yaw, and moving or idling by its speed along the ground.
 - Closes the looks of entities that are gone or lost their appearance.
 
-Builds read files and build meshes off the render thread. A build hands back what creates the shown character, which runs on the render thread only if its look is still wanted: a build overtaken by another change is dropped before it takes anything on the GPU. The old look stays until the new one is ready, so equipping a helmet never makes a character blink out.
+Builds read files and build meshes off the render thread. Parts and clips made on another rig are moved onto the plan's rig about the rig's rest skeleton, which is part of the rig's definition, so the game reads no reference body. A build hands back what creates the shown character, which runs on the render thread only if its look is still wanted: a build overtaken by another change is dropped before it takes anything on the GPU. The old look stays until the new one is ready, so equipping a helmet never makes a character blink out.
 
 The looks are kept by the system, not as local components on the entities. The ECS drops local components of entities that a rollback removes without telling anyone, which would leave their characters on the GPU.
 
@@ -58,7 +58,3 @@ The check has two halves. The asset editor's `plugins/Asset-Converter/scripts/ch
 Seam caps follow the worn parts on both sides: a cap shows where the worn part across its seam is open.
 
 Effects scale with the character, as its meshes do.
-
-# Open Questions
-
-- The rig reference file characters are moved onto comes from the Ikala-Characters editor's setting; the game needs its own, or none at all if parts and clips are moved onto each rig before they ship.
