@@ -1,0 +1,47 @@
+// Checks the character creator: opens it from the main menu, saves a design as the player's own,
+// then joins a new world, where the player wears it, and adds a bot copying the player's look,
+// which must draw what the creator drew. Run it from the install folder with the test content
+// folders in the Ikala-Characters config, as for editor_match.iks:
+//   bin/runGame -Dikala.home=<scratch folder> -Dikala.test.exitAfterScript=true
+//       -Dikala.test.script=plugins/Factory-Client/scripts/checks/creator.iks
+//       -Dikala.test.scriptArgs=<a folder for the fingerprint and frames>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+await(t.frames(60));
+
+// The creator, from the main menu's Character button
+await(t.click("factory/main-menu//character"));
+await(characters.settle());
+await(t.frames(30));
+await(t.saveWindow(folder + "/creator_start.png"));
+characters.showDesign("test:design/fighter");
+await(characters.settle());
+await(t.frames(30));
+string saved = characters.save();
+game.log("creator: " + saved);
+game.check(saved.startsWith("Saved"), "the creator saved the design");
+characters.saveFingerprint(folder + "/creator.txt");
+await(t.clickItem("*", "Costume"));
+await(t.frames(10));
+await(t.saveWindow(folder + "/creator.png"));
+characters.close();
+await(t.frames(30));
+
+// A game, where the player wears it
+game.check(game.newWorld("Creator check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.command("/gamemode spectator");
+game.sleep(1000);
+game.command("/time set noon");
+game.sleep(1000);
+game.check(game.waitForSelfShown(60), "the player is drawn");
+
+// A bot wearing the player's look draws what the creator drew
+game.command("/bot add Twin me");
+game.check(game.waitForShown(1, 60), "the bot is drawn");
+await(t.frames(30));
+game.check(game.fingerprintMatches(0, folder + "/creator.txt"), "the bot draws the creator's design");
+await(t.saveFrame(folder + "/creator_game.png"));
+game.log("done");

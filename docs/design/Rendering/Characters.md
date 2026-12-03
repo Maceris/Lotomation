@@ -8,7 +8,7 @@ How players and creatures are drawn. Characters are built by Ikala-Characters fr
 
 # Appearance
 
-An entity drawn as a character has an `Appearance` (Factory-Core): its design's id and each equipment slot's item id. Only names are kept, never meshes, so the server can own, save and send appearances without loading Ikala-Graphics or Ikala-Characters. It is simulated state, changed by commands like any other, so equipping something happens on a frame and rolls back with it. The equipment is kept sorted by slot, since the simulation may not depend on hash order.
+An entity drawn as a character has an `Appearance` (Factory-Core): its design's id, each equipment slot's item id, and the player's own design from the character creator, if they saved one, as its text. Only names and text are kept, never meshes, so the server can own, save and send appearances without loading Ikala-Graphics or Ikala-Characters; it never reads the player's design, only refuses one over 16 KiB. Clients wear the player's design in place of the design id, and the design id when the player's design can't be worn with what they have loaded. It is simulated state, changed by commands like any other, so equipping something happens on a frame and rolls back with it. The equipment is kept sorted by slot, since the simulation may not depend on hash order.
 
 Items keep only their id for now: no states (like a sheathed sword), no dyes and no "look as" another item.
 
@@ -21,7 +21,7 @@ Items keep only their id for now: no states (like a sheathed sword), no dyes and
 - Places each shown look at its entity: feet at the movement's position, facing its yaw, and moving or idling by its speed along the ground.
 - Closes the looks of entities that are gone or lost their appearance.
 
-Builds read files and build meshes off the render thread. The game reads only baked character files: the `.ika` beside each glTF file a definition names, already on its rig, written by the Ikala-Characters bake (`bin/bakeCharacters` in the asset editor, or Bake Characters in its menu). Bake the `characters` folder after changing its glTF files. `-Dikala.characters.raw=true` has the game read the glTF files instead, to try parts before they are baked. A build hands back what creates the shown character, which runs on the render thread only if its look is still wanted: a build overtaken by another change is dropped before it takes anything on the GPU. The old look stays until the new one is ready, so equipping a helmet never makes a character blink out.
+Builds read files and build meshes off the render thread. The game, like the character editor, reads only baked character files: the `.ika` beside each glTF file a definition names, already on its rig, written by the Ikala-Characters bake (`bin/bakeCharacters` in the asset editor, or Bake Characters in its menu). Bake the `characters` folder after changing its glTF files. `-Dikala.characters.raw=true` has the game read the glTF files instead, to try parts before they are baked. A build hands back what creates the shown character, which runs on the render thread only if its look is still wanted: a build overtaken by another change is dropped before it takes anything on the GPU. The old look stays until the new one is ready, so equipping a helmet never makes a character blink out.
 
 The looks are kept by the system, not as local components on the entities. The ECS drops local components of entities that a rollback removes without telling anyone, which would leave their characters on the GPU.
 
@@ -35,7 +35,11 @@ Forward at yaw 0 is -Z, as for the player's walking, and characters face +Z at r
 
 The player and other players come first. NPCs wait for more of their design, and creatures for their body plans.
 
-Each player's appearance is kept in their player file. A new player gets the default design, `lotomation:design/default`, until a character creator exists. Its body is made of stand-in parts (`lotomation:part/stand_in/...`), copies of the reference body tinted with a skin color, with the reference body's idle and walk clips. They are replaced by the bare human parts from the shipped content plan, and nothing else may use them. Other players reach the client as described in [Other Players](../Simulation/Command%20Frames.md#other-players); fake players ("bots") are drawn the same way, which is how one game tests drawing many characters.
+Each player's appearance is kept in their player file. A player wears the design they saved in the character creator, and the default design, `lotomation:design/default`, until they save one. Its body is made of stand-in parts (`lotomation:part/stand_in/...`), copies of the reference body tinted with a skin color, with the reference body's idle and walk clips. They are replaced by the bare human parts from the shipped content plan, and nothing else may use them. Other players reach the client as described in [Other Players](../Simulation/Command%20Frames.md#other-players); fake players ("bots") are drawn the same way, which is how one game tests drawing many characters.
+
+# Character Creator
+
+The main menu's Character button opens the character creator: Ikala-Characters' editor without its authoring tools (no Content, Equipment or Align tab, no bone view), on the game's character folders. It starts from the player's saved design, or the default design. Save keeps the design as text in the Home, `character/look.json`, so it goes with the player to every game, local or on a server. After joining, the client sends it in `SetLook`; the server puts it in the player's appearance, which the player file keeps and every client near them is sent. Changing costume inside a game may come later.
 
 # First Person
 
@@ -54,6 +58,8 @@ A character in the game draws what the character editor shows for the same desig
 - the tint colors, the decal, the proportions, the held items, and the effects with their bones, offsets and tints.
 
 The check has two halves. The asset editor's `plugins/Asset-Converter/scripts/checks/editor_match.iks` shows each test design and writes its fingerprint and a frame into a folder; then `plugins/Factory-Client/scripts/checks/editor_match.iks` here adds each design as a bot and checks its fingerprint against the file, logging the sections that differ, and saves a frame beside the editor's to look at. Both runs need the test and gen content folders in their Ikala-Characters config, and each takes the folder as `-Dikala.test.scriptArgs`. Poses aren't compared: the editor holds characters still, and the game idles them.
+
+`plugins/Factory-Client/scripts/checks/creator.iks` checks the creator the same way in one run: it opens the creator from the main menu, saves a test design as the player's, joins a new world, adds a bot with `/bot add Twin me`, which copies the player's look, and checks the bot draws what the creator drew. It needs the same content folders, and takes a folder for the fingerprint and frames.
 
 Seam caps follow the worn parts on both sides: a cap shows where the worn part across its seam is open.
 

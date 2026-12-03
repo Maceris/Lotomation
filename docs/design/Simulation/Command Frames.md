@@ -148,7 +148,7 @@ Fake players ("bots") let one game test what other players do, without a second 
 
 - **A bot is a server player without a connection.** Its inputs come from a behavior on the server instead of from a client, one per frame, and it runs through the same movement, game modes, chunks for collision, appearance and sending to clients as any player. Nothing is sent to it: its chunks are only marked as its own, never encoded.
 - **Bots are made and steered with commands**, in chat or the server console, so test scripts can use them:
-  - `/bot add <name> [design]` puts one in front of the sender, facing them, in their game mode (from the console, in front of the first person who joined, or at the spawn with nobody on); the design is the default one unless named;
+  - `/bot add <name> [design|me]` puts one in front of the sender, facing them, in their game mode (from the console, in front of the first person who joined, or at the spawn with nobody on); the design is the default one unless named, and `me` copies the look of the player it is put in front of, their own design included, with nothing equipped;
   - `/bot remove <name|all>` and `/bot list`;
   - `/bot equip <name> <slot> [item]`;
   - `/bot do <name> <behavior>`: `idle`, `walk <forward|back|left|right>`, `circle <radius>`, `follow [player]`, or `replay <recording>`;

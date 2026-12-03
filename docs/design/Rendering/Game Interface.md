@@ -32,7 +32,7 @@ Lotomation's actions:
 
 # Menus
 
-- **Main menu:** Single Player, Multiplayer (not built), Options, Quit Game. A note above the buttons says why the last game ended, like a server turning the player away.
+- **Main menu:** Single Player, Character (the [character creator](Characters.md#character-creator)), Multiplayer (not built), Options, Quit Game. A note above the buttons says why the last game ended, like a server turning the player away.
 - **Pause menu:** Back to Game, Options, Exit to Main Menu; see [Starting a Game](../Simulation/Starting%20a%20Game.md#player) for what pausing stops.
 - **Options:** Controls for now; graphics and sound settings later. Back goes to whichever menu opened it.
 - **The pause key goes back a step** in any of them: Controls to Options, Options to where it came from, the pause menu to the game.
