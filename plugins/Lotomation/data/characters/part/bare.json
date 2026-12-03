@@ -1,0 +1,3039 @@
+// Bare human parts: MakeHuman variants of the mannequins, made by
+// Ikala-Characters' tools/blender/bare_variety.py. Rerun it, not edit this.
+[
+  {
+    "id": "lotomation:part/bare/average/foot.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "foot.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_average_foot.L",
+      "female": "bare/female.glb#bare_average_foot.L",
+      "*": "bare/male.glb#bare_average_foot.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "average"
+    ],
+    "pair": "lotomation:part/bare/average/foot.r"
+  },
+  {
+    "id": "lotomation:part/bare/average/foot.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "foot.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_average_foot.R",
+      "female": "bare/female.glb#bare_average_foot.R",
+      "*": "bare/male.glb#bare_average_foot.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "average"
+    ],
+    "pair": "lotomation:part/bare/average/foot.l"
+  },
+  {
+    "id": "lotomation:part/bare/average/hand.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "hand.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_average_hand.L",
+      "female": "bare/female.glb#bare_average_hand.L",
+      "*": "bare/male.glb#bare_average_hand.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "average"
+    ],
+    "pair": "lotomation:part/bare/average/hand.r"
+  },
+  {
+    "id": "lotomation:part/bare/average/hand.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "hand.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_average_hand.R",
+      "female": "bare/female.glb#bare_average_hand.R",
+      "*": "bare/male.glb#bare_average_hand.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "average"
+    ],
+    "pair": "lotomation:part/bare/average/hand.l"
+  },
+  {
+    "id": "lotomation:part/bare/average/head",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "head"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_average_head",
+      "female": "bare/female.glb#bare_average_head",
+      "*": "bare/male.glb#bare_average_head"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      },
+      {
+        "name": "bare_eyes",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "eyes"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "average"
+    ]
+  },
+  {
+    "id": "lotomation:part/bare/average/lowerarm.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "lowerArm.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_average_lowerArm.L",
+      "female": "bare/female.glb#bare_average_lowerArm.L",
+      "*": "bare/male.glb#bare_average_lowerArm.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "average"
+    ],
+    "pair": "lotomation:part/bare/average/lowerarm.r"
+  },
+  {
+    "id": "lotomation:part/bare/average/lowerarm.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "lowerArm.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_average_lowerArm.R",
+      "female": "bare/female.glb#bare_average_lowerArm.R",
+      "*": "bare/male.glb#bare_average_lowerArm.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "average"
+    ],
+    "pair": "lotomation:part/bare/average/lowerarm.l"
+  },
+  {
+    "id": "lotomation:part/bare/average/lowerleg.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "lowerLeg.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_average_lowerLeg.L",
+      "female": "bare/female.glb#bare_average_lowerLeg.L",
+      "*": "bare/male.glb#bare_average_lowerLeg.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "average"
+    ],
+    "pair": "lotomation:part/bare/average/lowerleg.r"
+  },
+  {
+    "id": "lotomation:part/bare/average/lowerleg.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "lowerLeg.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_average_lowerLeg.R",
+      "female": "bare/female.glb#bare_average_lowerLeg.R",
+      "*": "bare/male.glb#bare_average_lowerLeg.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "average"
+    ],
+    "pair": "lotomation:part/bare/average/lowerleg.l"
+  },
+  {
+    "id": "lotomation:part/bare/average/pelvis",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "pelvis"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_average_pelvis",
+      "female": "bare/female.glb#bare_average_pelvis",
+      "*": "bare/male.glb#bare_average_pelvis"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "average"
+    ]
+  },
+  {
+    "id": "lotomation:part/bare/average/torso",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "torso"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_average_torso",
+      "female": "bare/female.glb#bare_average_torso",
+      "*": "bare/male.glb#bare_average_torso"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "average"
+    ]
+  },
+  {
+    "id": "lotomation:part/bare/average/upperarm.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "upperArm.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_average_upperArm.L",
+      "female": "bare/female.glb#bare_average_upperArm.L",
+      "*": "bare/male.glb#bare_average_upperArm.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "average"
+    ],
+    "pair": "lotomation:part/bare/average/upperarm.r"
+  },
+  {
+    "id": "lotomation:part/bare/average/upperarm.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "upperArm.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_average_upperArm.R",
+      "female": "bare/female.glb#bare_average_upperArm.R",
+      "*": "bare/male.glb#bare_average_upperArm.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "average"
+    ],
+    "pair": "lotomation:part/bare/average/upperarm.l"
+  },
+  {
+    "id": "lotomation:part/bare/average/upperleg.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "upperLeg.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_average_upperLeg.L",
+      "female": "bare/female.glb#bare_average_upperLeg.L",
+      "*": "bare/male.glb#bare_average_upperLeg.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "average"
+    ],
+    "pair": "lotomation:part/bare/average/upperleg.r"
+  },
+  {
+    "id": "lotomation:part/bare/average/upperleg.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "upperLeg.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_average_upperLeg.R",
+      "female": "bare/female.glb#bare_average_upperLeg.R",
+      "*": "bare/male.glb#bare_average_upperLeg.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "average"
+    ],
+    "pair": "lotomation:part/bare/average/upperleg.l"
+  },
+  {
+    "id": "lotomation:part/bare/slim/foot.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "foot.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_slim_foot.L",
+      "female": "bare/female.glb#bare_slim_foot.L",
+      "*": "bare/male.glb#bare_slim_foot.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "slim"
+    ],
+    "form": "padded",
+    "standoff": {
+      "foot.L": 0.03
+    },
+    "standoffSides": {
+      "foot.L": {
+        "ventral": 0.03,
+        "dorsal": 0.03,
+        "lateral": 0.03,
+        "medial": 0.03
+      }
+    },
+    "pair": "lotomation:part/bare/slim/foot.r"
+  },
+  {
+    "id": "lotomation:part/bare/slim/foot.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "foot.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_slim_foot.R",
+      "female": "bare/female.glb#bare_slim_foot.R",
+      "*": "bare/male.glb#bare_slim_foot.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "slim"
+    ],
+    "form": "padded",
+    "standoff": {
+      "foot.R": 0.03
+    },
+    "standoffSides": {
+      "foot.R": {
+        "ventral": 0.03,
+        "dorsal": 0.03,
+        "lateral": 0.03,
+        "medial": 0.03
+      }
+    },
+    "pair": "lotomation:part/bare/slim/foot.l"
+  },
+  {
+    "id": "lotomation:part/bare/slim/hand.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "hand.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_slim_hand.L",
+      "female": "bare/female.glb#bare_slim_hand.L",
+      "*": "bare/male.glb#bare_slim_hand.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "slim"
+    ],
+    "form": "padded",
+    "standoff": {
+      "hand.L": 0.006
+    },
+    "standoffSides": {
+      "hand.L": {
+        "ventral": 0.006,
+        "dorsal": 0.005,
+        "lateral": 0.005,
+        "medial": 0.006
+      }
+    },
+    "pair": "lotomation:part/bare/slim/hand.r"
+  },
+  {
+    "id": "lotomation:part/bare/slim/hand.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "hand.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_slim_hand.R",
+      "female": "bare/female.glb#bare_slim_hand.R",
+      "*": "bare/male.glb#bare_slim_hand.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "slim"
+    ],
+    "form": "padded",
+    "standoff": {
+      "hand.R": 0.006
+    },
+    "standoffSides": {
+      "hand.R": {
+        "ventral": 0.006,
+        "dorsal": 0.005,
+        "lateral": 0.005,
+        "medial": 0.006
+      }
+    },
+    "pair": "lotomation:part/bare/slim/hand.l"
+  },
+  {
+    "id": "lotomation:part/bare/slim/head",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "head"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_slim_head",
+      "female": "bare/female.glb#bare_slim_head",
+      "*": "bare/male.glb#bare_slim_head"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      },
+      {
+        "name": "bare_eyes",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "eyes"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "slim"
+    ],
+    "form": "padded",
+    "standoff": {
+      "head": 0.004
+    },
+    "standoffSides": {
+      "head": {
+        "ventral": 0.003,
+        "dorsal": 0.004,
+        "left": 0.004,
+        "right": 0.004
+      }
+    }
+  },
+  {
+    "id": "lotomation:part/bare/slim/lowerarm.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "lowerArm.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_slim_lowerArm.L",
+      "female": "bare/female.glb#bare_slim_lowerArm.L",
+      "*": "bare/male.glb#bare_slim_lowerArm.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "slim"
+    ],
+    "form": "padded",
+    "standoff": {
+      "lowerArm.L": 0.04
+    },
+    "standoffSides": {
+      "lowerArm.L": {
+        "ventral": 0.04,
+        "dorsal": 0.04,
+        "lateral": 0.04,
+        "medial": 0.04
+      }
+    },
+    "pair": "lotomation:part/bare/slim/lowerarm.r"
+  },
+  {
+    "id": "lotomation:part/bare/slim/lowerarm.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "lowerArm.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_slim_lowerArm.R",
+      "female": "bare/female.glb#bare_slim_lowerArm.R",
+      "*": "bare/male.glb#bare_slim_lowerArm.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "slim"
+    ],
+    "form": "padded",
+    "standoff": {
+      "lowerArm.R": 0.04
+    },
+    "standoffSides": {
+      "lowerArm.R": {
+        "ventral": 0.04,
+        "dorsal": 0.04,
+        "lateral": 0.04,
+        "medial": 0.04
+      }
+    },
+    "pair": "lotomation:part/bare/slim/lowerarm.l"
+  },
+  {
+    "id": "lotomation:part/bare/slim/lowerleg.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "lowerLeg.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_slim_lowerLeg.L",
+      "female": "bare/female.glb#bare_slim_lowerLeg.L",
+      "*": "bare/male.glb#bare_slim_lowerLeg.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "slim"
+    ],
+    "form": "padded",
+    "standoff": {
+      "lowerLeg.L": 0.067
+    },
+    "standoffSides": {
+      "lowerLeg.L": {
+        "ventral": 0.067,
+        "dorsal": 0.067,
+        "lateral": 0.067,
+        "medial": 0.067
+      }
+    },
+    "pair": "lotomation:part/bare/slim/lowerleg.r"
+  },
+  {
+    "id": "lotomation:part/bare/slim/lowerleg.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "lowerLeg.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_slim_lowerLeg.R",
+      "female": "bare/female.glb#bare_slim_lowerLeg.R",
+      "*": "bare/male.glb#bare_slim_lowerLeg.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "slim"
+    ],
+    "form": "padded",
+    "standoff": {
+      "lowerLeg.R": 0.067
+    },
+    "standoffSides": {
+      "lowerLeg.R": {
+        "ventral": 0.067,
+        "dorsal": 0.067,
+        "lateral": 0.067,
+        "medial": 0.067
+      }
+    },
+    "pair": "lotomation:part/bare/slim/lowerleg.l"
+  },
+  {
+    "id": "lotomation:part/bare/slim/pelvis",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "pelvis"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_slim_pelvis",
+      "female": "bare/female.glb#bare_slim_pelvis",
+      "*": "bare/male.glb#bare_slim_pelvis"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "slim"
+    ],
+    "form": "padded",
+    "standoff": {
+      "pelvis": 0.022
+    },
+    "standoffSides": {
+      "pelvis": {
+        "ventral": 0.022,
+        "dorsal": 0.022,
+        "left": 0.022,
+        "right": 0.022
+      }
+    }
+  },
+  {
+    "id": "lotomation:part/bare/slim/torso",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "torso"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_slim_torso",
+      "female": "bare/female.glb#bare_slim_torso",
+      "*": "bare/male.glb#bare_slim_torso"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "slim"
+    ],
+    "form": "padded",
+    "standoff": {
+      "torso": 0.026
+    },
+    "standoffSides": {
+      "torso": {
+        "ventral": 0.007,
+        "dorsal": 0.045,
+        "left": 0.012,
+        "right": 0.012
+      }
+    }
+  },
+  {
+    "id": "lotomation:part/bare/slim/upperarm.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "upperArm.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_slim_upperArm.L",
+      "female": "bare/female.glb#bare_slim_upperArm.L",
+      "*": "bare/male.glb#bare_slim_upperArm.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "slim"
+    ],
+    "form": "padded",
+    "standoff": {
+      "upperArm.L": 0.014
+    },
+    "standoffSides": {
+      "upperArm.L": {
+        "ventral": 0.014,
+        "dorsal": 0.014,
+        "lateral": 0.014,
+        "medial": 0.014
+      }
+    },
+    "pair": "lotomation:part/bare/slim/upperarm.r"
+  },
+  {
+    "id": "lotomation:part/bare/slim/upperarm.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "upperArm.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_slim_upperArm.R",
+      "female": "bare/female.glb#bare_slim_upperArm.R",
+      "*": "bare/male.glb#bare_slim_upperArm.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "slim"
+    ],
+    "form": "padded",
+    "standoff": {
+      "upperArm.R": 0.014
+    },
+    "standoffSides": {
+      "upperArm.R": {
+        "ventral": 0.014,
+        "dorsal": 0.014,
+        "lateral": 0.014,
+        "medial": 0.014
+      }
+    },
+    "pair": "lotomation:part/bare/slim/upperarm.l"
+  },
+  {
+    "id": "lotomation:part/bare/slim/upperleg.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "upperLeg.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_slim_upperLeg.L",
+      "female": "bare/female.glb#bare_slim_upperLeg.L",
+      "*": "bare/male.glb#bare_slim_upperLeg.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "slim"
+    ],
+    "form": "padded",
+    "standoff": {
+      "upperLeg.L": 0.003
+    },
+    "standoffSides": {
+      "upperLeg.L": {
+        "ventral": 0.003,
+        "dorsal": 0.003,
+        "lateral": 0.003,
+        "medial": 0.003
+      }
+    },
+    "pair": "lotomation:part/bare/slim/upperleg.r"
+  },
+  {
+    "id": "lotomation:part/bare/slim/upperleg.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "upperLeg.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_slim_upperLeg.R",
+      "female": "bare/female.glb#bare_slim_upperLeg.R",
+      "*": "bare/male.glb#bare_slim_upperLeg.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "slim"
+    ],
+    "form": "padded",
+    "standoff": {
+      "upperLeg.R": 0.003
+    },
+    "standoffSides": {
+      "upperLeg.R": {
+        "ventral": 0.003,
+        "dorsal": 0.003,
+        "lateral": 0.003,
+        "medial": 0.003
+      }
+    },
+    "pair": "lotomation:part/bare/slim/upperleg.l"
+  },
+  {
+    "id": "lotomation:part/bare/muscular/foot.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "foot.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_muscular_foot.L",
+      "female": "bare/female.glb#bare_muscular_foot.L",
+      "*": "bare/male.glb#bare_muscular_foot.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "muscular"
+    ],
+    "form": "padded",
+    "standoff": {
+      "foot.L": 0.047
+    },
+    "standoffSides": {
+      "foot.L": {
+        "ventral": 0.047,
+        "dorsal": 0.047,
+        "lateral": 0.047,
+        "medial": 0.047
+      }
+    },
+    "pair": "lotomation:part/bare/muscular/foot.r"
+  },
+  {
+    "id": "lotomation:part/bare/muscular/foot.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "foot.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_muscular_foot.R",
+      "female": "bare/female.glb#bare_muscular_foot.R",
+      "*": "bare/male.glb#bare_muscular_foot.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "muscular"
+    ],
+    "form": "padded",
+    "standoff": {
+      "foot.R": 0.047
+    },
+    "standoffSides": {
+      "foot.R": {
+        "ventral": 0.047,
+        "dorsal": 0.047,
+        "lateral": 0.047,
+        "medial": 0.047
+      }
+    },
+    "pair": "lotomation:part/bare/muscular/foot.l"
+  },
+  {
+    "id": "lotomation:part/bare/muscular/hand.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "hand.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_muscular_hand.L",
+      "female": "bare/female.glb#bare_muscular_hand.L",
+      "*": "bare/male.glb#bare_muscular_hand.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "muscular"
+    ],
+    "form": "padded",
+    "standoff": {
+      "hand.L": 0.016
+    },
+    "standoffSides": {
+      "hand.L": {
+        "ventral": 0.012,
+        "dorsal": 0.016,
+        "lateral": 0.03,
+        "medial": 0.016
+      }
+    },
+    "pair": "lotomation:part/bare/muscular/hand.r"
+  },
+  {
+    "id": "lotomation:part/bare/muscular/hand.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "hand.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_muscular_hand.R",
+      "female": "bare/female.glb#bare_muscular_hand.R",
+      "*": "bare/male.glb#bare_muscular_hand.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "muscular"
+    ],
+    "form": "padded",
+    "standoff": {
+      "hand.R": 0.016
+    },
+    "standoffSides": {
+      "hand.R": {
+        "ventral": 0.012,
+        "dorsal": 0.016,
+        "lateral": 0.03,
+        "medial": 0.016
+      }
+    },
+    "pair": "lotomation:part/bare/muscular/hand.l"
+  },
+  {
+    "id": "lotomation:part/bare/muscular/head",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "head"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_muscular_head",
+      "female": "bare/female.glb#bare_muscular_head",
+      "*": "bare/male.glb#bare_muscular_head"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      },
+      {
+        "name": "bare_eyes",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "eyes"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "muscular"
+    ],
+    "form": "padded",
+    "standoff": {
+      "head": 0.008
+    },
+    "standoffSides": {
+      "head": {
+        "ventral": 0.008,
+        "dorsal": 0.017,
+        "left": 0.008,
+        "right": 0.008
+      }
+    }
+  },
+  {
+    "id": "lotomation:part/bare/muscular/lowerarm.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "lowerArm.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_muscular_lowerArm.L",
+      "female": "bare/female.glb#bare_muscular_lowerArm.L",
+      "*": "bare/male.glb#bare_muscular_lowerArm.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "muscular"
+    ],
+    "form": "armored",
+    "standoff": {
+      "lowerArm.L": 0.173
+    },
+    "standoffSides": {
+      "lowerArm.L": {
+        "ventral": 0.173,
+        "dorsal": 0.173,
+        "lateral": 0.173,
+        "medial": 0.173
+      }
+    },
+    "pair": "lotomation:part/bare/muscular/lowerarm.r"
+  },
+  {
+    "id": "lotomation:part/bare/muscular/lowerarm.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "lowerArm.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_muscular_lowerArm.R",
+      "female": "bare/female.glb#bare_muscular_lowerArm.R",
+      "*": "bare/male.glb#bare_muscular_lowerArm.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "muscular"
+    ],
+    "form": "armored",
+    "standoff": {
+      "lowerArm.R": 0.173
+    },
+    "standoffSides": {
+      "lowerArm.R": {
+        "ventral": 0.173,
+        "dorsal": 0.173,
+        "lateral": 0.173,
+        "medial": 0.173
+      }
+    },
+    "pair": "lotomation:part/bare/muscular/lowerarm.l"
+  },
+  {
+    "id": "lotomation:part/bare/muscular/lowerleg.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "lowerLeg.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_muscular_lowerLeg.L",
+      "female": "bare/female.glb#bare_muscular_lowerLeg.L",
+      "*": "bare/male.glb#bare_muscular_lowerLeg.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "muscular"
+    ],
+    "form": "armored",
+    "standoff": {
+      "lowerLeg.L": 0.114
+    },
+    "standoffSides": {
+      "lowerLeg.L": {
+        "ventral": 0.114,
+        "dorsal": 0.114,
+        "lateral": 0.114,
+        "medial": 0.114
+      }
+    },
+    "pair": "lotomation:part/bare/muscular/lowerleg.r"
+  },
+  {
+    "id": "lotomation:part/bare/muscular/lowerleg.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "lowerLeg.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_muscular_lowerLeg.R",
+      "female": "bare/female.glb#bare_muscular_lowerLeg.R",
+      "*": "bare/male.glb#bare_muscular_lowerLeg.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "muscular"
+    ],
+    "form": "armored",
+    "standoff": {
+      "lowerLeg.R": 0.114
+    },
+    "standoffSides": {
+      "lowerLeg.R": {
+        "ventral": 0.114,
+        "dorsal": 0.114,
+        "lateral": 0.114,
+        "medial": 0.114
+      }
+    },
+    "pair": "lotomation:part/bare/muscular/lowerleg.l"
+  },
+  {
+    "id": "lotomation:part/bare/muscular/pelvis",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "pelvis"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_muscular_pelvis",
+      "female": "bare/female.glb#bare_muscular_pelvis",
+      "*": "bare/male.glb#bare_muscular_pelvis"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "muscular"
+    ],
+    "form": "padded",
+    "standoff": {
+      "pelvis": 0.09
+    },
+    "standoffSides": {
+      "pelvis": {
+        "ventral": 0.03,
+        "dorsal": 0.03,
+        "left": 0.086,
+        "right": 0.086
+      }
+    }
+  },
+  {
+    "id": "lotomation:part/bare/muscular/torso",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "torso"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_muscular_torso",
+      "female": "bare/female.glb#bare_muscular_torso",
+      "*": "bare/male.glb#bare_muscular_torso"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "muscular"
+    ],
+    "form": "padded",
+    "standoff": {
+      "torso": 0.084
+    },
+    "standoffSides": {
+      "torso": {
+        "ventral": 0.098,
+        "dorsal": 0.084,
+        "left": 0.072,
+        "right": 0.072
+      }
+    }
+  },
+  {
+    "id": "lotomation:part/bare/muscular/upperarm.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "upperArm.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_muscular_upperArm.L",
+      "female": "bare/female.glb#bare_muscular_upperArm.L",
+      "*": "bare/male.glb#bare_muscular_upperArm.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "muscular"
+    ],
+    "form": "armored",
+    "standoff": {
+      "upperArm.L": 0.158
+    },
+    "standoffSides": {
+      "upperArm.L": {
+        "ventral": 0.158,
+        "dorsal": 0.158,
+        "lateral": 0.158,
+        "medial": 0.158
+      }
+    },
+    "pair": "lotomation:part/bare/muscular/upperarm.r"
+  },
+  {
+    "id": "lotomation:part/bare/muscular/upperarm.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "upperArm.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_muscular_upperArm.R",
+      "female": "bare/female.glb#bare_muscular_upperArm.R",
+      "*": "bare/male.glb#bare_muscular_upperArm.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "muscular"
+    ],
+    "form": "armored",
+    "standoff": {
+      "upperArm.R": 0.158
+    },
+    "standoffSides": {
+      "upperArm.R": {
+        "ventral": 0.158,
+        "dorsal": 0.158,
+        "lateral": 0.158,
+        "medial": 0.158
+      }
+    },
+    "pair": "lotomation:part/bare/muscular/upperarm.l"
+  },
+  {
+    "id": "lotomation:part/bare/muscular/upperleg.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "upperLeg.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_muscular_upperLeg.L",
+      "female": "bare/female.glb#bare_muscular_upperLeg.L",
+      "*": "bare/male.glb#bare_muscular_upperLeg.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "muscular"
+    ],
+    "form": "armored",
+    "standoff": {
+      "upperLeg.L": 0.179
+    },
+    "standoffSides": {
+      "upperLeg.L": {
+        "ventral": 0.179,
+        "dorsal": 0.179,
+        "lateral": 0.179,
+        "medial": 0.179
+      }
+    },
+    "pair": "lotomation:part/bare/muscular/upperleg.r"
+  },
+  {
+    "id": "lotomation:part/bare/muscular/upperleg.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "upperLeg.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_muscular_upperLeg.R",
+      "female": "bare/female.glb#bare_muscular_upperLeg.R",
+      "*": "bare/male.glb#bare_muscular_upperLeg.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "muscular"
+    ],
+    "form": "armored",
+    "standoff": {
+      "upperLeg.R": 0.179
+    },
+    "standoffSides": {
+      "upperLeg.R": {
+        "ventral": 0.179,
+        "dorsal": 0.179,
+        "lateral": 0.179,
+        "medial": 0.179
+      }
+    },
+    "pair": "lotomation:part/bare/muscular/upperleg.l"
+  },
+  {
+    "id": "lotomation:part/bare/heavy/foot.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "foot.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_heavy_foot.L",
+      "female": "bare/female.glb#bare_heavy_foot.L",
+      "*": "bare/male.glb#bare_heavy_foot.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "heavy"
+    ],
+    "form": "padded",
+    "standoff": {
+      "foot.L": 0.023
+    },
+    "standoffSides": {
+      "foot.L": {
+        "ventral": 0.023,
+        "dorsal": 0.023,
+        "lateral": 0.023,
+        "medial": 0.023
+      }
+    },
+    "pair": "lotomation:part/bare/heavy/foot.r"
+  },
+  {
+    "id": "lotomation:part/bare/heavy/foot.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "foot.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_heavy_foot.R",
+      "female": "bare/female.glb#bare_heavy_foot.R",
+      "*": "bare/male.glb#bare_heavy_foot.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "heavy"
+    ],
+    "form": "padded",
+    "standoff": {
+      "foot.R": 0.023
+    },
+    "standoffSides": {
+      "foot.R": {
+        "ventral": 0.023,
+        "dorsal": 0.023,
+        "lateral": 0.023,
+        "medial": 0.023
+      }
+    },
+    "pair": "lotomation:part/bare/heavy/foot.l"
+  },
+  {
+    "id": "lotomation:part/bare/heavy/hand.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "hand.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_heavy_hand.L",
+      "female": "bare/female.glb#bare_heavy_hand.L",
+      "*": "bare/male.glb#bare_heavy_hand.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "heavy"
+    ],
+    "form": "padded",
+    "standoff": {
+      "hand.L": 0.057
+    },
+    "standoffSides": {
+      "hand.L": {
+        "ventral": 0.025,
+        "dorsal": 0.054,
+        "lateral": 0.059,
+        "medial": 0.057
+      }
+    },
+    "pair": "lotomation:part/bare/heavy/hand.r"
+  },
+  {
+    "id": "lotomation:part/bare/heavy/hand.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "hand.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_heavy_hand.R",
+      "female": "bare/female.glb#bare_heavy_hand.R",
+      "*": "bare/male.glb#bare_heavy_hand.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "heavy"
+    ],
+    "form": "padded",
+    "standoff": {
+      "hand.R": 0.057
+    },
+    "standoffSides": {
+      "hand.R": {
+        "ventral": 0.025,
+        "dorsal": 0.054,
+        "lateral": 0.059,
+        "medial": 0.057
+      }
+    },
+    "pair": "lotomation:part/bare/heavy/hand.l"
+  },
+  {
+    "id": "lotomation:part/bare/heavy/head",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "head"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_heavy_head",
+      "female": "bare/female.glb#bare_heavy_head",
+      "*": "bare/male.glb#bare_heavy_head"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      },
+      {
+        "name": "bare_eyes",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "eyes"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "heavy"
+    ],
+    "form": "padded",
+    "standoff": {
+      "head": 0.011
+    },
+    "standoffSides": {
+      "head": {
+        "ventral": 0.007,
+        "dorsal": 0.016,
+        "left": 0.007,
+        "right": 0.007
+      }
+    }
+  },
+  {
+    "id": "lotomation:part/bare/heavy/lowerarm.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "lowerArm.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_heavy_lowerArm.L",
+      "female": "bare/female.glb#bare_heavy_lowerArm.L",
+      "*": "bare/male.glb#bare_heavy_lowerArm.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "heavy"
+    ],
+    "form": "armored",
+    "standoff": {
+      "lowerArm.L": 0.124
+    },
+    "standoffSides": {
+      "lowerArm.L": {
+        "ventral": 0.124,
+        "dorsal": 0.124,
+        "lateral": 0.124,
+        "medial": 0.124
+      }
+    },
+    "pair": "lotomation:part/bare/heavy/lowerarm.r"
+  },
+  {
+    "id": "lotomation:part/bare/heavy/lowerarm.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "lowerArm.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_heavy_lowerArm.R",
+      "female": "bare/female.glb#bare_heavy_lowerArm.R",
+      "*": "bare/male.glb#bare_heavy_lowerArm.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "heavy"
+    ],
+    "form": "armored",
+    "standoff": {
+      "lowerArm.R": 0.124
+    },
+    "standoffSides": {
+      "lowerArm.R": {
+        "ventral": 0.124,
+        "dorsal": 0.124,
+        "lateral": 0.124,
+        "medial": 0.124
+      }
+    },
+    "pair": "lotomation:part/bare/heavy/lowerarm.l"
+  },
+  {
+    "id": "lotomation:part/bare/heavy/lowerleg.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "lowerLeg.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_heavy_lowerLeg.L",
+      "female": "bare/female.glb#bare_heavy_lowerLeg.L",
+      "*": "bare/male.glb#bare_heavy_lowerLeg.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "heavy"
+    ],
+    "form": "armored",
+    "standoff": {
+      "lowerLeg.L": 0.107
+    },
+    "standoffSides": {
+      "lowerLeg.L": {
+        "ventral": 0.107,
+        "dorsal": 0.107,
+        "lateral": 0.107,
+        "medial": 0.107
+      }
+    },
+    "pair": "lotomation:part/bare/heavy/lowerleg.r"
+  },
+  {
+    "id": "lotomation:part/bare/heavy/lowerleg.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "lowerLeg.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_heavy_lowerLeg.R",
+      "female": "bare/female.glb#bare_heavy_lowerLeg.R",
+      "*": "bare/male.glb#bare_heavy_lowerLeg.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "heavy"
+    ],
+    "form": "armored",
+    "standoff": {
+      "lowerLeg.R": 0.107
+    },
+    "standoffSides": {
+      "lowerLeg.R": {
+        "ventral": 0.107,
+        "dorsal": 0.107,
+        "lateral": 0.107,
+        "medial": 0.107
+      }
+    },
+    "pair": "lotomation:part/bare/heavy/lowerleg.l"
+  },
+  {
+    "id": "lotomation:part/bare/heavy/pelvis",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "pelvis"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_heavy_pelvis",
+      "female": "bare/female.glb#bare_heavy_pelvis",
+      "*": "bare/male.glb#bare_heavy_pelvis"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "heavy"
+    ],
+    "form": "armored",
+    "standoff": {
+      "pelvis": 0.149
+    },
+    "standoffSides": {
+      "pelvis": {
+        "ventral": 0.148,
+        "dorsal": 0.148,
+        "left": 0.148,
+        "right": 0.148
+      }
+    }
+  },
+  {
+    "id": "lotomation:part/bare/heavy/torso",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "torso"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_heavy_torso",
+      "female": "bare/female.glb#bare_heavy_torso",
+      "*": "bare/male.glb#bare_heavy_torso"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "heavy"
+    ],
+    "form": "armored",
+    "standoff": {
+      "torso": 0.179
+    },
+    "standoffSides": {
+      "torso": {
+        "ventral": 0.12,
+        "dorsal": 0.137,
+        "left": 0.18,
+        "right": 0.18
+      }
+    }
+  },
+  {
+    "id": "lotomation:part/bare/heavy/upperarm.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "upperArm.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_heavy_upperArm.L",
+      "female": "bare/female.glb#bare_heavy_upperArm.L",
+      "*": "bare/male.glb#bare_heavy_upperArm.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "heavy"
+    ],
+    "form": "armored",
+    "standoff": {
+      "upperArm.L": 0.2
+    },
+    "standoffSides": {
+      "upperArm.L": {
+        "ventral": 0.2,
+        "dorsal": 0.2,
+        "lateral": 0.2,
+        "medial": 0.2
+      }
+    },
+    "pair": "lotomation:part/bare/heavy/upperarm.r"
+  },
+  {
+    "id": "lotomation:part/bare/heavy/upperarm.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "upperArm.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_heavy_upperArm.R",
+      "female": "bare/female.glb#bare_heavy_upperArm.R",
+      "*": "bare/male.glb#bare_heavy_upperArm.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "heavy"
+    ],
+    "form": "armored",
+    "standoff": {
+      "upperArm.R": 0.2
+    },
+    "standoffSides": {
+      "upperArm.R": {
+        "ventral": 0.2,
+        "dorsal": 0.2,
+        "lateral": 0.2,
+        "medial": 0.2
+      }
+    },
+    "pair": "lotomation:part/bare/heavy/upperarm.l"
+  },
+  {
+    "id": "lotomation:part/bare/heavy/upperleg.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "upperLeg.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_heavy_upperLeg.L",
+      "female": "bare/female.glb#bare_heavy_upperLeg.L",
+      "*": "bare/male.glb#bare_heavy_upperLeg.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "heavy"
+    ],
+    "form": "armored",
+    "standoff": {
+      "upperLeg.L": 0.174
+    },
+    "standoffSides": {
+      "upperLeg.L": {
+        "ventral": 0.174,
+        "dorsal": 0.174,
+        "lateral": 0.174,
+        "medial": 0.174
+      }
+    },
+    "pair": "lotomation:part/bare/heavy/upperleg.r"
+  },
+  {
+    "id": "lotomation:part/bare/heavy/upperleg.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "upperLeg.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_heavy_upperLeg.R",
+      "female": "bare/female.glb#bare_heavy_upperLeg.R",
+      "*": "bare/male.glb#bare_heavy_upperLeg.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "heavy"
+    ],
+    "form": "armored",
+    "standoff": {
+      "upperLeg.R": 0.174
+    },
+    "standoffSides": {
+      "upperLeg.R": {
+        "ventral": 0.174,
+        "dorsal": 0.174,
+        "lateral": 0.174,
+        "medial": 0.174
+      }
+    },
+    "pair": "lotomation:part/bare/heavy/upperleg.l"
+  },
+  {
+    "id": "lotomation:part/bare/older/foot.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "foot.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_older_foot.L",
+      "female": "bare/female.glb#bare_older_foot.L",
+      "*": "bare/male.glb#bare_older_foot.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin_old",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "older"
+    ],
+    "form": "armored",
+    "standoff": {
+      "foot.L": 0.212
+    },
+    "standoffSides": {
+      "foot.L": {
+        "ventral": 0.212,
+        "dorsal": 0.212,
+        "lateral": 0.212,
+        "medial": 0.212
+      }
+    },
+    "pair": "lotomation:part/bare/older/foot.r"
+  },
+  {
+    "id": "lotomation:part/bare/older/foot.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "foot.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_older_foot.R",
+      "female": "bare/female.glb#bare_older_foot.R",
+      "*": "bare/male.glb#bare_older_foot.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin_old",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "older"
+    ],
+    "form": "armored",
+    "standoff": {
+      "foot.R": 0.213
+    },
+    "standoffSides": {
+      "foot.R": {
+        "ventral": 0.213,
+        "dorsal": 0.213,
+        "lateral": 0.213,
+        "medial": 0.213
+      }
+    },
+    "pair": "lotomation:part/bare/older/foot.l"
+  },
+  {
+    "id": "lotomation:part/bare/older/hand.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "hand.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_older_hand.L",
+      "female": "bare/female.glb#bare_older_hand.L",
+      "*": "bare/male.glb#bare_older_hand.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin_old",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "older"
+    ],
+    "form": "armored",
+    "standoff": {
+      "hand.L": 0.145
+    },
+    "standoffSides": {
+      "hand.L": {
+        "ventral": 0.148,
+        "dorsal": 0.134,
+        "lateral": 0.149,
+        "medial": 0.145
+      }
+    },
+    "pair": "lotomation:part/bare/older/hand.r"
+  },
+  {
+    "id": "lotomation:part/bare/older/hand.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "hand.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_older_hand.R",
+      "female": "bare/female.glb#bare_older_hand.R",
+      "*": "bare/male.glb#bare_older_hand.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin_old",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "older"
+    ],
+    "form": "armored",
+    "standoff": {
+      "hand.R": 0.145
+    },
+    "standoffSides": {
+      "hand.R": {
+        "ventral": 0.148,
+        "dorsal": 0.143,
+        "lateral": 0.149,
+        "medial": 0.145
+      }
+    },
+    "pair": "lotomation:part/bare/older/hand.l"
+  },
+  {
+    "id": "lotomation:part/bare/older/head",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "head"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_older_head",
+      "female": "bare/female.glb#bare_older_head",
+      "*": "bare/male.glb#bare_older_head"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin_old",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      },
+      {
+        "name": "bare_eyes",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "eyes"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "older"
+    ],
+    "form": "padded",
+    "standoff": {
+      "head": 0.075
+    },
+    "standoffSides": {
+      "head": {
+        "ventral": 0.076,
+        "dorsal": 0.059,
+        "left": 0.059,
+        "right": 0.059
+      }
+    }
+  },
+  {
+    "id": "lotomation:part/bare/older/lowerarm.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "lowerArm.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_older_lowerArm.L",
+      "female": "bare/female.glb#bare_older_lowerArm.L",
+      "*": "bare/male.glb#bare_older_lowerArm.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin_old",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "older"
+    ],
+    "form": "padded",
+    "standoff": {
+      "lowerArm.L": 0.03
+    },
+    "standoffSides": {
+      "lowerArm.L": {
+        "ventral": 0.03,
+        "dorsal": 0.03,
+        "lateral": 0.03,
+        "medial": 0.03
+      }
+    },
+    "pair": "lotomation:part/bare/older/lowerarm.r"
+  },
+  {
+    "id": "lotomation:part/bare/older/lowerarm.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "lowerArm.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_older_lowerArm.R",
+      "female": "bare/female.glb#bare_older_lowerArm.R",
+      "*": "bare/male.glb#bare_older_lowerArm.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin_old",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "older"
+    ],
+    "form": "padded",
+    "standoff": {
+      "lowerArm.R": 0.03
+    },
+    "standoffSides": {
+      "lowerArm.R": {
+        "ventral": 0.03,
+        "dorsal": 0.03,
+        "lateral": 0.03,
+        "medial": 0.03
+      }
+    },
+    "pair": "lotomation:part/bare/older/lowerarm.l"
+  },
+  {
+    "id": "lotomation:part/bare/older/lowerleg.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "lowerLeg.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_older_lowerLeg.L",
+      "female": "bare/female.glb#bare_older_lowerLeg.L",
+      "*": "bare/male.glb#bare_older_lowerLeg.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin_old",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "older"
+    ],
+    "form": "padded",
+    "standoff": {
+      "lowerLeg.L": 0.069
+    },
+    "standoffSides": {
+      "lowerLeg.L": {
+        "ventral": 0.069,
+        "dorsal": 0.069,
+        "lateral": 0.069,
+        "medial": 0.069
+      }
+    },
+    "pair": "lotomation:part/bare/older/lowerleg.r"
+  },
+  {
+    "id": "lotomation:part/bare/older/lowerleg.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "lowerLeg.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_older_lowerLeg.R",
+      "female": "bare/female.glb#bare_older_lowerLeg.R",
+      "*": "bare/male.glb#bare_older_lowerLeg.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin_old",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "older"
+    ],
+    "form": "padded",
+    "standoff": {
+      "lowerLeg.R": 0.074
+    },
+    "standoffSides": {
+      "lowerLeg.R": {
+        "ventral": 0.074,
+        "dorsal": 0.074,
+        "lateral": 0.074,
+        "medial": 0.074
+      }
+    },
+    "pair": "lotomation:part/bare/older/lowerleg.l"
+  },
+  {
+    "id": "lotomation:part/bare/older/pelvis",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "pelvis"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_older_pelvis",
+      "female": "bare/female.glb#bare_older_pelvis",
+      "*": "bare/male.glb#bare_older_pelvis"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin_old",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "older"
+    ],
+    "form": "padded",
+    "standoff": {
+      "pelvis": 0.093
+    },
+    "standoffSides": {
+      "pelvis": {
+        "ventral": 0.093,
+        "dorsal": 0.093,
+        "left": 0.093,
+        "right": 0.093
+      }
+    }
+  },
+  {
+    "id": "lotomation:part/bare/older/torso",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "torso"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_older_torso",
+      "female": "bare/female.glb#bare_older_torso",
+      "*": "bare/male.glb#bare_older_torso"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin_old",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "older"
+    ],
+    "form": "armored",
+    "standoff": {
+      "torso": 0.144
+    },
+    "standoffSides": {
+      "torso": {
+        "ventral": 0.056,
+        "dorsal": 0.172,
+        "left": 0.079,
+        "right": 0.079
+      }
+    }
+  },
+  {
+    "id": "lotomation:part/bare/older/upperarm.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "upperArm.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_older_upperArm.L",
+      "female": "bare/female.glb#bare_older_upperArm.L",
+      "*": "bare/male.glb#bare_older_upperArm.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin_old",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "older"
+    ],
+    "form": "padded",
+    "standoff": {
+      "upperArm.L": 0.06
+    },
+    "standoffSides": {
+      "upperArm.L": {
+        "ventral": 0.06,
+        "dorsal": 0.06,
+        "lateral": 0.06,
+        "medial": 0.06
+      }
+    },
+    "pair": "lotomation:part/bare/older/upperarm.r"
+  },
+  {
+    "id": "lotomation:part/bare/older/upperarm.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "upperArm.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_older_upperArm.R",
+      "female": "bare/female.glb#bare_older_upperArm.R",
+      "*": "bare/male.glb#bare_older_upperArm.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin_old",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "older"
+    ],
+    "form": "padded",
+    "standoff": {
+      "upperArm.R": 0.058
+    },
+    "standoffSides": {
+      "upperArm.R": {
+        "ventral": 0.058,
+        "dorsal": 0.058,
+        "lateral": 0.058,
+        "medial": 0.058
+      }
+    },
+    "pair": "lotomation:part/bare/older/upperarm.l"
+  },
+  {
+    "id": "lotomation:part/bare/older/upperleg.l",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "upperLeg.L"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_older_upperLeg.L",
+      "female": "bare/female.glb#bare_older_upperLeg.L",
+      "*": "bare/male.glb#bare_older_upperLeg.L"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin_old",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "older"
+    ],
+    "form": "padded",
+    "standoff": {
+      "upperLeg.L": 0.062
+    },
+    "standoffSides": {
+      "upperLeg.L": {
+        "ventral": 0.062,
+        "dorsal": 0.062,
+        "lateral": 0.062,
+        "medial": 0.062
+      }
+    },
+    "pair": "lotomation:part/bare/older/upperleg.r"
+  },
+  {
+    "id": "lotomation:part/bare/older/upperleg.r",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "upperLeg.R"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_older_upperLeg.R",
+      "female": "bare/female.glb#bare_older_upperLeg.R",
+      "*": "bare/male.glb#bare_older_upperLeg.R"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin_old",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "older"
+    ],
+    "form": "padded",
+    "standoff": {
+      "upperLeg.R": 0.062
+    },
+    "standoffSides": {
+      "upperLeg.R": {
+        "ventral": 0.062,
+        "dorsal": 0.062,
+        "lateral": 0.062,
+        "medial": 0.062
+      }
+    },
+    "pair": "lotomation:part/bare/older/upperleg.l"
+  },
+  {
+    "id": "lotomation:part/bare/face_a/head",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "head"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_face_a_head",
+      "female": "bare/female.glb#bare_face_a_head",
+      "*": "bare/male.glb#bare_face_a_head"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      },
+      {
+        "name": "bare_eyes",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "eyes"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "face_a"
+    ],
+    "form": "armored",
+    "standoff": {
+      "head": 0.224
+    },
+    "standoffSides": {
+      "head": {
+        "ventral": 0.163,
+        "dorsal": 0.234,
+        "left": 0.158,
+        "right": 0.158
+      }
+    }
+  },
+  {
+    "id": "lotomation:part/bare/face_b/head",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "head"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_face_b_head",
+      "female": "bare/female.glb#bare_face_b_head",
+      "*": "bare/male.glb#bare_face_b_head"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      },
+      {
+        "name": "bare_eyes",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "eyes"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "face_b"
+    ],
+    "form": "armored",
+    "standoff": {
+      "head": 0.191
+    },
+    "standoffSides": {
+      "head": {
+        "ventral": 0.074,
+        "dorsal": 0.131,
+        "left": 0.201,
+        "right": 0.201
+      }
+    }
+  },
+  {
+    "id": "lotomation:part/bare/face_c/head",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "head"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_face_c_head",
+      "female": "bare/female.glb#bare_face_c_head",
+      "*": "bare/male.glb#bare_face_c_head"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      },
+      {
+        "name": "bare_eyes",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "eyes"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "face_c"
+    ],
+    "form": "armored",
+    "standoff": {
+      "head": 0.233
+    },
+    "standoffSides": {
+      "head": {
+        "ventral": 0.203,
+        "dorsal": 0.219,
+        "left": 0.263,
+        "right": 0.263
+      }
+    }
+  },
+  {
+    "id": "lotomation:part/bare/face_d/head",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "head"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_face_d_head",
+      "female": "bare/female.glb#bare_face_d_head",
+      "*": "bare/male.glb#bare_face_d_head"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      },
+      {
+        "name": "bare_eyes",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "eyes"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "face_d"
+    ],
+    "form": "armored",
+    "standoff": {
+      "head": 0.141
+    },
+    "standoffSides": {
+      "head": {
+        "ventral": 0.106,
+        "dorsal": 0.126,
+        "left": 0.143,
+        "right": 0.143
+      }
+    }
+  },
+  {
+    "id": "lotomation:part/bare/face_e/head",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "head"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_face_e_head",
+      "female": "bare/female.glb#bare_face_e_head",
+      "*": "bare/male.glb#bare_face_e_head"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      },
+      {
+        "name": "bare_eyes",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "eyes"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "face_e"
+    ],
+    "form": "bulky",
+    "standoff": {
+      "head": 0.505
+    },
+    "standoffSides": {
+      "head": {
+        "ventral": 0.07,
+        "dorsal": 0.546,
+        "left": 0.154,
+        "right": 0.154
+      }
+    }
+  },
+  {
+    "id": "lotomation:part/bare/face_f/head",
+    "plan": "ikala:biped",
+    "kind": "body",
+    "fills": [
+      "head"
+    ],
+    "meshes": {
+      "male": "bare/male.glb#bare_face_f_head",
+      "female": "bare/female.glb#bare_face_f_head",
+      "*": "bare/male.glb#bare_face_f_head"
+    },
+    "materialSlots": [
+      {
+        "name": "bare_skin",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "skin"
+        }
+      },
+      {
+        "name": "bare_eyes",
+        "template": "ikala:mat/standard",
+        "channels": {
+          "r": "eyes"
+        }
+      }
+    ],
+    "tags": [
+      "bare",
+      "face_f"
+    ],
+    "form": "armored",
+    "standoff": {
+      "head": 0.162
+    },
+    "standoffSides": {
+      "head": {
+        "ventral": 0.094,
+        "dorsal": 0.134,
+        "left": 0.202,
+        "right": 0.202
+      }
+    }
+  }
+]

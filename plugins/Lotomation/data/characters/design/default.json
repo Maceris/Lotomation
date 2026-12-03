@@ -4,23 +4,24 @@
   "plan": "ikala:biped",
   "variant": "male",
   "parts": {
-    "foot.L": "lotomation:part/stand_in/foot.l",
-    "foot.R": "lotomation:part/stand_in/foot.r",
-    "hand.L": "lotomation:part/stand_in/hand.l",
-    "hand.R": "lotomation:part/stand_in/hand.r",
-    "head": "lotomation:part/stand_in/head",
-    "lowerArm.L": "lotomation:part/stand_in/lowerarm.l",
-    "lowerArm.R": "lotomation:part/stand_in/lowerarm.r",
-    "lowerLeg.L": "lotomation:part/stand_in/lowerleg.l",
-    "lowerLeg.R": "lotomation:part/stand_in/lowerleg.r",
-    "pelvis": "lotomation:part/stand_in/pelvis",
-    "torso": "lotomation:part/stand_in/torso",
-    "upperArm.L": "lotomation:part/stand_in/upperarm.l",
-    "upperArm.R": "lotomation:part/stand_in/upperarm.r",
-    "upperLeg.L": "lotomation:part/stand_in/upperleg.l",
-    "upperLeg.R": "lotomation:part/stand_in/upperleg.r"
+    "foot.L": "lotomation:part/bare/average/foot.l",
+    "foot.R": "lotomation:part/bare/average/foot.r",
+    "hand.L": "lotomation:part/bare/average/hand.l",
+    "hand.R": "lotomation:part/bare/average/hand.r",
+    "head": "lotomation:part/bare/average/head",
+    "lowerArm.L": "lotomation:part/bare/average/lowerarm.l",
+    "lowerArm.R": "lotomation:part/bare/average/lowerarm.r",
+    "lowerLeg.L": "lotomation:part/bare/average/lowerleg.l",
+    "lowerLeg.R": "lotomation:part/bare/average/lowerleg.r",
+    "pelvis": "lotomation:part/bare/average/pelvis",
+    "torso": "lotomation:part/bare/average/torso",
+    "upperArm.L": "lotomation:part/bare/average/upperarm.l",
+    "upperArm.R": "lotomation:part/bare/average/upperarm.r",
+    "upperLeg.L": "lotomation:part/bare/average/upperleg.l",
+    "upperLeg.R": "lotomation:part/bare/average/upperleg.r"
   },
   "colors": {
-    "skin": "#c58c62"
+    "skin": "#da9b6d",
+    "eyes": "#6b4423"
   }
 }

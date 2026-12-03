@@ -1,4 +1,4 @@
-// How bipeds move, from the stand-in body's clips
+// How bipeds move, from the reference body's clips, kept in the bare parts' files
 {
   "id": "lotomation:anim/biped",
   "plan": "ikala:biped",
@@ -6,14 +6,14 @@
     "idle": {
       "clips": [
         {
-          "clip": "stand_in/male.glb#idle"
+          "clip": "bare/male.glb#idle"
         }
       ]
     },
     "move": {
       "clips": [
         {
-          "clip": "stand_in/male.glb#walk",
+          "clip": "bare/male.glb#walk",
           "speed": 1.4,
           "events": [
             {
