@@ -15,7 +15,7 @@ Each tech tier introduces one new mechanic (see the principles in [Tiers](Tiers.
 | --- | --------- | ------------------- | ----------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------ | ----------------------------------- | ----------------------------------- | ------------------ |
 | T1  | Hearth    | **Stone Age**       | Hand tools, first workbench   | Muscle               | Crafting stations, kilns                                                                               | Stone, clay, flint                  | Survey beacon (marks the Gate site) | Folk Magic         |
 | T2  | Crucible  | **Bronze Age**      | First metals, manual machines | Burning fuel         | Alloying, the first **manually fed** machines                                                          | Copper, tin, bronze                 | Gate foundation                     | Essence Extraction |
-| T3  | Clockwork | **Steam Age**       | Steam-powered automation      | Steam, **Drip** (G0) | **Full automation** with belts, fluids as a resource, pressure                                         | Bronze, iron, steel                 | Coolant loop                        | Runecraft          |
+| T3  | Clockwork | **Steam Age**       | Steam-powered automation      | Steam, **Drip** (G0) | **Full automation** with pipes, fluids as a resource, pressure                                         | Bronze, iron, steel                 | Coolant loop                        | Runecraft          |
 | T4  | Galvanic  | **Electric Age**    | First electricity             | **Trickle** (G1)     | Power networks, wire tiers, transformers, first circuits                                               | Steel, copper wire, rubber          | Power trunk                         | Magitech           |
 | T5  | Alembic   | **Industrial Age**  | Oil, plastics, bulk chemistry | **Stream** (G2)      | Chemistry: distillation, reactions, **byproducts that must go somewhere**                              | Plastic, aluminum, sulfuric acid    | Ring segments                       | Alchemy            |
 | T6  | Athanor   | **Heat Age**        | High-temperature metallurgy   | **Current** (G3)     | **Heat** as a stat: coil materials, insulation, heat recovery                                          | Stainless steel, titanium, ceramics | Field coils                         | Infusion           |
@@ -44,7 +44,7 @@ The Era column is the name shared with the magic tier in the same row (see [Name
 
 ### T3. Steam Age
 
-- The point where the game becomes a factory game: belts, splitters, fluid pipes, steam networks.
+- The point where the game becomes a factory game: item pipes, splitters, fluid pipes, steam networks.
 - Introduces **pressure**: low-pressure (bronze) and high-pressure (steel) steam, like GregTech.
 - Coke oven, blast furnace, first steel. Matches the [Quests](Quests.md) Iron Age tab.
 - The Iron Age tab in [Quests](Quests.md) currently ends with the Steam Turbine, which is a natural bridge into the Electric Age.
@@ -84,7 +84,7 @@ The Era column is the name shared with the magic tier in the same row (see [Name
 
 ### T9. Information Age
 
-- **Data as a resource**: research data comes from analyzers and is physically moved (data cards on belts, or data cables), like GregTech's assembly line research.
+- **Data as a resource**: research data comes from analyzers and is physically moved (data cards in pipes, or data cables), like GregTech's assembly line research.
 - The **advanced assembler** needs a data recipe to craft, which is earned by researching the item first.
 - Programmable logic: computers that control factory sections.
 - Optional: a computation branch for players who like programming (but never required, per the ComputerCraft complaints in [Modded Minecraft](../Prior%20Art/Modded%20Minecraft.md)).

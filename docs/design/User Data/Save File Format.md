@@ -168,7 +168,7 @@ A chunk in `regions/` is one KVT node:
 
 - **State** is small and has a fixed set of values: a stair's facing, a lever or a door being open, which half of a door a block is. It lives in the palette, so blocks with the same state share an entry.
 - **Block entity data** is per position and changes freely: a chest's contents, a sign's text, the loot seed of a structure's container. It never goes in the palette.
-- Anything connected to the factory network (machines, belts, pipes, power) keeps its data in `factory/`, not in `blockEntities`. See [Factory Network](../Simulation/Factory%20Network.md).
+- Anything connected to the factory network (machines, pipes, power) keeps its data in `factory/`, not in `blockEntities`. See [Factory Network](../Simulation/Factory%20Network.md).
 
 ### Fluids
 
@@ -200,7 +200,7 @@ Players are not entities on disk; they have their own files.
 
 ## Factory Store
 
-`factory/` holds the factory network: machines, multi-block structures, belts, pipes and their contents. Each structure is filed in the region file and chunk of its origin cell, but that is only a storage key so saves can be incremental: the whole store is loaded when the world starts, whatever chunks are loaded. Its contents are described in [Factory Network](../Simulation/Factory%20Network.md#storage).
+`factory/` holds the factory network: machines, multi-block structures, pipes and their contents. Each structure is filed in the region file and chunk of its origin cell, but that is only a storage key so saves can be incremental: the whole store is loaded when the world starts, whatever chunks are loaded. Its contents are described in [Factory Network](../Simulation/Factory%20Network.md#storage).
 
 ## Mod Data
 

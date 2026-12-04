@@ -39,7 +39,7 @@ The tech tier names are placeholders from real-world history. Some alternatives,
 
 - **Hearth**: the first fire, folk charms, home.
 - **Crucible**: where metals are alloyed and essences first pulled out.
-- **Clockwork**: belts, and glyphs that run on their own.
+- **Clockwork**: item pipes, and glyphs that run on their own.
 - **Galvanic**: Galvani's twitching frog legs, electricity that looked like magic. Fits Magitech and Lightning.
 - **Alembic**: the alchemist's still. Distillation is the Industrial Age's core process, and Balance and Rot deal with Null, magic's byproduct.
 - **Athanor**: the alchemist's furnace, built to hold a steady heat for weeks. Heat and infusion strength as stats.
@@ -84,7 +84,7 @@ Each row has a **shared era name** (Hearth, Crucible...) for the row as a whole,
 
 - **Hearth**: the first fire, folk charms.
 - **Crucible**: where metals are alloyed and essences first pulled out.
-- **Clockwork**: belts, and glyphs that run on their own.
+- **Clockwork**: item pipes, and glyphs that run on their own.
 - **Galvanic**: Galvani's frog legs, electricity that looked like magic.
 - **Alembic**: the alchemist's still: distillation on both tracks.
 - **Athanor**: the alchemist's furnace, built to hold a steady heat. Heat and infusion strength.
@@ -103,7 +103,7 @@ Alternatives for some magic tier names: Essence Extraction or Distilling; Infusi
 
 # Power Grade Names
 
-Alternatives to the flow names picked in [Tech Branch](Tech%20Branch.md#power-grades). Worth keeping as alternatives, or for other systems that need tiers (magic, cables, belts).
+Alternatives to the flow names picked in [Tech Branch](Tech%20Branch.md#power-grades). Worth keeping as alternatives, or for other systems that need tiers (magic, cables, pipes).
 
 | Scheme | Example run | Pros | Cons |
 |---|---|---|---|

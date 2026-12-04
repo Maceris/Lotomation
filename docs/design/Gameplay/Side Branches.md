@@ -25,8 +25,8 @@ Casino and Combat are the exceptions: they stay optional for the whole game.
 
 - **Exposed from**: Clockwork (T3, M3)
 - **Required by**: Zenith (T10, M10). Launch logistics on both tracks: rates for the relay constellation, and essence flow for sky rituals (Motion).
-- **Covers**: Belt and pipe tiers, splitters and filters ([Transport](../Types%20of%20Things/Transport.md)), trains, drones, late wireless with range and bandwidth limits.
-- **Feeds the tracks with**: Belts, pipes, trains and drones.
+- **Covers**: Item and fluid pipe tiers, splitters and filters ([Transport](../Types%20of%20Things/Transport.md)), trains, drones, late wireless with range and bandwidth limits.
+- **Feeds the tracks with**: Pipes, trains and drones.
 - **Magic side**: Essences are fluids in the same pipes; Motion and Prana speed up flow; familiars (Summoning, M11) do small, awkward jobs.
 - **Never trivialized**: late logistics makes logistics bigger and more interesting, never one block that does everything (the AE2 and Ender IO lesson).
 - Familiars stay a *different* option, not a better one: limited capacity and range, upkeep, slow.

@@ -57,7 +57,7 @@ The set borrows from several traditions:
 | ---------- | ------------------------------------------- | --------------------------------- | ------------------------------------------------------ | -------------------------------------------------------------- | ------------------------ |
 | **Fire**   | Heat, burning, passion, transformation      | Ignis, Agni/Tejas, Wu Xing Fire   | Coal, lava, deep rock, desert sand, sulfur vents       | Heat without fuel, smelting, coil infusion                     | Heat                     |
 | **Water**  | Flow, cleansing, dissolving, adapting       | Aqua, Apas/Jala, Wu Xing Water    | Rivers, sea, rain, clay, wet caves, kelp               | Solvent for reactions, washing ores, carrying other essences   | Chemistry                |
-| **Air**    | Movement, breath, freedom, sound            | Aer, Vayu                         | High altitude, wind-swept peaks, cave drafts, feathers | Movement: pumps, fans, belt speed, item throwing               | Logistics                |
+| **Air**    | Movement, breath, freedom, sound            | Aer, Vayu                         | High altitude, wind-swept peaks, cave drafts, feathers | Movement: pumps, fans, pipe speed, item throwing               | Logistics                |
 | **Earth**  | Stability, weight, endurance, ground        | Terra, Prithvi, Wu Xing Earth     | Stone, deep bands, soil, clay                          | Drilling, compression, structure, sturdier machines            | Depth                    |
 | **Wood**   | Growth, renewal, spring, healing            | Wu Xing Wood, Herba               | Trees, plants, fungi, roots, peat                      | Growth, crop speed, healing, biology boosts                    | Biology                  |
 | **Metal**  | Refinement, conduction, edges, autumn       | Wu Xing Metal, Metallum           | Ores, metal fractions, meteorites, ruins               | Conductivity, cutting and refining, wire and cable infusion    | Power grade              |
@@ -84,7 +84,7 @@ Compounds are made by combining two essences. Each pair makes at most one compou
 | **Magnetism**  | Metal + Air    | Attraction, polarity, pull                 | Lodestone                         | Magnetic separation, item magnets                                                             | Separation                      |
 | **Balance**    | Earth + Air    | Harmony, stillness, equilibrium            | Taiji, yin and yang               | Neutralizing Null, stabilizing unstable processes                                             | none (magic upkeep)             |
 | **Ice**        | Water + Order  | Cold, stillness, preservation              | Gelum                             | Cooling, freezing, cryogenics, superconductors                                                | Pressure / vacuum               |
-| **Motion**     | Wood + Metal   | Speed, momentum, travel                    | Motus                             | Belt and pipe speed, pumps, item routing                                                      | Logistics                       |
+| **Motion**     | Wood + Metal   | Speed, momentum, travel                    | Motus                             | Pipe speed, pumps, item routing                                                               | Logistics                       |
 | **Prana**      | Air + Aether   | Breath, flow, vital current                | Vata, Prana, Qi                   | Flow between machines, wireless transfer, ley line taps                                       | Logistics, Scale                |
 | **Crystal**    | Metal + Light  | Clarity, focus, lattice                    | Vitreus                           | Lenses, focusing, data storage                                                                | Purity / precision, Information |
 | **Mechanism**  | Metal + Order  | Gears, repetition, precision               | Machina, Instrumentum             | Machine speed, autocrafting, clockwork automation                                             | Scale, Logistics                |
@@ -279,7 +279,7 @@ The combined tiers introduce no essences; they use all 44. The Philosopher's Sto
 - **Rules from the complaints**:
   - The pattern is shown in the quest book and with an in-world ghost overlay. No guessing.
   - Glyphs are permanent once drawn. No re-chalking.
-  - Pedestals accept belt and pipe input, and the ritual can be triggered by logic signals. Fully automatable from the start.
+  - Pedestals accept item and fluid pipe input, and the ritual can be triggered by logic signals. Fully automatable from the start.
 - **Fit**: Spatial design puzzles that look nothing like a machine row, which gives the magic wing of a base its own character.
 
 ## Spell Engines
@@ -313,7 +313,7 @@ The combined tiers introduce no essences; they use all 44. The Philosopher's Sto
 
 ## Enchantment and Infusion
 
-- **What**: Infuse machines, tools, belts, and pipes with essences for bonuses. A Fire-infused furnace runs hotter, an Order-infused splitter can filter by more rules, an Earth-infused drill reaches deeper.
+- **What**: Infuse machines, tools and pipes with essences for bonuses. A Fire-infused furnace runs hotter, an Order-infused splitter can filter by more rules, an Earth-infused drill reaches deeper.
 - **Fit**: Overlaps with Machine Gems and Random Affixes in [Mechanics](Mechanics.md). Magic could be the craftable, deterministic version, and gems the random, gacha version.
 
 ## Celestial Cycles
@@ -326,7 +326,7 @@ The combined tiers introduce no essences; they use all 44. The Philosopher's Sto
 
 - **What**: Summoned spirits and familiars that do work: carry items between containers, tend crops, watch machines.
 - **Prior art**: Occultism's spirit workers, Thaumcraft golems, Botania's flower helpers, RuneScape Summoning.
-- **Logistics risk**: AE2 and Ender IO conduits trivialized logistics. Spirits must stay a **different** logistics option, not a better one: limited carry capacity and range, a need for upkeep essence, and slow speeds. Good for small, awkward jobs that belts handle badly, never a replacement for a belt network.
+- **Logistics risk**: AE2 and Ender IO conduits trivialized logistics. Spirits must stay a **different** logistics option, not a better one: limited carry capacity and range, a need for upkeep essence, and slow speeds. Good for small, awkward jobs that pipes handle badly, never a replacement for a pipe network.
 - **Fit**: Overlaps with Pets in [Mechanics](Mechanics.md). A familiar could be a pet that works.
 
 ## Null (Magical Waste)
@@ -382,7 +382,7 @@ flowchart LR
 ```
 
 - **Shares inputs with tech**: the same bulk matter stream feeds both matter separation and essence extraction.
-- **Shares logistics with tech**: essences are fluids on pipes, rituals take belt input, and Motion and Prana speed up the same belts and pipes.
+- **Shares logistics with tech**: essences are fluids on pipes, rituals take item pipe input, and Motion and Prana speed up the same pipes.
 - **Alternate routes**: every main-line axis has a magical alternative with a different cost profile, through a primary essence or a compound.
 - **An alchemy ladder of its own**: primaries, then compounds, then the three principles, then the Philosopher's Stone. Each rung is a new production chain, the same shape as the tech tiers.
 - **Two-way power**: Lightning and Arcanum convert between essence and electricity, so a magic wing can power a tech wing and back.

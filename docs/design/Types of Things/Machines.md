@@ -48,20 +48,20 @@ A port is where something enters or leaves. Each face of a single-block machine,
 
 | Port kind | Carries | Unit | Moved by |
 | --- | --- | --- | --- |
-| Item | Item keys and counts | count | Belts, splitters, the player |
+| Item | Item keys and counts | count | Item pipes, splitters, the player |
 | Fluid | Liquids, gases, plasma, and essences | ml | Pipes |
 | Power | Energy | J | Cables (by grade) |
 | Heat | Heat at a temperature | J and K | Heat pipes, losing some over distance |
-| Data | Research data and matter patterns | data cards, or bits on a data cable | Cards on belts and pipes, or a data cable |
+| Data | Research data and matter patterns | data cards, or bits on a data cable | Cards in item pipes, or a data cable |
 | Logic | Signals: numbers keyed by item or fluid | integers | Logic wires |
 | Area | An effect on, or a draw from, a region | radius | Nothing; it's spatial |
 
 - **Essences are fluids.** They use fluid ports, tanks and pipes, with their own fluid keys. That keeps magic logistics the same skill as tech logistics. Some fluids need special pipes: hot fluids, plasma, exotic matter in containment.
 - **Heat is piped.** A heat pipe carries heat from one machine to another and loses some over its length, so heat recovery rewards putting the machines close together.
-- **Data has two routes.** Data cards on belts or pipes give high throughput but more steps (write, ship, read). A data cable gives a steadier, lower rate with no items to handle.
+- **Data has two routes.** Data cards in item pipes give high throughput but more steps (write, ship, read). A data cable gives a steadier, lower rate with no items to handle.
 - **Mechanical power**, like Create's rotation, is left out: steam is a fluid, and everything powered draws J. One energy system, as in [Types of Things Summary](Types%20of%20Things%20Summary.md#energy).
 - **Side configuration**: which port each face exposes, and whether it pushes, pulls or both. The player sets it; [Where an Item Goes](Inventories.md#where-an-item-goes) uses it first.
-- **Auto-output**: a machine can push its outputs into whatever is on an output face, so a machine row doesn't need a belt between every pair. Push is part of the port, not a separate block ([Transport](Transport.md) rejects separate connectors).
+- **Auto-output**: a machine can push its outputs into whatever is on an output face, so a machine row doesn't need a pipe between every pair. Push is part of the port, not a separate block ([Transport](Transport.md) rejects separate connectors).
 
 ## Storage
 
@@ -228,7 +228,7 @@ The first **hand-fed machines** that burn fuel, and the first separation of both
 
 ## 3. Clockwork: Steam Age and Runecraft
 
-**Full automation**: belts, pipes, auto-output, and magic that runs by itself. Null appears.
+**Full automation**: item and fluid pipes, auto-output, and magic that runs by itself. Null appears.
 
 | Machine | Track | Does | Storage |
 | --- | --- | --- | --- |
@@ -294,7 +294,7 @@ A **network of a new energy**: cables and grades, and essence that converts to a
 | Vacuum Freezer | Tech | Cools hot ingots and fluids | Input, output, coolant tank |
 | Sintering Kiln | Tech | Ceramics and refractory parts | Input, output, Shape |
 | Deep Bore | Tech | Reaches hotter, deeper bands | Heat-rated drill head, coolant |
-| Infusion Altar | Magic | Infuses a tool, coil, belt or machine item | Target slot, essence hatches, strength |
+| Infusion Altar | Magic | Infuses a tool, coil, pipe or machine item | Target slot, essence hatches, strength |
 | Tempering Forge | Magic | Forge essence into metals: tempered metal for infusion | Input, essence tank, output |
 | Frost Shrine | Magic | Ice essence cooling, the magic vacuum freezer | Input, output, essence tank |
 

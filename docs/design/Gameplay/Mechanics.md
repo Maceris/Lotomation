@@ -74,7 +74,7 @@ The backbone that most other mechanics plug into. Several fake currencies, in th
 - **What**: The "premium" currency. In a real gacha game it is bought with money; here it is a **manufactured item** that comes from a long, high-tier production chain (or in small amounts from quests and badges).
 - **Name ideas**: *Lotos* (Lotomation / lotto), *Hope Crystals*, *Shinies*, *Nanogems*.
 - **Parody**: Exchange rates that make no sense. A Credits-to-premium shop with bundles like *1,280 for the price of 1,000, +10% BONUS!*, with a "best value" tag on the worst value bundle.
-- **Fit**: Making it a physical item means it can go on belts, into storage, and into machines like [Auto-Puller](#auto-puller).
+- **Fit**: Making it a physical item means it can go through pipes, into storage, and into machines like [Auto-Puller](#auto-puller).
 - **Connects to**: [Slot Machine](#slot-machine), [Cosmetics](#cosmetics).
 
 ## Specialty currencies
@@ -98,13 +98,13 @@ The backbone that most other mechanics plug into. Several fake currencies, in th
 ## Mystery Boxes
 
 - **What**: Loot boxes, in tiers (wooden, iron, gold, "nanite"). Opened by hand with full fanfare, or by machine.
-- **Automation**: An **Unboxer** machine takes boxes in, spits contents out on a belt. Now sorting loot is a logistics job.
+- **Automation**: An **Unboxer** machine takes boxes in, spits contents out into a pipe. Now sorting loot is a logistics job.
 - **Fit**: Boxes are items, so they can be crafted, shipped, stored, and fed into machines.
 - **Connects to**: [Auto-Puller](#auto-puller), [Duplicate Recycling](#duplicate-recycling).
 
 ## Auto-Puller
 
-- **What**: A machine that consumes premium currency and pulls on a banner, continuously. Output goes on a belt.
+- **What**: A machine that consumes premium currency and pulls on a banner, continuously. Output goes into a pipe.
 - **Fit**: The punchline of the whole system: a gacha game where the gacha is automated. It forces sorting (filter splitters by rarity), storage, and recycling.
 - **Tiers**: Faster pulls, multi-pull (10x with a guaranteed 4-star), "pity-aware" pulling that stops when the featured item drops.
 - **Connects to**: [Transport](../Types%20of%20Things/Transport.md) splitters, [Duplicate Recycling](#duplicate-recycling).
@@ -119,7 +119,7 @@ The backbone that most other mechanics plug into. Several fake currencies, in th
 
 - **What**: A literal slot machine block. Insert currency (or items), pull the lever, win prizes.
 - **Prizes**: Currency, boxes, cosmetics, rare materials, joke prizes (a single dirt block with a legendary beam).
-- **Automation**: A **Lever Puller** module, or the slot machine accepts belt input and outputs winnings. Redstone-like logic (Factorio-style wires from [Types of Things Summary](../Types%20of%20Things/Types%20of%20Things%20Summary.md)) can read the result and react.
+- **Automation**: A **Lever Puller** module, or the slot machine accepts pipe input and outputs winnings. Redstone-like logic (Factorio-style wires from [Types of Things Summary](../Types%20of%20Things/Types%20of%20Things%20Summary.md)) can read the result and react.
 - **Variants**: Themed slots per tech age, progressive jackpots that grow as the factory runs, a "near miss" mode as a joke.
 - **Connects to**: [Casino District](#casino-district).
 ## Sieving as a Loot Table
@@ -201,13 +201,13 @@ Taken from City of Heroes, whose badge categories map onto a factory game well:
 
 ## Machine Skins
 
-- **What**: Skins for machines, belts, pipes, and power poles. A "Legendary Gilded Macerator" with particle effects and a unique crunch sound. Animated belts. Themed sets (steampunk, chrome, organic, "nanite corruption").
+- **What**: Skins for machines, pipes, and power poles. A "Legendary Gilded Macerator" with particle effects and a unique crunch sound. Animated pipes. Themed sets (steampunk, chrome, organic, "nanite corruption").
 - **Fit**: Probably the best cosmetic for this game, since players look at their machines far more than at themselves. Ties directly to decorating.
 - **Connects to**: [Season Track](#season-track).
 
 ## Titles
 
-- **What**: Text titles shown with the player's name. "the Belt Whisperer", "Certified Gambling Addict", "Destroyer of Nanomachine Economies".
+- **What**: Text titles shown with the player's name. "the Pipe Whisperer", "Certified Gambling Addict", "Destroyer of Nanomachine Economies".
 - **Fit**: Cheap to make, great badge and achievement rewards.
 
 ## Emotes, Name Plates, Effects
@@ -330,9 +330,9 @@ flowchart LR
     Credits -->|exchange at silly rates| Premium
     Contracts[Contract Board] --> Credits
     Premium --> Pulls[Gacha / Slots / Boxes]
-    Pulls -->|Auto-Puller, Unboxer| Belts[Belts and sorting]
-    Belts --> Keep[Keepers]
-    Belts --> Dupes[Duplicates]
+    Pulls -->|Auto-Puller, Unboxer| Pipes[Pipes and sorting]
+    Pipes --> Keep[Keepers]
+    Pipes --> Dupes[Duplicates]
     Dupes --> Dust
     Dust --> Gems[Machine Gems / upgrades]
     Gems -->|bonuses| Factory
@@ -345,7 +345,7 @@ flowchart LR
 ## Key connections
 
 - **Currencies are the glue.** Almost everything spends or earns one of a few currencies, so a new mechanic only needs to plug into the economy.
-- **Random rewards produce items, and items go on belts.** Every random mechanic becomes a logistics problem once automated (sorting by rarity, recycling dupes, storing collections).
+- **Random rewards produce items, and items go into pipes.** Every random mechanic becomes a logistics problem once automated (sorting by rarity, recycling dupes, storing collections).
 - **Cosmetics feed decorating, and decorating feeds collection.** Skins, pets, and trophies give the build-and-decorate pillar a reward stream and something to show off.
 - **Collection feeds back into small perks.** Badges, sets, and mastery give modest bonuses, which make the factory slightly better, which produces more currency.
 - **Biology connects lore to rewards.** Arriving with nothing but a body, taming pets, breeding, fishing, and glow mushrooms all share one system.

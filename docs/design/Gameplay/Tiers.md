@@ -62,7 +62,7 @@ An era is defined by which axes it advances. Naming the axes up front helps make
 | **Chemistry**          | Fluids, gases, reactions.                                                       | Distillation, electrolysis, catalysts.                                                           |
 | **Information**        | Computation and data as a resource.                                             | Circuits, research data, programmable logic.                                                     |
 | **Biology**            | Living things as machines.                                                      | Cultures, genetics, bioleaching.                                                                 |
-| **Logistics**          | How far and how much can move.                                                  | Belt speed, pipes, trains, drones.                                                               |
+| **Logistics**          | How far and how much can move.                                                  | Pipe speed, trains, drones.                                                                      |
 | **Scale**              | Machine size and parallelism.                                                   | Multiblocks, parallel processing, megastructures.                                                |
 
 ---

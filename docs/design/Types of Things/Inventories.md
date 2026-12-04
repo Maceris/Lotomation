@@ -126,7 +126,7 @@ EMI's syntax, since players coming from modpacks already know it:
 
 # Moving Items
 
-All item and fluid movement goes through one interface, whatever is on either side: players, merged inventories, machines, tanks, pipes, belts and item entities. It is generic over the resource: item keys moved in counts, and fluid keys moved in ml.
+All item and fluid movement goes through one interface, whatever is on either side: players, merged inventories, machines, tanks, pipes and item entities. It is generic over the resource: item keys moved in counts, and fluid keys moved in ml.
 
 ```java
 interface Storage<K extends ResourceKey> {
@@ -139,7 +139,7 @@ interface Storage<K extends ResourceKey> {
 - **Fluid keys** work like item keys: a fluid type plus component overrides, interned. Fluid amounts use the same 2^61 cap, in ml.
 - **Transactions** commit or roll back every side together, so nothing is ever in two places or none. One transaction can move items and fluids at once, like a full bucket whose water goes to a tank while the empty bucket goes to a slot. Fabric's Transfer API (`Storage<ItemVariant>` and `Storage<FluidVariant>` with transactions) is the model.
 - **Simulating is just rolling back:** a pipe asks how much a machine would take by inserting in a transaction it then aborts. Rules decide during the transaction, and nothing outside the inventories changes until commit, so a simulated move and a real one always agree.
-- **The access context** says who is moving (a player, a belt or pipe, a machine) and through which port: a machine face, or a multiblock hatch. The same inventory can answer a player and a pipe differently.
+- **The access context** says who is moving (a player, a pipe, a machine) and through which port: a machine face, or a multiblock hatch. The same inventory can answer a player and a pipe differently.
 - **Committing wakes machines.** A Starved or Blocked machine sleeps until something changes ([Status](Machines.md#status)), so a committed insert into it, or extract from it, wakes it to check again.
 - **Auto-output** is the machine itself moving: it extracts from its own output slots and inserts into whatever is on a pushing port, as the actor.
 - **The server decides.** Client prediction only changes what the player sees until the server's answer arrives.
@@ -161,7 +161,7 @@ Whether a machine takes something is decided in layers, and each layer can only 
 
 ## Hand-Only Roles
 
-Shape, program, pattern and upgrade slots set what a machine does rather than feeding it, so **automation doesn't fill them** unless a port is assigned to that slot, for setups that swap molds or programs on purpose. Players fill them by hand. Without this, a belt of molds could land in the shape slot and quietly change what the machine makes.
+Shape, program, pattern and upgrade slots set what a machine does rather than feeding it, so **automation doesn't fill them** unless a port is assigned to that slot, for setups that swap molds or programs on purpose. Players fill them by hand. Without this, a pipe of molds could land in the shape slot and quietly change what the machine makes.
 
 ## Wear
 
@@ -177,7 +177,7 @@ Shape, program, pattern and upgrade slots set what a machine does rather than fe
 
 ## Multiblocks
 
-A multiblock's slots and tanks are spread over its hatches. The controller sees one combined inventory per role; each hatch is a port that belts and pipes connect to, and the access context names the hatch an insert came through. Ritual pedestals are one-slot hatches.
+A multiblock's slots and tanks are spread over its hatches. The controller sees one combined inventory per role; each hatch is a port that pipes connect to, and the access context names the hatch an insert came through. Ritual pedestals are one-slot hatches.
 
 ## Item Entities as a Source
 

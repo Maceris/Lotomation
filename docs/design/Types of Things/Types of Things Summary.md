@@ -18,7 +18,7 @@ Wireless, but connected behind the scenes and maybe visually.
 
 # Items
 
-Exist in inventories, belts, storage. See [Inventories](Inventories.md).
+Exist in inventories, item pipes, storage. See [Inventories](Inventories.md).
 
 - Mod ID
 - Item ID
@@ -27,7 +27,7 @@ Exist in inventories, belts, storage. See [Inventories](Inventories.md).
 
 # Transport
 
-Belts, pipes (fluid and gas), power poles.
+Item pipes, fluid pipes (liquids, gases, molten metal, essences), power poles.
 
 # Logic
 
@@ -75,7 +75,7 @@ Add and remove functionality, all are shapeless. There are general recipes, and 
 - Stack
 - Upgrades via research
 
-**Belts**
+**Item pipes**
 
 - Yellow
 - Red
@@ -101,6 +101,6 @@ Renewables - Wind, solar
 6. ???
 7. Scifi-tier, teleportation, transmutation, etc.
 
-Machines, belts, power transport, etc. all have multiple tiers.
+Machines, pipes, power transport, etc. all have multiple tiers.
 
 New processes and recipes are introduced as the game goes on, that add more efficiency but at the cost of more complexity to set up or use.
