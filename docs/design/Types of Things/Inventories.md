@@ -20,8 +20,8 @@ The player inventory works more like Factorio than Minecraft: it has no size lim
 | `pooled` | charge, freshness | key -> count and a pooled total | Counts and totals add; taking N items takes the average value. |
 | `unique` | wands, part-filled portable tanks, renamed items | a list of records under the type | Never merge; the grid shows one icon that expands. |
 
-- **`plain` and `unique` are built first.** Wands (a sequence of spell cards) and part-filled portable tanks are early `unique` items ([Machines](Machines.md#what-this-asks-of-inventories)).
-- **`pooled` is reserved.** Nothing planned uses it, so it is a reserved name in the item definition, and the inventory save format carries a version so adding it is a migration.
+- **`plain` and `unique` are built first.** Wands (a sequence of spell cards) and part-filled portable tanks are the first planned `unique` items ([Machines](Machines.md#what-this-asks-of-inventories)).
+- **`pooled` is reserved.** Nothing uses it yet, though freshness for the few processes that spoil ([Materials](Materials.md#organics-and-biology)) and tool charge ([Tools](Tools.md#wear-and-charge)) are candidates. It is a reserved name in the item definition, and the inventory save format carries a version so adding it is a migration.
 - **Wear is not `pooled`.** Worn parts are plain items with a rounded wear component; see [Wear](#wear).
 - **Names can come from components**, like "Bucket of Water", and search matches those names too.
 - **Items from a missing plugin** are kept as placeholder records with their original key and count. They show as "unknown item", can't be used, and turn back into the real item when the plugin returns. Nothing is deleted because a plugin is gone.

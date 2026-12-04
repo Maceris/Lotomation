@@ -52,10 +52,10 @@ Casino and Combat are the exceptions: they stay optional for the whole game.
 # Electronics
 
 - **Exposed from**: Galvanic (T4, M4)
-- **Required by**: Oracle (T9, M9). Processors for the advanced assembler, and Arcanum boards for Spell Engines.
+- **Required by**: Oracle (T9, M9). Processors for the advanced assembler, and Glimmersteel boards for Spell Engines.
 - **Covers**: Circuits through each generation: vacuum tube, transistor, integrated, processor, quantum, biological.
 - **Feeds the tracks with**: The circuits every machine needs.
-- **Magic side**: Arcanum conductors and Synthesis circuitry.
+- **Magic side**: Glimmersteel conductors and Synthesis circuitry.
 - **Biological circuits** could be an alternate to silicon at some point, not a replacement.
 
 # Biology

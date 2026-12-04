@@ -60,9 +60,9 @@ An item doesn't have a tool type. It **provides actions**, each with a level, an
 | T4 Electric Age | **Multitool** | One powered item with every hand action, using charge instead of wear. Takes heads as parts and modules in slots. |
 | T5 and later | Multitool heads and modules | Each era adds heads and modules for its mechanic (see [Era Hooks](#era-hooks)). |
 | Combat, any era | Weapons, armor | Separate items (see [Combat](#combat)). |
-| M1 and later | Wands | Frames with spell cards ([Spell Engines](../Gameplay/Magic%20Branch.md#spell-engines)). |
+| M9 and later | Wands | Frames with spell cards, which arrive with Spellcraft ([Spell Engines](../Gameplay/Magic%20Branch.md#spell-engines)). |
 
-- **The multitool merges the early tools.** It fits "old content gets faster, not obsolete" and removes hotbar juggling (an open question in [Inventories](Inventories.md#open-questions)).
+- **The multitool merges the early tools.** It fits "old content gets faster, not obsolete" and removes hotbar juggling (the Valheim complaint above).
 - **The old tools still work.** A player who likes a bronze pick can keep using it.
 - **Magic counterpart**: a staff on the magic track that provides the same hand actions, powered by essence instead of charge. It could unlock at M4 (Magitech), the row that matches the Electric Age.
 
@@ -131,15 +131,15 @@ A few properties, shared by every use of a material in the game:
 - **About three numbers per part**: tier, one trade-off pair (speed vs. toughness, or weight vs. reach), and one environmental property. Modules and infusions carry the fancy effects, so materials don't have to.
 - **Tiers make old materials obsolete for tools, and that's fine.** What to avoid is sameness *within* a tier, where several materials only differ in small numbers.
 
-## Signature materials
+## Trait materials
 
 - **Most materials get no trait.** Their derived stats are all they have, and many will be strictly worse than another material for tools. That's expected: their job is in the factory ([Tiers](../Gameplay/Tiers.md#principles-that-come-out-of-this) principle 9), not in the player's hand.
-- **Each era gets one to three hand-authored signature materials** with a trait tied to that era's mechanic. The quest book points at them, which gives a guided path without hiding anything.
+- **Each era gets one to three hand-authored trait materials** with a trait tied to that era's mechanic. (These are fewer than an era's signature materials in [Materials](Materials.md#signature-materials-by-era), which are just the materials typical of it.) The quest book points at them, which gives a guided path without hiding anything.
 - **No points-for-variety sink.** With infinite resources it becomes a checklist, and it doesn't make the materials more interesting.
 
 ## Appearance
 
-Any eligible material can be used as a part's **look** without its stats, like transmog. A best-in-slot head can have a copper-colored handle. This gives players who care about design a reason to use all 200 metals, and it costs nothing in balance. It belongs with the cosmetics in [Mechanics](../Gameplay/Mechanics.md#cosmetics).
+Any eligible material can be used as a part's **look** without its stats, like transmog. A best-in-slot head can have a copper-colored handle. This gives players who care about design a reason to use every metal, and it costs nothing in balance. It belongs with the cosmetics in [Mechanics](../Gameplay/Mechanics.md#cosmetics).
 
 ## Choosing a material
 
@@ -198,7 +198,7 @@ Combat is optional ([Side Branches](../Gameplay/Side%20Branches.md#combat)), but
 - **Not in the multitool.** Multitool upgrades are about scale (areas, veins, reach). Combat needs small, bounded numbers. Mixing them makes every mining upgrade a combat balance problem.
 - **Not required.** A player who never fights never needs a weapon, and a fighter doesn't get the best weapon from their mining tool.
 - **Bounded numbers.** If weapons grew with factory output like modules do, PvP would measure who has the bigger factory. Gear helps, but a modest gap stays winnable.
-- **Shared foundations.** Weapons use the same parts, material properties, infusion and action system as tools. A material's sharpness, weight and conductivity give its weapon stats, so modded materials get sensible weapons for free.
+- **Shared foundations.** Weapons use the same parts, material properties, infusion and action system as tools. A material's hardness, weight and conductivity give its weapon stats, so modded materials get sensible weapons for free.
 
 ## Damage types follow the eras' hazards
 
@@ -206,7 +206,7 @@ Combat is optional ([Side Branches](../Gameplay/Side%20Branches.md#combat)), but
 | --- | --- | --- |
 | Slashing, piercing, blunt | | Toughness, plate armor |
 | Heat | T6 Heat Age, hot depth bands | Heat resistance |
-| Cold | Ice essence, cold biomes | Insulation |
+| Cold | Ice essence, cold biomes | Heat resistance (it works both ways) |
 | Shock | T4 Electric Age | Low conductivity |
 | Corrosive | T5 chemistry | Corrosion resistance |
 | Radiation | T8 Atomic Age | Radiation shielding |
@@ -237,7 +237,7 @@ Every one of these is a registry, with handles that are removed when a plugin un
 - **Actions**, with tiers.
 - **Part roles**, with the properties they read and their eligibility minimums.
 - **Material properties** and **materials**, which give tools, drill heads, armor and coils from data alone.
-- **Signature traits** on materials.
+- **Traits** on materials.
 - **Modules**, and which items they fit.
 - **Damage types** and the property that resists each.
 - **Spell cards**, with a category.
@@ -245,7 +245,6 @@ Every one of these is a registry, with handles that are removed when a plugin un
 # Changes This Needs Elsewhere
 
 - **[Quests](../Gameplay/Quests.md)**: "Stone Tools" mentions mining "softer ores", and "Bronze Tools" says bronze is needed to mine iron. With no ores ([Ideas](../Gameplay/Ideas.md)), these should gate by block hardness in depth bands instead.
-- **[Magic Branch](../Gameplay/Magic%20Branch.md#transmutation-pool)**: the Transmutation Pool turns "a broken tool" into its materials. If tools never break, that should be any tool, as recycling.
 - **[Machines](Machines.md)**: tool repair, a charging dock, and the part builder as machines or stations.
 
 # Open Questions

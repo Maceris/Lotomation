@@ -58,7 +58,7 @@ Every material has a state at room temperature, and some change state in machine
 | **Natural** | Granite, clay, peat, oak log | What the world is made of; bulk matter for separation |
 | **Loose** | Gravel, sand, crushed granite | Falls; the input to sifting and washing |
 | **Building** | Granite bricks, polished granite, tiles, planks, slabs, stairs | [Building and Decoration](#building-and-decoration) |
-| **Storage** | Block of copper | Compression: holds many units of a material in one block |
+| **Storage** | Block of copper | Bulk storage: 1 m^3 of a material, 1,000 ingots ([Units](#units)) |
 | **Functional** | Firebrick, cleanroom panel, lead shielding, ward stone, coil block | Blocks whose material is part of a machine or room rule |
 | **Fluid** | Water, oil, lava, molten metal spill | Source fluids in the world; spills from the player |
 
@@ -66,23 +66,29 @@ Every material has a state at room temperature, and some change state in machine
 
 A trimmed set. Each line is a shape that some machine needs.
 
-| Family | Forms | Made by | Needed for |
-| --- | --- | --- | --- |
-| **Bulk** | Crushed rock, gravel, sand, dust | Quern, macerator, crusher | Everything that separates |
-| **Fraction** | Concentrate (a sorted mineral, like "cassiterite"), purified concentrate | Sieve, washer, separators | Smelting, leaching |
-| **Metal** | Dust, ingot, plate, rod, wire, gear | Furnace, forge hammer, wiremill, lathe | Most machine recipes |
-| **Metal, later** | Foil, fine wire, dense plate, spring, casing | Precision Age machines | Electronics, high-grade machines |
-| **Cable** | Wire plus insulation, one per [power grade](../Gameplay/Tech%20Branch.md#power-grades) | Assembler | Power networks |
-| **Crystal** | Raw crystal, cut gem, lens, boule, wafer | Lens grinder, crystal puller, wafer saw | Optics, electronics, magic |
-| **Ceramic** | Unfired (green) shape, fired shape | Kiln, sintering kiln | Refractories, insulators |
-| **Organic** | Log, plank, stick, fiber, pulp, sheet (paper, leather) | Workbench, saw, press | Early crafting, magic, biology |
-| **Container** | Bucket, bottle, cell, essence jar | Various | Carrying fluids ([Inventories](Inventories.md#containers)) |
+| Family           | Forms                                                                                  | Made by                                             | Needed for                                                 |
+| ---------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------- |
+| **Bulk**         | Crushed rock, gravel, sand, dust                                                       | Quern, macerator, crusher                           | Everything that separates                                  |
+| **Fraction**     | Concentrate (a sorted mineral, like "cassiterite"), purified concentrate               | Sieve, washer, separators                           | Smelting, leaching                                         |
+| **Metal**        | Dust, ingot, plate, rod, wire, gear                                                    | Furnace, smeltery and molds, forge hammer, wiremill | Most machine recipes                                       |
+| **Metal, later** | Foil, fine wire, dense plate, spring, casing                                           | Precision Age machines                              | Electronics, high-grade machines                           |
+| **Cable**        | Wire plus insulation, one per [power grade](../Gameplay/Tech%20Branch.md#power-grades) | Wiremill                                            | Power networks                                             |
+| **Crystal**      | Raw crystal, cut gem, lens, boule, wafer                                               | Lens grinder, crystal puller, wafer saw             | Optics, electronics, magic                                 |
+| **Ceramic**      | Unfired (green) shape, fired shape                                                     | Kiln, sintering kiln                                | Refractories, insulators                                   |
+| **Organic**      | Log, plank, stick, fiber, pulp, sheet (paper, leather)                                 | Workbench, saw, press                               | Early crafting, magic, biology                             |
+| **Container**    | Bucket, bottle, cell, essence jar                                                      | Various                                             | Carrying fluids ([Inventories](Inventories.md#containers)) |
 
 A form of a material is one item with a material component (a plate made of copper), not one item per material (copper plate, steel plate...). A new material then gets every form it qualifies for automatically, including materials from mods, and it matches the [Tools](Tools.md#materials) property table.
 
 ## Units
 
-One amount unit across forms, so converting between them is lossless. A proposal: a **unit** is one ingot's worth. Dust, ingot and plate are 1 unit, a rod is 1/2, a wire is 1/2, a gear is 4, a storage block is 9, and molten metal is some fixed ml per unit (Tinkers' Construct uses 144 mB per ingot). A bucket is 1 m^3 ([Machines](Machines.md#what-this-asks-of-inventories)), which is far more than 9 ingots of metal, so molten volumes probably can't be literal.
+Amounts are literal volumes, so converting between forms is lossless and the numbers mean something physical.
+
+- **An ingot is 1 L** (1,000 ml, a 10 cm cube). Dust, ingot and plate are 1 L each; smaller and larger parts are fractions or multiples (a rod or wire might be 500 ml, a gear 4 L). Exact part sizes are for balancing later.
+- **Molten metal is the same volume**: 1,000 ml of molten copper casts one copper ingot. Molten metal casts straight into molds; there are no hot ingots or cooling step.
+- **A storage block is 1 m^3**, the size of a block: 1,000 ingots, or 1,000,000 ml. That also matches the 1 m^3 bucket ([Machines](Machines.md#what-this-asks-of-inventories)), so a bucket of molten metal casts exactly one block.
+
+So a storage block is real **bulk storage**, not cheap decoration: it takes a thousand ingots to make one. Decoration uses separate cheap blocks that are only plated or painted with a metal ([Families](#families)). Storage blocks can also go into recipes directly, which lets late recipes reach very large amounts without huge item counts.
 
 ---
 
@@ -117,10 +123,10 @@ A rock can be carried anywhere and used in any machine. A machine working a rock
 | **Evaporite** (salt flats) | Deserts, dry lake beds | Salt, potash, gypsum, borax, lithium brine |
 | **Volcanic rock**, pumice, obsidian | Volcanic areas | Sulfur, glass-forming silica, Fire essence |
 | **Black sand** | Beaches, river mouths | Magnetite, ilmenite (titanium), zircon, monazite (rare earths, thorium) |
-| **Bog** (peat, bog iron) | Wetlands | Early iron, peat fuel, Rot and Wood essence |
+| **Bog** (peat, bog iron) | Wetlands | Early iron, peat fuel, Wood and Water essence |
 | **Ironstone** (banded) | Old plains and cliffs | Iron, chert |
 | **Seabed mud** | Ocean floor | Manganese nodules, cobalt, salt water |
-| **Ice and snow** | Cold biomes, peaks | Fresh water, Ice and Order essence, Light |
+| **Ice and snow** | Cold biomes, peaks | Fresh water, Water, Order and Light essence |
 
 ## Rock compositions
 
@@ -170,8 +176,10 @@ The intermediate between rock and element. Fractions use real mineral names: the
 | Hematite, magnetite, bog iron | Iron | Silica | T2 to T3 |
 | Chalcopyrite | Copper | Iron, sulfur, gold traces | T5 (flotation) |
 | Galena | Lead | Silver, sulfur | T3 to T5 |
+| Smithsonite (calamine) | Zinc | Iron | T3 (wash) |
 | Sphalerite | Zinc | Cadmium, gallium, sulfur | T5 |
 | Pyrite | Sulfur, iron | | T3 |
+| Cinnabar | Mercury | Sulfur | T4 |
 | Bauxite | Aluminum (alumina) | Red mud (iron, titanium, gallium) | T5 |
 | Ilmenite, rutile | Titanium | Iron | T6 |
 | Chromite | Chromium | Iron | T6 |
@@ -204,18 +212,18 @@ Each metal is listed with the one job that earns it a place. "Tier" is where it 
 | --- | --- | --- | --- |
 | **Copper** | T2 | Conductivity: the first wire, pipes, heat exchangers | Bronze, brass, alloys |
 | **Tin** | T2 | Alloying (bronze), solder, plating cans and containers | Low melting point: an easy first casting metal |
-| **Lead** | T3 | Radiation shielding, batteries, dense weights | Too soft for tools ([Tools](Tools.md#what-can-be-used)) |
+| **Lead** | T3 | Radiation shielding, batteries, dense weights, acid-proof linings before stainless steel (the lead chamber process) | Too soft for tools ([Tools](Tools.md#what-can-be-used)) |
 | **Iron** | T3 | Bulk structure, the base for steel | Magnetic separation target; magnets |
-| **Zinc** | T4 | Galvanizing (rust-free steel), brass, batteries | |
-| **Nickel** | T4 | Corrosion and heat alloys (stainless, nichrome, superalloys) | Plating |
+| **Zinc** | T3 to T4 | Brass (from calamine, as brass was made before metallic zinc), then galvanizing and batteries | |
+| **Nickel** | T5 | Corrosion and heat alloys (stainless, nichrome, superalloys) | Plating |
 | **Silver** | T4 | Best conductor: contacts, solder, mirrors | Light essence, warding |
 | **Aluminum** | T5 | Light structure, cheap high-grade cable | Needs electrolysis: a power-hungry metal |
 | **Chromium** | T6 | Stainless steel, chrome plating | |
 | **Titanium** | T6 | Strength and heat at low weight; corrosion-proof | Hard to refine: a T6 chemistry chain |
 | **Tungsten** | T6 | Highest melting point: coils, drill heads at depth | Dense, hard |
-| **Molybdenum**, **vanadium**, **cobalt** | T6 | Alloying elements for tool steels and superalloys | Could be one "alloying metals" group to cut count |
+| **Molybdenum**, **vanadium**, **cobalt** | T6 | Alloying elements for tool steels and superalloys; molybdenum also makes heating elements | Could be one "alloying metals" group to cut count |
 | **Gold** | T7 | Bonding wire, contacts that never corrode | Essence capacity (magic) |
-| **Platinum**, **palladium** | T5 to T7 | Catalysts (cracking, ammonia, fuel) | Catalyst slot, rarely consumed |
+| **Platinum**, **palladium** | T6 to T7 | Catalysts (reforming, nitric acid, fuel cells); earlier cracking uses cheaper catalysts | Catalyst slot, rarely consumed |
 | **Gallium** | T7 | Semiconductors (gallium arsenide), LEDs | A byproduct of aluminum and zinc |
 | **Zirconium** | T8 | Fuel rod cladding (transparent to neutrons) | |
 | **Uranium**, **thorium** | T8 | Fission fuel | Radioactive: placement rules |
@@ -230,13 +238,13 @@ Each metal is listed with the one job that earns it a place. "Tier" is where it 
 | Alloy | From | Tier | Its job |
 | --- | --- | --- | --- |
 | **Bronze** | Copper + tin | T2 | First tough metal: tools, low-pressure boilers, early machines |
-| **Brass** | Copper + zinc | T3 to T4 | Steam fittings, valves, gears that don't spark; clockwork look |
+| **Brass** | Copper + calamine, then copper + zinc | T3 | Steam fittings, valves, gears that don't spark; clockwork look |
 | **Steel** | Iron + carbon (coke) | T3 | High-pressure steam, structure, the workhorse metal |
 | **Galvanized steel** | Steel + zinc coating | T4 | Outdoor and wet machines, pipes |
 | **Solder** | Tin + lead (later tin + silver) | T4 | Circuit boards |
-| **Cupronickel** | Copper + nickel | T4 | First heating coils, sea-water pipes |
+| **Cupronickel** | Copper + nickel | T5 | Sea-water pipes, resistors |
 | **Invar** | Iron + nickel | T5 | Doesn't expand with heat: precision parts |
-| **Stainless steel** | Steel + chromium + nickel | T5 to T6 | Acid-proof tanks and pipes for chemistry |
+| **Stainless steel** | Steel + chromium + nickel | T6 | Acid-proof tanks and pipes for chemistry |
 | **Nichrome**, **kanthal** | Nickel + chromium; iron + chromium + aluminum | T6 | Heat Age coils |
 | **Tool steel** | Steel + tungsten, molybdenum, vanadium | T6 | Drill heads, saw blades |
 | **Tungsten carbide** | Tungsten + carbon | T6 to T7 | Hardest practical drill and cutting heads |
@@ -246,31 +254,35 @@ Each metal is listed with the one job that earns it a place. "Tier" is where it 
 
 ## The coil ladder
 
-The Heat Age makes coil material a stat ([Tiers](../Gameplay/Tiers.md#axes-of-progression), Heat axis). A first sketch, each step letting new alloys melt:
+The Heat Age makes coil material a stat ([Tiers](../Gameplay/Tiers.md#axes-of-progression), Heat axis). Before it, the Steam Age blast furnace makes steel with firebrick and coke alone.
+
+The temperatures are close to what real heating elements can run at. Burning fuel already reaches about 1,900 K, which is how a blast furnace melts iron, so coils don't win on heat at first. They win by being exact and clean, and by working in vacuum or argon, which reactive metals like titanium need. Each step lets new materials melt or sinter:
 
 | Coil | Max heat (rough) | Unlocks |
 | --- | --- | --- |
-| Copper (or firebrick only) | 1,500 K | Iron, steel |
-| Cupronickel | 1,800 K | Stainless steel |
-| Kanthal | 2,100 K | Titanium |
-| Nichrome | 2,700 K | Tungsten alloys |
-| Tungsten | 3,500 K | Tungsten carbide, superalloys |
-| Forge-infused coil (magic) | Matches one step up | The magic route ([Infusion](../Gameplay/Magic%20Branch.md#enchantment-and-infusion)) |
+| Nichrome | 1,450 K | Heat-treating steel into tool steel, firing porcelain |
+| Kanthal | 1,650 K | Sintering metal powders, the start of the tungsten route |
+| Silicon carbide | 1,900 K | Melting nickel, stainless steel and alloy steels |
+| Molybdenum disilicide | 2,100 K | Melting titanium (1,940 K) and platinum; sintering alumina and zirconia |
+| Tungsten (in vacuum or argon) | 3,000 K | Growing sapphire, sintering tungsten carbide, vacuum-melting superalloys |
+| Fire-infused coil (magic) | Matches one step up | The magic route ([Infusion](../Gameplay/Magic%20Branch.md#enchantment-and-infusion)) |
 | Superconducting field coils | Plasma | Fusion (T11) |
+
+No coil melts tungsten itself (3,695 K). As in real life, tungsten parts are pressed from powder and sintered, and melting it takes an arc or plasma.
 
 ## The cable ladder
 
-One cable material per [power grade](../Gameplay/Tech%20Branch.md#power-grades) group, so the grade is visible in what the wire is made of. Insulation follows the polymers: none, then rubber, then plastic, then PTFE.
+One cable material per [power grade](../Gameplay/Tech%20Branch.md#power-grades) group, so the grade is visible in what the wire is made of. Insulation follows the polymers: none, then rubber, then plastic, then PTFE. G0 (Drip) is steam power, which travels in pipes, so cables start at G1.
 
 | Grades | Conductor | Insulation |
 | --- | --- | --- |
-| G0 to G1 | Tin, then copper | None, then rubber |
+| G1 | Tin, then copper | None, then rubber |
 | G2 | Copper, annealed copper | Rubber |
 | G3 | Aluminum | Plastic (PVC) |
 | G4 | Gold or silver | Plastic |
 | G5 to G6 | Platinum or a copper alloy | PTFE |
 | G7 to G8 | Superconductor, cooled | Cryogenic jacket |
-| Magic | Arcanum wire: carries essence and power together | |
+| Magic | Glimmersteel wire: carries essence and power together | |
 
 ---
 
@@ -291,7 +303,8 @@ The non-metal solids: what furnaces are lined with, what light passes through, a
 | **Fused quartz** | Pure quartz | T7 | Crucibles for silicon, optics, UV lamps |
 | **Porcelain** | Kaolin clay, high fire | T4 | Insulators on power lines |
 | **Alumina**, **zirconia** ceramics | Bauxite and zircon fractions, sintering | T6 | Heat and wear parts, insulators |
-| **Silicon carbide** | Sand + carbon, electric furnace | T6 | Abrasive for saws and grinders, heat parts |
+| **Silicon carbide** | Sand + carbon, electric furnace | T6 | Abrasive for saws and grinders, heating elements |
+| **Molybdenum disilicide** | Molybdenum + silicon | T6 | The hottest heating elements that work in air |
 | **Silicon** (metallurgical, then electronic grade) | Quartz + carbon, then purified | T5 to T7 | Alloys, then wafers |
 | **Sapphire** | Alumina, crystal grown | T7 | Lenses, wafers, windows |
 | **Charcoal** | Wood, kiln | T1 | Fuel, filter carbon |
@@ -476,7 +489,7 @@ Blocks whose material is part of a rule, and the reason Construction is required
 | Cleanroom panel, airlock, filter vent | Cleanroom validity (T7) |
 | Lead, concrete, water walls | Radiation shielding (T8) |
 | Ward stone, carved rune stone | Warded room validity (M7) |
-| Storage block of any material | Compression, and decoration |
+| Storage block of any material | Bulk storage (1,000 ingots) and a recipe input for very large amounts; cheap plated or painted blocks are the decorative version |
 
 ---
 
@@ -493,7 +506,7 @@ Essences themselves (44 fluids) are listed in [Magic Branch](../Gameplay/Magic%2
 | **Aura crystals** | Geodes, high-aura places, ley lines | M1 to M3 | Store essence; focus rituals; grow in gardens |
 | **Ley-touched stone** | Along ley lines | M3 | Glyph surfaces, Aether |
 | **Meteoric iron**, **starmetal** | Rare finds, then Celestial rituals | M2, M10 | Starlight conductor, Celestial machines |
-| **Amber** | Old wood, Sediment band | M2 | Preserving (Order, Wood); a Salt precursor |
+| **Amber** | Old wood, Sediment band | M2 | Preserving; Order and Wood essence |
 | **Obsidian**, **volcanic glass** | Volcanic areas | M2 | Dark essence, mirrors, ritual blades |
 | **Fossils**, **relics** | Lucky finds ([Mechanics](../Gameplay/Mechanics.md#lucky-finds-in-the-world)) | Any | Lore, rare essence sources, collection book |
 | **Swarm fragments** | Derelicts, Abyss band | Any to C1 | Studied for the Sieve (Exploration's requirement); always contained |
@@ -507,7 +520,7 @@ Essences themselves (44 fluids) are listed in [Magic Branch](../Gameplay/Magic%2
 | **Candles** | Wax + essence | M3 | Ritual parts, aura, light |
 | **Carved rune stones** | Any building stone + Rune Table | M3 | The rock type changes the rune's essence affinity, so decorative stone has a magic use |
 | **Charged crystal** | Aura crystal + one essence | M2 to M4 | Essence batteries, Spell Engine power |
-| **Arcanum** (alloy) | Metal + Aether | M4 | Conductors that carry essence and power together |
+| **Glimmersteel** | Steel + Arcanum essence | M4 | Conductors that carry essence and power together |
 | **Electrum** | Gold + silver | M4 | A cheaper, weaker essence conductor |
 | **Quicksilver** | Mercury, refined with essence | M5 | Alchemy conduits, the Transmutation Pool's liquid |
 | **Potions**, **reagents** | Brewing Cauldron | M5 | Player buffs, inputs to other magic machines |
@@ -526,10 +539,10 @@ A small set, each with one job, so they don't turn into a second metal ladder:
 
 | Metal | From | Job |
 | --- | --- | --- |
-| **Arcanum** | Metal + Aether | Essence conductivity |
+| **Glimmersteel** | Steel + Arcanum essence | Essence conductivity |
 | **Tempered bronze**, **tempered steel** | Forge essence | The base every infusion needs |
 | **Starmetal** | Meteoric iron + Starlight | Celestial machines, sky rituals |
-| **Orichalcum** (working name) | Copper + Order | Holds patterns: rune sorters, Spell Engine frames |
+| **Orichalcum** (working name) | Copper + Order | Holds patterns: Spell Engine frames, data storage |
 | **Gravity-forged metal** | Any metal + Gravity | Very dense parts, like the shielding lead gives tech |
 
 ---
@@ -575,11 +588,11 @@ Where the lists above land on the tier rows, both tracks. The tech column extend
 | Era | Tech | Magic |
 | --- | --- | --- |
 | 1 Hearth | Wood, stone, flint, clay, charcoal, fiber | Herbs, glow fungi, aura crystals |
-| 2 Crucible | Copper, tin, bronze, glass, lime, rubber | Essence jars, charged crystals, obsidian, amber |
+| 2 Crucible | Copper, tin, bronze, glass, lime, resin | Essence jars, charged crystals, obsidian, amber |
 | 3 Clockwork | Iron, steel, coke, brass, firebrick, lead | Rune chalk, candles, rune stones, ley-touched stone |
-| 4 Galvanic | Copper wire, zinc, nickel, silver, porcelain, graphite | Arcanum, electrum |
-| 5 Alembic | Plastics, aluminum, sulfuric acid, chlorine, stainless steel | Quicksilver, potions |
-| 6 Athanor | Titanium, tungsten, nichrome, tool steel, ceramics | Tempered metals |
+| 4 Galvanic | Copper wire, rubber insulation, zinc, silver, mercury, porcelain, graphite | Glimmersteel, electrum |
+| 5 Alembic | Plastics, aluminum, sulfuric acid, chlorine, nickel, borosilicate glass | Quicksilver, potions |
+| 6 Athanor | Stainless steel, titanium, tungsten, nichrome, tool steel, ceramics | Tempered metals |
 | 7 Prism | Silicon, gallium, gold, fused quartz, PTFE, ultrapure water | Lenses, Umbral cloth |
 | 8 Nexus | Uranium, thorium, zirconium, beryllium, heavy water | Gravity-forged metal |
 | 9 Oracle | Optical fiber, rare earths, neodymium magnets | Spell card blanks, Orichalcum |
@@ -597,12 +610,13 @@ Where the lists above land on the tier rows, both tracks. The tech column extend
 - **Weathering** is mostly a decoration choice: the player applies it with a tool, and worldgen uses it on natural features. A falling-sands style block interaction might come later.
 - **Biome rocks** work anywhere, with a sizable bonus for processing them where they form ([Biome rocks and soils](#biome-rocks-and-soils)).
 - **Forms are one item with a material component**, so later materials get every form automatically ([Item forms](#item-forms)).
+- **Amounts are literal volumes**: an ingot is 1 L, and a storage block is 1 m^3, or 1,000 ingots ([Units](#units)).
+- **Compound essences are always crafted.** Rocks, plants and places hold only primary essences ([Magic Branch](../Gameplay/Magic%20Branch.md#compound-essences)).
+- **Molten metal casts straight into molds**, with no hot ingots or vacuum freezer step.
 - **Quests** get reworked from scratch, sketched from these materials and the [Machines](Machines.md).
 
 # Open Questions
 
 - **How many elements**: the lists above have around 45 elements. GTNH has over 100 materials, Satisfactory about 13 raw types. Several minor ones (vanadium, cadmium, rhenium, molybdenum) could be folded into groups.
-- **The unit**: how many ml of molten metal an ingot is, and whether storage blocks are 9 units or something metric.
-- **Molten handling**: whether hot ingots (GregTech's vacuum freezer step) are worth it, or molten metal simply casts in molds.
 - **Which processes spoil**: candidates are cultures, fresh crops for food, and some reagents.
 - **Hand-gathered starters**: whether copper and tin come from panning river gravel, from surface finds like malachite, or from the first sieve. This feeds the quest rework.

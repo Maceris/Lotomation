@@ -4,7 +4,7 @@ status: idea
 
 # Magic Branch
 
-Ideas for magic as a side branch in [Tiers](Tiers.md), next to Power, Logistics, Biology, and the rest. Magic is on the Tentative list in [Ideas](Ideas.md) (magic, magical crystals, rituals, magitech, eldritch), and this doc replaces the narrower "Crystals" branch sketched in [Tiers](Tiers.md). Nothing here is decided.
+The magic track: tiers M1 to M11, from Folk Magic to Summoning, running in parallel with the [Tech Branch](Tech%20Branch.md) and leading into the combined tiers in [Tiers](Tiers.md). Nothing here is decided.
 
 Builds on: [Modded Minecraft](../Prior%20Art/Modded%20Minecraft.md) for what worked and didn't in magic mods, [Resource Gathering](../Prior%20Art/Resource%20Gathering.md) for bulk matter and separation, [Mechanics](Mechanics.md) for rewards and cosmetics.
 
@@ -17,7 +17,7 @@ Core Idea: Magic Is a Second Composition
 - Essences are **fluids** (or gases, or light), so they move through pipes and tanks like any other fluid. Logistics stays the core skill.
 - This is Thaumcraft's aspects, but extracted and piped like GregTech chemistry instead of scanned and spent by hand.
 
-[Quests](Quests.md) already has a hook: the **Steam Extractor** is described as extracting "essences or juice from things". That can be the first magic machine the player sees.
+The first magic machine the player sees can be a tech one: the Bronze Age **Hand Press** squeezes juice, latex and the first essences out of things, and the Steam Age **Steam Extractor** automates it ([Machines](../Types%20of%20Things/Machines.md)).
 
 
 ---
@@ -48,7 +48,7 @@ The set borrows from several traditions:
 - **Vedic Pancha Mahabhuta**: the same five, with Akasha (space, the medium sound travels through) as the fifth.
 - **Chinese Wu Xing**: Wood, Fire, Earth, Metal, Water, and the cycles between them.
 - **Ayurvedic doshas**: Vata (air and space: movement), Pitta (fire and water: transformation), Kapha (earth and water: structure). These become compounds.
-- **Alchemy's tria prima**: Salt, Sulfur and Mercury. These become the top compounds.
+- **Alchemy's tria prima**: Alchemical Salt, Alchemical Sulfur and Alchemical Mercury. These become the top compounds. The "Alchemical" keeps them apart from the real salt, sulfur and mercury in the tech chains ([Materials](../Types%20of%20Things/Materials.md#industrial-chemicals)).
 - **Thaumcraft**: the primal aspects (Aer, Terra, Ignis, Aqua, Ordo, Perditio) and many of its compound recipes.
 
 ### Primary essences
@@ -70,7 +70,7 @@ The set borrows from several traditions:
 
 ### Compound essences
 
-Compounds are made by combining two essences. Each pair makes at most one compound, so the recipe list stays learnable.
+Compounds are made by combining two essences, and **only** that way: nature holds primaries alone, so every compound is something the player crafts. Each pair makes at most one compound, so the recipe list stays learnable.
 
 | Compound       | Recipe         | Attributes                                 | Inspiration                       | Factory role                                                                                  | Parallels tech axis             |
 | -------------- | -------------- | ------------------------------------------ | --------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------- |
@@ -85,13 +85,13 @@ Compounds are made by combining two essences. Each pair makes at most one compou
 | **Balance**    | Earth + Air    | Harmony, stillness, equilibrium            | Taiji, yin and yang               | Neutralizing Null, stabilizing unstable processes                                             | none (magic upkeep)             |
 | **Ice**        | Water + Order  | Cold, stillness, preservation              | Gelum                             | Cooling, freezing, cryogenics, superconductors                                                | Pressure / vacuum               |
 | **Motion**     | Wood + Metal   | Speed, momentum, travel                    | Motus                             | Pipe speed, pumps, item routing                                                               | Logistics                       |
-| **Prana**      | Air + Aether   | Breath, flow, vital current                | Vata, Prana, Qi                   | Flow between machines, wireless transfer, ley line taps                                       | Logistics, Scale                |
+| **Prana**      | Air + Aether   | Breath, flow, vital current                | Vata, Prana, Qi                   | Flow between machines, wireless transfer, ley line flow                                       | Logistics, Scale                |
 | **Crystal**    | Metal + Light  | Clarity, focus, lattice                    | Vitreus                           | Lenses, focusing, data storage                                                                | Purity / precision, Information |
 | **Mechanism**  | Metal + Order  | Gears, repetition, precision               | Machina, Instrumentum             | Machine speed, autocrafting, clockwork automation                                             | Scale, Logistics                |
-| **Arcanum**    | Metal + Aether | Enchantment, conduction, magitech          | Praecantatio                      | Magitech conductors: wire that carries essence and power together                             | Power grade                     |
+| **Arcanum**    | Metal + Aether | Enchantment, conduction, magitech          | Praecantatio                      | Infused into steel to make Glimmersteel: wire that carries essence and power together         | Power grade                     |
 | **Lore**       | Wood + Dark    | Knowing, perception, sight                 | Cognitio                          | Divination as data, sensing, smarter filters                                                  | Information                     |
 | **Starlight**  | Light + Dark   | Celestial, guidance, distance              | Astral Sorcery, celestial magic   | Renewable essence, celestial rituals                                                          | Purity / precision              |
-| **Exchange**   | Order + Chaos  | Trade, conversion, equivalence             | Permutatio                        | Converting surplus into what's short, fuel for the Transmutation Pool                         | Separation                      |
+| **Exchange**   | Order + Chaos  | Trade, conversion, equivalence             | Permutatio                        | Converting surplus into what's short (the Exchange Font)                                      | Separation                      |
 | **Oblivion**   | Chaos + Null   | Death, decay                               | Breaking apart, into nothing      | Entropy, recycling, breaking anything down into its parts                                     | Separation                      |
 | **Gnosis**     | Light + Null   | Watching, knowledge                        | Sensing, into seeing everything   | Scanning, monitoring, scrying                                                                 | Information                     |
 | **Synthesis**  | Aether + Null  | Catastrophe, upheaval, technology          | Magitech, into technology itself  | Data, machines, circuitry                                                                     | Information, Power grade        |
@@ -129,11 +129,11 @@ Alchemy's **tria prima** sit above the compounds, made from compounds rather tha
 
 | Principle   | Theme   | Recipe               | Attributes                | Meaning in alchemy               | Factory role                                                    |
 | ----------- | ------- | -------------------- | ------------------------- | -------------------------------- | --------------------------------------------------------------- |
-| **Salt**    | Arcane  | Steam + Balance      | Fixity, body, permanence  | The body: fixity, what stays     | Preserving, stopping decay, locking a machine to perfect output |
-| **Sulfur**  | Natural | Lore + Crystal       | Soul, combustion, change  | The soul: what burns and changes | Catalysts, speeding reactions, activating dormant materials     |
-| **Mercury** | Arcane  | Exchange + Synthesis | Spirit, fluidity, binding | The spirit: what flows and binds | Fluid transfer between anything, quicksilver conduits           |
+| **Alchemical Salt**    | Arcane  | Steam + Balance      | Fixity, body, permanence  | The body: fixity, what stays     | Preserving, stopping decay, locking a machine to perfect output |
+| **Alchemical Sulfur**  | Natural | Lore + Crystal       | Soul, combustion, change  | The soul: what burns and changes | Catalysts, speeding reactions, activating dormant materials     |
+| **Alchemical Mercury** | Arcane  | Exchange + Synthesis | Spirit, fluidity, binding | The spirit: what flows and binds | Fluid transfer between anything, binding unlike things          |
 
-Salt + Sulfur + Mercury together make the **Philosopher's Stone** (working name), magic's route into the Transmutation Age.
+Alchemical Salt, Sulfur and Mercury together make the **Philosopher's Stone** (working name), magic's route into the Transmutation Age.
 
 ```mermaid
 flowchart TB
@@ -145,7 +145,7 @@ flowchart TB
         Water --> Steam
         Earth --> Balance
         Air --> Balance
-        Steam --> Salt
+        Steam --> Salt[Alchemical Salt]
         Balance --> Salt
     end
 
@@ -154,7 +154,7 @@ flowchart TB
         Light --> Crystal
         Wood --> Lore
         Dark --> Lore
-        Lore --> Sulfur
+        Lore --> Sulfur[Alchemical Sulfur]
         Crystal --> Sulfur
     end
 
@@ -163,7 +163,7 @@ flowchart TB
         Chaos --> Exchange
         Aether --> Synthesis
         Null --> Synthesis
-        Exchange --> Mercury
+        Exchange --> Mercury[Alchemical Mercury]
         Synthesis --> Mercury
     end
 
@@ -194,16 +194,16 @@ The magic track has 11 tiers, each mirroring the tech tier in the same row of [T
 | 1    | **Folk Magic**         | Stone Age         | Charms, herbs, glow baskets, noticing essences in things                                    | Fire, Water, Air, Earth              |
 | 2    | **Essence Extraction** | Bronze Age        | Hand-fed extractors that pull essences out of things                                        | Wood, Metal, Light, Dark             |
 | 3    | **Runecraft**          | Steam Age         | Permanent glyphs and ritual circles that run on their own, essences in pipes, Null as waste | Order, Chaos, Aether, Null           |
-| 4    | **Magitech**           | Electric Age      | First compounds; essence to and from power; Arcanum conductors                              | Steam, Lightning, Arcanum, Magnetism |
+| 4    | **Magitech**           | Electric Age      | First compounds; essence to and from power; Glimmersteel conductors                          | Steam, Lightning, Arcanum, Magnetism |
 | 5    | **Alchemy**            | Industrial Age    | Bulk alchemy, potions, the Transmutation Pool; neutralize or refine Null                    | Balance, Rot, Binding, Life          |
 | 6    | **Infusion**           | Heat Age          | Infusion strength as a stat: infused machines, tools and coils                              | Magma, Forge, Ice, Wrath             |
-| 7    | **Warding**            | Precision Age     | Warded rooms: purity, hiding, disguise, perfect output                                      | Crystal, Salt, Umbral, Distortion    |
+| 7    | **Warding**            | Precision Age     | Warded rooms: purity, hiding, disguise, perfect output                                      | Crystal, Alchemical Salt, Umbral, Distortion |
 | 8    | **Geomancy**           | Atomic Age        | Ley line nexus design, aura fields as a placement rule                                      | Prana, Gravity, Oblivion, Exchange   |
 | 9    | **Spellcraft**         | Information Age   | Spell Engines, divination as data                                                           | Lore, Gnosis, Mechanism, Synthesis   |
-| 10   | **Celestial**          | Orbital Age       | Starlight, constellations, sky rituals, levitation                                          | Starlight, Hollow, Motion, Sulfur    |
-| 11   | **Summoning**          | Fusion Age        | Summoning and binding great spirits in containment circles; familiars that work             | Ruin, Abyss, Vitality, Mercury       |
+| 10   | **Celestial**          | Orbital Age       | Starlight, constellations, sky rituals, levitation                                          | Starlight, Hollow, Motion, Alchemical Sulfur |
+| 11   | **Summoning**          | Fusion Age        | Summoning and binding great spirits in containment circles; familiars that work             | Ruin, Abyss, Vitality, Alchemical Mercury |
 | C1   | **Eldritch**           | Exotic Age        | Null compounds at full strength, combined with exotic matter                                |                                      |
-| C2   | **The Great Work**     | Transmutation Age | The Philosopher's Stone from Salt, Sulfur and Mercury                                       |                                      |
+| C2   | **The Great Work**     | Transmutation Age | The Philosopher's Stone from the three principles                                           |                                      |
 | C3   | **Crossing**           | Crossing          | Every essence feeds the Veil as it closes behind the crossing                               |                                      |
 | ∞    | **Planar**             | Post-game         | Pocket planes with their own rules                                                          |                                      |
 
@@ -217,7 +217,7 @@ Each of the 11 magic tiers introduces 4 of the 44 essences. The rules used:
 
 - Primals in tier 1, mystics in tier 2, outers in tier 3, then compounds.
 - Roughly primal compounds first, then mystic, then outer, but **fit with the tier comes first**.
-- A **principle only arrives once both of its compounds exist**: Salt (Steam 4, Balance 5) at 7, Sulfur (Crystal 7, Lore 9) at 10, Mercury (Exchange 8, Synthesis 9) at 11.
+- A **principle only arrives once both of its compounds exist**: Alchemical Salt (Steam 4, Balance 5) at 7, Alchemical Sulfur (Crystal 7, Lore 9) at 10, Alchemical Mercury (Exchange 8, Synthesis 9) at 11.
 - **Null compounds start at tier 5** with Rot, next to Balance, so the tier that teaches "Null must go somewhere" offers both choices at once: neutralize it with Balance, or refine it into Rot. After that there are one or two Null compounds in every tier.
 
 Why each tier gets what it gets:
@@ -227,14 +227,14 @@ Why each tier gets what it gets:
 | 1 Folk Magic | Fire, Water, Air, Earth              | The primals.                                                                                                          |
 | 2 Extraction | Wood, Metal, Light, Dark             | The mystics. Metal arrives with the first metals.                                                                     |
 | 3 Runecraft  | Order, Chaos, Aether, Null           | The outers. Order sorts, Aether is the medium essences flow through, and automated magic makes its first waste, Null. |
-| 4 Magitech   | Steam, Lightning, Arcanum, Magnetism | Power on the magic side: Steam and Lightning turn essence into power, Arcanum carries it, magnets drive generators.   |
+| 4 Magitech   | Steam, Lightning, Arcanum, Magnetism | Power on the magic side: Steam and Lightning turn essence into power, Arcanum makes the Glimmersteel that carries it, magnets drive generators.   |
 | 5 Alchemy    | Balance, Rot, Binding, Life          | Byproducts (Balance or Rot), bulk multiblocks (Binding), potions (Life).                                              |
 | 6 Infusion   | Magma, Forge, Ice, Wrath             | Heat and cold for infusion, and Wrath as tempered edges: cutting tools and demolition.                                |
-| 7 Warding    | Crystal, Salt, Umbral, Distortion    | Purity (Crystal), perfect output (Salt), hiding (Umbral) and disguise (Distortion): the four kinds of ward.           |
-| 8 Geomancy   | Prana, Gravity, Oblivion, Exchange   | Ley line taps (Prana), dense shielding (Gravity), decay (Oblivion), and Exchange, since fission transmutes elements.  |
+| 7 Warding    | Crystal, Alchemical Salt, Umbral, Distortion | Purity (Crystal), perfect output (Alchemical Salt), hiding (Umbral) and disguise (Distortion): the four kinds of ward.           |
+| 8 Geomancy   | Prana, Gravity, Oblivion, Exchange   | Ley line flow (Prana), dense shielding (Gravity), decay (Oblivion), and Exchange, since fission transmutes elements.  |
 | 9 Spellcraft | Lore, Gnosis, Mechanism, Synthesis   | Divination (Lore, Gnosis), clockwork logic (Mechanism), circuitry (Synthesis).                                        |
-| 10 Celestial | Starlight, Hollow, Motion, Sulfur    | Starlight, the void above (Hollow), momentum for launches (Motion), and Sulfur, what burns, for the fuel.             |
-| 11 Summoning | Ruin, Abyss, Vitality, Mercury       | A star's plasma (Ruin) and pressure (Abyss), life from nothing (Vitality), and Mercury, what binds.                   |
+| 10 Celestial | Starlight, Hollow, Motion, Alchemical Sulfur | Starlight, the void above (Hollow), momentum for launches (Motion), and Alchemical Sulfur, what burns, for the fuel.             |
+| 11 Summoning | Ruin, Abyss, Vitality, Alchemical Mercury | A star's plasma (Ruin) and pressure (Abyss), life from nothing (Vitality), and Alchemical Mercury, what binds.                   |
 
 The combined tiers introduce no essences; they use all 44. The Philosopher's Stone is made in Magnum Opus (C2); see [Combined tiers](Tiers.md#combined-tiers).
 
@@ -301,14 +301,14 @@ The combined tiers introduce no essences; they use all 44. The Philosopher's Sto
 
 ## Transmutation Pool
 
-- **What**: A magical liquid that turns items into related items when dropped in, like Terraria's **Shimmer**. Iron becomes nickel, a sapling becomes another sapling, a broken tool becomes its materials.
+- **What**: A magical liquid that turns items into related items when dropped in, like Terraria's **Shimmer**. Iron becomes nickel, a sapling becomes another sapling, a tool becomes its materials.
 - **Fit**: An early, limited taste of transmutation, long before the tech Transmutation Age. Useful for converting surplus into what's short.
 - **Balance**: Fixed, lossy conversions only. The ProjectE lesson from [Modded Minecraft](../Prior%20Art/Modded%20Minecraft.md): never "anything into anything" this early.
 
 ## Magical Crops
 
 - **What**: Plants that grow materials or essences, like Mystical Agriculture. A Fire bloom grows Fire essence, an iron vine grows iron fractions.
-- **Rules from the complaints**: fewer, broader crops (one per essence, a handful for materials), and fully automatable harvesting from the start.
+- **Rules from the complaints**: fewer, broader crops (one per primary essence, a handful for materials), and fully automatable harvesting from the start.
 - **Fit**: Overlaps the Biology branch. Magical crops could be the point where Biology and Magic meet.
 
 ## Enchantment and Infusion
@@ -318,7 +318,7 @@ The combined tiers introduce no essences; they use all 44. The Philosopher's Sto
 
 ## Celestial Cycles
 
-- **What**: Moon phases, constellations, and day/night boost some magic processes. Starlight is a renewable source, like solar power.
+- **What**: Moon phases, constellations, and day/night boost some magic processes. Starlight is a renewable source, like solar power: collectors gather Light and Dark under the night sky and combine them on the spot.
 - **Prior art**: Astral Sorcery's constellations, Terraria's blood moons and lunar events.
 - **Defang** (*Dark Patterns*, Playing by Appointment): cycles are short (an in-game day or a few), and essence can be **stored** to even them out, exactly like solar plus batteries. A celestial event is a bonus, never a requirement.
 
@@ -355,7 +355,7 @@ flowchart LR
 
     subgraph Alchemy[Alchemy ladder]
         Primary[Primary essences] --> Compound[Compound essences]
-        Compound --> Principles[Salt, Sulfur, Mercury]
+        Compound --> Principles[Alchemical Salt, Sulfur, Mercury]
         Principles --> Stone[Philosopher's Stone]
     end
 
@@ -366,7 +366,7 @@ flowchart LR
     Compound --> Spells[Spell Engines]
     Primary --> Infusion[Infused machines]
     Compound --> Infusion
-    Compound <-->|Lightning, Arcanum| Power[Electric power]
+    Compound <-->|Lightning, Glimmersteel| Power[Electric power]
 
     Rituals --> NullWaste[Null]
     Spells --> NullWaste
@@ -385,9 +385,9 @@ flowchart LR
 - **Shares logistics with tech**: essences are fluids on pipes, rituals take item pipe input, and Motion and Prana speed up the same pipes.
 - **Alternate routes**: every main-line axis has a magical alternative with a different cost profile, through a primary essence or a compound.
 - **An alchemy ladder of its own**: primaries, then compounds, then the three principles, then the Philosopher's Stone. Each rung is a new production chain, the same shape as the tech tiers.
-- **Two-way power**: Lightning and Arcanum convert between essence and electricity, so a magic wing can power a tech wing and back.
+- **Two-way power**: Lightning converts between essence and electricity, and Glimmersteel carries both, so a magic wing can power a tech wing and back.
 - **A Null loop**: magic makes Null, Balance can neutralize it, and the eldritch tier consumes it.
-- **Biology overlap**: Wood, Life and Decay, magical crops, and familiars sit between Magic and Biology.
+- **Biology overlap**: Wood, Life and Rot, magical crops, and familiars sit between Magic and Biology.
 - **Mechanics overlap**: spell cards are collectible, familiars are pets that work, infusions are the deterministic cousin of Machine Gems, and Distortion (fate) tie into the casino.
 
 

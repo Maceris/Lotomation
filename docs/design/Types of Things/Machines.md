@@ -77,7 +77,7 @@ A slot holds one key, has a capacity and a role ([Machine Inventories](Inventori
 | **Output** | Produced | Ingots |
 | **Byproduct** | Produced, by chance or always | Slag, tailings, stone dust |
 | **Fuel** | Yes, by burn time | Coal in a boiler |
-| **Catalyst** | No, or rarely by chance | Platinum mesh in a reactor, Sulfur in an athanor |
+| **Catalyst** | No, or rarely by chance | Platinum mesh in a reactor, Alchemical Sulfur in an athanor |
 | **Tool part** | Wears out over many crafts | Drill heads in a bore, saw blades, lenses in a bore |
 | **Shape** | Never | Molds, dies, extruder shapes, lithography masks |
 | **Program** | Never | Spell cards in a Spell Engine, a circuit chip in an assembler |
@@ -142,7 +142,7 @@ What the machine puts out besides its outputs.
 ## Modifiers
 
 - **Upgrades**: items in upgrade slots. Speed, efficiency and parallel. Auto-output needs no upgrade; it's part of the port.
-- **Infusions**: essences infused into the machine itself, stored as components on the machine (and its item form). A Fire-infused furnace runs hotter.
+- **Infusions**: essences infused into the machine itself, stored as components on the machine. A Fire-infused furnace runs hotter. Whether they stay on its item form when it's broken is open ([Open Questions](#open-questions)).
 - **Gems and affixes**: the optional gacha versions from [Mechanics](../Gameplay/Mechanics.md#machine-gems).
 - **Quality**: if [quality rolls](../Gameplay/Mechanics.md#quality-rolls) exist, a component on the machine's item form.
 - **Mastery**: small branch-wide bonuses from the [Mastery Board](../Gameplay/Side%20Branches.md#specialization-mastery).
@@ -179,7 +179,7 @@ Most machines are one of these shapes. The archetype says which components the m
 | **Assembler** | Many item kinds | One item | Many inputs, program, pattern | Assembler, circuit assembler |
 | **Source** | Power, a requirement | Items or fluids from nowhere | Tool parts, output | Bore, pump, air condenser, ley tap |
 | **Generator** | Fuel or fluid | Power or a fluid | Fuel, energy buffer | Boiler, turbine, Lightning coil |
-| **Converter** | One energy form | Another | Buffers | Transformer, Arcanum bridge, heat exchanger |
+| **Converter** | One energy form | Another | Buffers | Transformer, Glimmersteel bridge, heat exchanger |
 | **Storage** | Anything | The same | One big slot or tank | Tank, battery, essence jar |
 | **Emitter** | Essence or power | An area effect | Upkeep tank | Ward stone, beacon, glow basket |
 | **Transformer of a target** | One target item, essences | The same item, changed | A target slot | Infusion altar, enchanting, tool repair |
@@ -217,10 +217,9 @@ The first **hand-fed machines** that burn fuel, and the first separation of both
 | Machine | Track | Does | Storage |
 | --- | --- | --- | --- |
 | Furnace | Tech | Smelts | Input, fuel, output |
-| Alloy Crucible | Tech | Melts metals together into alloys (the sketch's Alloy Smelter) | Two inputs, fuel, output, Mold |
-| Coke Oven | Tech | Coal to coke, with creosote | Input, output, fluid byproduct |
-| Steam Macerator | Tech | Crushes, more fractions than the quern | Input, output, byproduct, steam tank |
-| Steam Extractor | Both | Presses juice, latex, and the first essences out of things | Input, output, fluid output |
+| Alloy Crucible | Tech | Melts metals together into alloys (the sketch's Alloy Smelter) | Two inputs, fuel, molten output tank |
+| Smeltery | Tech | Melts metal and pours it into molds: ingots, plates, rods, storage blocks ([Units](Materials.md#units)) | Input, fuel, molten tank, Shape (mold), output |
+| Hand Press | Both | Presses juice, latex, and the first essences out of things | Input, output, fluid output |
 | Essence Crucible | Magic | Melts items into a mixed essence soup | Input, fuel, mixed essence tank |
 | Essence Still | Magic | Separates the soup into single essences | Mixed tank in, several essence tanks out |
 | Sun Mirror / Shade Well | Magic | Collect Light by day and Dark by night | Essence tank |
@@ -233,6 +232,9 @@ The first **hand-fed machines** that burn fuel, and the first separation of both
 | Machine | Track | Does | Storage |
 | --- | --- | --- | --- |
 | Boiler | Tech | Water and fuel to steam, low then high pressure | Fuel, water tank, steam tank, pressure |
+| Coke Oven | Tech | Coal to coke, with creosote and coal tar | Input, output, fluid byproduct |
+| Steam Macerator | Tech | Crushes, more fractions than the quern | Input, output, byproduct, steam tank |
+| Steam Extractor | Both | The Hand Press, automated and steam powered | Input, output, fluid output, steam tank |
 | Steam Bore | Tech | Yields the composition of the depth band below it | Drill head (Tool part), output |
 | Pump | Tech | Water, then sea water, oil and lava, by place | Output tank |
 | Washer | Tech | Washes crushed matter for cleaner fractions | Input, water tank, output, byproduct |
@@ -262,7 +264,7 @@ A **network of a new energy**: cables and grades, and essence that converts to a
 | Conjunction Altar | Magic | Combines two essences into a compound | Two essence in, one out, Null out |
 | Arc Coil | Magic | Lightning essence to power and back | Essence tank, energy |
 | Steam Heart | Magic | Steam essence as a generator | Essence tank, energy |
-| Arcanum Drawer | Magic | Draws wire that carries essence and power | Input, essence tank, output |
+| Glimmersteel Drawer | Magic | Draws Glimmersteel wire, which carries essence and power | Input, essence tank, output |
 
 ## 5. Alembic: Industrial Age and Alchemy
 
@@ -291,12 +293,12 @@ A **network of a new energy**: cables and grades, and essence that converts to a
 | --- | --- | --- | --- |
 | Coil Blast Furnace | Tech | Coil material sets the maximum temperature | Hatches, coils as parts |
 | Heat Exchanger | Tech | Moves waste heat into another machine | Heat ports, tanks |
-| Vacuum Freezer | Tech | Cools hot ingots and fluids | Input, output, coolant tank |
+| Vacuum Freezer | Tech | Chills fluids and liquefies gases | Input tank, output tank, coolant tank |
 | Sintering Kiln | Tech | Ceramics and refractory parts | Input, output, Shape |
 | Deep Bore | Tech | Reaches hotter, deeper bands | Heat-rated drill head, coolant |
 | Infusion Altar | Magic | Infuses a tool, coil, pipe or machine item | Target slot, essence hatches, strength |
 | Tempering Forge | Magic | Forge essence into metals: tempered metal for infusion | Input, essence tank, output |
-| Frost Shrine | Magic | Ice essence cooling, the magic vacuum freezer | Input, output, essence tank |
+| Frost Shrine | Magic | Ice essence cooling, the magic vacuum freezer | Input tank, output tank, essence tank |
 
 ## 7. Prism: Precision Age and Warding
 
@@ -311,7 +313,7 @@ A **network of a new energy**: cables and grades, and essence that converts to a
 | Ward Stone | Magic | Purity, hiding, disguise or perfect output in an area | Upkeep essence tank |
 | Warded Room | Magic | The magic cleanroom, from ward stones on its walls | (a room) |
 | Lens Grinder | Magic | Crystal lenses for bores, observatories, Spell Engines | Input, essence tank, output |
-| Salt Fixer | Magic | Salt locks a machine to its best output | Target slot, Salt tank |
+| Salt Fixer | Magic | Alchemical Salt locks a machine to its best output | Target slot, Alchemical Salt tank |
 
 ## 8. Nexus: Atomic Age and Geomancy
 
@@ -353,9 +355,9 @@ A **network of a new energy**: cables and grades, and essence that converts to a
 | Cryo Refinery       | Tech  | Rocket fuels and liquid gases           | Tanks                  |
 | Satellite Uplink    | Tech  | Satellites as passive bonuses           | Satellite slots        |
 | Observatory         | Magic | Constellations; boosts sky rituals      | Lens (Tool part)       |
-| Starlight Collector | Magic | Renewable Starlight, like solar         | Essence tank           |
+| Starlight Collector | Magic | Gathers Light and Dark at night and combines them into Starlight; renewable, like solar | Essence tank |
 | Levitation Platform | Magic | Lifts a Veil anchor into the sky        | Payload, essence tanks |
-| Sulfur Athanor      | Magic | Sulfur, the catalyst principle          | Tanks                  |
+| Sulfur Athanor      | Magic | Alchemical Sulfur, the catalyst principle | Tanks                |
 
 ## 11. Sunforge: Fusion Age and Summoning
 
@@ -379,7 +381,7 @@ A **network of a new energy**: cables and grades, and essence that converts to a
 | Antimatter Trap | C1 | Antimatter as power storage | Containment, energy |
 | Null Reactor | C1 | Null compounds with exotic matter | Hatches |
 | Matter Replicator | C2 | Makes an element from power, base matter and its pattern | Pattern, input, output |
-| Great Athanor | C2 | Salt, Sulfur and Mercury into the Philosopher's Stone | Hatches |
+| Great Athanor | C2 | Alchemical Salt, Sulfur and Mercury into the Philosopher's Stone | Hatches |
 | Meridian Gate | Tech | The gate complex that opens a Threshold; takes each tech capstone | Payload hatches |
 | Veil Heart | Magic | The ward's anchor at the base; takes each magic capstone | Payload hatches, essence tanks |
 

@@ -39,7 +39,7 @@ The Era column is the name shared with the magic tier in the same row (see [Name
 ### T2. Bronze Age
 
 - Matches the [Quests](Quests.md) Bronze Age tab: copper, tin, mortar and pestle, furnace, bronze.
-- Machines exist but are fed by hand. The first **steam miner** and **steam macerator** are here in [Quests](Quests.md), so the line between Bronze and Steam is soft.
+- Machines exist but are fed by hand and burn fuel: furnaces, the smeltery that casts molten metal into molds, the alloy crucible. Steam machines wait for boilers in the Steam Age ([Machines](../Types%20of%20Things/Machines.md)).
 - First bulk matter separation: crush stone, sift out copper and tin fractions.
 
 ### T3. Steam Age

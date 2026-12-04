@@ -146,7 +146,7 @@ Each branch is described in detail in [Side Branches](Side%20Branches.md). In sh
 | [Construction](Side%20Branches.md#construction) | Arrival                       | Prism (T7, M7)    | Cleanrooms and warded rooms are both buildings: sealed walls, airlocks, ward stones       |
 | [Metallurgy](Side%20Branches.md#metallurgy)     | Crucible (T2, M2)             | Athanor (T6, M6)  | Coil alloys for heat, and Forge-tempered metal for infusion                               |
 | [Chemistry](Side%20Branches.md#chemistry)       | Alembic (T5, M5)              | Nexus (T8)        | Solvents for isotope separation; alchemy is the same skill on the magic side              |
-| [Electronics](Side%20Branches.md#electronics)   | Galvanic (T4, M4)             | Oracle (T9, M9)   | Processors for the advanced assembler, and Arcanum boards for Spell Engines               |
+| [Electronics](Side%20Branches.md#electronics)   | Galvanic (T4, M4)             | Oracle (T9, M9)   | Processors for the advanced assembler, and Glimmersteel boards for Spell Engines            |
 | [Logistics](Side%20Branches.md#logistics)       | Clockwork (T3, M3)            | Zenith (T10, M10) | Launch logistics: rates for the relay constellation, and essence flow for sky rituals (Motion) |
 | [Power](Side%20Branches.md#power)               | Clockwork (T3), Galvanic (M4) | Sunforge (T11)    | Startup power for a fusion reactor; magic's Steam and Lightning generators can supply it  |
 | [Exploration](Side%20Branches.md#exploration)   | Arrival                       | Paradox (C1)      | Derelict nanomachine fragments, studied so the Sieve's final stage knows what to unmake   |
@@ -370,7 +370,7 @@ flowchart TB
     Construction ==>|ward stones| M7
     Chemistry["Chemistry<br>(from Alembic)"] ==>|isotope solvents| T8
     Electronics["Electronics<br>(from Galvanic)"] ==>|processors| T9
-    Electronics ==>|Arcanum boards| M9
+    Electronics ==>|Glimmersteel boards| M9
     Logistics["Logistics<br>(from Clockwork)"] ==>|launch logistics| T10
     Logistics ==>|essence flow| M10
     Power["Power<br>(from Clockwork, Galvanic)"] ==>|fusion startup| T11
