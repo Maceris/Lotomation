@@ -89,11 +89,11 @@ Each class is a box the creature must fit in. Navigation checks the class box, n
 | Huge | 3 x 3 x 3 | Troll, giant spider |
 | Gargantuan | 4 x 4 x 4 | Dragon, colossus |
 
-- **Tiny** gets through half-block gaps that shaped blocks leave, such as under a slab or between fence posts.
-- **Footprints** are anchored by one rule for every class: odd widths centered on the cell, even widths with the cell at the low corner.
-- **Clearance:** each place stores the largest class that fits there, as in HAA*. The classes nest (a place a large fits, a medium fits too), so one small number per place covers all six.
+- **Tiny** gets through half-block gaps that shaped blocks leave, such as under a slab. Its box is centered on the cell, so it doesn't fit between fence posts that stand in the middle of their cells.
+- **Footprints:** a box is centered on the middle of the place's cell for odd widths (and tiny), and on the cell's corner toward +x and +z for even widths. So a large body covers its cell and the next one up along x and z, and a gargantuan one reaches a cell down and two up.
+- **Clearance:** each place stores the largest class that fits there, as in HAA*. A class fits when its box, standing on the place's floor, overlaps no block's boxes; touching them is fine. Each class's box holds the box of every smaller class, so the classes nest (a place a large fits, a medium fits too), and one small number per place covers all six.
 - **Step height** belongs to the size class, not the profile: half a block for all six for now, as the movement code steps. So walking depends on size alone, which lets every profile of a class share its groups.
-- **Big bodies on rough ground** rest on the highest floor under their footprint, as the movement code's box does, and need at least one support under it.
+- **Big bodies on rough ground** stand on the floor of the place's own cell, which is their one support. A higher floor elsewhere under the footprint is in the box's way, so the body fits at the place of that higher cell instead. This errs on the safe side next to the movement code, whose box rests on the highest floor under it.
 
 # The Graph
 
@@ -105,7 +105,15 @@ The nodes. Each place is a cell plus how the body is held there:
 - **Clinging:** on a climbable face, or for `any` climbers on any solid face (walls and ceilings), with the face.
 - **Volume:** in a fluid or in the air, for swimmers and fliers.
 
-Most cells are none of these (solid rock, open sky), so places are stored sparsely per chunk.
+**Standing places** come from the cell and the one under it:
+- on top of the cell below, when that cell's boxes reach the top of their cell (a full block, or the top of a stair), and this cell is open or its boxes start above its bottom (an upper slab);
+- on the cell's own boxes, when they start at its bottom and stop short of its top (a slab, floor 8/16).
+
+A cell whose boxes fill it from bottom to top, like a stair, is stood on from the cell above, never in.
+
+Most cells are none of these (solid rock, open sky), so most chunks have few places.
+
+**The nav chunk** holds each cell's summary (collision boxes, nav shape and medium) and each place's floor and clearance: one byte for the cell, as an index into the chunk's few distinct cells, and one byte for the place. A chunk of one block, and a chunk without places, keep neither array. A chunk has a nav chunk only while it and its 26 neighbors are loaded, since its places look up to four cells into them; so chunks at the edge of the loaded area have none, and a path never reaches into unloaded chunks.
 
 ## Moves
 
@@ -203,13 +211,14 @@ Each level cuts the world into boxes, and a node at a level is a **group**: a co
 
   The upper levels run once per batch of changes, not once per change.
 - **Opening and closing a door isn't an edit for navigation:** the counts make searches check doors as they are. Placing or breaking one is.
-- **Loading** a chunk builds its nav chunk and groups. **Unloading** drops them and the links into them.
+- **Loading** a chunk builds the nav chunks (and groups) of it and of each neighbor whose 26 neighbors are now all loaded. **Unloading** drops them for it and its neighbors, and the links into them.
 - **Every group has a version.** A path remembers the groups and versions it crosses, so a follower knows its path is stale before walking into the change.
-- **Hooks this needs in `ServerWorld`:** chunk loaded, chunk unloaded, and the block changes of each frame as a batch.
+- **`ServerWorld` tells navigation** when a chunk has loaded, when one is unloaded, and the block changes of each frame as one batch, with copies of the chunks that changed. A nav chunk is rebuilt whole when any cell its places look at changed: about 0.1 ms.
 
 # Threads
 
-- **The tick thread owns the blocks.** The nav system gets immutable chunk copies (`ServerWorld` already copies a chunk on its first edit) and builds on its own worker threads (`PluginThreads`).
+- **The tick thread owns the blocks.** The nav system gets chunks the world never changes afterward: a generated chunk as it is (`ServerWorld` copies a chunk on its first edit), and a copy after each frame's edits. It builds on two low-priority worker threads of its own.
+- **A build finishes on the tick thread,** and is kept only if no newer build of the chunk started since and the chunk can still have one.
 - **Nav data is immutable once built.** An update makes new groups and links for the boxes it touched and swaps them in, so searches read without locks, as DHPA* recommends.
 - **Requests are asynchronous.** A creature's AI asks for a path and gets the answer back on the tick thread a frame or more later, through `post`. Until then it keeps following its old path, or waits.
 - **Budgets:** worker threads have a fixed share of the cores. Requests are served nearest-to-a-player first. A search that runs past its node limit returns its best partial path, as Baritone's does.
@@ -266,7 +275,7 @@ Each level cuts the world into boxes, and a node at a level is a **group**: a co
 
 Starting targets, to revise after the scenario runs:
 
-- **A nav chunk** builds in under 1 ms on a worker. It averages under 8 KB, and uniform chunks (all air, all stone) share one constant.
+- **A nav chunk** builds in under 1 ms on a worker (about 0.1 ms in the first tests). It averages under 8 KB, and uniform chunks (all air, all stone) keep no arrays.
 - **Groups and links for one size class** build in under 2 ms per chunk, and an edit's update in under 0.5 ms.
 - **A query** across the simulated area takes under 2 ms at p99, including refining its first piece.
 - **An edit** reaches the nav data within 100 ms.
@@ -280,25 +289,23 @@ Starting targets, to revise after the scenario runs:
 - **Fall damage** with a rule the costs can use (health comes with survival).
 - **Movement:** swimming, climbing (ladders, and surfaces for `any` climbers), and flight for creatures. Also bodies sized per entity, and movement numbers per creature kind, which answers the [Command Frames](Command%20Frames.md#open-questions) question about where movement numbers live.
 - **World frames** with creature entities ([Command Frames](Command%20Frames.md#steps), step 2).
-- **`ServerWorld` hooks** for loaded, unloaded and changed chunks.
 
 # Steps
 
-1. **Nav chunks:** places and clearance for the six sizes, built from chunk copies on workers, with the `ServerWorld` hooks, and the rebuild-equals-fresh-build test.
-2. **Walking at level 0:**
+1. **Walking at level 0:**
    - profiles, and plain A* with walk, jump, gap and drop moves;
    - the move-replay test and the fixture tests;
    - a bot behavior that walks to a goal, the first user;
    - the `/nav` debug lines.
-3. **The hierarchy:**
+2. **The hierarchy:**
    - groups at each level, links with requirements, representatives and counts;
    - the search over levels, unrolling, reachability, several goals and reachability-only queries;
    - shared goals, the scenario runs and the A* oracles.
-4. **Edits in the running game:**
+3. **Edits in the running game:**
    - dirty margins, the bottom-up update, versions and budgets;
    - mending, repathing, and penalties for cells other creatures are entering;
    - the in-game check script.
-5. **Climbing:** climbable blocks, then any-surface climbers.
-6. **Swimming and flying:** volume octrees per chunk, take-off and landing, Lazy Theta*.
-7. **Special moves:** cooldown-free abilities as profile moves, and the follower using cooldown abilities on the spot.
+4. **Climbing:** climbable blocks, then any-surface climbers.
+5. **Swimming and flying:** volume octrees per chunk, take-off and landing, Lazy Theta*.
+6. **Special moves:** cooldown-free abilities as profile moves, and the follower using cooldown abilities on the spot.
 
