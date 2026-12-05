@@ -4,7 +4,7 @@ status: draft
 
 # Navigation
 
-How creatures and NPCs find their way through a world players dig up and build over: walking, stepping, jumping, falling, climbing, swimming, flying, and special moves such as a long jump or a teleport, for bodies from a rat to something four blocks across. It is a near-optimal hierarchical pathfinder in the HPA* family, shaped around what Lotomation already has: 1 m blocks and fixed cubic 16^3 chunks. Research is in [Pathfinding](../Prior%20Art/Pathfinding.md). Companion to [Command Frames](Command%20Frames.md), which runs the movement, and [Settlements](../People/Settlements.md#navigation), which decides where people want to go.
+How creatures and NPCs find their way through a world players dig up and build over: walking, stepping, jumping, falling, climbing, swimming, flying, and special moves such as a long jump or a teleport, for bodies from a rat to something four blocks across. It is a near-optimal hierarchical pathfinder: connected groups of places nested in boxes, as in Castle Story, shaped around what Lotomation already has: 1 m blocks and fixed cubic 16^3 chunks. Research is in [Pathfinding](../Prior%20Art/Pathfinding.md). Companion to [Command Frames](Command%20Frames.md), which runs the movement, and [Settlements](../People/Settlements.md#navigation), which decides where people want to go.
 
 **Core rule: navigation advises, movement decides.** A path is a plan made from a summary of the world. The creature's movement runs in world frames against the real blocks, the path follower checks the next few steps every frame, and a step that no longer works asks for a new path. A wrong or stale path costs a repath, never a creature inside a wall.
 
@@ -54,7 +54,6 @@ A creature kind names a **movement profile**: data, like everything else a creat
 - **Size:** one of the six [size](#sizes) classes.
 - **Walking:**
   - walk and sprint speeds;
-  - step height (no jump needed);
   - jump height and the longest gap it jumps;
   - how much fall damage it accepts: a drop that hurts costs extra time per point of damage, so a creature takes it only when the way round is much longer. A drop that would kill it is never a move.
 - **Climbing:** `none`, `climbable` (tagged blocks only) or `any` (every solid face, ceilings included), and a climb speed.
@@ -75,7 +74,7 @@ A creature kind names a **movement profile**: data, like everything else a creat
 
 **Why not whole frames:** a walked block is 14.5 frames. Rounding every move to a frame would add up to half a frame of error per move, a few percent over a long path, enough to tip choices between routes. Milliseconds keep that error under 1% and are still frames, just in sixteenths.
 
-**Profiles are few:** a world has a handful (a person, a critter, a spider, a fish, a bird, a big beast), and many creature kinds share one. Graph data per profile is built only for profiles that something nearby uses.
+**Profiles are few:** a world has a handful (a person, a critter, a spider, a fish, a bird, a big beast), and many creature kinds share one. Profiles store no graph data of their own: they read the graph of their size class ([Hierarchy](#hierarchy)).
 
 # Sizes
 
@@ -93,6 +92,7 @@ Each class is a box the creature must fit in. Navigation checks the class box, n
 - **Tiny** gets through half-block gaps that shaped blocks leave, such as under a slab or between fence posts.
 - **Footprints** are anchored by one rule for every class: odd widths centered on the cell, even widths with the cell at the low corner.
 - **Clearance:** each place stores the largest class that fits there, as in HAA*. The classes nest (a place a large fits, a medium fits too), so one small number per place covers all six.
+- **Step height** belongs to the size class, not the profile: half a block for all six for now, as the movement code steps. So walking depends on size alone, which lets every profile of a class share its groups.
 - **Big bodies on rough ground** rest on the highest floor under their footprint, as the movement code's box does, and need at least one support under it.
 
 # The Graph
@@ -126,59 +126,91 @@ Jumps, drops and special moves make the graph far more connected than a grid, an
 
 # Hierarchy
 
-The levels follow the chunks: an octree over chunks.
+Each level cuts the world into boxes, and a node at a level is a **group**: a connected set of nodes from the level below that stays inside one box. This follows Castle Story's hierarchy ([Pathfinding](../Prior%20Art/Pathfinding.md#castle-story)) rather than HPA*'s transitions on cluster faces.
 
-- **Level 0** is the places and moves above. They are built inside one chunk when a search needs them and thrown away after.
-- **Level 1** is one chunk.
-  - **Transitions:** where moves cross the chunk's faces.
-    - Walkers and climbers cross a face along a strip. HPA*'s rule fits a strip: one transition in the middle of a run under 6 cells, one at each end of a longer run.
-    - Swimmers and fliers cross whole patches. Each connected patch gets one transition, and a big patch is split into 8 x 8 tiles.
-  - **Long moves:** jumps and drops that leave the chunk, perhaps several chunks down, are transitions too.
-  - **Costs:** inside the chunk, the cost between every pair of its transitions comes from a search confined to the chunk. Costs are kept one way per direction, since the graph is directed.
-- **Level 2 and up** group 2 x 2 x 2 of the level below, keeping only transitions on the group's outer faces, with costs from searches over the level below. About five levels (16, 32, 64, 128 and 256 m) cover the simulated area.
-- **Swimmers and fliers** search an octree of free space per chunk at level 0, the way Warframe's flight does, so open sky and deep water are a few big leaves, not thousands of cells. Each octree node keeps the smallest clearance in it.
+- **Level 0** is the places and moves above.
+- **Level 1** groups places inside 4 x 4 x 4 boxes.
+- **Level 2** groups level 1 groups inside one chunk, 16 x 16 x 16.
+- **Level 3 and up** group 2 x 2 x 2 boxes of the level below: an octree over chunks. Four more levels (32, 64, 128 and 256 m) cover the simulated area.
 
-**Shared and per profile:**
-- **Shared by every profile:** the nav chunk, meaning the summary of a chunk's blocks (each cell's kind, medium and nav shape, the places, and their clearance). It is built once per chunk.
-- **Per profile:** transitions and costs, because moves differ per profile. A profile's levels are built when a creature using it needs them, and dropped when no creature nearby uses it.
+**Forming groups:**
+- Groups are formed by a flood fill over **basic moves** only: moves every creature of the size class that moves that way can make, in both directions. These are walking and wading between standing places, and moving through one fluid or one stretch of air for swimmers and fliers.
+- A group never mixes ways of moving: standing, clinging, swimming and flying places are in separate groups.
+- Everything else is a **link** between groups: jumps up, gaps, drops, climbs, special moves, getting out of a fluid, taking off and landing. Most of these go one way.
+- So a group is strongly connected inside its box: from any place in it, every other place in it can be reached without leaving the box. The graph's one-way moves only show up between groups.
+- When in doubt, don't merge. A group may be split where it needn't be, never merged where it shouldn't be.
 
-**Why per profile and not HAA*'s one annotated graph:** HAA* annotates edges with a capability set and a clearance. Lotomation's profiles also differ in numbers (jump height, gap length, safe drop), and every new number multiplies the annotations. A few profiles built on demand stay small and exact.
+**Links** go one way and carry:
+- **A requirement:** the least a profile needs to use it, such as a jump height, a gap length, a drop height, a climb kind, swimming, flying, or opening doors. A search compares the profile's numbers against it, the way Castle Story filters links with a permission mask.
+- **A cost:** meters per way of moving (walked, climbed, swum, flown) plus the fixed time of physics moves (jumps, falls) in ms. A profile turns it into ms with its own speeds.
+- **Parent links** are the children's links that leave their group, with each end replaced by its parent. Links to the same group with the same requirement merge, keeping the cheapest; links with different requirements stay apart.
 
-**Reachability:** each level keeps component ids, so "can't possibly get there" is answered without searching (RimWorld, Dwarf Fortress, Factorio). Because moves are one-way, matching ids only say a path might exist; different ids say it can't. The search settles the rest.
+**Representatives:** each group picks a representative child, the one nearest the middle of the group. Following representatives down ends at a **representative place**.
+- A link's cost at a level is the sum of the link costs between representative children below it. Costs above level 0 are estimates; the exact moves come from refining.
+- The search's estimate to the goal is measured from a group's representative place.
+
+**Counts:** each group counts the places in it that hold a door or a block with an avoid tag (`harmful`). These can stop some creatures without any edit: a closed door stops an animal, an open one doesn't. A search that cares about a count looks inside a group whose count isn't zero ([Queries](#queries)).
+
+**Shared and per size class:**
+- **Shared by every class:** the nav chunk, meaning the summary of a chunk's blocks (each cell's kind, medium and nav shape, the places, and their clearance). It is built once per chunk.
+- **Per size class:** groups and links, because the places a body fits depend on its size. A class's levels are built when a creature of that class needs them, and dropped when none is nearby.
+- **Per profile:** nothing is stored. Jump height, gap, safe drop, climb kind, doors and speeds are read off the links' requirements and costs at search time. Avoid costs and road discounts apply in level 0 searches.
+
+**Why groups and not HPA*'s transitions:**
+- HPA* needs a search between every pair of transitions in a cluster after every edit. A 16^3 chunk has six faces plus jumps and drops that leave it, so that is many searches, and per profile. Grouping is a flood fill and a union of links.
+- One structure answers both questions: whether a goal can be reached, and the coarse path to it.
+- The price is accuracy: costs between representatives are estimates. The last search runs at level 0 inside the chain of groups, where it is exact, and the search uses finer levels near the goal, so paths stay near-optimal.
+
+**Why one graph per size class and not one per profile:** HAA* annotates edges with capability sets and clearances, and numeric abilities (jump height, gap length, safe drop) would multiply those. Here grouping never uses a move with a requirement, so each link, at every level, carries the one requirement of the move it came from, and a comparison filters it.
+
+**Swimmers and fliers:** their places are the leaves of an octree of free space per chunk, the way Warframe's flight does it, so open sky and deep water are a few big leaves, not thousands of cells. Each octree node keeps the smallest clearance in it. The leaves are grouped like any other places.
+
+**Reachability:** two places in the same group, at any level, reach each other. Otherwise a search over the top level, a few hundred groups for the whole simulated area, decides it, with links filtered by the profile's requirements. The answer is exact, except where a count makes the search look inside a group.
 
 # Queries
 
-- **Short trips:** start and goal in the same or neighboring chunks, or under about 24 blocks apart, use plain A* at level 0 (HPA* loses there).
-- **Longer trips:**
-  1. Check reachability.
-  2. Connect the start and the goal to their chunk's transitions, with one confined search each.
-  3. Search from the top level down.
-  4. Refine only the next piece or two into level 0 moves (PRA*). The rest is refined as the creature walks.
-- **Shared goals:** goals are shared and cached. People head for the same anchors (a bed, the market, the tavern door), so a goal's connection to its chunk is kept until that chunk changes.
+- **Short trips:** start and goal under about 24 blocks apart use plain A* at level 0 (hierarchies lose there).
+- **Longer trips** run one A* over the levels at once, with three rules from Castle Story:
+  - **Finer near the goal:** a group is searched as itself only while its box is smaller than its distance to the goal. Nearer, its children are searched instead.
+  - **Pessimistic:** a group whose counts matter to the creature (doors for one that doesn't open them, harmful blocks for one that avoids them) is searched through its children, down to level 0 where needed, against the blocks' current state. A coarse path never assumes a closed door is open.
+  - **Converge quickly:** a node whose parent was already expanded isn't expanded again.
+
+  The result is a chain of nodes, coarse far ahead and fine near the goal.
+- **Unrolling:** only the next two or three nodes of the chain are refined into level 0 moves, by a search confined to their boxes. The rest is refined as the creature walks (PRA*), which spreads the cost over the walk.
+- **Several goals:** a query can take a set of goals ("the nearest bed", "any water"). The estimate is the distance to the nearest goal.
+- **Reachability only:** questions like "is there water I can reach within 32 blocks" don't need a path. They flood breadth-first with a plain queue instead of a priority queue, keep no path, stay inside a fixed box, and stop after a set number of nodes or a set path length.
+- **Per-query costs:** a creature can add costs of its own, such as fear of a place where it saw a wolf. Like avoid tags and roads, they apply only in level 0 searches (short trips, refining, mending), since links are shared by the whole size class.
 - **Smoothing:**
   - Walkers pull the path straight wherever the straight line keeps a walkable floor and room for the body.
   - Swimmers and fliers use Lazy Theta* through the volume octree.
-- **Hurting drops at current health:** precomputed costs assume full health. When a path is refined, a drop that would kill the creature at its current health is refused and that piece is searched again without it.
-- **Failure:** when the goal can't be reached, the result says so and gives the closest reachable place. [Settlements](../People/Settlements.md#navigation) turns that into a story, not a stuck NPC.
+- **Hurting drops at current health:** link costs assume full health. When a path is refined, a drop that would kill the creature at its current health is refused, and that piece is searched again without it.
+- **Failure:** when the goal can't be reached, the result says so and gives the closest reachable place. [Settlements](../People/Settlements.md#navigation) turns that into a story, not a stuck NPC. A search that runs out of budget keeps a path to the best place it reached, so the creature can start toward it.
 - **Unloaded chunks** count as solid, as they do for movement. A path never leaves the loaded area.
 
 # Edits and Streaming
 
-- **A block change dirties every chunk whose moves could pass through it,** not only its own:
-  - neighbors within the largest body width (clearance);
-  - neighbors within the longest jump gap;
-  - chunks above within the longest safe drop (drops landing on it).
+- **A block change dirties every cell whose moves could pass through it,** not only its own:
+  - cells within the largest body width (clearance);
+  - cells within the longest jump gap;
+  - cells above within the longest drop (drops landing on it).
 
-  The margins come from the profiles in use.
-- **A dirty chunk** gets a new nav chunk, then its level 1 data for each live profile, then its parents up the levels. The parents are rebuilt once per batch, not once per change.
-- **Loading** a chunk builds its nav chunk. **Unloading** drops it and dirties its neighbors' transitions.
-- **Every nav chunk has a version.** A path remembers the versions it crossed, so a follower knows its path is stale before walking into the change.
+  The margins come from the largest requirements of the profiles in use.
+- **The update works bottom up, and only where the change reached:**
+  1. Rebuild the places of the changed cells, and the moves to and from them.
+  2. Regroup the level 1 boxes that hold them.
+  3. Rebuild the links to and from the groups that changed. A table from box position to its groups finds the neighbors.
+  4. Repeat one level up for each group that changed, to the top.
+
+  The upper levels run once per batch of changes, not once per change.
+- **Opening and closing a door isn't an edit for navigation:** the counts make searches check doors as they are. Placing or breaking one is.
+- **Loading** a chunk builds its nav chunk and groups. **Unloading** drops them and the links into them.
+- **Every group has a version.** A path remembers the groups and versions it crosses, so a follower knows its path is stale before walking into the change.
 - **Hooks this needs in `ServerWorld`:** chunk loaded, chunk unloaded, and the block changes of each frame as a batch.
 
 # Threads
 
 - **The tick thread owns the blocks.** The nav system gets immutable chunk copies (`ServerWorld` already copies a chunk on its first edit) and builds on its own worker threads (`PluginThreads`).
-- **Nav data is immutable once built.** A rebuild makes a new version and swaps it in, so searches read without locks, as DHPA* recommends.
+- **Nav data is immutable once built.** An update makes new groups and links for the boxes it touched and swaps them in, so searches read without locks, as DHPA* recommends.
 - **Requests are asynchronous.** A creature's AI asks for a path and gets the answer back on the tick thread a frame or more later, through `post`. Until then it keeps following its old path, or waits.
 - **Budgets:** worker threads have a fixed share of the cores. Requests are served nearest-to-a-player first. A search that runs past its node limit returns its best partial path, as Baritone's does.
 
@@ -186,18 +218,20 @@ The levels follow the chunks: an octree over chunks.
 
 - **Paths become inputs.** The follower turns the path into the same kind of input a player gives (walk direction, jump, sprint), the way `BotBehavior` already does for bots. Movement stays one system for everyone ([Abilities](../Gameplay/Abilities.md)).
 - **The follower lives in Factory-Server, outside `sim`,** so it needn't follow the determinism rules. What it produces is an input, and inputs are where the simulation starts.
-- **Every frame** it checks the next few moves against the real blocks.
-- **It asks for a new path** when the next move fails, when a crossed chunk's version changed, or when it makes no progress for a second.
+- **Every frame** it checks the next few moves against the real blocks, and keeps two or three nodes refined ahead of the creature.
+- **Mending:** when the next move fails (a new wall, a door that closed), it first searches for a patch from where it stands to a later point on its own path, within 16 blocks. Only when that fails does it ask for a new path.
+- **It asks for a new path** when mending fails, when a group still ahead has a new version, or when it makes no progress for a second.
 - **Its own path:** a creature pushed off its path walks back to the nearest point with a short search, not a new long one.
 
 # Many Agents
 
-- **Shared work:** creatures heading for one goal share its connection to the chunk and the upper-level search. A search run backward from the goal can answer many starts (Factorio's reverse resumable A*).
+- **Shared work:** creatures heading for one goal share the upper-level search. People head for the same anchors (a bed, the market, the tavern door), so a search run backward from such a goal answers many starts (Factorio's reverse resumable A*), and is kept until a group it crossed changes.
+- **Other creatures are moving obstacles,** not part of the nav data. Each follower publishes the cells it will enter in the next second. Level 0 searches and mending give those cells a penalty, so two creatures don't walk into each other or squeeze through one door together.
 - **Flow fields** for hordes with one goal (a raid on a village) are a later option over the same levels, not part of the first version.
 
 # Where the Code Lives
 
-- **Factory-Server,** package `com.ikalagaming.factory.server.nav`: nav chunks, profiles, the hierarchy, searches and the follower.
+- **Factory-Server,** package `com.ikalagaming.factory.server.nav`: nav chunks, profiles, groups and links, searches and the follower.
 - **Factory-Core:** block nav shapes and collision kinds, since movement uses the same boxes, and the profile definitions' loader beside the other definitions.
 - **Lotomation content:** profiles in `plugins/Lotomation/data/movement/`, and the `climbable`, `unclimbable`, `door`, `road` and `harmful` tags on blocks (tags are shared names, not namespaced).
 
@@ -214,6 +248,8 @@ The levels follow the chunks: an octree over chunks.
 - **Oracles:**
   - The hierarchical path is never cheaper than plain A*'s, and it finds a path whenever A* does.
   - The number of levels never changes whether a path is found.
+  - Two places in one group are joined by a plain A* path that stays inside the group's box.
+  - The reachability answer always matches plain A*'s.
   - After a seeded random run of edits, the changed nav data equals a fresh build of the same world.
 - **Every move works in the movement code:** each kind of move the generator makes is replayed through the real movement step from its start place, and must land at its end place within a tolerance. This keeps navigation and movement from drifting apart.
 - **Scenarios:**
@@ -224,14 +260,14 @@ The levels follow the chunks: an octree over chunks.
   1. A bot walks to a goal around a wall.
   2. A `/setblock` wall blocks its route mid-walk.
   3. It must find the way around, or report no path when there is none.
-- **Debug view:** `/nav` commands for operators that draw places, transitions and a creature's path as lines in the asking player's game.
+- **Debug view:** `/nav` commands for operators that draw places, groups, links and a creature's path as lines in the asking player's game.
 
 # Performance Targets
 
 Starting targets, to revise after the scenario runs:
 
 - **A nav chunk** builds in under 1 ms on a worker. It averages under 8 KB, and uniform chunks (all air, all stone) share one constant.
-- **Level 1 for one profile** builds in under 2 ms per chunk.
+- **Groups and links for one size class** build in under 2 ms per chunk, and an edit's update in under 0.5 ms.
 - **A query** across the simulated area takes under 2 ms at p99, including refining its first piece.
 - **An edit** reaches the nav data within 100 ms.
 - **Paths** cost no more than 10% over optimal before smoothing and 3% after.
@@ -240,7 +276,7 @@ Starting targets, to revise after the scenario runs:
 
 - **Block changes carry state:** `BlockChanges` sends only block names, so a turned stair placed during play reaches clients facing north.
 - **The `harmful` tag** for fire, lava and the like.
-- **Doors and gates** as blocks that open and close (not in the game yet).
+- **Doors and gates** as blocks that open and close (not in the game yet), with their state readable by searches without an edit.
 - **Fall damage** with a rule the costs can use (health comes with survival).
 - **Movement:** swimming, climbing (ladders, and surfaces for `any` climbers), and flight for creatures. Also bodies sized per entity, and movement numbers per creature kind, which answers the [Command Frames](Command%20Frames.md#open-questions) question about where movement numbers live.
 - **World frames** with creature entities ([Command Frames](Command%20Frames.md#steps), step 2).
@@ -254,8 +290,14 @@ Starting targets, to revise after the scenario runs:
    - the move-replay test and the fixture tests;
    - a bot behavior that walks to a goal, the first user;
    - the `/nav` debug lines.
-3. **The hierarchy:** level 1 transitions and costs, the levels above, refinement, reachability ids, shared goals, the scenario runs and the A* oracle.
-4. **Edits in the running game:** dirty margins, versions, repathing and budgets, and the in-game check script.
+3. **The hierarchy:**
+   - groups at each level, links with requirements, representatives and counts;
+   - the search over levels, unrolling, reachability, several goals and reachability-only queries;
+   - shared goals, the scenario runs and the A* oracles.
+4. **Edits in the running game:**
+   - dirty margins, the bottom-up update, versions and budgets;
+   - mending, repathing, and penalties for cells other creatures are entering;
+   - the in-game check script.
 5. **Climbing:** climbable blocks, then any-surface climbers.
 6. **Swimming and flying:** volume octrees per chunk, take-off and landing, Lazy Theta*.
 7. **Special moves:** cooldown-free abilities as profile moves, and the follower using cooldown abilities on the spot.

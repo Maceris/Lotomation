@@ -84,9 +84,30 @@ Sources: [FFF #317](https://direct.factorio.com/blog/post/fff-317), [FFF #117](h
 
 Sources: [RimWorld reachability](https://ludeon.com/blog/2013/07/reachability-at-last), [RimWorld regions (community)](https://devizomb.github.io/Rimworld-Internals/themen-en/ri-11-region-system.html), [DF path](https://dwarffortresswiki.org/index.php/Path), [DF flood bug](https://dwarffortressbugtracker.com/view.php?id=12894).
 
+## Castle Story
+
+From the GDC 2018 talk "Hierarchical Dynamic Pathfinding for Large Voxel Worlds" ([abstract](https://gdcvault.com/play/1025151/contactUs), behind the Vault login): hierarchical pathfinding on deformable voxel islands of up to about 1M walkable voxels. The closest shipped match to Lotomation.
+
+- **Voxels:** walkable voxels have an exposed top face; the rest (inside a wall) aren't nodes. Neighbor links between walkable voxels include climbing and hopping down, and needn't be symmetric.
+- **Building the hierarchy:**
+  1. Cut the world into a coarser grid.
+  2. In each grid cell, flood-fill the nodes into groups of connected nodes, each group becoming a parent node. A group never leaves its cell and never mixes link permissions; when in doubt it stays split.
+  3. Parent links are the children's links that leave the group.
+  4. Repeat for L levels.
+- **Updating:** recreate the nodes of changed voxels (pooled), rebuild links to and from them, regroup in their cells, rebuild parent links (a table from grid position to parent nodes finds the neighbors), and carry the change up the levels. Nodes carry a birth timestamp and paths a timestamp, so stale ones are detected.
+- **Representative child:** each parent picks one child; following them down gives a representative voxel. A parent link's cost is the sum of the costs between representative children, and the estimate to the goal is measured from the representative voxel.
+- **Search rules:**
+  - stop early: nodes get finer near the goal, staying smaller than the distance to it; with several goals, the nearest counts;
+  - be pessimistic: no false positives; look inside nodes that hold dynamic obstacles (doors), using an obstacle count per node to skip the rest;
+  - converge quickly: don't expand children of a node already expanded.
+- **Permissions** (workers climb some blocks, nobody climbs what's too high) are a bit mask on links, filtered during A*.
+- **Path unrolling:** characters walk while the next two or three nodes are refined, which spreads the cost over the walk.
+- **Path mending:** a short search patches a broken path back onto itself within a distance limit. Cells other agents are about to enter get a penalty; agents are dynamic obstacles to each other.
+- **Cheap cases:** reachability only (no path kept), a plain queue instead of a priority queue, no dynamic obstacle tests, an iteration cap, a fixed volume, a limit on path length.
+- **Flexibility:** fallback paths to intermediate destinations, finer nodes near the goal and where costs are tuned, and costs that depend on position (diagonals) or gameplay (fear markers).
+
 ## Others
 
-- **Castle Story** (GDC 2018, "Hierarchical Dynamic Pathfinding for Large Voxel Worlds"): hierarchical pathfinding on deformable voxel islands of up to about 1M walkable voxels. The closest shipped match to Lotomation; the talk is behind the Vault login. [Abstract](https://gdcvault.com/play/1025151/contactUs).
 - **Vintage Story:** plain A* over blocks, testing the entity's collision box at each node; `stepHeight`, `maxFallHeight`, a 9999-node limit, fluids cost extra, over 10000 is impassable. [AStar.cs](https://github.com/anegostudios/vsessentialsmod/blob/master/Entity/Pathfinding/Astar/AStar.cs).
 - **7 Days to Die:** destructible terrain makes zombies recompute constantly ([dev diary](https://devtrackers.gg/7-days-to-die/p/cf003831-alpha-21-dev-diary)); a shared pathing map is claimed only by modders.
 - **Not public:** Hytale, Teardown, Valheim, Satisfactory, Space Engineers (only that NPCs will path on moving grids), Colony Survival, Terraria, Starbound.
@@ -117,13 +138,13 @@ Sources: [rcConfig](https://recastnav.com/structrcConfig.html), [NavMeshLink](ht
 
 # What This Means for Lotomation
 
-- **Clusters can be chunks.** Cubic 16^3 chunks are fixed and aligned, so level 1 can be one chunk and each level above 2x2x2 of the one below: an octree over chunks, with cluster lookup by shifting coordinates. HPA*'s best 2D cluster was 10 wide, but its cost there was inserting start and goal, which a chunk-aligned graph can cache per goal.
-- **Faces are 2D.** HPA*'s rule of one or two transitions per border stretch doesn't carry over to a 16 x 16 chunk face, which can hold many separate free patches. Components per chunk (Factorio, Castle Story) or one transition per connected patch of a face keep the node count bounded.
+- **Boxes can follow chunks.** Cubic 16^3 chunks are fixed and aligned, so the levels can be boxes inside a chunk, then the chunk, then 2x2x2 of the one below: an octree over chunks, with box lookup by shifting coordinates.
+- **Groups, not transitions.** HPA*'s rule of one or two transitions per border stretch doesn't carry over to a 16 x 16 chunk face, which can hold many separate free patches, and its pairwise searches inside a cluster are costly to redo on every edit. Connected groups per box as nodes (Factorio, Castle Story) keep the node count bounded and the update a flood fill.
 - **Nodes are standing places, not air.** Walkers need floor, headroom and width; only fliers and swimmers use the volume.
 - **Moves are edges.** Walk, step, jump, fall, climb, swim, and abilities such as long jump or teleport are edge kinds made by one generator from a movement profile, as Baritone and Minecraft do. Jumps and falls make the graph more connected than a grid, and an edge can cross a chunk border, so it can be an entrance too. A block edit then dirties every chunk within the longest move's reach, not just its own.
 - **Costs in time** (Baritone's ticks), so walking, swimming and climbing compare fairly, with a heuristic based on the fastest move per meter.
-- **Few size classes, annotated** (HAA*): a handful of bodies (critter, person, big beast) as clearance values on one graph, not one graph per size.
-- **Reachability first:** connected-component ids per size class answer "can I get there at all" before any search (RimWorld, Dwarf Fortress, Factorio).
+- **Few size classes, requirements on links:** clearance per place (HAA*), a graph per size class in use, and abilities as one requirement per link filtered at search time (Castle Story's permissions), so profiles share a class's graph.
+- **Reachability first:** groups formed only from two-way moves are strongly connected, so the same group means reachable, and a small top-level search answers the rest before any full search (RimWorld, Dwarf Fortress, Factorio, Castle Story).
 - **Refine as you go** (PRA*, Baritone segments): the world streams, so a long path is an abstract route plus the next refined piece, replanned when a piece fails.
 - **Fliers later and separately:** a sparse voxel octree in Warframe's layout fits cubic chunks.
 - **Plain A* stays:** for short trips and as the correctness oracle.
