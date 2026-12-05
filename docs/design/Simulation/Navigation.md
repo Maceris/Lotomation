@@ -74,6 +74,8 @@ A creature kind names a **movement profile**: data, like everything else a creat
 
 **Why not whole frames:** a walked block is 14.5 frames. Rounding every move to a frame would add up to half a frame of error per move, a few percent over a long path, enough to tip choices between routes. Milliseconds keep that error under 1% and are still frames, just in sixteenths.
 
+**The keys** are `size`, `walk_speed`, `sprint_speed`, `jump_height`, `gap` (in blocks), `safe_drop`, `max_drop` and `hurt_cost` (ms per meter past the safe drop, until there is fall damage). Bots have player bodies, so they use the player's profile, built into the code from the player's movement numbers rather than read from content.
+
 **Profiles are few:** a world has a handful (a person, a critter, a spider, a fish, a bird, a big beast), and many creature kinds share one. Profiles store no graph data of their own: they read the graph of their size class ([Hierarchy](#hierarchy)).
 
 # Sizes
@@ -122,13 +124,15 @@ The edges. One generator makes them from a place and a profile:
 | Move | Rule |
 | --- | --- |
 | Walk | To one of 8 horizontal neighbors. Rise and drop within step height, using the nav shape's rise for the side entered. A diagonal needs both side cells clear for the body, so it never cuts a corner. Wading is walking, slower |
-| Jump up | Rise up to the jump height, with headroom above the start |
-| Jump gap | Across 2 up to the profile's gap length in 8 directions, the arc checked against the cells it passes |
-| Drop | Off an edge to the first floor below. Free within the safe height, then costlier with the damage it does; one that would kill the creature at full health is never made. Landing in a fluid does less damage |
+| Jump up | Straight, not diagonal: rise more than a step and up to the jump height, with headroom above the start |
+| Jump gap | Straight, where walking that way finds no floor: across a pit up to the profile's gap length, landing no higher than the start and at most the safe drop lower, with room for the arc above the pit |
+| Drop | In 8 directions, off an edge to the first floor below, down to the profile's longest drop. Free within the safe height, then costlier per meter (later, with the damage it does); one that would kill the creature at full health is never made. Landing in a fluid does less damage |
 | Climb | Along climbable faces; for `any` climbers, onto any solid face that isn't unclimbable, walls and ceilings included, and over edges between them. A climber that stops holds on |
 | Swim | 26 directions within fluid; out onto a floor at the surface |
 | Fly | Through air volume; take off from and land on standing places |
 | Special | A move from an ability without a cooldown, such as a long jump within its reach |
+
+**Why jumps and gaps are straight:** the movement code jumps along the way the body faces, and a diagonal jump off a cell's corner misses ledges a straight one makes. Diagonal walks and drops follow the body's path closely enough to replay.
 
 Jumps, drops and special moves make the graph far more connected than a grid, and they make it **directed**: a creature can drop down a ledge it can't jump back up. Both matter below.
 
@@ -220,13 +224,14 @@ Each level cuts the world into boxes, and a node at a level is a **group**: a co
 - **The tick thread owns the blocks.** The nav system gets chunks the world never changes afterward: a generated chunk as it is (`ServerWorld` copies a chunk on its first edit), and a copy after each frame's edits. It builds on two low-priority worker threads of its own.
 - **A build finishes on the tick thread,** and is kept only if no newer build of the chunk started since and the chunk can still have one.
 - **Nav data is immutable once built.** An update makes new groups and links for the boxes it touched and swaps them in, so searches read without locks, as DHPA* recommends.
-- **Requests are asynchronous.** A creature's AI asks for a path and gets the answer back on the tick thread a frame or more later, through `post`. Until then it keeps following its old path, or waits.
+- **Requests are asynchronous.** A creature's AI asks for a path on a worker and checks each frame on the tick thread whether the answer has come. Until then it keeps following its old path, or waits. A search reads only finished nav chunks, so it needs no lock.
 - **Budgets:** worker threads have a fixed share of the cores. Requests are served nearest-to-a-player first. A search that runs past its node limit returns its best partial path, as Baritone's does.
 
 # Following a Path
 
 - **Paths become inputs.** The follower turns the path into the same kind of input a player gives (walk direction, jump, sprint), the way `BotBehavior` already does for bots. Movement stays one system for everyone ([Abilities](../Gameplay/Abilities.md)).
 - **The follower lives in Factory-Server, outside `sim`,** so it needn't follow the determinism rules. What it produces is an input, and inputs are where the simulation starts.
+- **How it moves:** it heads for the middle of each move's end place in turn. Before a ledge it jumps onto, or an edge it drops off, it slows to a careful walk, so the jump clears the ledge and the fall doesn't carry it past the floor below. It jumps up when its middle is about half a block from the ledge, and jumps a gap from just past the edge, at the speed that carries it across in the jump's air time.
 - **Every frame** it checks the next few moves against the real blocks, and keeps two or three nodes refined ahead of the creature.
 - **Mending:** when the next move fails (a new wall, a door that closed), it first searches for a patch from where it stands to a later point on its own path, within 16 blocks. Only when that fails does it ask for a new path.
 - **It asks for a new path** when mending fails, when a group still ahead has a new version, or when it makes no progress for a second.
@@ -269,7 +274,12 @@ Each level cuts the world into boxes, and a node at a level is a **group**: a co
   1. A bot walks to a goal around a wall.
   2. A `/setblock` wall blocks its route mid-walk.
   3. It must find the way around, or report no path when there is none.
-- **Debug view:** `/nav` commands for operators that draw places, groups, links and a creature's path as lines in the asking player's game.
+- **Debug view:** `/nav` commands for operators draw lines in the asking player's game, on channels a new set replaces:
+  - `/nav path <x> <y> <z>` draws the path from the player, colored by move (walk green, jump yellow, gap magenta, drop blue), with a red line on to a goal it can't reach;
+  - `/nav places [radius]` draws a cross at each standing place nearby, cyan where a player fits and grey where not, with a tick as tall as the classes that fit;
+  - `/nav clear` removes them.
+
+  Groups, links and creatures' paths join them with the hierarchy. `/bot do <name> goto <x> <y> <z>` sends a bot along a path.
 
 # Performance Targets
 
@@ -292,20 +302,15 @@ Starting targets, to revise after the scenario runs:
 
 # Steps
 
-1. **Walking at level 0:**
-   - profiles, and plain A* with walk, jump, gap and drop moves;
-   - the move-replay test and the fixture tests;
-   - a bot behavior that walks to a goal, the first user;
-   - the `/nav` debug lines.
-2. **The hierarchy:**
+1. **The hierarchy:**
    - groups at each level, links with requirements, representatives and counts;
    - the search over levels, unrolling, reachability, several goals and reachability-only queries;
    - shared goals, the scenario runs and the A* oracles.
-3. **Edits in the running game:**
+2. **Edits in the running game:**
    - dirty margins, the bottom-up update, versions and budgets;
    - mending, repathing, and penalties for cells other creatures are entering;
    - the in-game check script.
-4. **Climbing:** climbable blocks, then any-surface climbers.
-5. **Swimming and flying:** volume octrees per chunk, take-off and landing, Lazy Theta*.
-6. **Special moves:** cooldown-free abilities as profile moves, and the follower using cooldown abilities on the spot.
+3. **Climbing:** climbable blocks, then any-surface climbers.
+4. **Swimming and flying:** volume octrees per chunk, take-off and landing, Lazy Theta*.
+5. **Special moves:** cooldown-free abilities as profile moves, and the follower using cooldown abilities on the spot.
 
