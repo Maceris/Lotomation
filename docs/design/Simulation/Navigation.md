@@ -29,17 +29,19 @@ Navigation sorts every block state into one of three kinds:
 | **Shaped** | Slabs, stairs, fences, posts | Collision boxes on the 1/16 m grid. Traversable where the boxes leave room for the body |
 | **Open** | Air, water, cobwebs, grass tufts | No collision. Each has a **medium**: air, fluid (swimmable), or thick (passable but slow, like a cobweb) |
 
-Next to the kind:
+**In a block file**, `collision` is `"full"` (the default), `"none"`, or boxes in 1/16 m steps within the block's cell, written as the block faces north. A slab is `collision:[N;{from:[I;0,0,0], to:[I;16,8,16]}]`. A block whose state has a `facing` of `east`, `south` or `west` has its boxes turned clockwise (seen from above) to match. `medium` is `"air"` (the default), `"fluid"` or `"thick"`. Movement steps against the same boxes, and walks up anything half a block high or less without a jump.
 
-- **Climbable** is a tag (`#lotomation:climbable`) for ladders, vines and the like, and may say which faces.
-- **Unclimbable** is a tag (`#lotomation:unclimbable`) for slick or very smooth blocks (polished stone, ice, glass) that not even `any` climbers can hold.
-- **Doors and gates** are tagged `#lotomation:door`. Creatures that open doors pass through at a cost; for the rest a closed door is a wall.
-- **Avoid** costs come from tags such as `#lotomation:harmful` (fire, lava, cactus): extra cost, or no entry for creatures that care.
-- **Roads** are tagged `#lotomation:road`. Profiles that like roads (people) get a discount on them, so they keep to streets when it's not much longer. Roads are blocks like any other: a player can dig one up or lay a new one, and navigation follows.
+Next to the kind, tags (shared names, like every tag):
+
+- **Climbable** (`climbable`) for ladders, vines and the like, and may say which faces.
+- **Unclimbable** (`unclimbable`) for slick or very smooth blocks (polished stone, ice, glass) that not even `any` climbers can hold.
+- **Doors and gates** (`door`, a kind of `openable`). Creatures that open doors pass through at a cost; for the rest a closed door is a wall.
+- **Avoid** costs from tags such as `harmful` (fire, lava, cactus): extra cost, or no entry for creatures that care.
+- **Roads** (`road`). Profiles that like roads (people) get a discount on them, so they keep to streets when it's not much longer. Roads are blocks like any other: a player can dig one up or lay a new one, and navigation follows.
 
 Each block state's boxes are summarized once, when the registry loads, into a **nav shape**:
 - the top and bottom of its collision in 1/16 m;
-- for each of the four horizontal sides, the **rise** a walker needs to get onto its top from that side.
+- for each of the four horizontal sides, the **rise** a walker needs to get onto its top from that side: the biggest single climb as it crosses the cell from that side, taking the highest box across the cell's width, which errs on the safe side.
 
 A stair has a rise of 8/16 from its front and 16/16 from its back, so a creature that steps half a block walks up stairs but has to jump onto them from behind. A slab rises 8/16 from every side.
 
@@ -197,7 +199,7 @@ The levels follow the chunks: an octree over chunks.
 
 - **Factory-Server,** package `com.ikalagaming.factory.server.nav`: nav chunks, profiles, the hierarchy, searches and the follower.
 - **Factory-Core:** block nav shapes and collision kinds, since movement uses the same boxes, and the profile definitions' loader beside the other definitions.
-- **Lotomation content:** profiles in `plugins/Lotomation/data/movement/`, and the `climbable`, `unclimbable`, `door`, `road` and `harmful` tags on blocks.
+- **Lotomation content:** profiles in `plugins/Lotomation/data/movement/`, and the `climbable`, `unclimbable`, `door`, `road` and `harmful` tags on blocks (tags are shared names, not namespaced).
 
 # Testing
 
@@ -236,29 +238,25 @@ Starting targets, to revise after the scenario runs:
 
 # Changes This Needs
 
-- **Blocks:**
-  - collision kinds full, shaped and open, with boxes on the 1/16 m grid replacing today's full-or-none `Collision`;
-  - media (air, fluid, thick);
-  - the `climbable`, `unclimbable`, `door` and `road` tags;
-  - nav shapes.
+- **Block changes carry state:** `BlockChanges` sends only block names, so a turned stair placed during play reaches clients facing north.
+- **The `harmful` tag** for fire, lava and the like.
 - **Doors and gates** as blocks that open and close (not in the game yet).
 - **Fall damage** with a rule the costs can use (health comes with survival).
-- **Movement:** stepping up, swimming, climbing (ladders, and surfaces for `any` climbers), and flight for creatures. Also bodies sized per entity, and movement numbers per creature kind, which answers the [Command Frames](Command%20Frames.md#open-questions) question about where movement numbers live.
+- **Movement:** swimming, climbing (ladders, and surfaces for `any` climbers), and flight for creatures. Also bodies sized per entity, and movement numbers per creature kind, which answers the [Command Frames](Command%20Frames.md#open-questions) question about where movement numbers live.
 - **World frames** with creature entities ([Command Frames](Command%20Frames.md#steps), step 2).
 - **`ServerWorld` hooks** for loaded, unloaded and changed chunks.
 
 # Steps
 
-1. **Block navigation data:** collision kinds and boxes, media, the climbable tag, nav shapes. Stepping up in movement comes with this, since slabs and stairs need it.
-2. **Nav chunks:** places and clearance for the six sizes, built from chunk copies on workers, with the `ServerWorld` hooks, and the rebuild-equals-fresh-build test.
-3. **Walking at level 0:**
+1. **Nav chunks:** places and clearance for the six sizes, built from chunk copies on workers, with the `ServerWorld` hooks, and the rebuild-equals-fresh-build test.
+2. **Walking at level 0:**
    - profiles, and plain A* with walk, jump, gap and drop moves;
    - the move-replay test and the fixture tests;
    - a bot behavior that walks to a goal, the first user;
    - the `/nav` debug lines.
-4. **The hierarchy:** level 1 transitions and costs, the levels above, refinement, reachability ids, shared goals, the scenario runs and the A* oracle.
-5. **Edits in the running game:** dirty margins, versions, repathing and budgets, and the in-game check script.
-6. **Climbing:** climbable blocks, then any-surface climbers.
-7. **Swimming and flying:** volume octrees per chunk, take-off and landing, Lazy Theta*.
-8. **Special moves:** cooldown-free abilities as profile moves, and the follower using cooldown abilities on the spot.
+3. **The hierarchy:** level 1 transitions and costs, the levels above, refinement, reachability ids, shared goals, the scenario runs and the A* oracle.
+4. **Edits in the running game:** dirty margins, versions, repathing and budgets, and the in-game check script.
+5. **Climbing:** climbable blocks, then any-surface climbers.
+6. **Swimming and flying:** volume octrees per chunk, take-off and landing, Lazy Theta*.
+7. **Special moves:** cooldown-free abilities as profile moves, and the follower using cooldown abilities on the spot.
 

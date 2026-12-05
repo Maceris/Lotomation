@@ -202,8 +202,9 @@ The first system. Its numbers are starting points to tune by feel.
   - gravity of 25 m/s^2, falling at most 60 m/s, and a jump that starts at 8.3 m/s and rises a little over 1.3 m, so it clears one block but not two. Holding jump jumps again on landing.
   - Leaving flight starts a fall from rest.
 - **Health** comes to survival later; creative and spectator won't take damage.
-- **Collision:** the box sweeps through the blocks one axis at a time, y first, then x, then z, and stops flush against the first solid block. Hitting something stops the speed along that axis; landing sets the on-ground flag. A box already inside a block isn't pushed out.
-- **Later:** stepping up small heights (slabs), sneaking at ledges, swimming, ladders.
+- **Collision:** the box sweeps through the blocks one axis at a time, y first, then x, then z, and stops flush against the first box of a block's shape: the whole block, or the boxes on the 1/16 m grid of a slab or stair ([Navigation](Navigation.md#blocks-for-navigation)). Hitting something stops the speed along that axis; landing sets the on-ground flag. A box already inside a shape isn't pushed out.
+- **Stepping up:** walking on the ground that runs into something tries the same move again from up to half a block higher, then back down, and keeps it if it got further. So slabs and stairs are walked up without jumping, in one frame each.
+- **Later:** sneaking at ledges, swimming, ladders.
 
 # Transport
 
@@ -240,7 +241,7 @@ The first system. Its numbers are starting points to tune by feel.
 - **Rollback:** a scripted mispredict (the server applying a knockback the client didn't know about) converges on the server's state within one round trip.
 - **Under loss:** a headless walk over a simulated link with delay and loss ends with the client and server in the same place. The overlay's counters stay within bounds.
 - **Transport:** the packet layer over loopback with heavy simulated loss and reordering delivers every reliable message once and in order, and big chunks intact.
-- **Movement:** unit tests against small built worlds: falling onto a floor, walking into a wall, jumping onto a block, being blocked by a ceiling, standing at the edge of a missing chunk.
+- **Movement:** unit tests against small built worlds: falling onto a floor, walking into a wall, jumping onto a block, being blocked by a ceiling, standing at the edge of a missing chunk, standing on slabs, walking up stairs (but not from behind), a slab ceiling too low to pass, and slipping past a thin post.
 - **Other players:** `plugins/Factory-Client/scripts/checks/bots.iks` makes a single player world with a fixed seed, then adds, steers, records for, and removes bots, checking each step as the client sees it: the chat reply, the other players it holds, where they are drawn, and how many are drawn as characters. Run it with `-Dikala.test.script=<it> -Dikala.test.exitAfterScript=true`; a failed check makes the run exit with 1.
 - **Two games:** `two_games.iks` and `two_games_walker.iks` in the same folder check a real second player over the network. Start a dedicated server, then a watching game and a headless walking game, each with its own `-Dikala.home` and `-Dikala.username` (every game joins as `Player` without it, until the join screen asks for a name), both with `-Dikala.connect=127.0.0.1:25640` and their script. The walker waits to see the watcher, walks forward for 3 seconds and leaves; the watcher checks the walker is near, drawn, walks 2 m, then leaves and stops being drawn. A dedicated server holds new accounts for an operator, so the first time, both names are accepted from the server console (`accept <name>`) and the games run again.
 - **Check scripts** reach the game through the `game` global (Factory-Client `GameScripts`): new worlds, commands as the player, waits on chat, joining and other players, and `game.check`.
