@@ -146,22 +146,36 @@ Each level cuts the world into boxes, and a node at a level is a **group**: a co
 - **Level 3 and up** group 2 x 2 x 2 boxes of the level below: an octree over chunks. Four more levels (32, 64, 128 and 256 m) cover the simulated area.
 
 **Forming groups:**
-- Groups are formed by a flood fill over **basic moves** only: moves every creature of the size class that moves that way can make, in both directions. These are walking and wading between standing places, and moving through one fluid or one stretch of air for swimmers and fliers.
+- Groups are formed by a flood fill over **common moves** only: moves every profile of the size class that has asked can make, in both directions. These are walking and wading between standing places, the jumps up and drops down within the class's common reach (below), and moving through one fluid or one stretch of air for swimmers and fliers.
+
+  **Why jumps and drops join groups:** generated terrain is full of one-block rises, which a walker climbs with a jump and comes down with a drop. Joined by walks alone, every terrace edge split a group: on the fixture terrain a query took 10 ms at the median and reachability 16 ms, against 0.6 ms and under 0.001 ms with them joined, and the groups took half the memory.
 - A group never mixes ways of moving: standing, clinging, swimming and flying places are in separate groups.
-- Everything else is a **link** between groups: jumps up, gaps, drops, climbs, special moves, getting out of a fluid, taking off and landing. Most of these go one way.
+- Everything else is a **link** between groups: jumps and drops beyond the common reach, gaps, climbs, special moves, getting out of a fluid, taking off and landing. Most of these go one way.
 - So a group is strongly connected inside its box: from any place in it, every other place in it can be reached without leaving the box. The graph's one-way moves only show up between groups.
 - When in doubt, don't merge. A group may be split where it needn't be, never merged where it shouldn't be.
 
 **Links** go one way and carry:
 - **A requirement:** the least a profile needs to use it, such as a jump height, a gap length, a drop height, a climb kind, swimming, flying, or opening doors. A search compares the profile's numbers against it, the way Castle Story filters links with a permission mask.
 - **A cost:** meters per way of moving (walked, climbed, swum, flown) plus the fixed time of physics moves (jumps, falls) in ms. A profile turns it into ms with its own speeds.
-- **Parent links** are the children's links that leave their group, with each end replaced by its parent. Links to the same group with the same requirement merge, keeping the cheapest; links with different requirements stay apart.
+- **Parent links** are the children's links that leave their group, with each end replaced by its parent. Links with different requirements stay apart.
+- **Merging:** a chunk's level 2 links are merged the first time a search uses them, when the groups they land in can be looked up: of the links from one level 1 group to one level 2 group with one requirement, only the cheapest is kept. That cuts a coarse group's links about threefold. Merging by the box landed in instead would be wrong: a wall can split a box into groups that don't reach each other. Keeping one link per level 1 group keeps crossings spread along a group's edge, so paths don't all funnel through one.
+
+**Building:** a chunk's level 1 and 2 groups and their links are built together, for one size class, from the chunk's nav chunk and its 26 neighbors' (moves reach into them). They are built the first time a search needs them; about 0.6 ms for a chunk of rough ground. Links that leave the chunk end at a place, which the neighbor's groups turn into a group when a search gets there.
+
+**Upper levels** are built the same way, a box at a time when a search first resolves a place to a group there, from the eight boxes below. Navigation counts its nav chunks per box, so boxes with none are skipped rather than built empty. When a nav chunk is replaced or dropped, navigation tells each class's hierarchy, which drops the groups of that chunk and its neighbors and every upper box above them. A build that overlaps such a change isn't kept, since it may be built on what changed.
+
+**The class's reaches:** a class's hierarchy has two.
+- **Links** are made with the moves of a reach covering every profile that has asked: the highest jump, longest gap and deepest drops among them. A link keeps the least reach its move needs, so a weaker profile filters it out.
+- **Groups** are joined with the **common reach**, the least of each number among those profiles, so every group is strongly connected for each of them and reachability stays exact.
+- A profile that reaches further than the links, or less far than the common reach, replaces the class's hierarchy with one serving every profile so far. Profiles are few and known at start-up, so this is rare. A creature that can't jump at all splits its class's groups at every rise; that is the price of one graph per class.
+
+Gaps are the one place this isn't exact: the generator takes the first landing within the safe drop, with the arc of the widest jump, so a profile with a lower jump or safe drop than the class's reach could have a gap the links don't. Profiles of one class that differ there are rare, and the level 0 search that refines a path finds such a gap anyway.
 
 **Representatives:** each group picks a representative child, the one nearest the middle of the group. Following representatives down ends at a **representative place**.
-- A link's cost at a level is the sum of the link costs between representative children below it. Costs above level 0 are estimates; the exact moves come from refining.
-- The search's estimate to the goal is measured from a group's representative place.
+- Costs above level 0 are estimates: crossing a group is costed as walking straight from where the chain enters it to where it leaves. The exact moves come from refining.
+- **Why not better costs inside groups:** exact costs, a level 0 search for every crossing, brought paths on the fixture terrain less than a point nearer optimal for ten times the query time, so costs between representatives, their cheap version, would gain less still. The gap was in refining instead ([Queries](#queries)).
 
-**Counts:** each group counts the places in it that hold a door or a block with an avoid tag (`harmful`). These can stop some creatures without any edit: a closed door stops an animal, an open one doesn't. A search that cares about a count looks inside a group whose count isn't zero ([Queries](#queries)).
+**Counts:** each group counts the places in it that hold a door or a block with an avoid tag (`harmful`). They wait for doors and the `harmful` tag ([Changes This Needs](#changes-this-needs)): until then there is nothing to count. These can stop some creatures without any edit: a closed door stops an animal, an open one doesn't. A search that cares about a count looks inside a group whose count isn't zero ([Queries](#queries)).
 
 **Shared and per size class:**
 - **Shared by every class:** the nav chunk, meaning the summary of a chunk's blocks (each cell's kind, medium and nav shape, the places, and their clearance). It is built once per chunk.
@@ -173,7 +187,7 @@ Each level cuts the world into boxes, and a node at a level is a **group**: a co
 - One structure answers both questions: whether a goal can be reached, and the coarse path to it.
 - The price is accuracy: costs between representatives are estimates. The last search runs at level 0 inside the chain of groups, where it is exact, and the search uses finer levels near the goal, so paths stay near-optimal.
 
-**Why one graph per size class and not one per profile:** HAA* annotates edges with capability sets and clearances, and numeric abilities (jump height, gap length, safe drop) would multiply those. Here grouping never uses a move with a requirement, so each link, at every level, carries the one requirement of the move it came from, and a comparison filters it.
+**Why one graph per size class and not one per profile:** HAA* annotates edges with capability sets and clearances, and numeric abilities (jump height, gap length, safe drop) would multiply those. Here grouping uses only moves every profile of the class makes, so each link, at every level, carries the one requirement of the move it came from, and a comparison filters it.
 
 **Swimmers and fliers:** their places are the leaves of an octree of free space per chunk, the way Warframe's flight does it, so open sky and deep water are a few big leaves, not thousands of cells. Each octree node keeps the smallest clearance in it. The leaves are grouped like any other places.
 
@@ -181,22 +195,26 @@ Each level cuts the world into boxes, and a node at a level is a **group**: a co
 
 # Queries
 
-- **Short trips:** start and goal under about 24 blocks apart use plain A* at level 0 (hierarchies lose there).
+- **Short trips:** start and goal under about 24 blocks apart use plain A* at level 0 (hierarchies lose there), once reachability says the goal can be reached: a plain search to a goal that can't be reached floods everything reachable first.
 - **Longer trips** run one A* over the levels at once, with three rules from Castle Story:
-  - **Finer near the goal:** a group is searched as itself only while its box is smaller than its distance to the goal. Nearer, its children are searched instead.
+  - **Finer near the ends:** a place reached is searched as its group at the coarsest level whose box holds neither the goal nor the start and is at least two box widths from both. Nearer, a finer level is used, down to level 2. Fine near the start keeps the groups the first piece refines small: coarse there, a piece could refine boxes 128 blocks wide, and p99 was 4 to 5.5 ms instead of 1.2 to 1.6.
   - **Pessimistic:** a group whose counts matter to the creature (doors for one that doesn't open them, harmful blocks for one that avoids them) is searched through its children, down to level 0 where needed, against the blocks' current state. A coarse path never assumes a closed door is open.
   - **Converge quickly:** a node whose parent was already expanded isn't expanded again.
 
-  The result is a chain of nodes, coarse far ahead and fine near the goal.
-- **Unrolling:** only the next two or three nodes of the chain are refined into level 0 moves, by a search confined to their boxes. The rest is refined as the creature walks (PRA*), which spreads the cost over the walk.
-- **Several goals:** a query can take a set of goals ("the nearest bed", "any water"). The estimate is the distance to the nearest goal.
-- **Reachability only:** questions like "is there water I can reach within 32 blocks" don't need a path. They flood breadth-first with a plain queue instead of a priority queue, keep no path, stay inside a fixed box, and stop after a set number of nodes or a set path length.
+  A group's cost to cross is estimated as walking straight from where the chain enters it to where its exit link starts. The result is a chain of groups, coarse far ahead and fine near the goal.
+- **Unrolling:** only the first three groups of the chain are refined into level 0 moves, by one search kept inside their boxes grown by six blocks on every side. It doesn't aim for the chain's chosen exit: it ends wherever it first enters the fourth group, taking the end with the least cost so far plus the estimate onward to where the chain leaves that group (or to the goal). With an estimate that never drops faster than moves cost, the first such end the search takes from its open list is that one. Each group is strongly connected inside its box, so the search always finds a way, and it never floods far past the boxes. The piece says it is on the way, and the creature asks for the next one from where it ends (PRA*), which spreads the cost over the walk.
+
+  **Why it picks its own crossings:** the chain's exits come from estimates, and a search that must leave through them follows those guesses exactly. Free to cross anywhere into the next group, paths on pillared ground went from 4.5% over optimal after smoothing to under 2%, at the same p99. Refining a group at a time aimed at its exit kept searches small but cost 7%; one search through three groups aimed at the far group's entry heads straight for it and floods walls the groups already route around.
+
+  **Why the grown boxes:** a chain of boxes is a staircase, and the best path often cuts its corners. Kept to the boxes, paths on the fixture terrain came out 5% over optimal; searching without any bound, 1.3%, but p99 went from 1.5 to 5 ms. Grown by 4 blocks they came out 2.5%, by 6 blocks 2.6 to 3.2% with three groups a piece, at a p99 of about 2 ms. With the margin, three groups a piece cost as little as four without it.
+- **Several goals:** a query can take a set of goals ("the nearest of these beds"). Goals that can't be reached are left out first; the estimate is the distance to the nearest goal left, the chain ends at any goal's group, and the last piece at any goal. Each goal adds to the cost of every estimate, so this is for a handful: "any water" is a flood.
+- **Reachability only:** questions like "is there water I can reach within 32 blocks" don't need a path. They flood breadth-first with a plain queue instead of a priority queue, keep no path, stay inside a fixed box, and stop at the first place wanted (fewest moves away) or after a set number of places. A path to the place found is a separate query.
 - **Per-query costs:** a creature can add costs of its own, such as fear of a place where it saw a wolf. Like avoid tags and roads, they apply only in level 0 searches (short trips, refining, mending), since links are shared by the whole size class.
 - **Smoothing:**
-  - Walkers pull the path straight wherever the straight line keeps a walkable floor and room for the body.
+  - Walkers pull the path straight wherever the straight line keeps a walkable floor and room for the body: a run of walks becomes one walk while, at every 1/8 block along the line, the places at the grid positions around the body all fit it, on one flat floor. For a body at least a block wide, the boxes at those (up to) four positions touch or overlap, so together they hold the box at any point between them, and the check answers for the whole body. Tiny bodies, half a block wide, leave gaps between them, so they aren't smoothed. Jumps, gaps and drops stay as they are. On rough seeded ground this saves about 2%; on open floors it turns a staircase of eighths into one line.
   - Swimmers and fliers use Lazy Theta* through the volume octree.
 - **Hurting drops at current health:** link costs assume full health. When a path is refined, a drop that would kill the creature at its current health is refused, and that piece is searched again without it.
-- **Failure:** when the goal can't be reached, the result says so and gives the closest reachable place. [Settlements](../People/Settlements.md#navigation) turns that into a story, not a stuck NPC. A search that runs out of budget keeps a path to the best place it reached, so the creature can start toward it.
+- **Failure:** when the goal can't be reached, the result says so and gives the closest reachable place. The chain search finds that cheaply: it ends at the group it reached nearest the goal, and the last piece's search inside that group's box ends at the place nearest the goal. A plain search would flood everything reachable first. [Settlements](../People/Settlements.md#navigation) turns that into a story, not a stuck NPC. A search that runs out of budget keeps a path to the best place it reached, so the creature can start toward it.
 - **Unloaded chunks** count as solid, as they do for movement. A path never leaves the loaded area.
 
 # Edits and Streaming
@@ -239,7 +257,7 @@ Each level cuts the world into boxes, and a node at a level is a **group**: a co
 
 # Many Agents
 
-- **Shared work:** creatures heading for one goal share the upper-level search. People head for the same anchors (a bed, the market, the tavern door), so a search run backward from such a goal answers many starts (Factorio's reverse resumable A*), and is kept until a group it crossed changes.
+- **Shared work:** creatures heading for one goal could share the upper-level search. People head for the same anchors (a bed, the market, the tavern door), so a search run backward from such a goal answers many starts (Factorio's reverse resumable A*), and is kept until a group it crossed changes. It needs each group's incoming links, which aren't kept. The search over groups is under a tenth of a query's time in the scenario runs; the rest is the level 0 refining, which can't be shared. So this waits until many creatures share goals and measurements show it matters.
 - **Other creatures are moving obstacles,** not part of the nav data. Each follower publishes the cells it will enter in the next second. Level 0 searches and mending give those cells a penalty, so two creatures don't walk into each other or squeeze through one door together.
 - **Flow fields** for hordes with one goal (a raid on a village) are a later option over the same levels, not part of the first version.
 
@@ -267,9 +285,9 @@ Each level cuts the world into boxes, and a node at a level is a **group**: a co
   - After a seeded random run of edits, the changed nav data equals a fresh build of the same world.
 - **Every move works in the movement code:** each kind of move the generator makes is replayed through the real movement step from its start place, and must land at its end place within a tolerance. This keeps navigation and movement from drifting apart.
 - **Scenarios:**
-  - Start and goal pairs on seeded generated terrain (fixture worldgen data, not Lotomation's), with each pair's optimal cost stored, like the Moving AI benchmark files.
-  - The scenarios report the cost ratio to optimal, nodes expanded, p50 and p99 query time, rebuild time per edit, and memory per chunk.
-  - They are `@Tag("slow")`; timing runs are a separate measure task.
+  - Start and goal pairs on seeded generated terrain, with each pair's optimal cost stored, like the Moving AI benchmark files: Factory-Server's `TestScenarios`, with `nav/scenarios.txt` and a copy of Factory-Core's fixture worldgen data (not Lotomation's) in its test resources. Two worlds 192 blocks across, 60 pairs each.
+  - The scenarios report the cost ratio to optimal before and after smoothing, places expanded against plain A*, cold and warm p50 and p99 query time, the search over groups' share of it, reachability time, rebuild time per edit, and memory per chunk.
+  - They are `@Tag("slow")`, run by `slowTest`. When moves or costs change, the stored costs go stale and the run fails; it writes fresh pairs when given `-Dnav.scenarios.write=<file>`.
 - **In game:** a check script like `bots.iks`:
   1. A bot walks to a goal around a wall.
   2. A `/setblock` wall blocks its route mid-walk.
@@ -291,6 +309,13 @@ Starting targets, to revise after the scenario runs:
 - **An edit** reaches the nav data within 100 ms.
 - **Paths** cost no more than 10% over optimal before smoothing and 3% after.
 
+Measured by the scenario runs on generated fixture terrain 192 blocks across, warm:
+- A query (one piece) takes about 0.75 ms at the median and 2 ms at p99, against 3 to 4 and 19 to 34 ms for plain A* to the goal. Cold, building groups as it goes, p99 is about 5 ms.
+- Paths cost 2.6 to 3.2% over optimal on average before smoothing, 11% at worst, and 1.9 to 2.5% after.
+- Reachability takes under 0.001 ms at the median.
+- An edit's nav chunks and the class's groups and boxes over them rebuild in 5.5 to 8.5 ms at the median, all on one thread.
+- A nav chunk takes 4.3 KB, and one class's groups about 35 KB a chunk, most of it links.
+
 # Changes This Needs
 
 - **Block changes carry state:** `BlockChanges` sends only block names, so a turned stair placed during play reaches clients facing north.
@@ -302,10 +327,7 @@ Starting targets, to revise after the scenario runs:
 
 # Steps
 
-1. **The hierarchy:**
-   - groups at each level, links with requirements, representatives and counts;
-   - the search over levels, unrolling, reachability, several goals and reachability-only queries;
-   - shared goals, the scenario runs and the A* oracles.
+1. **Counts,** once doors and the `harmful` tag exist.
 2. **Edits in the running game:**
    - dirty margins, the bottom-up update, versions and budgets;
    - mending, repathing, and penalties for cells other creatures are entering;
