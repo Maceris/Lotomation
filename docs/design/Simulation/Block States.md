@@ -1,0 +1,223 @@
+---
+status: draft
+---
+
+# Block States
+
+How a block's state (its facing, half, corner shape, growth stage, whether a machine is running) changes how it is turned, what it collides with, how it looks, where it can be placed, and what happens when its neighbors change. The first block that needs all of it is the ladder, which navigation needs for climbing ([Navigation](Navigation.md#blocks-for-navigation)). Companion to [Item Entities](Item%20Entities.md), which catches what a block drops, and [Block Looks](../Rendering/Block%20Looks.md), which draws it.
+
+**Core rule: a state is a form and an orientation.** Every state of a block resolves, once, when the registry loads, to:
+
+- a **form**: which shape it is, such as a straight, inner or outer stair, or a plant's growth stage. A form has its own collision boxes and its own model, both written as the block faces north, right way up;
+- an **orientation**: one of the 24 ways a cube can be turned (no mirror images), applied to the form's boxes and model alike;
+- what else the state changes: which texture or material slots it swaps (a lit furnace), which faces are climbable, which face needs support.
+
+**Why:** collision, navigation, drawing and placement all ask the same question of a state. Answering it once, in one place, keeps the server's boxes and the client's mesh turned the same way, and keeps every per-block lookup an array read.
+
+# States
+
+A block file lists its state keys and their values, the first value being the default:
+
+```
+/* oak_stairs.kvt */
+{
+  tags:[T;"wooden"],
+  states:{facing:[T;"north","east","south","west"], half:[T;"bottom","top"],
+          shape:[T;"straight","inner_left","inner_right","outer_left","outer_right"]},
+  orient:"stairs",
+  forms:{straight:{collision:[N;{from:[I;0,0,0], to:[I;16,8,16]}, {from:[I;0,8,0], to:[I;16,16,8]}]},
+         inner:{collision:[N;...]}, outer:{collision:[N;...]}},
+  place:"stairs"
+}
+```
+
+- **States are small and fixed,** as the [Save File Format](../User%20Data/Save%20File%20Format.md#state-and-block-entities) says: they live in the chunk palette, so a block with 40 states costs nothing until those states appear. Anything that changes freely (a chest's contents) is block entity data, never state.
+- **State ids:** the registry numbers every state of every block, densely, at load. A chunk's palette entry resolves to a state id once; collision, nav shapes, looks, tags, solid faces and climbable faces are arrays by state id. State ids are only for the running game: disk and the network carry names and state values, so mods loading in another order change nothing saved.
+- **Unknown values:** a state value the definition doesn't list (an old save, a removed mod) falls back to that key's default, and is logged once per palette entry.
+
+## Orientation
+
+`orient` names how a block's state turns it. Each kind is a short rule in Factory-Core, so content doesn't spell out 24 rotations:
+
+| Kind | State | Turns | For |
+| --- | --- | --- | --- |
+| `none` | | never | dirt, stone, planks |
+| `facing` | `facing`: 4 sides | quarter turns about up, clockwise from north | ladders, chests, furnaces, machines |
+| `facing6` | `facing`: 4 sides, `up`, `down` | north turned to any of the 6 | pistons, observers, anything that points |
+| `axis` | `axis`: `x`, `y`, `z` | the y-axis form laid along x or z | logs, pillars |
+| `stairs` | `facing`, `half`, `shape` | `facing` as above; `half:"top"` is the bottom form turned half a turn about its front-back line; `shape` picks the form | stairs |
+| `slab` | `half`: `bottom`, `top` | `top` is the bottom form turned half a turn | slabs |
+
+**Facing means the way you face to use it.** You face north to walk up north-facing stairs, and to climb a north-facing ladder, which hangs on the north face of its cell. Stairs already work this way (`BlockShapes`). Minecraft's ladders face the other way (away from their wall); this keeps one rule for both.
+
+**Stair corners need only three forms.** An `inner_left` corner is an `inner_right` corner turned a quarter turn, and turning a stair upside down about its front-back line swaps left and right. So `stairs` maps the five shapes onto three forms (`straight`, `inner`, `outer`) and an extra quarter turn. Each form is written facing north, right way up, as its left-hand corner: `straight` has its top step on the north half; `inner` (`inner_left`) has it on the north and west halves, leaving the south-east quarter open; `outer` (`outer_left`) has only the north-west quarter. A right-hand corner is the left-hand one turned a quarter turn clockwise. The state keeps Minecraft's left and right, so a corner that loses its neighbor goes back to straight facing the way it was placed.
+
+Later, a block may give a table from state to form and turn when no kind fits.
+
+## Forms
+
+- **Forms are named by the block,** and a state key picks one: for stairs, `shape` through the `stairs` kind; for a plant, `age` (`forms:{age_0:{...}, age_1:{...}}`); a block without forms has one, unnamed.
+- **Each form has its own collision:** `"full"`, `"none"` or boxes in 1/16 m steps, as today's `collision` ([Navigation](Navigation.md#blocks-for-navigation)), written facing north, right way up. A block with one form writes `collision` at the top level, as it does now.
+- **Turning boxes:** the orientation turns each box about the cell's middle. Every box stays on the 1/16 m grid, since a quarter turn maps the grid onto itself. `BlockShape.turned` grows from quarter turns about up to all 24.
+- **Derived per state at load,** from the turned boxes: the nav shape (top, bottom, rise per side), and the **solid faces**, a 6-bit mask of the cell faces the boxes cover entirely (a full block: all six; stairs: the bottom and the back; a bottom slab: the bottom only).
+
+# Looks by State
+
+Looks stay client owned ([Mods: Rules and Looks](../User%20Data/Mods.md#rules-and-looks)). Rules decide the form and the orientation; a look decides only how each form is drawn.
+
+```
+/* looks/block/oak_stairs.kvt */
+{forms:{straight:{model:"lotomation:block/stairs"},
+        inner:{model:"lotomation:block/stairs_inner_corner"},
+        outer:{model:"lotomation:block/stairs_outer_corner"}},
+ slots:{body:{texture:"lotomation:block/oak_planks", material:"lotomation:block/oak_planks"}}}
+
+/* looks/block/oak_ladder.kvt */
+{model:"lotomation:block/ladder",
+ slots:{rung:{texture:"lotomation:block/oak"}, rail:{texture:"lotomation:block/oak_upright"}}}
+
+/* looks/block/furnace.kvt */
+{model:"lotomation:block/cube_front",
+ slots:{front:{texture:"lotomation:block/furnace_front"}},
+ when:[N;{state:{lit:"true"}, slots:{front:{texture:"lotomation:block/furnace_front_lit",
+                                            material:"lotomation:block/furnace_glow"}}}]}
+```
+
+- **Slots are named for the part, not the material,** since the same model is drawn in many: the stair models have one slot, `body`, which oak stairs fill with planks and cobblestone or concrete stairs with theirs. The ladder's `rung` and `rail` are parts too.
+- **A model per form,** turned by the state's orientation. The model library's meshes are untextured and carry named material slots (Asset-Converter's `docs/design/Model Graphs.md`), so a look gives each slot a texture and material. A look with one texture and no `slots` (every look today) still works: it fills every slot.
+- **Swaps by state:** `when` lists state matches, in order, each replacing some slots' texture or material. A running machine glows by swapping in an emissive material; a plant's stages are forms, each its own model.
+- **Turning a mesh** turns positions, normals and tangents. UVs stay as they are, so a ladder's grain turns with it.
+- **Hidden faces** come from the turned mesh: the faces of the cell it covers are worked out per form, then turned, so a top stair hides its neighbor above, not below.
+- **Far away,** a form's up and down colors are turned too: a log lying on its side shows bark on top.
+- **Meshing** looks up each block's state id in a table of (mesh, orientation, slot materials), built once from the looks, so chunk meshing reads one array per block and never the state values.
+
+# Placing and Breaking
+
+Both are predicted, like movement ([Command Frames: Blocks in Frames](Command%20Frames.md#blocks-in-frames)): the client changes the block at once, stamped with its input's frame, and the server accepts it or sends the real block.
+
+- **Aiming** is a ray from the eyes along the look, in fixed point, against the same collision boxes as movement, so the server finds the same block and face from the input alone. Reach is 4.5 m in survival and 5 m in creative. Blocks with no collision (grass tufts) are aimed at by their model's bounds, as Minecraft's outline boxes are.
+- **Placing** is the alternate use button with a hotbar slot holding a block item ([Inventories: Hotbars](../Types%20of%20Things/Inventories.md#hotbars)). The new block goes in the cell next to the face aimed at, or into the aimed cell when that holds something replaceable (air, a fluid, a grass tuft). It is refused if its collision would overlap a player or creature. In survival it takes one item from the inventory; in creative it takes nothing.
+- **Breaking** is holding the use button on a block. It takes time:
+  - a block file gives `hardness`, seconds to break by hand, and the action and tier a tool needs ([Tools: Actions](../Types%20of%20Things/Tools.md)), such as `break:{action:"break", tier:1, hardness:1.5}`;
+  - a tool with the right action and a high enough tier breaks it at the tool's speed; the wrong action, or bare hands, takes five times as long; with too low a tier, breaking makes no progress at all, since the tier is what decides how deep a player digs;
+  - **at most 20 blocks a second,** however fast the tool: a break ends no sooner than 50 ms after the same player's previous one. Even an "instant" break goes one block at a time at that rate;
+  - progress is simulated state (the block, the frame it started, how far along in fixed point), so it rolls back and replays. Looking at another block or letting go starts over;
+  - in creative a block breaks at once, within the same cap, and drops nothing.
+- **Bulk changes,** such as a tool or command that clears a large group of blocks at once, are a different operation, not fast breaking. They aren't possible yet, and need their own design: one change message for many blocks, remeshing many sections at once, permissions over everything they touch, and what they drop.
+- **The breaking overlay** is ten stages of cracks drawn over the block's own faces, client only, from the progress. Other players' breaking reaches clients as the stage changes, so everyone sees a block being broken.
+- **Drops:** a broken block drops its item ([Items for Blocks](Item%20Entities.md#items-for-blocks)) as an item entity, in survival only.
+
+## Placement Rules
+
+Placing works out the state, then checks the block may stand there.
+
+- **Placement kinds** set the state from how it was placed. `place` in the block file names one:
+
+| Kind | Sets | For |
+| --- | --- | --- |
+| `plain` | nothing | most blocks |
+| `facing_player` | `facing` toward the player (they face the block's back) | furnaces, chests, machines |
+| `facing_face` | `facing` into the face clicked; refuses the top and bottom of a block | ladders, wall signs |
+| `axis_face` | `axis` along the clicked face's normal | logs |
+| `stairs` | `facing` from the player, `half:"top"` against a ceiling or the upper half of a side, then `shape` from the neighbors | stairs |
+| `slab` | `half` the same way | slabs |
+
+- **Support:** `support` names a face, relative to the block's orientation, that must be against a **solid face** of the neighboring block. A ladder has `support:"front"` (the wall it hangs on). Solid faces come from collision ([Forms](#forms)): the flat back of stairs holds a ladder; air, water, a bottom slab's side and a grass tuft don't.
+- **Refused placing** leaves everything as it was, and the client's predicted block is put back ([Command Frames: Blocks in Frames](Command%20Frames.md#blocks-in-frames)).
+- **`/setblock` takes state,** `/setblock ~ ~ ~ oak_ladder[facing=east]`, skips placement kinds and support (an operator can put anything anywhere), and still runs neighbor updates on the blocks around it.
+
+# Neighbor Updates
+
+When a block changes, the server checks the six blocks around it, in the same command frame:
+
+- **Support lost:** a block whose `support` face no longer touches a solid face breaks and drops its item, like a ladder whose wall was dug out, or whose wall turned into a bottom slab.
+- **Connected forms:** a block whose state follows its neighbors works it out again: stairs set `shape` from the stairs beside them. Later, fences, panes and walls join the same way.
+- **One batch:** every change an update causes is stamped with the same frame as its cause and goes in the same `BlockChanges` message, so navigation and clients see the wall and the ladder go together.
+- **Cascades** run until nothing changes, in a fixed order (position order within each round) so they are deterministic. A frame does at most 4096 updates and carries the rest to the next, so a long chain of collapsing ladders can't stall a frame.
+- **Drops** become [item entities](Item%20Entities.md), as when a player breaks the block.
+
+# Ladders
+
+A ladder is a thin board against one face of its cell. The rest of the cell is open, so a body stands in it; climbing means a body in that cell holding the board moves up and down.
+
+```
+/* oak_ladder.kvt */
+{
+  tags:[T;"wooden", "climbable"],
+  states:{facing:[T;"north","east","south","west"]},
+  orient:"facing",
+  collision:[N;{from:[I;0,0,0], to:[I;16,16,1]}],
+  climb:"front",
+  support:"front",
+  place:"facing_face"
+}
+```
+
+- **Facing** is the way the climber faces, toward the wall. A north-facing ladder hangs on the north face of its cell, which is how the ladder model graph is built.
+- **Collision:** 1/16 m against the wall, as the slab of its face. A body 0.6 m wide fits in the rest.
+- **`climb`** names the climbable face relative to the orientation; with the `climbable` tag, each state gets a climbable-face mask beside its nav shape. Vines will hang on any face with support, so their mask comes from state too.
+- **Support** is the same face: breaking the wall, or replacing it with something without a solid face there, drops the ladder in the same frame.
+
+## Climbing Movement
+
+Movement ([Command Frames: Movement](Command%20Frames.md#movement)) gets a climbing case, in fixed point like the rest:
+
+- **Holding on:** a body whose feet are in a cell with a climbable face is climbing. Horizontal speed is capped at 3 m/s (Minecraft's 0.15 blocks a tick), so stepping into and along the ladder still works.
+- **Up:** moving into the climbable face, or holding jump, climbs at 2.35 m/s.
+- **Holding still:** sneaking holds the body where it is.
+- **Down:** with neither, the body slides down at most 3 m/s.
+- **Getting off:** at the top, climbing lifts the feet above the top rung, and stepping forward walks onto the block above the wall (a step up of at most half a block). Stepping backward or sideways out of the cell lets go.
+- These numbers are Minecraft's, and become the `climb` speed of the player's movement profile.
+
+## Climbing in Navigation
+
+From [Navigation](Navigation.md#moves), climbing on climbable blocks is:
+
+- **Entering** the ladder cell from the cell in front of the face (a walk). From behind, the wall is in the way; from the side, a body walks in only if nothing stops it.
+- **Climbing** up or down between ladder cells stacked with the same climbable face, at the profile's climb speed. A ladder wall two or three wide also allows sideways moves between ladder cells.
+- **Leaving** at the top onto the block above the wall, at the bottom onto the floor, or by stepping back out the front.
+- Climbs are links with a `climbable` requirement, not basic moves, so groups don't join across a ladder: it is a link up and a link down, and creatures that can't climb never see it.
+- The path follower climbs the way a player does: it holds forward into the face to climb, sneaks to wait, and lets go to come down. `TestMoves` replays every generated climb through `PlayerSimulation.step`.
+
+# First Blocks
+
+Built from the model and texture graphs already started, via `buildModels` and `buildTextures`:
+
+| Block | Model graph | Texture graphs | Rules |
+| --- | --- | --- | --- |
+| `oak_planks` | `cube_all` | `oak_planks` | full |
+| `oak_stairs` | `stairs`, `stairs_inner_corner`, `stairs_outer_corner` | `oak_planks` | `stairs` orientation and placing |
+| `oak_ladder` | `ladder` | `oak`, `oak_upright` | as above |
+
+Each block also gets an item of the same name ([Item Entities](Item%20Entities.md#items-for-blocks)).
+
+# Changes This Needs
+
+- **Factory-Core:** `states`, `orient`, `forms`, `place`, `support` and `climb` in block files and their schema; state ids in `BlockRegistry`; `BlockShape` turned all 24 ways; `BlockShapes` and `NavShape` indexed by state id instead of name and `facing`; solid-face and climbable-face masks; `Block` keeping its state id beside its name and state.
+- **Network:** `BlockChanges` carries each change's state, not only its name, so a turned stair placed during play no longer reaches clients facing north. `BlockHistory` keeps state ids.
+- **`/setblock`** with `[key=value,...]`.
+- **Factory-Client:** looks with forms, slots and `when`; turned meshes, hidden faces and far colors; meshing by state id.
+- **Looks with slots:** generated meshes need their slots' materials and a repeating texture wrap (`BlockLooks` uses clamp).
+- **Inputs:** the use and alternate use buttons and the selected hotbar slot ([Abilities](../Gameplay/Abilities.md)), and a fixed-point ray against block shapes.
+- **Placing and breaking by players** ([Command Frames, step 1](Command%20Frames.md#steps)): predicted, with breaking progress as simulated state, `hardness` and tool needs in block files, and the crack overlay.
+- **Climbing** in `PlayerSimulation`, climb moves in `MoveGenerator`, links in `Hierarchy`, and the path follower.
+- **Exported models** for planks, stairs (straight, inner, outer) and the ladder, and their textures.
+- **Stair model graphs:** the slot `planks` renamed `body`, and the outer corner's top quarter moved to the north-west (it is on the south-east, so it is an outer corner facing south as drawn).
+
+# Steps
+
+The order of work toward ladders. Each step is something a player can try in game, which is why inventories and placing come first: without them nothing below can be tested by hand.
+
+1. **Inventories and hotbars** as in [Inventories](../Types%20of%20Things/Inventories.md): the player inventory, the inventory screen and the hotbar, and the creative menu holding every item ([Creative Menu](../Types%20of%20Things/Inventories.md#creative-menu)).
+2. **Placing** from the hotbar, taking the item in survival ([Placing and Breaking](#placing-and-breaking)).
+3. **Breaking over time** with the crack overlay.
+4. **Item entities** ([Item Entities](Item%20Entities.md)): broken blocks drop their items, and players pick them up.
+5. **States and orientation:** state lists, state ids, forms, all 24 turns for boxes, nav shapes and solid faces per state, `/setblock` with state, `BlockChanges` with state, and placement kinds that set facing, half and stair corners.
+6. **Looks by state:** looks with forms and slots, turned meshes, and the first blocks (planks, stairs) drawn turned in game.
+7. **Shaped collision** from forms, for every block that isn't a full cube: stairs, slabs, ladders; and outline boxes for aiming at blocks without collision, like grass and flowers.
+8. **Ladders:** the block, climbing movement for players, then climb moves and links in navigation and the follower.
+9. **Placement rules and neighbor updates:** support, ladders breaking and dropping with their wall, and stair corners following their neighbors.
+
+# Open Questions
+
+- **Bulk changes:** how area tools and commands change many blocks at once ([Placing and Breaking](#placing-and-breaking)).

@@ -124,6 +124,17 @@ EMI's syntax, since players coming from modpacks already know it:
 - **Built-in categories** are saved searches, such as Building as `#building` and Food as `#food`.
 - **User entries** are either saved searches or pinned lists of chosen items.
 
+## Creative Menu
+
+A second grid, beside the inventory's in creative mode, holding every item the game has: every registered item and every block's item, like Minecraft's creative inventory or NEI's cheat mode.
+
+- **Same screen, same tools:** it uses the inventory screen's search syntax, sidebar and sorting, so finding a block in it works like finding one in the inventory.
+- **Taking:** a click takes one of the item onto the cursor, right-click 64, and the exact-amount field any amount. Depositing it into the inventory adds it there like any other item.
+- **Hotbar:** dragging an item from the menu onto a hotbar slot points the slot at it, and adds nothing to the inventory, since slots hold no items ([Hotbars](#hotbars)). In creative, using the slot takes nothing, so it works whether or not the player has the item. Back in survival the slot shows the player's count, 0 if they have none.
+- **Destroying:** dropping a held stack onto the menu's grid destroys it.
+- **The server checks:** taking from the menu is a request the server refuses unless the player is in creative mode.
+- **Item icons:** until items have looks of their own, a block item shows its block's look and any other item a colored square picked from its name.
+
 # Moving Items
 
 All item and fluid movement goes through one interface, whatever is on either side: players, merged inventories, machines, tanks, pipes and item entities. It is generic over the resource: item keys moved in counts, and fluid keys moved in ml.
@@ -234,6 +245,17 @@ Rules that plugins register come with handles, and unloading the plugin removes 
 
 - **The server sends inventory changes keyed by item key,** never the whole inventory. The client keeps the sorted view and patches it.
 - **Saves** store each inventory as its keys and counts, with a format version (see [Save File Format](../User%20Data/Save%20File%20Format.md)).
+
+# Steps
+
+The inventory comes first in the order of work toward ladders ([Block States: Steps](../Simulation/Block%20States.md#steps)):
+
+1. **The player inventory:** item keys and counts, saved in the player file, with changes sent by key.
+2. **The hotbar:** 10 hotbars of 10 slots, the selected slot in each frame's input, drawn at the bottom of the screen.
+3. **The inventory screen:** the sorted grid with taking and depositing, search and sidebar.
+4. **The creative menu.**
+
+Machine inventories, the factory network and quick-stack come later, with machines.
 
 # Open Questions
 

@@ -1,0 +1,68 @@
+texture graph: 1
+size: [16, 16]
+seed: 7
+data: '../../../plugins/Lotomation/data'
+maps: '..'
+texture: 'block/oak_planks'
+model: 'block/cube_all'
+nodes:
+  all1:
+    type: output/all
+    version: 1
+    at: [1200, 0]
+  blend1:
+    type: ops/blend
+    version: 1
+    at: [960, 0]
+  color1:
+    type: input/color
+    version: 1
+    at: [720, 240]
+    set:
+      color: '#4a3420'
+  constant1:
+    type: input/constant
+    version: 1
+    at: [960, 480]
+    set:
+      value: '0.7'
+  expression1:
+    type: math/expression
+    version: 1
+    at: [240, 0]
+    set:
+      formula: 'max(0, min(1, 0.3 + fract(sin(floor(py / 4) * 91.7 + 3.1) * 4375.5) * 0.4 + b * 0.12 - ((fract(sin(py * 12.9898 + floor(((px + py * 5) % 16) / 4) * 78.233) * 43758.5453) > 0.72) ? 0.3 : 0)))'
+  expression2:
+    type: math/expression
+    version: 1
+    at: [240, 240]
+    set:
+      formula: '1 - max((py % 4 == 3) ? 1 : 0, (px == (floor(py / 4) * 6 + 3) % 16) ? 1 : 0)'
+  expression3:
+    type: math/expression
+    version: 1
+    at: [480, 480]
+    set:
+      formula: 'a * ((py % 4 == 2) ? 0.8 : 1)'
+  gradient_map1:
+    type: color/gradient_map
+    version: 1
+    at: [480, 0]
+    set:
+      stops: '0:#6e4e2c 0.5:#9a7347 1:#b98f5c'
+  white1:
+    type: noise/white
+    version: 1
+    at: [0, 0]
+    set:
+      size: '1'
+links:
+  - blend1.color > all1.color
+  - color1.color > blend1.base
+  - constant1.value > all1.roughness
+  - expression1.result > gradient_map1.value
+  - expression2.result > blend1.mask
+  - expression2.result > expression3.a
+  - expression3.result > all1.height
+  - gradient_map1.color > blend1.top
+  - white1.value > expression1.b

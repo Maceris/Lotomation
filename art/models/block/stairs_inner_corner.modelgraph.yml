@@ -1,0 +1,37 @@
+model graph: 1
+preview:
+  body: '../../textures/block/oak_planks.texgraph.yml'
+nodes:
+  box1:
+    type: model/box
+    version: 1
+    at: [-16, 16]
+    set:
+      from: '0, 0, 0'
+      name: body
+      to: '16, 16, 16'
+  box2:
+    type: model/box
+    version: 1
+    at: [0, 256]
+    set:
+      from: '8, 8, 8'
+      name: void
+      to: '16, 16, 16'
+  combine1:
+    type: model/combine
+    version: 1
+    at: [320, 72]
+    set:
+      name: step
+      operation: subtract
+  output1:
+    type: model/output
+    version: 1
+    at: [600, 40]
+    set:
+      slots: body
+links:
+  - box1.parts > combine1.first
+  - box2.parts > combine1.second
+  - combine1.parts > output1.parts

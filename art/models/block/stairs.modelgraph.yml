@@ -1,0 +1,34 @@
+model graph: 1
+preview:
+  body: '../../textures/block/oak_planks.texgraph.yml'
+nodes:
+  box1:
+    type: model/box
+    version: 1
+    at: [0, 0]
+    set:
+      from: '0, 0, 0'
+      name: base
+      to: '16, 8, 16'
+  box3:
+    type: model/box
+    version: 1
+    at: [-8, 240]
+    set:
+      from: '0, 8, 0'
+      name: top_step
+      to: '16, 16, 8'
+  join1:
+    type: model/join
+    version: 1
+    at: [368, 88]
+  output1:
+    type: model/output
+    version: 1
+    at: [648, 64]
+    set:
+      slots: body
+links:
+  - box1.parts > join1.first
+  - box3.parts > join1.second
+  - join1.parts > output1.parts
