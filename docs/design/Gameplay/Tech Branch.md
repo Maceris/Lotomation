@@ -62,7 +62,7 @@ The Era column is the name shared with the magic tier in the same row (see [Name
 
 - Oil, plastics, rubber at scale, aluminum by electrolysis.
 - The first real **byproduct problem**: distillation gives several products at once, and each needs a use or a sink. Closed loops and recycling start mattering ([Resource Gathering](../Prior%20Art/Resource%20Gathering.md) suggestion 7).
-- Market Terminal and Contract Board ([Mechanics](Mechanics.md)) become valuable as sinks for byproducts.
+- The Contract Board ([Mechanics](Mechanics.md)) and settlements' merchants and orders ([Trade and Quests](../People/Trade%20and%20Quests.md)) become valuable as sinks for byproducts.
 
 ### T6. Heat Age
 

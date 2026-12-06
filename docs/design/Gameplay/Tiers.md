@@ -268,6 +268,8 @@ The quest book, modeled on a Minecraft modpack quest book like GTNH's ([Quests](
 
 - **Tracks**: one tab per tier on each track (Stone Age, Folk Magic, Bronze Age, Essence Extraction...), grouped under the shared era names, plus Arrival and the combined tiers. A tier's tab appears when its first quest becomes available.
 - **Branches**: one tab per branch (Power, Logistics, Biology...). A branch tab appears when its first quest unlocks.
+- **Errands**: quests given by people, in worlds that have them ([In the Quest Book](../People/Trade%20and%20Quests.md#in-the-quest-book)). Appears with the first errand.
+- **Journal**: places, people, history and news the player has learned, in worlds with people ([What the Player Knows](../People/Knowledge%20and%20News.md#what-the-player-knows)).
 - **Reference tabs**:
   - **Tips** for non-obvious mechanics.
   - **Processing Lines**, like Nomifactory CEu: whole chains drawn as diagrams, unlocked as the player reaches them.

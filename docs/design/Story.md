@@ -81,3 +81,5 @@ Middle grounds:
 - **Gone, but recently.** The natives left or were lost not long ago. Their ruins, ritual sites and writings teach magic and give exploration a purpose, with no living NPCs to build. This fits the derelicts in [Mechanics](Gameplay/Mechanics.md).
 - **Few and far.** A handful of hermits, a traveling trader, a shrine keeper: characters, not towns.
 - **Met late.** The player is alone for the early eras. The natives appear around Warding or Geomancy, when the Veil grows past the base and reaches them.
+
+[People](People/People.md) plans how settlements and NPCs could work, as a world option that covers all of these, and what they would cost.

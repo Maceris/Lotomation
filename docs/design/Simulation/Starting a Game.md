@@ -84,5 +84,7 @@ Each step is checked headless with the `-Dikala.test.script` hook.
 
 # Open Questions
 
+- **Day length:** a 60-minute cycle with 45 minutes of daylight and 15 of night is proposed, for a slower sun and room for people's schedules ([Day Length](../People/Settlements.md#day-length)). Anything counted per day changes with it.
+- **Top speed and the load box:** the fastest players, vehicles and falls should move is set by how fast chunks stream. Falling at 60 m/s needs about 1,080 new chunks a second with today's box, against about 290 for level travel at 30 m/s ([Settlements](../People/Settlements.md#open-questions)).
 - **View radius:** the server sends chunks 8 out sideways and 4 up and down from the player's chunk, and tells the client to drop them once they are more than a chunk past that. Whether these become settings, and how they relate to far LOD, is open.
 - **Grace period:** a chunk no player has been near for 30 seconds is dropped on the server. Whether that should depend on memory is open.

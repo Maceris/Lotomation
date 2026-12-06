@@ -67,7 +67,7 @@ The backbone that most other mechanics plug into. Several fake currencies, in th
 
 - **What**: The everyday currency, earned by shipping factory output: quota contracts, production quests, selling surplus.
 - **Fit**: Directly measures how productive the factory is. Shipping is a sink for overflow, which matters with infinite resources.
-- **Connects to**: [Contract Board](#contract-board), [Market Terminal](#market-terminal), every shop.
+- **Connects to**: [Contract Board](#contract-board), every shop. Not to settlements: people use their own coin, which Credits can't buy ([Coin](../People/Trade%20and%20Quests.md#coin)).
 
 ## Premium currency (name TBD)
 
@@ -83,6 +83,7 @@ The backbone that most other mechanics plug into. Several fake currencies, in th
 - **Event tokens**: from events, spent in event shops (events are replayable, so tokens never expire).
 - **Badge points**: from [Badges](#badges).
 - **Pachinko balls**: literal ball bearings, in the [Casino District](#casino-district).
+- **Coin**: the settlements' own money, earned only from people, with no exchange to or from Credits, so an automated factory can't buy its way through them ([Coin](../People/Trade%20and%20Quests.md#coin)).
 
 ---
 
@@ -171,7 +172,7 @@ Taken from City of Heroes, whose badge categories map onto a factory game well:
 | Invention | Craft every recipe in a category |
 | Defeat | Defeat each nanomachine variant (if combat exists) |
 | Event | Complete an event (replayable, never lost) |
-| Consignment | Sell things at the [Market Terminal](#market-terminal) |
+| Consignment | Sell things to settlements' merchants ([Trade and Quests](../People/Trade%20and%20Quests.md#trade)) |
 | Day Job | Log out next to certain machines and get a small bonus on return |
 
 - **Fit**: Badges are counters, so they are easy to make and easy to add hundreds of. Titles are the reward.
@@ -291,12 +292,6 @@ From Albion Online's Destiny Board and RuneScape skills.
 - **Fit**: The most natural repeatable activity for a factory game, and a steady source of Credits. Like Satisfactory's or shapez's hub goals, but randomized.
 - **Connects to**: [Credits (soft currency)](#credits-soft-currency), [Quest Reward Pools](#quest-reward-pools), [Season Track](#season-track).
 
-## Market Terminal
-
-- **What**: An NPC market with fluctuating prices for materials. Sell surplus, buy what you're short on.
-- **Fit**: A sink for overflow, and an optimization layer (which product is worth shipping today?). Could react to what the player floods it with.
-- **Connects to**: [Credits (soft currency)](#credits-soft-currency), [Badges](#badges) (Consignment).
-
 ## Casino District
 
 - **What**: A buildable district: slot machines, pachinko, a roulette wheel, a card table, a prize counter. All powered and fed by the factory.
@@ -357,7 +352,7 @@ These work directly with logistics and optimization:
 
 - [Auto-Puller](#auto-puller) and [Mystery Boxes](#mystery-boxes) (sorting and recycling)
 - [Quality Rolls](#quality-rolls) (filtering)
-- [Contract Board](#contract-board) and [Market Terminal](#market-terminal) (what to produce)
+- [Contract Board](#contract-board) and settlements' trade and orders ([Trade and Quests](../People/Trade%20and%20Quests.md)) (what to produce)
 - [Machine Gems](#machine-gems) and [Mastery Board](#mastery-board) (per-machine density)
 
 ## Mechanics that add variety
@@ -379,4 +374,4 @@ Cheap to add and mostly jokes:
 - Should random rewards ever give **functional** power (gems, affixes, quality), or only cosmetics and convenience? Functional is more engaging but risks balance and the "pay wall" feeling, even with fake money.
 - Where does premium currency come from in the early game, before the factory can make it? Quests and badges only, or a slow trickle from shipping?
 - Does combat exist at all? Several mechanics (incursions, Defeat badges, pet arena) depend on it.
-- How do server-wide mechanics (shared goals, global feed, market prices) work in single-player vs multiplayer?
+- How do server-wide mechanics (shared goals, global feed, settlement prices) work in single-player vs multiplayer?

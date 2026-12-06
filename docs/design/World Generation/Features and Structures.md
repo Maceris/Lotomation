@@ -71,7 +71,7 @@ The chunk already knows which cells are solid, one block past its own edges incl
 
 For huge cities and long roads or highways between them. Everything is coarse first and refined only near the chunks that need it.
 
-- **Sites:** settlement candidates on a very coarse grid (say 2 to 4 km cells), scored from coarse samples of the terrain and parameters and thinned by spacing like forests. A site's score and size decide between a city, a town or nothing.
+- **Sites:** settlement candidates on very coarse grids, one per kind (city, town, village), each with cells about its spacing ([Spacing](../People/Settlements.md#spacing)), scored from coarse samples of the terrain and parameters and thinned by spacing like forests, larger kinds first. A site's score decides whether it is used.
 - **The road graph** follows a local rule, such as a relative neighborhood graph limited to a maximum road length: whether two sites connect depends only on the sites near them. A chunk finds every road that might cross it by listing the sites within that length.
 - **Routes:** each road gets a coarse path search along a corridor (about 32 m steps), costed by slope, water, and how much it must cut and fill. Routes are cached per road. Near a chunk, a route is refined into a spline with a smoothed gradient and its earthworks. Past a cut or fill threshold, it becomes a bridge or a tunnel.
 - **Cities expand in levels:** the city plan (outline, main roads, districts, the gates highways arrive at) is cached, and districts, plots and buildings expand only when a chunk reaches them.
