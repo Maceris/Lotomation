@@ -1,0 +1,117 @@
+// A check of navigation in a running world: a bot walks to a goal, a wall goes up across its way
+// while it walks and it finds the way around, and a wall from side to side leaves it short of the
+// goal on its own side. Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/nav.iks
+// Headless, so nothing moves the player: the arena is built relative to where they stand.
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+//
+// The arena is built around the player with /setblock and ~, so it doesn't depend on the terrain:
+// a concrete floor under the player's feet, 11 by 12 blocks of air above it, walled in three high.
+// The player stands just outside it at x 0, z 0; the bot starts 2 m in front, at z -2, and walks
+// toward z -12. The wall across goes up at z -8, leaving gaps at x 4 and 5 on each side.
+Object t = ui.test();
+
+game.check(game.newWorld("Nav check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+// Bots copy the player's game mode: creative walks with gravity like survival, and can't be hurt
+game.command("/gamemode creative");
+game.sleep(1000);
+game.command("/time set noon");
+// Facing -z, so the bot is added 2 m toward the arena
+game.look(0, 0);
+// The arena is built relative to the player, so wait until they have landed and stand still
+double lastY = game.playerY();
+int still = 0;
+int waits = 0;
+while (still < 5 && waits < 300) {
+    game.sleep(200);
+    double y = game.playerY();
+    if (y == lastY) {
+        still = still + 1;
+    } else {
+        still = 0;
+    }
+    lastY = y;
+    waits = waits + 1;
+}
+game.check(still >= 5, "the player stands still, at y " + lastY);
+
+for (int x = -6; x <= 6; x = x + 1) {
+    for (int z = -14; z <= -1; z = z + 1) {
+        game.command("/setblock ~" + x + " ~-1 ~" + z + " concrete");
+        boolean edge = x == -6 || x == 6 || z == -14 || z == -1;
+        for (int y = 0; y <= 2; y = y + 1) {
+            if (edge) {
+                game.command("/setblock ~" + x + " ~" + y + " ~" + z + " concrete");
+            } else {
+                game.command("/setblock ~" + x + " ~" + y + " ~" + z + " air");
+            }
+        }
+    }
+}
+game.sleep(3000);
+
+double px = game.playerX();
+double pz = game.playerZ();
+
+game.command("/bot add Walker");
+game.check(game.waitForChat("Added Walker.", 5), "Walker was added");
+game.check(game.waitForOthers(1, 5), "the client has Walker");
+game.sleep(1000);
+game.check(game.otherZ(0) < pz - 1, "Walker is in the arena, at z " + (game.otherZ(0) - pz));
+
+// Around a wall that goes up mid-walk
+game.command("/bot do Walker goto ~ ~ ~-12");
+game.check(game.waitForChatStart("Walker will", 5), "Walker was told to go");
+game.sleep(800);
+game.check(game.otherZ(0) > pz - 7, "Walker hadn't reached the wall's row yet, at z "
+        + (game.otherZ(0) - pz));
+for (int x = -3; x <= 3; x = x + 1) {
+    for (int y = 0; y <= 2; y = y + 1) {
+        game.command("/setblock ~" + x + " ~" + y + " ~-8 concrete");
+    }
+}
+boolean arrived = false;
+int looks = 0;
+while (!arrived && looks < 200) {
+    game.sleep(100);
+    double dx = game.otherX(0) - px;
+    double dz = game.otherZ(0) - (pz - 12);
+    arrived = dx * dx + dz * dz < 2;
+    looks = looks + 1;
+}
+game.check(arrived, "Walker went around the new wall to the goal, ending "
+        + (game.otherX(0) - px) + ", " + (game.otherZ(0) - pz) + " from the player");
+
+// Back to the near side, around the wall again
+game.command("/bot do Walker goto ~ ~ ~-3");
+arrived = false;
+looks = 0;
+while (!arrived && looks < 200) {
+    game.sleep(100);
+    double dx = game.otherX(0) - px;
+    double dz = game.otherZ(0) - (pz - 3);
+    arrived = dx * dx + dz * dz < 2;
+    looks = looks + 1;
+}
+game.check(arrived, "Walker came back around the wall");
+
+// Close the gaps: now nothing reaches the goal
+for (int x = 4; x <= 5; x = x + 1) {
+    for (int y = 0; y <= 2; y = y + 1) {
+        game.command("/setblock ~" + x + " ~" + y + " ~-8 concrete");
+        game.command("/setblock ~" + (0 - x) + " ~" + y + " ~-8 concrete");
+    }
+}
+game.sleep(1000);
+game.command("/bot do Walker goto ~ ~ ~-12");
+game.sleep(15000);
+game.check(game.otherZ(0) > pz - 8, "Walker stayed on its side of the closed wall, at z "
+        + (game.otherZ(0) - pz));
+
+await(t.frames(60));
+game.command("/bot remove all");
+game.check(game.waitForChat("Removed 1 bot.", 5), "Walker was removed");
+game.log("done");

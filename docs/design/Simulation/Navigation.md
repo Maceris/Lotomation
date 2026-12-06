@@ -219,22 +219,24 @@ Gaps are the one place this isn't exact: the generator takes the first landing w
 
 # Edits and Streaming
 
-- **A block change dirties every cell whose moves could pass through it,** not only its own:
-  - cells within the largest body width (clearance);
-  - cells within the longest jump gap;
-  - cells above within the longest drop (drops landing on it).
+- **A block change dirties every place whose moves could pass through it,** not only its own. For each size class the margins come from its reach and its body:
+  - along x and z, a gap's length and one more block, plus the body's reach past its cell on both ends;
+  - below the block, a jump's height and the body's height, for jumps and their arcs;
+  - above it, the safe drop, for gaps landing lower;
+  - above it in the columns next to it, the longest drop, but only up to the first block over the changed one in any of those columns: a drop falls through open cells only, so nothing above that block drops past it.
 
-  The margins come from the largest requirements of the profiles in use.
+  Each margin has one block of slack. The edit test checks that a margin one block smaller makes the update differ from a fresh build, so the margins are as tight as they can be and the slack is a real buffer.
 - **The update works bottom up, and only where the change reached:**
-  1. Rebuild the places of the changed cells, and the moves to and from them.
-  2. Regroup the level 1 boxes that hold them.
-  3. Rebuild the links to and from the groups that changed. A table from box position to its groups finds the neighbors.
-  4. Repeat one level up for each group that changed, to the top.
+  1. Navigation rebuilds the nav chunks whose places look at a changed block, whole (about 0.1 ms each).
+  2. When one lands, each class's hierarchy marks the level 1 boxes the margins reach, a bit per box in a 64-bit mask per chunk.
+  3. The next time a search needs a marked chunk, it is grouped again: moves are made only in the marked boxes, and the other boxes keep their groups and links from the old build. The result equals a fresh build.
+  4. A chunk whose groups came out different drops its merged links and the upper boxes over it, which are built again when next used. Its neighbors keep theirs unless its level 2 groups were numbered anew, since their merged links name those groups by number; that was 1 edit in 40 on the fixture terrain.
 
-  The upper levels run once per batch of changes, not once per change.
+  Before any merged links or upper box near a marked chunk is handed out, the marked chunk is grouped again, so a search never mixes old and new numbering.
+- **Edits that change nothing for a class** (in the sky, or deep in rock) cost only the check that the rebuilt groups are the same.
 - **Opening and closing a door isn't an edit for navigation:** the counts make searches check doors as they are. Placing or breaking one is.
 - **Loading** a chunk builds the nav chunks (and groups) of it and of each neighbor whose 26 neighbors are now all loaded. **Unloading** drops them for it and its neighbors, and the links into them.
-- **Every group has a version.** A path remembers the groups and versions it crosses, so a follower knows its path is stale before walking into the change.
+- **Every level 1 box an edit marks gets a version:** the count of edits and loads when it changed, kept by navigation across all classes. A load or unload stamps its chunk and the chunks around it. A creature reads the count when it asks for a path; each frame it asks whether any place its moves still start from, any cell a long straight walk crosses, or where it ends, was stamped later. So it knows its path is stale before walking into the change. After 65,536 stamps they are all forgotten, and every older path counts as stale once.
 - **`ServerWorld` tells navigation** when a chunk has loaded, when one is unloaded, and the block changes of each frame as one batch, with copies of the chunks that changed. A nav chunk is rebuilt whole when any cell its places look at changed: about 0.1 ms.
 
 # Threads
@@ -243,22 +245,22 @@ Gaps are the one place this isn't exact: the generator takes the first landing w
 - **A build finishes on the tick thread,** and is kept only if no newer build of the chunk started since and the chunk can still have one.
 - **Nav data is immutable once built.** An update makes new groups and links for the boxes it touched and swaps them in, so searches read without locks, as DHPA* recommends.
 - **Requests are asynchronous.** A creature's AI asks for a path on a worker and checks each frame on the tick thread whether the answer has come. Until then it keeps following its old path, or waits. A search reads only finished nav chunks, so it needs no lock.
-- **Budgets:** worker threads have a fixed share of the cores. Requests are served nearest-to-a-player first. A search that runs past its node limit returns its best partial path, as Baritone's does.
+- **Budgets:** worker threads have a fixed share of the cores. They take nav chunk builds first, then searches lowest priority first, where the caller gives the priority (the squared distance to the nearest player, once creatures exist; bots, which are players, use 0). A search that runs past its node limit returns its best partial path, as Baritone's does.
 
 # Following a Path
 
 - **Paths become inputs.** The follower turns the path into the same kind of input a player gives (walk direction, jump, sprint), the way `BotBehavior` already does for bots. Movement stays one system for everyone ([Abilities](../Gameplay/Abilities.md)).
 - **The follower lives in Factory-Server, outside `sim`,** so it needn't follow the determinism rules. What it produces is an input, and inputs are where the simulation starts.
 - **How it moves:** it heads for the middle of each move's end place in turn. Before a ledge it jumps onto, or an edge it drops off, it slows to a careful walk, so the jump clears the ledge and the fall doesn't carry it past the floor below. It jumps up when its middle is about half a block from the ledge, and jumps a gap from just past the edge, at the speed that carries it across in the jump's air time.
-- **Every frame** it checks the next few moves against the real blocks, and keeps two or three nodes refined ahead of the creature.
-- **Mending:** when the next move fails (a new wall, a door that closed), it first searches for a patch from where it stands to a later point on its own path, within 16 blocks. Only when that fails does it ask for a new path.
-- **It asks for a new path** when mending fails, when a group still ahead has a new version, or when it makes no progress for a second.
-- **Its own path:** a creature pushed off its path walks back to the nearest point with a short search, not a new long one.
+- **Every frame** it asks whether anything ahead on its path was stamped since it asked for the path. If so, it checks the moves ahead against the nav data as it is now: the generator must still make each one from where it starts, and a long straight walk must still be walkable. Moves that still work are kept, so an edit beside the path costs nothing more.
+- **Mending:** when a move ahead fails (a new wall, a door that closed), it first searches for a patch from where it stands to a later point on its own path, within 16 blocks and 4,000 places. Only when that fails does it ask for a new path.
+- **It asks for a new path** when mending fails, or when it makes no progress for a second and a mend from where it stands didn't help.
+- **Its own path:** a creature pushed off its path gets stuck, and the mend it tries then walks it back to its path with a short search, not a new long one.
 
 # Many Agents
 
 - **Shared work:** creatures heading for one goal could share the upper-level search. People head for the same anchors (a bed, the market, the tavern door), so a search run backward from such a goal answers many starts (Factorio's reverse resumable A*), and is kept until a group it crossed changes. It needs each group's incoming links, which aren't kept. The search over groups is under a tenth of a query's time in the scenario runs; the rest is the level 0 refining, which can't be shared. So this waits until many creatures share goals and measurements show it matters.
-- **Other creatures are moving obstacles,** not part of the nav data. Each follower publishes the cells it will enter in the next second. Level 0 searches and mending give those cells a penalty, so two creatures don't walk into each other or squeeze through one door together.
+- **Other creatures are moving obstacles,** not part of the nav data. Each follower claims the places it will enter in the next second (the `Crowd`), and claims again as it starts each move or half a second on. A place goes to the first to claim it, and a claim runs out after a second, so a creature that stops or is gone stops counting. Level 0 searches and mending add half a second to entering a place someone else claimed, so two creatures don't walk into each other or squeeze through one door together.
 - **Flow fields** for hordes with one goal (a raid on a village) are a later option over the same levels, not part of the first version.
 
 # Where the Code Lives
@@ -282,16 +284,17 @@ Gaps are the one place this isn't exact: the generator takes the first landing w
   - The number of levels never changes whether a path is found.
   - Two places in one group are joined by a plain A* path that stays inside the group's box.
   - The reachability answer always matches plain A*'s.
-  - After a seeded random run of edits, the changed nav data equals a fresh build of the same world.
+  - After every frame of a seeded random run of edits (one to three blocks a frame, among pillars, pits and floating ledges for long drops), each class's groups and the upper boxes over them equal a fresh build of the same world: `TestEdits`, for medium, large and gargantuan bodies.
+  - A bot whose way is walled off mid-walk mends its path and arrives; one walled off from side to side gives up short of the wall (`TestRepair`).
 - **Every move works in the movement code:** each kind of move the generator makes is replayed through the real movement step from its start place, and must land at its end place within a tolerance. This keeps navigation and movement from drifting apart.
 - **Scenarios:**
   - Start and goal pairs on seeded generated terrain, with each pair's optimal cost stored, like the Moving AI benchmark files: Factory-Server's `TestScenarios`, with `nav/scenarios.txt` and a copy of Factory-Core's fixture worldgen data (not Lotomation's) in its test resources. Two worlds 192 blocks across, 60 pairs each.
   - The scenarios report the cost ratio to optimal before and after smoothing, places expanded against plain A*, cold and warm p50 and p99 query time, the search over groups' share of it, reachability time, rebuild time per edit, and memory per chunk.
   - They are `@Tag("slow")`, run by `slowTest`. When moves or costs change, the stored costs go stale and the run fails; it writes fresh pairs when given `-Dnav.scenarios.write=<file>`.
-- **In game:** a check script like `bots.iks`:
-  1. A bot walks to a goal around a wall.
-  2. A `/setblock` wall blocks its route mid-walk.
-  3. It must find the way around, or report no path when there is none.
+- **In game:** `plugins/Factory-Client/scripts/checks/nav.iks`, run headless (`-Dikala.headless=true`) so nothing moves the player:
+  1. It builds a walled concrete arena around the player with `/setblock ~`, and adds a bot in it.
+  2. The bot is sent across; a wall with gaps at both ends goes up across its way mid-walk, and it must go around to the goal.
+  3. It comes back, the gaps are closed, and it is sent across again: it must stay on its own side.
 - **Debug view:** `/nav` commands for operators draw lines in the asking player's game, on channels a new set replaces:
   - `/nav path <x> <y> <z>` draws the path from the player, colored by move (walk green, jump yellow, gap magenta, drop blue), with a red line on to a goal it can't reach;
   - `/nav places [radius]` draws a cross at each standing place nearby, cyan where a player fits and grey where not, with a tick as tall as the classes that fit;
@@ -313,7 +316,7 @@ Measured by the scenario runs on generated fixture terrain 192 blocks across, wa
 - A query (one piece) takes about 0.75 ms at the median and 2 ms at p99, against 3 to 4 and 19 to 34 ms for plain A* to the goal. Cold, building groups as it goes, p99 is about 5 ms.
 - Paths cost 2.6 to 3.2% over optimal on average before smoothing, 11% at worst, and 1.9 to 2.5% after.
 - Reachability takes under 0.001 ms at the median.
-- An edit's nav chunks and the class's groups and boxes over them rebuild in 5.5 to 8.5 ms at the median, all on one thread.
+- An edit's nav chunks and the class's groups and boxes over them rebuild in 0.7 to 1.9 ms at the median, 2 to 5.5 ms at p99, all on one thread. Rebuilding a whole neighborhood of chunks instead took 5.5 to 8.5 ms. An edit regroups about 3.4 chunks in part, 11 of their 64 boxes each; most of what is left is each chunk's fixed cost of regrouping and the upper boxes over it.
 - A nav chunk takes 4.3 KB, and one class's groups about 35 KB a chunk, most of it links.
 
 # Changes This Needs
@@ -328,11 +331,7 @@ Measured by the scenario runs on generated fixture terrain 192 blocks across, wa
 # Steps
 
 1. **Counts,** once doors and the `harmful` tag exist.
-2. **Edits in the running game:**
-   - dirty margins, the bottom-up update, versions and budgets;
-   - mending, repathing, and penalties for cells other creatures are entering;
-   - the in-game check script.
-3. **Climbing:** climbable blocks, then any-surface climbers.
-4. **Swimming and flying:** volume octrees per chunk, take-off and landing, Lazy Theta*.
-5. **Special moves:** cooldown-free abilities as profile moves, and the follower using cooldown abilities on the spot.
+2. **Climbing:** climbable blocks, then any-surface climbers.
+3. **Swimming and flying:** volume octrees per chunk, take-off and landing, Lazy Theta*.
+4. **Special moves:** cooldown-free abilities as profile moves, and the follower using cooldown abilities on the spot.
 
