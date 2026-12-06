@@ -1,0 +1,76 @@
+// A check of placing blocks in a running game: the right mouse button places the selected hotbar
+// slot's block against the face aimed at, one item each in survival and none in creative; holding
+// it places again every 0.2 s; nothing is placed without the item or into the player, and a
+// refused place the client showed goes back.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/placing.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+string dirt = "lotomation:dirt";
+string stone = "lotomation:stone";
+string air = "factory:air";
+
+game.check(game.newWorld("Placing check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+
+// A wall three blocks north at eye height, with the two cells before it cleared
+int x = (int) Math.floor(game.playerX());
+int y = (int) Math.floor(game.playerY() + 0.01);
+int z = (int) Math.floor(game.playerZ());
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 1) + " air");
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 2) + " air");
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 3) + " " + stone);
+game.check(game.waitForBlock(x, y + 1, z - 3, stone, 5), "/setblock made the wall");
+game.look(0, 0);
+game.pointSlot(0, dirt);
+game.sleep(500);
+string wall = x + " " + (y + 1) + " " + (z - 3) + " 5";
+game.check(game.aimed() == wall, "aims at the wall's south face, got " + game.aimed());
+await(t.frames(5));
+await(t.saveWindow(folder + "/aimed.png"));
+
+// Survival with no dirt: nothing stays
+game.check(game.itemCount(dirt) == 0, "starts without dirt");
+t.holdKey("mouse_right");
+game.sleep(100);
+t.releaseKey("mouse_right");
+game.sleep(500);
+game.check(game.blockAt(x, y + 1, z - 2) == air, "nothing placed without dirt");
+game.check(game.waitingBlocks() == 0, "nothing left waiting for the server");
+
+// One click places one, taking one
+game.command("/give " + dirt + " 3");
+game.check(game.waitForItemCount(dirt, 3, 5), "/give gave 3 dirt");
+t.holdKey("mouse_right");
+game.sleep(100);
+t.releaseKey("mouse_right");
+game.check(game.waitForBlock(x, y + 1, z - 2, dirt, 5), "placed dirt against the wall");
+game.check(game.waitForItemCount(dirt, 2, 5), "placing took one dirt");
+await(t.frames(5));
+await(t.saveWindow(folder + "/placed.png"));
+
+// Holding places again after 0.2 s, but never into the player
+t.holdKey("mouse_right");
+game.sleep(600);
+t.releaseKey("mouse_right");
+game.check(game.waitForBlock(x, y + 1, z - 1, dirt, 5), "holding placed a second dirt");
+game.sleep(500);
+game.check(game.blockAt(x, y + 1, z) == air, "nothing placed inside the player");
+game.check(game.itemCount(dirt) == 1, "one dirt left, got " + game.itemCount(dirt));
+game.check(game.waitingBlocks() == 0, "nothing left waiting for the server");
+
+// Creative takes nothing
+game.command("/gamemode creative");
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 1) + " air");
+game.check(game.waitForBlock(x, y + 1, z - 1, air, 5), "cleared the second dirt");
+t.holdKey("mouse_right");
+game.sleep(100);
+t.releaseKey("mouse_right");
+game.check(game.waitForBlock(x, y + 1, z - 1, dirt, 5), "creative placed dirt");
+game.sleep(500);
+game.check(game.itemCount(dirt) == 1, "creative took no dirt");

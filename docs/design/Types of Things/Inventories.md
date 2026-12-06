@@ -87,6 +87,7 @@ A scrolling grid of item icons (or models) with their counts, a search bar above
 - **The selected item's name** shows above the hotbar for 2 s when the selection changes, fading out over the second half.
 - **Hotbar slots refer to inventory entries.** They are not a container and hold no items: a slot shows an item and its inventory count, and using it draws from the inventory. A slot whose item runs out keeps its reference and shows 0.
 - **10 hotbars of 10 slots**, one shown at a time, with its number beside it.
+- **The selected slot goes with every input,** so placing on the server uses the slot the client had selected in that frame ([Command Frames: Inputs](../Simulation/Command%20Frames.md#inputs)).
 
 | Input | Does |
 | --- | --- |

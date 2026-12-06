@@ -105,7 +105,8 @@ Rollback only works if the client and server compute exactly the same result fro
 
 # Inputs
 
-- **One input per frame:** a bitmask of buttons (forward, back, left, right, jump, sprint, sneak, fly) and the look (yaw and pitch). Ability buttons join later. The keys behind the buttons are the player's bindings ([Game Interface](../Rendering/Game%20Interface.md#key-bindings)).
+- **One input per frame:** a bitmask of buttons (forward, back, left, right, jump, sprint, sneak, fly, place), the look (yaw and pitch) and the selected hotbar slot. Ability buttons join later.
+- **Held buttons and presses:** most buttons say what is held. Place is a press instead, set only in the frames where a place happens ([Block States: Placing and Breaking](Block%20States.md#placing-and-breaking)). When a frame's input never reaches the server, it repeats the last input's held buttons but not its presses, so a lost input can't place twice. The keys behind the buttons are the player's bindings ([Game Interface](../Rendering/Game%20Interface.md#key-bindings)).
 - **Sampling:** the client samples the input once per command frame. Mouse look turns the camera at render rate, so aiming never waits for a frame. The input carries the look as it was at the moment the frame was sampled.
 - **A sliding window:** every frame, the client sends all its inputs since the last frame the server acknowledged, run-length coded (a held key costs nothing extra). A lost packet's inputs arrive with the next one, so loss rarely causes a mispredict. The window is capped at 64 frames.
 
@@ -181,7 +182,7 @@ Fake players ("bots") let one game test what other players do, without a second 
 - **Every block change is stamped with the command frame it happened in**, on the server, whether a player made it or a world tick did.
 - **The client keeps an undo log** of the changes it has received or predicted, `(position, old block, new block, frame)`, for the frames its ring buffers cover. Replaying after a mispredict puts the blocks back as they were at the first replayed frame and applies each change at its own frame, so a block that appeared at frame 105 doesn't stop the replayed frames before it.
 - **This is safe because clients never simulate blocks.** They only apply changes and put them back; fire, fluids and falling blocks run on the server alone, and their results arrive as changes.
-- **A player's own placing and breaking will be predicted:** the client changes the block at once, stamped with its input's frame, and the server accepts it or sends the real block, which the client applies through the same log. Minecraft does the same with numbered acknowledgements. A spell's direct effect on blocks can be predicted the same way; what follows from it can't.
+- **A player's own placing is predicted,** and breaking will be the same way: the client changes the block at once, stamped with its input's frame, through the same log. After a frame where a player pressed place, the server sends them an answer for that frame (`BlockActionsAnswered`), after the frame's block changes on the same reliable stream. The client keeps each predicted block with what the server last said is there; once the server has answered for its frame, or 128 frames have gone by with no answer (its input was lost), the client puts back the server's block where it differs. A place the server accepted came back as a change, so it stays; a refused one goes back. Minecraft does the same with numbered acknowledgements. A spell's direct effect on blocks can be predicted the same way; what follows from it can't.
 - **The server keeps the same log** for about a second, for questions about the past.
 - **On the server,** a change copies its chunk the first time, since a generation thread may still be encoding the original, and a chunk sent while a change happened is encoded again before it goes. Changed chunks stay loaded until chunks can be saved, since generating them again would lose the change.
 - **For now,** operators change blocks with `/setblock <x> <y> <z> <block>`, where `~` is relative to them and a block's name can leave out its namespace when only one block has it.
@@ -221,7 +222,7 @@ The first system. Its numbers are starting points to tune by feel.
   - **Round trip:** measured from acks for the resend time. The client's frame clock keeps its own measure, from the input echo, which leaves out the server's buffer.
   - **Encoding:** everything but the per-frame messages is its registered id and its fields as a tree, as the stream codec writes them. Those of 128 bytes or more are compressed with deflate when that makes them smaller, which is what chunks need: a join's 2,601 chunks shrink from about 2.2 MB to about 0.63 MB. The length before compression comes first and is at most 16 MiB, so a hostile peer can't make the other end inflate a few bytes into gigabytes. Inputs and states are packed by each connection, which keeps what it last sent and received to pack against:
     - Whole numbers are variable length, 7 bits a byte, and signed ones zigzag coded, so small values either way take a byte or two.
-    - **Inputs** carry the first frame, the low 32 bits of the send time, the newest state the client holds, then each run's count, buttons, and the change of yaw and pitch from the run before. Held keys cost about 12 bytes; turning costs about 4 bytes a frame.
+    - **Inputs** carry the first frame, the low 32 bits of the send time, the newest state the client holds, then each run's count, buttons, and the change of yaw and pitch from the run before. The count's top bit says the selected hotbar slot changed, and the change follows. Held keys cost about 12 bytes; turning costs about 4 bytes a frame.
     - **States** carry the move mode and the game mode in one field, the game mode above the low 4 bits, so changing game mode costs a byte in the next state. They are written as changes from the newest state the client said it holds, which the server keeps for 64 frames, or from nothing when it has none of those: a mask of the fields that changed, then each change. The echo is the low 32 bits of the send time, widened again against the client's clock, and the hold time is in microseconds. Standing still costs about 12 bytes and walking about 13; a whole state is about 35. A state packed against one the client no longer holds can only be older than one it has, so it is dropped.
   - **Traffic:** in play each end sends one packet a frame of about 37 bytes, about 2.4 KB/s each way, or about 4 KB/s with the IP and UDP headers. Streaming chunks costs far more while it lasts: about 0.63 MB for a join's first 2,601 chunks.
   - **Leaving:** either end sends a disconnect three times. The server removes the player; the client stops playing.
@@ -248,7 +249,7 @@ The first system. Its numbers are starting points to tune by feel.
 
 # Steps
 
-1. **Predicted placing and breaking.**
+1. **Predicted breaking,** the same way as placing.
 2. **World frames:** the first things that aren't players, such as projectiles, and lag compensation with its cap.
 3. **Saving changed chunks,** so they can be dropped from memory again.
 
