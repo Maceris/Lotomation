@@ -64,6 +64,11 @@ Each player has three lists of item keys (or searches):
 
 A scrolling grid of item icons (or models) with their counts, a search bar above it, and a sidebar of filters. The grid only builds the rows on screen.
 
+- **Opening:** E opens and closes it. Escape closes it too.
+- **Layout:** the search line across the top, the inventory's grid and, in creative, the creative menu's grid side by side below it, and the shown hotbar along the bottom. Each section sits on a bordered panel, and each grid fills its panel with empty slots past its last item, so it reads as a grid even when nearly empty.
+- **The search line has the keyboard only while typing in it,** so keys like E and the number keys type there. Enter or a click elsewhere leaves it, and the keys act on the screen again.
+- **Tooltips** show an item's name, its exact count and its key.
+
 ## Taking and Depositing
 
 - **A click takes the whole entry** onto the cursor.
@@ -83,8 +88,12 @@ A scrolling grid of item icons (or models) with their counts, a search bar above
 | Input | Does |
 | --- | --- |
 | 1-0 | Select a slot in the shown hotbar |
+| 1-0 over an item, with the inventory screen open | Point that slot of the shown hotbar at the item |
 | Left Ctrl + 1-0 | Show that hotbar |
+| Mouse wheel | Move the selection along the shown hotbar |
 | Left Ctrl + mouse wheel | Cycle through the hotbars |
+
+- **On the inventory screen,** the shown hotbar sits below the grids. Clicking a slot while holding items points it at their item, and the items stay where they came from; right-clicking a slot empties it.
 
 Left Ctrl is also sprint, so while sprinting the number keys switch hotbars rather than slots. Left Alt isn't used because holding it frees the mouse ([Game Interface](../Rendering/Game%20Interface.md#key-bindings)), so the wheel would scroll whatever GUI is under the cursor.
 
@@ -130,10 +139,10 @@ A second grid, beside the inventory's in creative mode, holding every item the g
 
 - **Same screen, same tools:** it uses the inventory screen's search syntax, sidebar and sorting, so finding a block in it works like finding one in the inventory.
 - **Taking:** a click takes one of the item onto the cursor, right-click 64, and the exact-amount field any amount. Depositing it into the inventory adds it there like any other item.
-- **Hotbar:** dragging an item from the menu onto a hotbar slot points the slot at it, and adds nothing to the inventory, since slots hold no items ([Hotbars](#hotbars)). In creative, using the slot takes nothing, so it works whether or not the player has the item. Back in survival the slot shows the player's count, 0 if they have none.
+- **Hotbar:** clicking an item from the menu onto a hotbar slot, or pressing a slot's number key over it, points the slot at it, and adds nothing to the inventory, since slots hold no items ([Hotbars](#hotbars)). In creative, using the slot takes nothing, so it works whether or not the player has the item. Back in survival the slot shows the player's count, 0 if they have none.
 - **Destroying:** dropping a held stack onto the menu's grid destroys it.
 - **The server checks:** taking from the menu is a request the server refuses unless the player is in creative mode.
-- **Item icons:** until items have looks of their own, a block item shows its block's look and any other item a colored square picked from its name.
+- **Item icons:** until items have looks of their own, a block item shows its block's look and any other item a colored square picked from its name, with its initials. Drawing block looks in the grids comes with block looks by state ([Block States: Steps](../Simulation/Block%20States.md#steps)); until then every item shows the square.
 
 # Moving Items
 
@@ -254,8 +263,11 @@ The inventory comes first in the order of work toward ladders ([Block States: St
 2. **The hotbar:** 10 hotbars of 10 slots, the selected slot in each frame's input, drawn at the bottom of the screen.
 3. **The inventory screen:** the sorted grid with taking and depositing, search and sidebar.
 4. **The creative menu.**
+5. **The rest of the screen:** exact amounts, sorting choices and grouping, the sidebar, recently acquired, and the remaining search syntax (`$tooltip`, `/regex/`, fields).
 
 Machine inventories, the factory network and quick-stack come later, with machines.
+
+`plugins/Factory-Client/scripts/checks/inventory.iks` checks the player's side in a running game: `/give`, opening the screen, pointing a hotbar slot with a number key, taking from and destroying into the creative menu, and picking slots and hotbars. Run it headless (`-Dikala.headless=true`), so the player's own mouse doesn't move the one it drives, with a folder for pictures of the screen as `-Dikala.test.scriptArgs`.
 
 # Open Questions
 

@@ -26,6 +26,9 @@ Lotomation's actions:
 | Interface | Open chat | T, and Enter as a second action |
 | Interface | Open chat with a command | / |
 | Interface | Free the mouse (hold) | Left Alt |
+| Interface | Inventory | E |
+| Hotbar | Select slot 1-10 | 1-9, 0 |
+| Hotbar | Show hotbar 1-10 | Ctrl + 1-9, 0 |
 | Debug | Debug overlay (Ikala-Graphics) | F3 |
 
 - **The mouse looks around while playing:** the cursor is hidden and held in the window, the camera turns as it moves, and the GUI ignores it, so nothing behind it gets hovered or clicked. Opening a menu or the chat lets it go, and so does holding the free-mouse key, to click the debug overlay or a tool window. Mouse buttons bound to actions still work while it is held.
@@ -56,6 +59,7 @@ Lotomation's actions:
 | `/setblock <x> <y> <z> <block>` | Changes one block; `~` is relative to you, and a block's namespace can be left out when only one block has its name. Operators only |
 | `/tick`, `/tick rate <n>`, `/tick freeze`, `/tick unfreeze`, `/tick step [ticks]`, `/tick sprint <ticks\|stop>` | Shows or changes how fast the world runs, as Minecraft's `/tick`: players keep moving while the world is slowed or frozen. Operators only; servers only allow slowing, freezing and stepping ([Command Frames: Clocks](../Simulation/Command%20Frames.md#changing-the-rate)) |
 | `/time`, `/time set <time>`, `/time add <length>` | Shows the day and time, sets the time of day keeping the day (`sunrise`, `morning`, `noon`, `sunset`, `night`, `midnight`, a 24-hour `HH:MM` or an hour like `6.5`), or moves the clock by ticks, hours (`3h`) or days (`2d`), which also moves the moon's phase |
+| `/give <item> [count] [player]` | Gives items, one if no count, to you if no player; an item's namespace can be left out when only one item has its name. Operators only |
 | `/bot add\|remove\|equip\|do\|record\|list ...` | Adds and steers fake players for testing ([Command Frames: Fake Players](../Simulation/Command%20Frames.md#fake-players)). Operators only; the server console can run it too |
 
 A dedicated server's console runs the same commands without the `/` (except help, which is the console's own), with every permission.

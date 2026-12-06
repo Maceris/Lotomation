@@ -1,0 +1,90 @@
+// A check of the inventory, the hotbars and the creative menu in a running game: /give fills the
+// inventory, E opens the screen, a number key points a hotbar slot at the item under the mouse,
+// items taken from the creative menu go into the inventory and the inventory's items put on the
+// creative menu are destroyed, and the number keys and Ctrl with them pick slots and hotbars.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/inventory.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Headless, so the player's own mouse doesn't move the one the check drives.
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+string stone = "lotomation:stone";
+
+game.check(game.newWorld("Inventory check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.command("/gamemode creative");
+game.sleep(1000);
+
+game.check(game.itemCount(stone) == 0, "the inventory starts without stone");
+game.command("/give " + stone + " 12345");
+game.check(game.waitForItemCount(stone, 12345, 5), "/give gave 12,345 stone");
+
+// E opens the screen
+t.holdKey("e");
+game.sleep(200);
+t.releaseKey("e");
+game.sleep(300);
+game.check(game.inventoryOpen(), "E opened the inventory screen");
+// Enter leaves the search line, so the number keys below reach the game
+await(t.type("factory/inventory//search", "stone", true));
+await(t.frames(10));
+await(t.saveWindow(folder + "/inventory.png"));
+
+// A number key points the shown hotbar's slot at the item under the mouse
+game.check(game.findSlot(false, stone, 5), "found stone in the inventory grid");
+double inventoryX = game.slotX();
+double inventoryY = game.slotY();
+await(t.mouseMove((float) inventoryX, (float) inventoryY));
+// The driven mouse only counts as over the window while a run goes on, so press during one
+string hovering = t.frames(60);
+game.sleep(100);
+t.holdKey("3");
+game.sleep(200);
+t.releaseKey("3");
+await(hovering);
+game.sleep(300);
+game.check(game.hotbarItem(2) == stone, "the 3 key pointed slot 3 at stone, got " + game.hotbarItem(2));
+
+// One from the creative menu goes into the inventory
+game.check(game.findSlot(true, stone, 5), "found stone in the creative menu");
+double creativeX = game.slotX();
+double creativeY = game.slotY();
+await(t.mouseClick((float) creativeX, (float) creativeY));
+await(t.frames(5));
+await(t.mouseClick((float) inventoryX, (float) inventoryY));
+game.check(game.waitForItemCount(stone, 12346, 5), "a creative stone went into the inventory");
+
+// The inventory's stone put on the creative menu is destroyed
+await(t.mouseClick((float) inventoryX, (float) inventoryY));
+await(t.frames(5));
+await(t.mouseClick((float) creativeX, (float) creativeY));
+game.check(game.waitForItemCount(stone, 0, 5), "the stone put on the creative menu was destroyed");
+await(t.frames(10));
+await(t.saveWindow(folder + "/emptied.png"));
+
+// E closes the screen; the hotbar slot still points at stone
+t.holdKey("e");
+game.sleep(200);
+t.releaseKey("e");
+game.sleep(300);
+game.check(!game.inventoryOpen(), "E closed the inventory screen");
+game.check(game.hotbarItem(2) == stone, "slot 3 still points at stone with none left");
+
+// Number keys pick a slot; Ctrl with one shows a hotbar
+t.holdKey("3");
+game.sleep(200);
+t.releaseKey("3");
+game.sleep(300);
+game.check(game.selectedItem() == stone, "the 3 key selected slot 3, got " + game.selectedItem());
+t.holdKey("left_control");
+t.holdKey("2");
+game.sleep(200);
+t.releaseKey("2");
+t.releaseKey("left_control");
+game.sleep(300);
+game.check(game.shownBar() == 1, "Ctrl+2 showed hotbar 2, got " + game.shownBar());
+game.check(game.selectedItem() == "", "hotbar 2's slot 3 is empty");
+await(t.saveWindow(folder + "/hotbar.png"));
