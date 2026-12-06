@@ -1,1 +1,1 @@
-{material:"wood"}
+{material:"wood", break:{action:"chop", hardness:0.6}}

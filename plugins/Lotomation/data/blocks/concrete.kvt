@@ -1,1 +1,1 @@
-{material:"concrete"}
+{material:"concrete", break:{hardness:1.8}}

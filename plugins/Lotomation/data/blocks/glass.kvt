@@ -1,1 +1,1 @@
-{material:"glass"}
+{material:"glass", break:{hardness:0.09}}

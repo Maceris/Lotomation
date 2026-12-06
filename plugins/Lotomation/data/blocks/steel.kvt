@@ -1,1 +1,1 @@
-{material:"steel"}
+{material:"steel", break:{tier:1, hardness:5}}

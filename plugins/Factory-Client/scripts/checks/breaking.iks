@@ -1,0 +1,73 @@
+// A check of breaking blocks in a running game: holding the left mouse button on a block breaks it
+// once held for its time, 0.75 s for dirt by hand, with cracks growing meanwhile; letting go starts
+// over; a block needing a tool tier never breaks by hand; creative breaks at once, a block every
+// 0.3 s while held.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/breaking.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+string dirt = "lotomation:dirt";
+string stone = "lotomation:stone";
+string steel = "lotomation:steel";
+string air = "factory:air";
+
+game.check(game.newWorld("Breaking check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+
+// Dirt three blocks north at eye height, with the two cells before it cleared
+int x = (int) Math.floor(game.playerX());
+int y = (int) Math.floor(game.playerY() + 0.01);
+int z = (int) Math.floor(game.playerZ());
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 1) + " air");
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 2) + " air");
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 3) + " " + dirt);
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 4) + " " + steel);
+game.check(game.waitForBlock(x, y + 1, z - 4, steel, 5), "/setblock made the wall");
+game.look(0, 0);
+game.sleep(500);
+
+// Half the time, then letting go: still there
+t.holdKey("mouse_left");
+game.sleep(450);
+await(t.saveWindow(folder + "/cracking.png"));
+t.releaseKey("mouse_left");
+game.sleep(300);
+game.check(game.blockAt(x, y + 1, z - 3) == dirt, "dirt still there after letting go early");
+
+// Held long enough it breaks
+t.holdKey("mouse_left");
+game.check(game.waitForBlock(x, y + 1, z - 3, air, 5), "holding broke the dirt");
+t.releaseKey("mouse_left");
+await(t.frames(5));
+await(t.saveWindow(folder + "/broken.png"));
+
+// Steel needs a tool tier
+t.holdKey("mouse_left");
+game.sleep(2000);
+t.releaseKey("mouse_left");
+game.sleep(300);
+game.check(game.blockAt(x, y + 1, z - 4) == steel, "steel doesn't break by hand");
+game.check(game.waitingBlocks() == 0, "nothing left waiting for the server");
+
+// Creative breaks at once, one block every 0.3 s
+game.command("/gamemode creative");
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 2) + " " + stone);
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 3) + " " + stone);
+game.check(game.waitForBlock(x, y + 1, z - 3, stone, 5), "/setblock made a stone row");
+game.sleep(300);
+t.holdKey("mouse_left");
+game.sleep(150);
+t.releaseKey("mouse_left");
+game.sleep(300);
+game.check(game.blockAt(x, y + 1, z - 2) == air, "creative broke the first stone at once");
+game.check(game.blockAt(x, y + 1, z - 3) == stone, "but only the one, got " + game.blockAt(x, y + 1, z - 3));
+t.holdKey("mouse_left");
+game.check(game.waitForBlock(x, y + 1, z - 4, air, 5), "holding broke the rest, steel too");
+t.releaseKey("mouse_left");
+game.sleep(500);
+game.check(game.waitingBlocks() == 0, "nothing left waiting for the server");

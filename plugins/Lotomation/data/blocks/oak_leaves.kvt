@@ -1,1 +1,1 @@
-{tags:[T;"organic", "flammable", "no_spawn"]}
+{tags:[T;"organic", "flammable", "no_spawn"], break:{action:"chop", hardness:0.06}}

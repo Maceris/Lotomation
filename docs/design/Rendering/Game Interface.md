@@ -30,6 +30,7 @@ Lotomation's actions:
 | Hotbar | Select slot 1-10 | 1-9, 0 |
 | Hotbar | Show hotbar 1-10 | Ctrl + 1-9, 0 |
 | Actions | Place a block | Right mouse button |
+| Actions | Break a block | Left mouse button |
 | Debug | Debug overlay (Ikala-Graphics) | F3 |
 
 - **The mouse looks around while playing:** the cursor is hidden and held in the window, the camera turns as it moves, and the GUI ignores it, so nothing behind it gets hovered or clicked. Opening a menu or the chat lets it go, and so does holding the free-mouse key, to click the debug overlay or a tool window. Mouse buttons bound to actions still work while it is held.

@@ -1,1 +1,1 @@
-{tags:[T;"organic", "no_spawn", "replaceable"], collision:"none"}
+{tags:[T;"organic", "no_spawn", "replaceable"], collision:"none", break:{action:"chop", hardness:0}}
