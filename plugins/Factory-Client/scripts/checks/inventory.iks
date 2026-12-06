@@ -88,3 +88,94 @@ game.sleep(300);
 game.check(game.shownBar() == 1, "Ctrl+2 showed hotbar 2, got " + game.shownBar());
 game.check(game.selectedItem() == "", "hotbar 2's slot 3 is empty");
 await(t.saveWindow(folder + "/hotbar.png"));
+
+// Recently acquired, sorting, grouping, the sidebar, the item menu and saved searches
+string dirt = "lotomation:dirt";
+string sand = "lotomation:sand";
+// One at a time: changes in the same server frame arrive together, in item order
+game.command("/give " + stone + " 5");
+game.check(game.waitForItemCount(stone, 5, 5), "/give gave stone");
+game.command("/give " + dirt + " 300");
+game.check(game.waitForItemCount(dirt, 300, 5), "/give gave dirt");
+game.command("/give " + sand + " 20");
+game.check(game.waitForItemCount(sand, 20, 5), "/give gave sand");
+game.check(game.recentItems() == sand + "," + dirt + "," + stone, "recent items, newest first, got " + game.recentItems());
+t.holdKey("e");
+game.sleep(200);
+t.releaseKey("e");
+game.sleep(300);
+game.check(game.inventoryOpen(), "E opened the screen again");
+await(t.type("factory/inventory//search", "", true));
+await(t.frames(5));
+game.check(game.inventoryShown() == dirt + "," + sand + "," + stone, "sorted by name, got " + game.inventoryShown());
+
+await(t.clickItem("*", "Sort"));
+await(t.clickItem("*", "Count"));
+await(t.clickItem("*", "Descending"));
+await(t.frames(5));
+game.check(game.inventoryShown() == dirt + "," + sand + "," + stone, "sorted by count, most first, got " + game.inventoryShown());
+await(t.clickItem("*", "Descending"));
+await(t.frames(5));
+game.check(game.inventoryShown() == stone + "," + sand + "," + dirt, "sorted by count, least first, got " + game.inventoryShown());
+
+await(t.clickItem("*", "Group"));
+await(t.clickItem("*", "Category"));
+await(t.frames(5));
+game.check(game.inventoryHeaders() == "Blocks,Other", "grouped by category, got " + game.inventoryHeaders());
+await(t.frames(10));
+await(t.saveWindow(folder + "/grouped.png"));
+
+await(t.clickItem("*", "##entry-Blocks"));
+await(t.frames(5));
+game.check(game.inventoryShown() == stone + "," + dirt, "the Blocks entry shows only blocks, got " + game.inventoryShown());
+await(t.clickItem("*", "##entry-All"));
+await(t.clickItem("*", "Group"));
+await(t.clickItem("*", "None"));
+await(t.frames(5));
+game.check(game.inventoryHeaders() == "", "no headers without grouping, got " + game.inventoryHeaders());
+
+// The rest of the search syntax
+await(t.type("factory/inventory//search", "#solid count>10", true));
+await(t.frames(5));
+game.check(game.inventoryShown() == dirt, "a tag and a count field find dirt, got " + game.inventoryShown());
+
+// Shift-click opens the item menu; half of 300 goes on the cursor
+game.check(game.findSlot(false, dirt, 5), "found dirt in the inventory grid");
+await(t.keyDown("left_shift"));
+await(t.mouseClick((float) game.slotX(), (float) game.slotY()));
+await(t.keyUp("left_shift"));
+await(t.frames(5));
+await(t.saveWindow(folder + "/item_menu.png"));
+await(t.typeItem("*", "##amount", "half", true));
+await(t.frames(5));
+game.check(game.held() == dirt + " x150", "the item menu took half, got " + game.held());
+await(t.mouseClick((float) game.slotX(), (float) game.slotY()));
+await(t.frames(5));
+game.check(game.held() == "", "the dirt went back");
+game.check(game.itemCount(dirt) == 300, "putting it back changed nothing");
+
+// A saved search becomes a sidebar entry
+await(t.clickItem("*", "Save search"));
+await(t.type("factory/inventory//search", "", true));
+await(t.frames(5));
+await(t.clickItem("*", "##entry-#solid count>10"));
+await(t.frames(5));
+game.check(game.inventoryShown() == dirt, "the saved search's entry finds dirt, got " + game.inventoryShown());
+await(t.clickItem("*", "##entry-All"));
+
+// Items that arrive while the screen is open go last, under New, until the order is made again
+game.command("/give lotomation:glass 3");
+game.check(game.waitForItemCount("lotomation:glass", 3, 5), "/give gave glass");
+await(t.frames(5));
+game.check(game.inventoryHeaders() == "New", "glass arrived under New, got " + game.inventoryHeaders());
+await(t.saveWindow(folder + "/arrived.png"));
+t.holdKey("e");
+game.sleep(200);
+t.releaseKey("e");
+game.sleep(300);
+t.holdKey("e");
+game.sleep(200);
+t.releaseKey("e");
+game.sleep(300);
+await(t.frames(5));
+game.check(game.inventoryHeaders() == "", "reopening sorts glass in, got " + game.inventoryHeaders());

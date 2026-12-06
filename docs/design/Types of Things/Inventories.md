@@ -65,23 +65,26 @@ Each player has three lists of item keys (or searches):
 A scrolling grid of item icons (or models) with their counts, a search bar above it, and a sidebar of filters. The grid only builds the rows on screen.
 
 - **Opening:** E opens and closes it. Escape closes it too.
-- **Layout:** the search line across the top, the inventory's grid and, in creative, the creative menu's grid side by side below it, and the shown hotbar along the bottom. Each section sits on a bordered panel, and each grid fills its panel with empty slots past its last item, so it reads as a grid even when nearly empty.
-- **The search line has the keyboard only while typing in it,** so keys like E and the number keys type there. Enter or a click elsewhere leaves it, and the keys act on the screen again.
-- **Tooltips** show an item's name, its exact count and its key.
+- **Layout:** the search line across the top, with a toolbar under it for the sort, its direction, the grouping, the recently acquired bar, saving the search, making a pinned list, and completions for the word being typed. Below them, the sidebar, the inventory's grid with the recently acquired bar over it, and in creative the creative menu's grid; the shown hotbar runs along the bottom. Each section sits on a bordered panel, and each grid fills its panel with empty slots past its last item, so it reads as a grid even when nearly empty. The screen is as large as it wants to be, but never past the window's edges.
+- **Scrolling:** a grid with more rows than fit scrolls with the mouse wheel, and only the rows in view are drawn. With the screen open, the wheel scrolls rather than moving the hotbar selection.
+- **The text fields have the keyboard only while typing in them,** so keys like E and the number keys type there. Enter or a click elsewhere leaves them, and the keys act on the screen again.
+- **Tooltips** show an item's name, its exact count (in the creative menu, how many the player has), its key, its mod, its material and its tags.
+- **The item menu** opens on Shift-click over an item in either grid: its name and count, taking an exact amount, and which pinned lists it is on.
 
 ## Taking and Depositing
 
 - **A click takes the whole entry** onto the cursor.
 - **Right-click takes half.**
-- **Taking an exact amount:** a slider and a text field. The slider is logarithmic, because counts span nine orders of magnitude. The field accepts `64`, `1k`, `1.5m`, `half` and `all`. The last amount is remembered per item.
+- **Taking an exact amount:** in the item menu, a slider and a text field. The slider is logarithmic, because counts span nine orders of magnitude. The field accepts `64`, `1,000`, `1k`, `1.5m`, the suffixes up to `Qi`, `half` and `all`, shows what it reads as, and takes at most what there is; Enter or Take puts it on the cursor. The last amount typed is remembered per item, on the player's computer.
 - **Clicking a held stack on an inventory deposits as much as fits**, which can be far less than what is held, like dropping an entry of 2 quintillion onto a machine slot that holds 10. The rest stays on the cursor.
 - **Clicking held containers on a machine** empties or fills whole containers only, as many as fit, through the machine's container rule ([Containers](#containers)).
 - **Closing the screen** returns whatever is on the cursor to the inventory.
 - **Quick-stack to nearby containers** (Terraria style): deposits everything a storage block within 10 m already holds, and nothing else.
-- **Locked items** are skipped by quick-stack and every other deposit-all. The lock is a per-player list of item keys, toggled from the item's context menu, and locked entries show a small lock on their icon.
+- **Locked items** are skipped by quick-stack and every other deposit-all. The lock is a per-player list of item keys, toggled from the item menu, and locked entries show a small lock on their icon.
 
 ## Hotbars
 
+- **The selected item's name** shows above the hotbar for 2 s when the selection changes, fading out over the second half.
 - **Hotbar slots refer to inventory entries.** They are not a container and hold no items: a slot shows an item and its inventory count, and using it draws from the inventory. A slot whose item runs out keeps its reference and shows 0.
 - **10 hotbars of 10 slots**, one shown at a time, with its number beside it.
 
@@ -102,8 +105,8 @@ A clickable hotbar switcher like Factorio's may come later.
 ## Sorting
 
 - **The grid is always sorted.** Sort by **name**, **count**, **mod** or **material**, ascending or descending. Ties break by name, then by key, so the same inventory always gives the same order.
-- **Group by** category, mod or material, with a header over each group.
-- **No jumping:** the order is worked out again when the screen opens, when the search, sort or grouping changes, and when the mouse leaves the grid. Items that arrive in between take their sorted place at the next of those, and are highlighted briefly.
+- **Group by** category (the first sidebar category an item is in, in the sidebar's order, else Other), mod or material (No material last), with a header over each group.
+- **No jumping:** the order is worked out again when the screen opens, when the search, sort, grouping or sidebar entry changes, and when the mouse leaves the grid. Items that arrive in between go after the rest under a New header, with a green frame for 2 s, and take their sorted place at the next of those. Items that run out stay where they are, showing 0, until then.
 - **Recently acquired** is a separate small bar of the last ~10 item keys picked up, which can be turned off. Only those few are tracked, not times for the whole inventory.
 
 ## Search
@@ -112,26 +115,28 @@ EMI's syntax, since players coming from modpacks already know it:
 
 | Syntax | Matches |
 | --- | --- |
-| `word` | name contains the word (localized and English) |
-| `@mod` | the item's mod or plugin |
-| `#tag` | the item has the tag |
+| `word` | name or key contains the word (localized and English) |
+| `@mod` | the item's mod or plugin starts with it |
+| `#tag` | the item has the tag, from itself, its material, or a parent tag; with or without the tag's namespace |
 | `$text` | tooltip text |
-| `/regex/` | name matches the regular expression |
-| `"two words"` | the exact phrase |
+| `/regex/` | name or key matches the regular expression somewhere, ignoring case; it may hold spaces and `\|` |
+| `"two words"` | the exact phrase in the name |
 | `a b` | both |
 | `a\|b` | either |
 | `-term` | excludes the term |
 | `key:value`, `key>value` | a field: `material:iron`, `count>1m` |
 
-- **Fields** extend the search without spending a new symbol on each: `material:` and `count` to start.
-- **Autocomplete** for mod, tag and material names.
+- **Fields** extend the search without spending a new symbol on each: `material:`, `mod:` and `tag:`, and `count` with `:`, `=`, `>`, `<`, `>=` and `<=` and amounts as the exact-amount field reads them. A word with a colon that names no field, like a whole key, is a plain word.
+- **Half-typed terms** like `count>` or an unclosed `/(regex` match nothing until they are whole.
+- **Autocomplete** for mod, tag and material names: after `@`, `#`, `mod:`, `tag:` or `material:`, the toolbar shows up to eight completions, and clicking one completes the word.
 - **Speed:** each item key keeps a lowercased name (localized and English), its tag ids as a bitset, and a collation key for sorting by localized name. A substring scan over 100,000 names takes milliseconds, so there is no search index. Tooltip text is built in the background and cached.
 
 ## Sidebar
 
 - **Every sidebar entry is a filter.** Selecting one combines it with whatever is in the search bar, and each entry shows how many items it matches.
-- **Built-in categories** are saved searches, such as Building as `#building` and Food as `#food`.
-- **User entries** are either saved searches or pinned lists of chosen items.
+- **Built-in categories** are saved searches: Machines `#machine`, Containers `#container`, Ores `#ore`, Food `#food|#beverage`, Liquids `#liquid` and Blocks `#block|#solid`, in that order.
+- **User entries** are either saved searches or pinned lists of chosen items. Save search keeps the search line's text as an entry named by it; New list makes an empty list, and the item menu puts items on lists and takes them off. Each user entry has a button to remove it.
+- **Kept on the player's computer,** in `<home>/settings/inventory.kvt`, with the sort, grouping, the recently acquired bar and the remembered amounts, so they carry across games and servers.
 
 ## Creative Menu
 
@@ -264,10 +269,11 @@ The inventory comes first in the order of work toward ladders ([Block States: St
 3. **The inventory screen:** the sorted grid with taking and depositing, search and sidebar.
 4. **The creative menu.**
 5. **The rest of the screen:** exact amounts, sorting choices and grouping, the sidebar, recently acquired, and the remaining search syntax (`$tooltip`, `/regex/`, fields).
+6. **Still to come on the screen:** locked items, renaming saved searches and pinned lists, the scientific-notation option for counts, and localized names.
 
 Machine inventories, the factory network and quick-stack come later, with machines.
 
-`plugins/Factory-Client/scripts/checks/inventory.iks` checks the player's side in a running game: `/give`, opening the screen, pointing a hotbar slot with a number key, taking from and destroying into the creative menu, and picking slots and hotbars. Run it headless (`-Dikala.headless=true`), so the player's own mouse doesn't move the one it drives, with a folder for pictures of the screen as `-Dikala.test.scriptArgs`.
+`plugins/Factory-Client/scripts/checks/inventory.iks` checks the player's side in a running game: `/give`, opening the screen, pointing a hotbar slot with a number key, taking from and destroying into the creative menu, picking slots and hotbars, recently acquired items, each sort and grouping, sidebar entries, fields in the search, taking half from the item menu, saved searches, and arrivals under New. Run it headless (`-Dikala.headless=true`), so the player's own mouse doesn't move the one it drives, with a folder for pictures of the screen as `-Dikala.test.scriptArgs`.
 
 # Open Questions
 
