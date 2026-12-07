@@ -31,6 +31,8 @@ Lotomation's actions:
 | Hotbar | Show hotbar 1-10 | Ctrl + 1-9, 0 |
 | Actions | Place a block | Right mouse button |
 | Actions | Break a block | Left mouse button |
+| Actions | Throw one of the selected item | Q |
+| Actions | Throw all of the selected item | Ctrl + Q |
 | Debug | Debug overlay (Ikala-Graphics) | F3 |
 
 - **The mouse looks around while playing:** the cursor is hidden and held in the window, the camera turns as it moves, and the GUI ignores it, so nothing behind it gets hovered or clicked. Opening a menu or the chat lets it go, and so does holding the free-mouse key, to click the debug overlay or a tool window. Mouse buttons bound to actions still work while it is held.
@@ -76,7 +78,7 @@ A dedicated server's console runs the same commands without the `/` (except help
   - **Player** (open): position, block, chunk and the block in it, facing as a compass direction with yaw and pitch, speed, game mode and movement mode.
   - **Network:** the netcode's numbers ([Command Frames](../Simulation/Command%20Frames.md#transport)).
   - **World:** chunks received and drawn, and how drawing them is going.
-  - **Debug lines:** chunk borders (the player's chunk with a 4-block grid on its faces, and the corners of the chunks around it), and the player's box and look direction, with the box the server last confirmed in orange when it differs.
+  - **Debug lines:** chunk borders (the player's chunk with a 4-block grid on its faces, and the corners of the chunks around it), and the player's box and look direction, with the box the server last confirmed in orange when it differs. With the boxes on, each item lying in the world shows its simulated box and the box its drawn model fills.
   - **Tools:** the IkGui demo, script debugger, script monitor and Worldgen Lab.
 - **Ikala-Graphics' section:** frames a second and the quality setting, the Graphics Debug window, wireframe, instance bounds, shadow cascades, light gizmos and culling.
 - **Later:** other entities' boxes and look directions once there are other players and NPCs.

@@ -1,0 +1,86 @@
+// A check of item entities in a running game: a block broken in survival drops its item, which
+// the player picks up after half a second; Q throws one of the selected item and Ctrl+Q all of it,
+// and thrown items lie where they land.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/items.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+string dirt = "lotomation:dirt";
+string stone = "lotomation:stone";
+string air = "factory:air";
+
+game.check(game.newWorld("Items check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+
+// Dirt on a stone shelf just north, at eye height
+int x = (int) Math.floor(game.playerX());
+int y = (int) Math.floor(game.playerY() + 0.01);
+int z = (int) Math.floor(game.playerZ());
+game.command("/setblock " + x + " " + y + " " + (z - 1) + " " + stone);
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 1) + " " + dirt);
+for (int i = 2; i <= 6; i = i + 1) {
+    game.command("/setblock " + x + " " + (y + 1) + " " + (z - i) + " air");
+    game.command("/setblock " + x + " " + y + " " + (z - i) + " air");
+}
+game.check(game.waitForBlock(x, y + 1, z - 1, dirt, 5), "/setblock made the dirt");
+game.look(0, 0);
+game.sleep(500);
+game.check(game.itemCount(dirt) == 0, "starts without dirt");
+
+// Breaking drops the dirt, which is picked up after half a second
+t.holdKey("mouse_left");
+game.check(game.waitForBlock(x, y + 1, z - 1, air, 5), "broke the dirt");
+t.releaseKey("mouse_left");
+game.check(game.waitForItemEntities(1, 5), "the dirt dropped");
+// Landed on the stone by now, and not yet picked up
+game.sleep(300);
+game.look(0, -50);
+await(t.frames(3));
+await(t.saveWindow(folder + "/dropped.png"));
+game.look(0, 0);
+game.check(game.waitForItemCount(dirt, 1, 5), "picked up the dropped dirt");
+game.sleep(500);
+game.check(game.itemEntities() == 0, "nothing left lying, items " + game.itemEntities());
+
+// Q throws one; it lands out of reach and stays, on open ground with the stone gone
+game.command("/setblock " + x + " " + y + " " + (z - 1) + " air");
+game.check(game.waitForBlock(x, y, z - 1, air, 5), "took the stone away");
+game.command("/give " + dirt + " 4");
+game.check(game.waitForItemCount(dirt, 5, 5), "/give gave 4 more dirt");
+game.pointSlot(0, dirt);
+game.sleep(300);
+t.holdKey("q");
+game.sleep(100);
+t.releaseKey("q");
+game.check(game.waitForItemCount(dirt, 4, 5), "Q threw one dirt");
+game.sleep(1000);
+game.check(game.itemEntities() == 1, "the thrown dirt is lying, items " + game.itemEntities());
+game.look(0, -30);
+await(t.frames(5));
+await(t.saveWindow(folder + "/thrown.png"));
+// Closer: a step toward it, looking at it from lower down
+t.holdKey("w");
+game.sleep(200);
+t.releaseKey("w");
+game.sleep(300);
+game.look(0, -40);
+await(t.frames(5));
+await(t.saveWindow(folder + "/thrown_close.png"));
+game.look(0, 0);
+game.sleep(300);
+
+// Ctrl+Q throws the rest at once
+t.holdKey("left_control");
+t.holdKey("q");
+game.sleep(100);
+t.releaseKey("q");
+t.releaseKey("left_control");
+game.check(game.waitForItemCount(dirt, 0, 5), "Ctrl+Q threw the rest");
+game.sleep(3000);
+game.check(game.itemCount(dirt) == 0, "thrown dirt out of reach stays thrown");
+game.check(game.itemEntities() >= 1, "thrown dirt still lying, items " + game.itemEntities());

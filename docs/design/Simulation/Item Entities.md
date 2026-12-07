@@ -22,11 +22,11 @@ Items are the first world things, so they arrive with world frames ([Command Fra
 
 - **A box 0.25 m across**, as Minecraft's, swept through block shapes with the same `BoxSweep` as players, y first, then x, then z. Slabs, stairs and ladders stop it by their boxes; a grass tuft doesn't.
 - **Gravity** of 16 m/s^2 with air drag, so items fall a little softer than players and top out near 40 m/s (Minecraft's 0.04 blocks a tick squared, 2% drag a tick).
-- **On the ground** they slide to a stop by the friction of the block under them, so ice keeps them going.
+- **On the ground** they slide to a stop by friction. It is the same for every block for now; friction by the block under them, so ice keeps them going, comes with block properties for it.
 - **Resting:** an item that is on the ground and not moving stops being stepped. It wakes when a block in or under its cell changes, or something touches it. Most items in the world are resting, and cost nothing.
 - **Inside a block:** an item a block appears around (placed on it, or a falling block landing) is pushed toward the nearest open neighbor cell, as Minecraft does.
 - **Thrown and dropped** items start with a small toss, from a random seeded by the entity, the frame and a salt ([Determinism](Command%20Frames.md#determinism)), so a broken block's drop pops out the same way on every replay.
-- **Fluids:** sink slowly through fluid for now; floating and being carried by flowing water come with fluids.
+- **Fluids:** fluid blocks don't stop an item, so it falls through water as through air for now; sinking slowly, floating and being carried by flowing water come with fluids.
 
 # Merging
 
@@ -39,13 +39,14 @@ Items are the first world things, so they arrive with world frames ([Command Fra
 
 - **An item despawns after 5 minutes in loaded chunks,** as in Minecraft. Only time while its chunk is simulated counts: an item in a chunk nobody is near waits.
 - **Stored as a frame:** the despawn frame is on the world clock, so `/tick` freezing pauses it like everything else. When its chunk unloads, the time left is saved instead, and the frame is set again from it on load.
-- Resting items despawn too; a resting item needs no step for it, only a check of the despawn frames, kept in order in a queue per chunk.
+- Resting items despawn too; a resting item needs no step for it, only a check of its despawn frame. Every item's frame is checked each world frame for now; a queue per chunk, in despawn order, is for when there are many.
 
 # Pickup
 
 - **A player picks up** an item whose box touches theirs grown by 1 m sideways and 0.5 m up and down, once its pickup frame has passed: 0.5 s for a block's drop, 2 s for an item the player threw.
 - **The server decides,** and the client draws the item flying to the player. Pickup isn't predicted, since a wrong guess would show an item vanishing and coming back.
-- **How much is taken** follows the inventory's rules ([Inventories](../Types%20of%20Things/Inventories.md#merged-inventories)): the part that fits moves and the rest stays on the ground, and the player's pickup lists can refuse or void an item.
+- **How much is taken** follows the inventory's rules ([Inventories](../Types%20of%20Things/Inventories.md#merged-inventories)): the part that fits moves and the rest stays on the ground. Pickup lists, which refuse or void an item, are not built yet.
+- **Throwing:** Q throws one of the selected item and Ctrl+Q all of it, forward from the eye at 6 m/s with a little lift ([Game Interface](../Rendering/Game%20Interface.md#key-bindings)). A creative player throwing an item they have none of throws one anyway, as the creative hotbar is a palette.
 - **Creative players** pick up like anyone else.
 
 # Looks
@@ -59,8 +60,8 @@ Drawn by the client alone; nothing here is simulated:
 
 # Network
 
-- **Server authority:** clients don't predict items. The server sends an item's key and count when it appears, its position while it moves, and nothing while it rests.
-- **Clients interpolate** between positions, the same way remote players will ([Other Players](Command%20Frames.md#other-players)); item entities and other players share that replication.
+- **Server authority:** clients don't predict items. Each frame the server sends each player one reliable `ItemUpdates` message, only when something changed: an item's key the first time that player sees it, its count and position when they change, the items gone, and who picked each one up, so the client knows where to fly it. Nothing is sent for an item at rest.
+- **Clients interpolate** between the positions, drawn a couple of frames behind, the same way remote players are ([Other Players](Command%20Frames.md#other-players)).
 - **Interest:** clients get the items in chunks they have, like blocks.
 
 # Items for Blocks
@@ -73,11 +74,12 @@ In each chunk's entity file ([Save File Format: Entity Contents](../User%20Data/
 
 # Steps
 
-These come after inventories, placing and breaking ([Block States: Steps](Block%20States.md#steps)), so items can be dropped and picked up from the start.
+Built: world frames with item entities in them (components, physics, resting, merging and despawning), drops from blocks broken in survival, throwing, replication with client interpolation, looks for block items, and pickup into the inventory. Still to come:
 
-1. **World frames** with item entities in them: components, physics, resting, merging and despawning; drops from broken blocks, and throwing an item from the inventory.
-2. **Replication:** appear, move and gone messages, client interpolation, and looks for block items.
-3. **Pickup** into the inventory, with pickup lists.
+1. **Saving** items with their chunks, once chunks are saved.
+2. **Pickup lists** that refuse or void items.
+3. **Friction by block, and fluids** carrying and floating items.
+4. **Item looks** for items that aren't blocks.
 
 # Open Questions
 
