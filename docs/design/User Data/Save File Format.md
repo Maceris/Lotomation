@@ -141,13 +141,13 @@ Compression types, in order of preference:
 
 | **Type** | **Method** |
 | --- | --- |
-| 1 | Zstandard. What the game is to write. |
+| 1 | Zstandard. What the game writes, at level 3. |
 | 2 | LZ4 (reserved) |
-| 3 | Zlib (RFC 1950). What the game writes for now. |
+| 3 | Zlib (RFC 1950) |
 | 4 | GZip (RFC 1952) |
 | 5 | Uncompressed, the same format as in memory |
 
-Type 0 is invalid. The game reads zlib, GZip and uncompressed records and writes zlib, which Java has built in. Zstandard replaces zlib for writing once the `zstd-jni` library is added through the plugin `libraries` setup; until then a Zstandard record is refused like any other unreadable one.
+Type 0 is invalid. The game reads Zstandard, zlib, GZip and uncompressed records, and refuses LZ4 like any other unreadable record. Zstandard comes from the `zstd-jni` library, a Factory-Core shared library through the plugin `libraries` setup.
 
 ### Oversized Chunks
 
