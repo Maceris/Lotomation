@@ -49,6 +49,7 @@ A block file lists its state keys and their values, the first value being the de
 | `axis` | `axis`: `x`, `y`, `z` | the y-axis form laid along x or z | logs, pillars |
 | `stairs` | `facing`, `half`, `shape` | `facing` as above; `half:"top"` is the bottom form turned half a turn about its front-back line; `shape` picks the form | stairs |
 | `slab` | `half`: `bottom`, `top` | `top` is the bottom form turned half a turn | slabs |
+| `door` | `facing`, `half`: `lower`, `upper`, `hinge`: `left`, `right`, `open` | `facing` as above; an open door is the other hinge's form turned a quarter turn toward its hinge side | doors ([Doors](#doors)) |
 
 **Facing means the way you face to use it.** You face north to walk up north-facing stairs, and to climb a north-facing ladder, which hangs on the north face of its cell. Stairs already work this way (`BlockShapes`). Minecraft's ladders face the other way (away from their wall); this keeps one rule for both.
 
@@ -87,6 +88,7 @@ Looks stay client owned ([Mods: Rules and Looks](../User%20Data/Mods.md#rules-an
 
 - **Slots are named for the part, not the material,** since the same model is drawn in many: the stair models have one slot, `body`, which oak stairs fill with planks and cobblestone or concrete stairs with theirs. The ladder's `rung` and `rail` are parts too.
 - **A model per form,** turned by the state's orientation. The model library's meshes are untextured and carry named material slots (Asset-Converter's `docs/design/Model Graphs.md`), so a look gives each slot a texture and material. A look with one texture and no `slots` (every look today) still works: it fills every slot.
+- **Drawn by another cell:** a form whose model is `none` draws nothing. A door's upper half is one: the lower half's model is two cells tall and draws the whole door ([Doors](#doors)).
 - **Swaps by state:** `when` lists state matches, in order, each replacing some slots' texture or material. A running machine glows by swapping in an emissive material; a plant's stages are forms, each its own model. `when` waits for the first block that needs it.
 - **Turning a mesh** turns positions, normals and tangents. UVs stay as they are, so a ladder's grain turns with it.
 - **Hidden faces** come from the turned mesh: the faces of the cell it covers are worked out per form, then turned, so a top stair hides its neighbor above, not below.
@@ -130,6 +132,7 @@ Placing works out the state, then checks the block may stand there.
 | `axis_face` | `axis` along the clicked face's normal | logs |
 | `stairs` | `facing` from the player, `half:"top"` against a ceiling or the upper half of a side, then `shape` from the neighbors | stairs |
 | `slab` | `half` the same way | slabs |
+| `door` | `facing` from the player, `half:"lower"`, and `hinge` from the blocks beside it; the upper half goes above | doors ([Doors](#doors)) |
 
 - **Support:** `support` names a face, relative to the block's orientation (`front`, `back`, `left`, `right`, `up`, `down`, as `RelativeFace`; `none` when left out), that must be against a **solid face** of the neighboring block. A ladder has `support:"front"` (the wall it hangs on). Solid faces come from collision ([Forms](#forms)): the flat back of stairs holds a ladder; air, water, a bottom slab's side, a stair's stepped front and a grass tuft don't. Each state's support faces are turned like its collision (`StateTable.supportFaces`), and `StateTable.supported` checks them. Blocks the table doesn't know count as whole, as they do for collision, and so do places whose chunk isn't known, so nothing falls at the edge of what is loaded. Placing where the block wouldn't have its support is refused (`Placing.placed`).
 - **Refused placing** leaves everything as it was, and the client's predicted block is put back ([Command Frames: Blocks in Frames](Command%20Frames.md#blocks-in-frames)).
@@ -140,6 +143,7 @@ Placing works out the state, then checks the block may stand there.
 When a block changes, the server checks the six blocks around it, in the same command frame (`NeighborUpdates` in Factory-Core, which `ServerWorld.setBlock` runs after every change, whatever made it):
 
 - **Support lost:** a block whose `support` face no longer touches a solid face breaks and drops its item, like a ladder whose wall was dug out, or whose wall turned into a bottom slab. It drops whatever game mode the player who caused it is in, since the cause may not be a player at all.
+- **Half a door alone:** a door's half whose other half is gone goes too, dropping nothing, since the half that went first dropped the item if anything did (`StateTable.whole`).
 - **Connected forms:** a block whose state follows its neighbors works it out again: stairs set `shape` from the facing and half of the stairs beside them, by the same rule as placing. Later, fences, panes and walls join the same way.
 - **A changed block is not checked itself,** only its neighbors, so a block set by `/setblock` keeps the state given and stays without support until something beside it changes.
 - **The client predicts them** for its own places and breaks, running the same updates over the blocks it has: each change is a predicted change of its own, so it goes back with its cause if the server refuses that. Broken blocks' items come from the server.
@@ -193,6 +197,52 @@ The details are in [Navigation](Navigation.md#moves); in short:
 - **Groups:** a ladder joins the ground around it only when every profile of the size class climbs; otherwise climbs are links with a climbing requirement, and creatures that can't climb never take them.
 - **The path follower** climbs the way a player does: it holds jump to climb, sneaks to hold on, and lets go to slide down. `TestClimbing` in Factory-Server replays every climb through `PlayerSimulation.step`, and `nav.iks` sends a bot up a ladder over a wall.
 
+# Doors
+
+A door is two cells tall, placed and broken as one block, and opens and closes without being edited.
+
+```
+/* oak_door.kvt */
+{
+  material:"wood",
+  tags:[T;"door"],
+  break:{action:"chop", hardness:0.6},
+  states:{facing:[T;"north", "east", "south", "west"], half:[T;"lower", "upper"],
+          hinge:[T;"left", "right"], open:[T;"false", "true"]},
+  orient:"door",
+  place:"door",
+  forms:{left:{collision:[N;{from:[I;0, 0, 13], to:[I;16, 16, 16]}]},
+         right:{collision:[N;{from:[I;0, 0, 13], to:[I;16, 16, 16]}]},
+         upper:{collision:[N;{from:[I;0, 0, 13], to:[I;16, 16, 16]}]}},
+  support:"down"
+}
+```
+
+- **Two cells, one block:** each half is a block in its own cell, and both hold the same `facing`, `hinge` and `open`; `half` says which is which. Anything that asks whether a door is open, such as a navigation search reading the world's snapshot, gets the same answer from either half.
+- **Facing** is the way the player looked placing it, as for stairs. Closed, the panel is 3/16 m deep on the side of the cell nearest whoever placed it, as Minecraft's are.
+- **Hinge** is the side, for someone facing the door's way, it turns on. Placing picks it as Minecraft does: away from a door of the same kind beside it, so the two make a double door; else against the side with more full blocks beside its two cells; else the side of the cell that was clicked.
+- **Forms:** `left` and `right` are the lower half closed with each hinge, written facing north, and `upper` is the upper half. An open door is the other hinge's form turned a quarter turn toward its hinge side (clockwise for a left hinge), so its panel lies against that side with the hinge where it was and the handle at the free end. Every form's collision is the same panel, so every state's is a panel no more than 3/16 m deep against one side of its cell, which navigation drops from a door's cell to see the doorway, deciding by `open` who may pass ([Navigation: Blocks for Navigation](Navigation.md#blocks-for-navigation)).
+- **Placing** puts the lower half in the cell placed into and the upper half above, which must be free too (air, a fluid or `replaceable`), with neither overlapping a player, or places nothing (`Placing.placed`, `Placing.alsoPlaced`). The lower half needs a solid floor (`support:"down"`); the upper half stands on the lower and needs none.
+- **Breaking** either half breaks the door: the other half goes in the same frame's neighbor updates ([Half a door alone](#neighbor-updates)), and the item drops once.
+- **Opening and closing:** the place button on a door opens a closed one and closes an open one, whatever the hotbar holds, unless the player sneaks, which places against it as against any block. It repeats while held, as placing does. Both halves change, and so do both halves of the door it makes a double door with: the door beside it on the side away from its hinge, facing the same way with the other hinge. Clients predict it like a place, and the server's answer keeps it or puts it back.
+- **Not an edit:** opening and closing changes only `open`. The server tells its chunk listeners apart from other changes (`ServerWorld.ChunkListener.blocksToggled`, after `blocksChanged` for the same frame, only for cells nothing else changed), so navigation needn't rebuild anything; a listener that doesn't say otherwise counts them as changes. Nothing around a door is updated when it opens, since its panel has no solid face either way. Placing and breaking one are edits like any other.
+- **For creatures:** `ServerWorld.setDoorOpen`, `toggleDoor` and `doorOpen` open, close and read a door by position, either half, apart from any player's input.
+- **Looks:** the lower half's model is two cells tall (`cells: [1, 2, 1]` in its model graph) and draws the whole door, and the upper half's form is drawn with `none`, so the two halves can never be drawn apart, as by one being meshed a frame before the other. A model that reaches out of its cell is fine for meshing: positions in a section are counted from its origin, the section's bounds grow to take in every vertex, and only faces inside the cell are hidden by its neighbors. The door's model graph, `door`, builds `door_left` and `door_right`, which differ only in the side the fittings are on: a solid 2/16 m panel, like a tavern door, with two iron straps running from the hinge side and a handle at the free end, each through the panel and standing out 1/16 m on each side, so the model stays inside its cells.
+
+```
+/* looks/block/oak_door.kvt */
+{model:"lotomation:block/door_left",
+ forms:{left:{model:"lotomation:block/door_left"},
+        right:{model:"lotomation:block/door_right"},
+        upper:{model:"none"}},
+ slots:{panel:{texture:"lotomation:block/oak_planks", material:"lotomation:block/oak_planks"},
+        fittings:{texture:"lotomation:block/steel", material:"lotomation:block/steel"}}}
+```
+
+- **`/setblock`** sets one half, as it sets any block, so an operator sets both.
+- **In code:** `OrientKind.DOOR`, `PlaceKind.DOOR`, `Doors` (hinges, the upper half, what opening changes) and `StateTable.otherHalf` and `whole` in Factory-Core; `ServerWorld.place`, `setBlocks` and the door methods in Factory-Server; `ClientSession.predictPlace` in Factory-Client.
+- **Checked** by `TestDoors` in Factory-Core, `TestServerDoors` in Factory-Server and `TestPredictedDoors` in Factory-Client, and in game by `plugins/Factory-Client/scripts/checks/doors.iks`: it places a door on the floor, walks into it closed, opens it, walks through, shuts it, places a second door beside it (hinged on the far side), opens the pair from one, and breaks the second by its upper half.
+
 # First Blocks
 
 Built from the model and texture graphs in `art/`, via `buildModels` and `buildTextures`. `oak_planks` and `oak_stairs` are in the base content with their looks, and `oak_log` has the `axis` kind and `axis_face` placing, and `oak_ladder` has `facing_face` placing and its climbable front.
@@ -202,6 +252,7 @@ Built from the model and texture graphs in `art/`, via `buildModels` and `buildT
 | `oak_planks` | `cube_all` | `oak_planks` | full |
 | `oak_stairs` | `stairs`, `stairs_inner_corner`, `stairs_outer_corner` | `oak_planks` | `stairs` orientation and placing |
 | `oak_ladder` | `ladder` (slots `rung`, `rail`) | `oak`, `oak_upright` | as above |
+| `oak_door` | `door` (meshes `door_left`, `door_right`; slots `panel`, `fittings`) | `oak_planks`, `steel` | [Doors](#doors) |
 
 Each block also gets an item of the same name ([Item Entities](Item%20Entities.md#items-for-blocks)).
 

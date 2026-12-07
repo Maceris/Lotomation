@@ -1,0 +1,19 @@
+/* A door two cells tall, placed and broken whole; the place button opens and closes it. Closed, it
+   is a panel 3/16 m deep on the side of its cell nearest whoever placed it; open, the panel lies
+   against its hinge side. Two doors side by side with their hinges outside are a double door and
+   open together. The lower half needs a floor; the upper half stands on the lower. */
+{
+  material:"wood",
+  tags:[T;"door"],
+  break:{action:"chop", hardness:0.6},
+  states:{facing:[T;"north", "east", "south", "west"], half:[T;"lower", "upper"],
+          hinge:[T;"left", "right"], open:[T;"false", "true"]},
+  orient:"door",
+  place:"door",
+  forms:{
+    left:{collision:[N;{from:[I;0, 0, 13], to:[I;16, 16, 16]}]},
+    right:{collision:[N;{from:[I;0, 0, 13], to:[I;16, 16, 16]}]},
+    upper:{collision:[N;{from:[I;0, 0, 13], to:[I;16, 16, 16]}]}
+  },
+  support:"down"
+}

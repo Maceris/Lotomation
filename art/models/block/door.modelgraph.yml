@@ -1,0 +1,67 @@
+model graph: 1
+preview:
+  panel: '../../textures/block/oak_planks.texgraph.yml'
+  fittings: '../../textures/block/steel.texgraph.yml'
+nodes:
+  panel:
+    type: model/box
+    version: 1
+    at: [-160, -160]
+    set:
+      from: '0, 0, 13'
+      name: panel
+      slot: panel
+      to: '16, 32, 15'
+  strap:
+    type: model/box
+    version: 1
+    at: [-160, 0]
+    set:
+      from: 'strap, 6, 12'
+      name: strap
+      slot: fittings
+      to: 'strap + 11, 8, 16'
+  straps:
+    type: model/repeat
+    version: 1
+    at: [80, 0]
+    set:
+      count: '2'
+      step: '0, 18, 0'
+  knob:
+    type: model/box
+    version: 1
+    at: [-160, 160]
+    set:
+      from: 'knob, 14, 12'
+      name: knob
+      slot: fittings
+      to: 'knob + 2, 16, 16'
+  join1:
+    type: model/join
+    version: 1
+    at: [320, -80]
+  join2:
+    type: model/join
+    version: 1
+    at: [520, 40]
+  output1:
+    type: model/output
+    version: 1
+    at: [760, 0]
+    set:
+      cells: '1, 2, 1'
+      name: 'door_{hinge}'
+      parameters: |
+        knob: hinge == right ? 2 : 12
+        strap: hinge == right ? 5 : 0
+      slots: 'panel, fittings'
+      variants: |
+        hinge: left, right
+links:
+  - panel.parts > join1.first
+  - strap.parts > straps.parts
+  - straps.parts > join1.second
+  - join1.parts > join2.first
+  - knob.parts > join2.second
+  - join2.parts > output1.parts

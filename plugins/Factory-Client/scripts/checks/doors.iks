@@ -1,0 +1,146 @@
+// A check of doors in a running game: a door placed on the floor stands two cells tall, facing the
+// way the player looks; closed it stops the player, and the place button opens both halves so the
+// player walks through; a second door beside it hinges on the far side, and opening it opens both;
+// breaking either half takes the whole door.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/doors.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+string door = "lotomation:oak_door";
+string stone = "lotomation:stone";
+
+game.check(game.newWorld("Doors check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+
+// A stone floor with three rows of air above it, from two blocks west to two east and four north
+int x = (int) Math.floor(game.playerX());
+int y = (int) Math.floor(game.playerY() + 0.01);
+int z = (int) Math.floor(game.playerZ());
+int dx = -2;
+while (dx <= 2) {
+    int dz = -4;
+    while (dz <= 0) {
+        game.command("/setblock " + (x + dx) + " " + (y - 1) + " " + (z + dz) + " " + stone);
+        int up = 0;
+        while (up < 3) {
+            game.command("/setblock " + (x + dx) + " " + (y + up) + " " + (z + dz) + " air");
+            up = up + 1;
+        }
+        dz = dz + 1;
+    }
+    dx = dx + 1;
+}
+game.check(game.waitForBlock(x + 2, y + 2, z, "factory:air", 5), "/setblock cleared the room");
+game.command("/gamemode creative");
+game.command("/tp " + (x + 0.5) + " " + y + " " + (z + 0.5));
+game.sleep(500);
+
+// Looking north and down at the floor two blocks ahead: a door, both halves, hinged left
+game.pointSlot(0, door);
+game.look(0, -39);
+game.sleep(500);
+t.holdKey("mouse_right");
+game.check(game.waitForBlock(x, y + 1, z - 2, door, 5), "placed a door, upper half and all");
+t.releaseKey("mouse_right");
+game.sleep(300);
+game.check(game.blockAt(x, y, z - 2) == door, "the lower half is there");
+game.check(game.blockState(x, y, z - 2) == "facing=north,half=lower,hinge=left,open=false", "it faces north, hinged left, closed, got " + game.blockState(x, y, z - 2));
+game.check(game.blockState(x, y + 1, z - 2) == "facing=north,half=upper,hinge=left,open=false", "the upper half matches, got " + game.blockState(x, y + 1, z - 2));
+game.look(0, 0);
+game.sleep(500);
+await(t.saveWindow(folder + "/closed.png"));
+
+// Closed, it stops the player
+game.command("/gamemode survival");
+t.holdKey("w");
+game.sleep(1000);
+t.releaseKey("w");
+game.sleep(300);
+game.check(game.playerZ() > z - 1, "the closed door stopped the player at z " + game.playerZ());
+
+// The place button on it opens both halves
+t.holdKey("mouse_right");
+game.sleep(60);
+t.releaseKey("mouse_right");
+int waited = 0;
+while (game.blockState(x, y, z - 2) != "facing=north,half=lower,hinge=left,open=true" && waited < 40) {
+    game.sleep(50);
+    waited = waited + 1;
+}
+game.check(game.blockState(x, y, z - 2) == "facing=north,half=lower,hinge=left,open=true", "opened the lower half, got " + game.blockState(x, y, z - 2));
+game.check(game.blockState(x, y + 1, z - 2) == "facing=north,half=upper,hinge=left,open=true", "and the upper, got " + game.blockState(x, y + 1, z - 2));
+game.sleep(500);
+game.check(game.waitingBlocks() == 0, "the server kept it open");
+await(t.saveWindow(folder + "/open.png"));
+
+// Open, the player walks through
+t.holdKey("w");
+game.sleep(800);
+t.releaseKey("w");
+game.sleep(300);
+game.check(game.playerZ() < z - 2, "walked through the open door to z " + game.playerZ());
+
+// Back, and shut it again: open, its panel is against its hinge side, so stand in line with it
+game.command("/gamemode creative");
+game.command("/tp " + (x + 0.1) + " " + y + " " + (z + 0.5));
+game.look(0, 0);
+game.sleep(500);
+t.holdKey("mouse_right");
+game.sleep(60);
+t.releaseKey("mouse_right");
+waited = 0;
+while (game.blockState(x, y + 1, z - 2) != "facing=north,half=upper,hinge=left,open=false" && waited < 40) {
+    game.sleep(50);
+    waited = waited + 1;
+}
+game.check(game.blockState(x, y, z - 2) == "facing=north,half=lower,hinge=left,open=false", "closed it again, got " + game.blockState(x, y, z - 2));
+
+// A second door to the east hinges on its east side, making a double door
+game.command("/tp " + (x + 1.5) + " " + y + " " + (z + 0.5));
+game.look(0, -39);
+game.sleep(500);
+t.holdKey("mouse_right");
+game.check(game.waitForBlock(x + 1, y + 1, z - 2, door, 5), "placed a second door");
+t.releaseKey("mouse_right");
+game.sleep(300);
+game.check(game.blockState(x + 1, y, z - 2) == "facing=north,half=lower,hinge=right,open=false", "hinged on the far side, got " + game.blockState(x + 1, y, z - 2));
+
+// Opening one opens both
+game.look(0, 0);
+game.sleep(500);
+t.holdKey("mouse_right");
+game.sleep(60);
+t.releaseKey("mouse_right");
+waited = 0;
+while (game.blockState(x, y, z - 2) != "facing=north,half=lower,hinge=left,open=true" && waited < 40) {
+    game.sleep(50);
+    waited = waited + 1;
+}
+game.check(game.blockState(x + 1, y + 1, z - 2) == "facing=north,half=upper,hinge=right,open=true", "opened the door clicked, got " + game.blockState(x + 1, y + 1, z - 2));
+game.check(game.blockState(x, y + 1, z - 2) == "facing=north,half=upper,hinge=left,open=true", "and the other of the pair, got " + game.blockState(x, y + 1, z - 2));
+game.command("/tp " + (x + 1.0) + " " + y + " " + (z + 1.5));
+game.sleep(800);
+await(t.saveWindow(folder + "/double_open.png"));
+
+// Shut, from in line with the second door's open panel on its east side, then breaking its upper
+// half, at eye height, takes the whole door
+game.command("/tp " + (x + 1.9) + " " + y + " " + (z + 0.5));
+game.look(0, 0);
+game.sleep(300);
+t.holdKey("mouse_right");
+game.sleep(60);
+t.releaseKey("mouse_right");
+game.sleep(500);
+game.check(game.blockState(x + 1, y, z - 2) == "facing=north,half=lower,hinge=right,open=false", "shut the pair, got " + game.blockState(x + 1, y, z - 2));
+t.holdKey("mouse_left");
+game.check(game.waitForBlock(x + 1, y + 1, z - 2, "factory:air", 5), "broke the upper half");
+t.releaseKey("mouse_left");
+game.check(game.waitForBlock(x + 1, y, z - 2, "factory:air", 5), "the lower half went with it");
+game.check(game.blockAt(x, y, z - 2) == door, "the first door stays");
+game.sleep(500);
+game.check(game.waitingBlocks() == 0, "nothing left waiting for the server");

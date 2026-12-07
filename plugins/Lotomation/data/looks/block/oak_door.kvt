@@ -1,0 +1,9 @@
+/* The lower half draws the whole door, both cells, so the two halves can't be drawn apart; the
+   upper half draws nothing. Each hinge's model faces north, closed; the block's state turns it,
+   and an open door is the other hinge's model turned toward its hinge side. */
+{model:"lotomation:block/door_left",
+ forms:{left:{model:"lotomation:block/door_left"},
+        right:{model:"lotomation:block/door_right"},
+        upper:{model:"none"}},
+ slots:{panel:{texture:"lotomation:block/oak_planks", material:"lotomation:block/oak_planks"},
+        fittings:{texture:"lotomation:block/steel", material:"lotomation:block/steel"}}}
