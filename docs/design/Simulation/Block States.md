@@ -104,7 +104,7 @@ Both are predicted, like movement ([Command Frames: Blocks in Frames](Command%20
 - **Holding** the place button places in the frame it goes down, then every 0.2 s (12 frames) while it stays down, as in Minecraft; a quicker second click waits for the repeat. The server refuses places closer together than that. Each place is a press in that frame's input, with the selected slot, so the server places from the same movement, look and slot the client did ([Command Frames: Inputs](Command%20Frames.md#inputs)).
 - **On screen:** a small cross marks the middle of the screen, and the aimed block's outline boxes are drawn.
 - **In code:** `Aim` (the ray, against `BlockView.outline`; the client's `BlockHistory` keeps each change's outline beside its shape, so replayed frames aim as the server did), `Placing` (where a block goes, what it replaces, overlap with players), `Breaking` (the system that counts up breaking, and the cap), `BreakRule` and `Hardness` (times from block files) in Factory-Core, used alike by `ServerWorld` and the client's `ClientSession`; `AimOutline` and `CrackOverlay` in Factory-Client draw the outline and the cracks.
-- **Checked in game** by `plugins/Factory-Client/scripts/checks/placing.iks`, run headless like the other checks: it builds a wall, then places against it with and without dirt, holding the button, toward the player, and in creative. `states.iks` places an oak log against a wall (lying along z), stairs against the wall's upper half (upside down), and stairs beside a west-facing stair (an outer corner) that turn the stair beside them, and sets stairs by `/setblock` with state, then takes one away to straighten its neighbor. `outlines.iks` aims at a grass tuft by its outline and over its top, places dirt into its cell, and breaks it. `breaking.iks` breaks dirt by holding and letting go early, holds on steel by hand, and breaks a row in creative. Check scripts hold mouse buttons for the game's controls with `t.holdKey("mouse_right")`.
+- **Checked in game** by `plugins/Factory-Client/scripts/checks/placing.iks`, run headless like the other checks: it builds a wall, then places against it with and without dirt, holding the button, toward the player, and in creative. `states.iks` places an oak log against a wall (lying along z), stairs against the wall's upper half (upside down), and stairs beside a west-facing stair (an outer corner) that turn the stair beside them, and sets stairs by `/setblock` with state, then takes one away to straighten its neighbor. `outlines.iks` aims at a grass tuft by its outline and over its top, places dirt into its cell, and breaks it. `support.iks` takes a ladder's wall away by command (the ladder drops, the one below keeps its wall), breaks a wall with a ladder on its side (predicted at once, and the server agrees), and places against a stair's stepped front (refused) and its whole back. `breaking.iks` breaks dirt by holding and letting go early, holds on steel by hand, and breaks a row in creative. Check scripts hold mouse buttons for the game's controls with `t.holdKey("mouse_right")`.
 - **Breaking** is holding the use button (the left mouse button by default) on a block. It takes time:
   - a block file's `break` gives the action and tier a tool needs ([Tools: Actions](../Types%20of%20Things/Tools.md)) and `hardness`, the seconds it takes with the right tool at speed 1, such as `break:{action:"dig", hardness:0.15}` for dirt or `break:{tier:1, hardness:5}` for steel. Left out, the action is `break`, the tier 0 and the hardness 1 s. The base blocks use Minecraft's times: dirt 0.75 s by hand, stone 7.5 s, a log 3 s;
   - a tool with the right action and a high enough tier breaks it at the tool's speed; the wrong action, or bare hands, takes five times as long; with too low a tier, breaking makes no progress at all, since the tier is what decides how deep a player digs. Blocks tagged `indestructible` never break outside creative;
@@ -131,19 +131,20 @@ Placing works out the state, then checks the block may stand there.
 | `stairs` | `facing` from the player, `half:"top"` against a ceiling or the upper half of a side, then `shape` from the neighbors | stairs |
 | `slab` | `half` the same way | slabs |
 
-- **Support:** `support` names a face, relative to the block's orientation, that must be against a **solid face** of the neighboring block. A ladder has `support:"front"` (the wall it hangs on). Solid faces come from collision ([Forms](#forms)): the flat back of stairs holds a ladder; air, water, a bottom slab's side and a grass tuft don't.
+- **Support:** `support` names a face, relative to the block's orientation (`front`, `back`, `left`, `right`, `up`, `down`, as `RelativeFace`; `none` when left out), that must be against a **solid face** of the neighboring block. A ladder has `support:"front"` (the wall it hangs on). Solid faces come from collision ([Forms](#forms)): the flat back of stairs holds a ladder; air, water, a bottom slab's side, a stair's stepped front and a grass tuft don't. Each state's support faces are turned like its collision (`StateTable.supportFaces`), and `StateTable.supported` checks them. Blocks the table doesn't know count as whole, as they do for collision, and so do places whose chunk isn't known, so nothing falls at the edge of what is loaded. Placing where the block wouldn't have its support is refused (`Placing.placed`).
 - **Refused placing** leaves everything as it was, and the client's predicted block is put back ([Command Frames: Blocks in Frames](Command%20Frames.md#blocks-in-frames)).
 - **`/setblock` takes state,** `/setblock ~ ~ ~ oak_ladder[facing=east]`, skips placement kinds and support (an operator can put anything anywhere), and still runs neighbor updates on the blocks around it. Keys left out take their defaults; a key the block doesn't have, or a value it doesn't list, is refused with the values it does.
 
 # Neighbor Updates
 
-When a block changes, the server checks the six blocks around it, in the same command frame:
+When a block changes, the server checks the six blocks around it, in the same command frame (`NeighborUpdates` in Factory-Core, which `ServerWorld.setBlock` runs after every change, whatever made it):
 
-- **Support lost:** a block whose `support` face no longer touches a solid face breaks and drops its item, like a ladder whose wall was dug out, or whose wall turned into a bottom slab.
-- **Connected forms:** a block whose state follows its neighbors works it out again: stairs set `shape` from the stairs beside them. Later, fences, panes and walls join the same way.
-- **Stairs already follow their neighbors,** ahead of the rest: when any block changes, by placing, breaking or `/setblock`, the stairs on its four sides take the shape the stairs around them now give them, by the same rule as placing (`Placing.reshapedAround`). A stair's shape comes only from the facing and half of the stairs beside it, never their shapes, so these changes cause no more. The client predicts them with the change that caused them, and they go back with it if the server refuses it. A block set by `/setblock` keeps the state given, though its neighbors still follow it.
+- **Support lost:** a block whose `support` face no longer touches a solid face breaks and drops its item, like a ladder whose wall was dug out, or whose wall turned into a bottom slab. It drops whatever game mode the player who caused it is in, since the cause may not be a player at all.
+- **Connected forms:** a block whose state follows its neighbors works it out again: stairs set `shape` from the facing and half of the stairs beside them, by the same rule as placing. Later, fences, panes and walls join the same way.
+- **A changed block is not checked itself,** only its neighbors, so a block set by `/setblock` keeps the state given and stays without support until something beside it changes.
+- **The client predicts them** for its own places and breaks, running the same updates over the blocks it has: each change is a predicted change of its own, so it goes back with its cause if the server refuses that. Broken blocks' items come from the server.
 - **One batch:** every change an update causes is stamped with the same frame as its cause and goes in the same `BlockChanges` message, so navigation and clients see the wall and the ladder go together.
-- **Cascades** run until nothing changes, in a fixed order (position order within each round) so they are deterministic. A frame does at most 4096 updates and carries the rest to the next, so a long chain of collapsing ladders can't stall a frame.
+- **Cascades:** each change checks the blocks around it in turn, until nothing changes, in rounds, each in position order (by y, then z, then x), so they are deterministic. A frame checks at most 4096 blocks and carries the rest to the next, where they run before anything else, so a long chain of collapsing blocks can't stall a frame.
 - **Drops** become [item entities](Item%20Entities.md), as when a player breaks the block.
 
 # Ladders
@@ -160,14 +161,15 @@ A ladder is a thin board against one face of its cell. The rest of the cell is o
   orient:"facing",
   place:"facing_face",
   collision:[N;{from:[I;0, 0, 0], to:[I;16, 16, 2]}],
-  climb:"front"
+  climb:"front",
+  support:"front"
 }
 ```
 
 - **Facing** is the way the climber faces, toward the wall. A north-facing ladder hangs on the north face of its cell, which is how the ladder model graph is built.
 - **Collision:** 2/16 m against the wall, as deep as the model's rails and rungs. A body 0.6 m wide fits in the rest.
 - **`climb`** names the climbable face relative to the orientation (`front`, `back`, `left`, `right`, `up`, `down`, as `RelativeFace`; `none` when left out). Each state gets a climbable-face mask, turned like its collision: `StateTable.climbFaces`, read through `BlockShapes.climbFaces` and `BlockView.climbFaces`, and kept in the client's `BlockHistory` so replayed frames climb as the server did. The `climbable` tag marks the block for navigation's climb kinds. Vines will hang on any face with support, so their mask will come from state too.
-- **Support** will be the same face (`support:"front"`, [Steps](#steps), step 9): breaking the wall, or replacing it with something without a solid face there, drops the ladder in the same frame. Until then a ladder stays where it is put, and can't be placed on a top or bottom face.
+- **Support** is the same face (`support:"front"`): a ladder can't be placed without a solid face to hang on, and breaking the wall, or replacing it with something without a solid face there, drops the ladder in the same frame ([Neighbor Updates](#neighbor-updates)). Ladders don't hold each other up, so each in a column needs its own wall. A ladder can't be placed on a top or bottom face.
 
 ## Climbing Movement
 
@@ -205,7 +207,7 @@ Each block also gets an item of the same name ([Item Entities](Item%20Entities.m
 
 # Changes This Needs
 
-- **Factory-Core:** `support` in block files and its schema; `Block` keeping its state id beside its name and state, so hot paths skip the lookup in `StateTable`.
+- **Factory-Core:** `Block` keeping its state id beside its name and state, so hot paths skip the lookup in `StateTable`.
 - **Factory-Client:** `when` in looks.
 - **Inputs:** the alternate use button ([Abilities](../Gameplay/Abilities.md)).
 - **Climbing in navigation:** climb moves in `MoveGenerator`, links in `Hierarchy`, and the path follower, reading `BlockView.climbFaces` (or `StateTable.climbFaces` by state id) as players' movement does.

@@ -73,14 +73,19 @@ t.releaseKey("left_shift");
 game.sleep(2000);
 game.check(Math.abs(game.playerY() - y) < 0.01, "letting go slid down to the floor, feet at " + game.playerY());
 
-// Walking into it to the top steps off onto the wall: forward is let go once the feet are up
+// Walking into it to the top steps off onto the wall: forward is let go once the feet are up and
+// over the wall, so the timing of the poll doesn't decide how far it walks
 t.holdKey("w");
 int waited = 0;
 while (game.playerY() < y + 2.99 && waited < 60) {
     game.sleep(100);
     waited = waited + 1;
 }
-game.sleep(150);
+waited = 0;
+while (game.playerZ() > z - 2.25 && waited < 40) {
+    game.sleep(25);
+    waited = waited + 1;
+}
 t.releaseKey("w");
 game.sleep(500);
 game.check(Math.abs(game.playerY() - (y + 3)) < 0.01, "climbed onto the wall's top, feet at " + game.playerY());

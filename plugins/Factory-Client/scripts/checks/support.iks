@@ -1,0 +1,101 @@
+// A check of support in a running game: a ladder needs a whole face of the block it faces. Taking
+// a wall block away by command takes its ladder with it and drops the ladder's item, while the
+// ladder below keeps its own wall; a player breaking a wall block takes a ladder hanging on its
+// side at once, as the client predicts and the server agrees; and a ladder can't be placed against
+// a stair's stepped front, though its whole back holds one.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/support.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+string ladder = "lotomation:oak_ladder";
+string stone = "lotomation:stone";
+string air = "factory:air";
+
+game.check(game.newWorld("Support check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+
+// A stone wall two high, three blocks north, the cells before it and beside it cleared, on a
+// stone floor
+int x = (int) Math.floor(game.playerX());
+int y = (int) Math.floor(game.playerY() + 0.01);
+int z = (int) Math.floor(game.playerZ());
+int up = 0;
+while (up < 4) {
+    game.command("/setblock " + x + " " + (y + up) + " " + (z - 1) + " air");
+    game.command("/setblock " + x + " " + (y + up) + " " + (z - 2) + " air");
+    game.command("/setblock " + (x - 1) + " " + (y + up) + " " + (z - 3) + " air");
+    if (up < 2) {
+        game.command("/setblock " + x + " " + (y + up) + " " + (z - 3) + " " + stone);
+    } else {
+        game.command("/setblock " + x + " " + (y + up) + " " + (z - 3) + " air");
+    }
+    up = up + 1;
+}
+game.command("/setblock " + x + " " + (y - 1) + " " + (z - 1) + " " + stone);
+game.command("/setblock " + x + " " + (y - 1) + " " + (z - 2) + " " + stone);
+game.command("/setblock " + (x - 1) + " " + (y - 1) + " " + (z - 3) + " " + stone);
+game.command("/setblock " + x + " " + y + " " + (z - 2) + " " + ladder + "[facing=north]");
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 2) + " " + ladder + "[facing=north]");
+game.check(game.waitForBlock(x, y + 1, z - 2, ladder, 5), "set two ladders on the wall");
+game.check(game.blockAt(x, y, z - 2) == ladder, "the lower one too");
+game.look(0, 10);
+game.sleep(500);
+await(t.saveWindow(folder + "/before.png"));
+
+// The upper wall block goes by command: its ladder goes too and drops; the lower one stays
+int itemsBefore = game.itemEntities();
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 3) + " air");
+game.check(game.waitForBlock(x, y + 1, z - 2, air, 5), "the upper ladder fell with its wall");
+game.check(game.blockAt(x, y, z - 2) == ladder, "the lower ladder kept its own wall");
+game.check(game.waitForItemEntities(itemsBefore + 1, 5), "the fallen ladder dropped its item");
+game.sleep(500);
+await(t.saveWindow(folder + "/fallen.png"));
+
+// A ladder on the wall's west side, facing east into it; the ladder in front goes, so the player
+// aims at the wall itself
+game.command("/setblock " + x + " " + y + " " + (z - 2) + " air");
+game.command("/setblock " + (x - 1) + " " + y + " " + (z - 3) + " " + ladder + "[facing=east]");
+game.check(game.waitForBlock(x - 1, y, z - 3, ladder, 5), "set a ladder on the wall's side");
+game.check(game.waitForBlock(x, y, z - 2, air, 5), "cleared the cell in front of the wall");
+
+// Breaking the wall in creative takes the side ladder at once, and the server agrees
+game.command("/gamemode creative");
+game.look(0, -20);
+game.sleep(500);
+t.holdKey("mouse_left");
+game.check(game.waitForBlock(x, y, z - 3, air, 5), "broke the wall");
+t.releaseKey("mouse_left");
+game.check(game.blockAt(x - 1, y, z - 3) == air, "the side ladder went with it, got " + game.blockAt(x - 1, y, z - 3));
+game.sleep(1000);
+game.check(game.blockAt(x - 1, y, z - 3) == air, "and stayed gone once the server answered");
+game.check(game.waitingBlocks() == 0, "nothing left waiting for the server");
+
+// A stair's stepped front holds no ladder: one facing north shows its step to the south
+game.command("/setblock " + x + " " + y + " " + (z - 3) + " lotomation:oak_stairs[facing=north]");
+game.check(game.waitForBlock(x, y, z - 3, "lotomation:oak_stairs", 5), "set a stair where the wall was");
+game.pointSlot(0, ladder);
+game.sleep(300);
+t.holdKey("mouse_right");
+game.sleep(400);
+t.releaseKey("mouse_right");
+game.sleep(1000);
+game.check(game.blockAt(x, y, z - 2) == air, "no ladder against the stair's front, got " + game.blockAt(x, y, z - 2));
+game.check(game.waitingBlocks() == 0, "nothing left waiting for the server");
+await(t.saveWindow(folder + "/stair.png"));
+
+// Turned around, the stair shows its whole back, which holds one
+game.command("/setblock " + x + " " + y + " " + (z - 3) + " lotomation:oak_stairs[facing=south]");
+game.check(game.waitForBlock(x, y, z - 3, "lotomation:oak_stairs", 5), "turned the stair");
+game.sleep(300);
+t.holdKey("mouse_right");
+game.check(game.waitForBlock(x, y, z - 2, ladder, 5), "a ladder goes against the stair's back");
+t.releaseKey("mouse_right");
+game.sleep(500);
+game.check(game.blockState(x, y, z - 2) == "facing=north", "facing the stair, got " + game.blockState(x, y, z - 2));
+game.check(game.waitingBlocks() == 0, "nothing left waiting for the server");
+await(t.saveWindow(folder + "/stair_back.png"));

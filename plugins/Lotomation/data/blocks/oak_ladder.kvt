@@ -1,4 +1,5 @@
-/* A board against the wall it faces; the rest of its cell is open, and a body inside climbs it. */
+/* A board against the wall it faces, which must hold it; the rest of its cell is open, and a body
+   inside climbs it. */
 {
   material:"wood",
   tags:[T;"climbable"],
@@ -7,5 +8,6 @@
   orient:"facing",
   place:"facing_face",
   collision:[N;{from:[I;0, 0, 0], to:[I;16, 16, 2]}],
-  climb:"front"
+  climb:"front",
+  support:"front"
 }
