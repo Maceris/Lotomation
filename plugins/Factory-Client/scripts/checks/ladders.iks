@@ -1,0 +1,89 @@
+// A check of ladders in a running game: a ladder placed against a wall faces it; walking into a
+// ladder three high climbs it and steps off onto the wall's top; sneaking holds on; letting go
+// slides back down.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/ladders.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+string ladder = "lotomation:oak_ladder";
+string stone = "lotomation:stone";
+
+game.check(game.newWorld("Ladders check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+
+// A stone wall three high, three blocks north, with the two columns before it and the cells above
+// it cleared, on a stone floor
+int x = (int) Math.floor(game.playerX());
+int y = (int) Math.floor(game.playerY() + 0.01);
+int z = (int) Math.floor(game.playerZ());
+int up = 0;
+while (up < 6) {
+    game.command("/setblock " + x + " " + (y + up) + " " + (z - 1) + " air");
+    game.command("/setblock " + x + " " + (y + up) + " " + (z - 2) + " air");
+    if (up < 3) {
+        game.command("/setblock " + x + " " + (y + up) + " " + (z - 3) + " " + stone);
+    } else {
+        game.command("/setblock " + x + " " + (y + up) + " " + (z - 3) + " air");
+        game.command("/setblock " + x + " " + (y + up) + " " + (z - 4) + " air");
+    }
+    up = up + 1;
+}
+game.command("/setblock " + x + " " + (y - 1) + " " + (z - 1) + " " + stone);
+game.command("/setblock " + x + " " + (y - 1) + " " + (z - 2) + " " + stone);
+game.command("/setblock " + x + " " + (y + 2) + " " + (z - 4) + " " + stone);
+game.check(game.waitForBlock(x, y + 2, z - 4, stone, 5), "/setblock made the wall");
+
+// Placing against the wall's south face makes a ladder facing north, toward the wall
+game.command("/gamemode creative");
+game.pointSlot(0, ladder);
+game.look(0, -20);
+game.sleep(500);
+t.holdKey("mouse_right");
+game.check(game.waitForBlock(x, y, z - 2, ladder, 5), "placed a ladder against the wall");
+t.releaseKey("mouse_right");
+game.sleep(300);
+game.check(game.blockState(x, y, z - 2) == "facing=north", "it faces the wall, got " + game.blockState(x, y, z - 2));
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 2) + " " + ladder + "[facing=north]");
+game.command("/setblock " + x + " " + (y + 2) + " " + (z - 2) + " " + ladder + "[facing=north]");
+game.check(game.waitForBlock(x, y + 2, z - 2, ladder, 5), "/setblock stacked the ladder three high");
+game.command("/gamemode survival");
+game.look(0, 10);
+game.sleep(500);
+await(t.saveWindow(folder + "/ladder.png"));
+
+// Walking into it climbs; let go of forward and sneak, and it holds on
+t.holdKey("w");
+game.sleep(1000);
+t.releaseKey("w");
+t.holdKey("left_shift");
+game.sleep(300);
+double held = game.playerY();
+game.check(held > y + 0.5, "climbed part way, feet at " + held);
+game.sleep(1000);
+game.check(Math.abs(game.playerY() - held) < 0.01, "sneaking held on, feet at " + game.playerY() + " from " + held);
+await(t.saveWindow(folder + "/holding.png"));
+
+// Letting go slides back down to the floor
+t.releaseKey("left_shift");
+game.sleep(2000);
+game.check(Math.abs(game.playerY() - y) < 0.01, "letting go slid down to the floor, feet at " + game.playerY());
+
+// Walking into it to the top steps off onto the wall: forward is let go once the feet are up
+t.holdKey("w");
+int waited = 0;
+while (game.playerY() < y + 2.99 && waited < 60) {
+    game.sleep(100);
+    waited = waited + 1;
+}
+game.sleep(150);
+t.releaseKey("w");
+game.sleep(500);
+game.check(Math.abs(game.playerY() - (y + 3)) < 0.01, "climbed onto the wall's top, feet at " + game.playerY());
+game.check(game.playerZ() < z - 2, "stepped off onto the wall, z " + game.playerZ());
+await(t.saveWindow(folder + "/top.png"));
+game.check(game.waitingBlocks() == 0, "nothing left waiting for the server");

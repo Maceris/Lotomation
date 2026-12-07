@@ -1,0 +1,11 @@
+/* A board against the wall it faces; the rest of its cell is open, and a body inside climbs it. */
+{
+  material:"wood",
+  tags:[T;"climbable"],
+  break:{action:"chop", hardness:0.4},
+  states:{facing:[T;"north", "east", "south", "west"]},
+  orient:"facing",
+  place:"facing_face",
+  collision:[N;{from:[I;0, 0, 0], to:[I;16, 16, 2]}],
+  climb:"front"
+}

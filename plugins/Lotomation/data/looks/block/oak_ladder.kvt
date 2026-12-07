@@ -1,0 +1,4 @@
+/* The model faces north, against the wall on its north side; the block's state turns it. */
+{model:"lotomation:block/ladder",
+ slots:{rung:{texture:"lotomation:block/oak", material:"lotomation:block/oak_planks"},
+        rail:{texture:"lotomation:block/oak_upright", material:"lotomation:block/oak_planks"}}}

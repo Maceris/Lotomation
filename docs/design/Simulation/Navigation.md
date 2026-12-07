@@ -321,7 +321,7 @@ Measured by the scenario runs on generated fixture terrain 192 blocks across, wa
 
 # Changes This Needs
 
-- **Block changes carry state:** `BlockChanges` sends only block names, so a turned stair placed during play reaches clients facing north. Planned in [Block States](Block%20States.md), with ladders and their climbable faces.
+- **Climb moves and links** over ladders: the blocks are in the game, with climbable faces per state (`StateTable.climbFaces`) and players climbing them ([Block States: Ladders](Block%20States.md#ladders)).
 - **The `harmful` tag** for fire, lava and the like.
 - **Doors and gates** as blocks that open and close (not in the game yet), with their state readable by searches without an edit.
 - **Fall damage** with a rule the costs can use (health comes with survival).

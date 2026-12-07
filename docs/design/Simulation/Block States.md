@@ -153,31 +153,33 @@ A ladder is a thin board against one face of its cell. The rest of the cell is o
 ```
 /* oak_ladder.kvt */
 {
-  tags:[T;"wooden", "climbable"],
-  states:{facing:[T;"north","east","south","west"]},
+  material:"wood",
+  tags:[T;"climbable"],
+  break:{action:"chop", hardness:0.4},
+  states:{facing:[T;"north", "east", "south", "west"]},
   orient:"facing",
-  collision:[N;{from:[I;0,0,0], to:[I;16,16,1]}],
-  climb:"front",
-  support:"front",
-  place:"facing_face"
+  place:"facing_face",
+  collision:[N;{from:[I;0, 0, 0], to:[I;16, 16, 2]}],
+  climb:"front"
 }
 ```
 
 - **Facing** is the way the climber faces, toward the wall. A north-facing ladder hangs on the north face of its cell, which is how the ladder model graph is built.
-- **Collision:** 1/16 m against the wall, as the slab of its face. A body 0.6 m wide fits in the rest.
-- **`climb`** names the climbable face relative to the orientation; with the `climbable` tag, each state gets a climbable-face mask beside its nav shape. Vines will hang on any face with support, so their mask comes from state too.
-- **Support** is the same face: breaking the wall, or replacing it with something without a solid face there, drops the ladder in the same frame.
+- **Collision:** 2/16 m against the wall, as deep as the model's rails and rungs. A body 0.6 m wide fits in the rest.
+- **`climb`** names the climbable face relative to the orientation (`front`, `back`, `left`, `right`, `up`, `down`, as `RelativeFace`; `none` when left out). Each state gets a climbable-face mask, turned like its collision: `StateTable.climbFaces`, read through `BlockShapes.climbFaces` and `BlockView.climbFaces`, and kept in the client's `BlockHistory` so replayed frames climb as the server did. The `climbable` tag marks the block for navigation's climb kinds. Vines will hang on any face with support, so their mask will come from state too.
+- **Support** will be the same face (`support:"front"`, [Steps](#steps), step 9): breaking the wall, or replacing it with something without a solid face there, drops the ladder in the same frame. Until then a ladder stays where it is put, and can't be placed on a top or bottom face.
 
 ## Climbing Movement
 
 Movement ([Command Frames: Movement](Command%20Frames.md#movement)) gets a climbing case, in fixed point like the rest:
 
-- **Holding on:** a body whose feet are in a cell with a climbable face is climbing. Horizontal speed is capped at 3 m/s (Minecraft's 0.15 blocks a tick), so stepping into and along the ladder still works.
-- **Up:** moving into the climbable face, or holding jump, climbs at 2.35 m/s.
+- **Holding on:** a body whose feet are in a cell with a climbable face is climbing: the cell holding the middle of its feet. Horizontal speed is capped at 3 m/s (Minecraft's 0.15 blocks a tick), so stepping into and along the ladder still works.
+- **Up:** moving into the climbable face (the keys point toward it, even when the board stops the body), or holding jump, climbs at 2.35 m/s.
 - **Holding still:** sneaking holds the body where it is.
 - **Down:** with neither, the body slides down at most 3 m/s.
 - **Getting off:** at the top, climbing lifts the feet above the top rung, and stepping forward walks onto the block above the wall (a step up of at most half a block). Stepping backward or sideways out of the cell lets go.
-- These numbers are Minecraft's, and become the `climb` speed of the player's movement profile.
+- These numbers are Minecraft's: `PlayerSimulation.CLIMB_SPEED` and `CLIMB_SLIDE_SPEED`, in `PlayerSimulation.walk`. They are to become the `climb` speed of the player's movement profile when navigation plans climbs.
+- **Checked** by `TestClimbing` in Factory-Core, and in game by `plugins/Factory-Client/scripts/checks/ladders.iks`: it places a ladder against a wall (facing it), stacks it three high, climbs part way, holds on sneaking, slides down, then climbs to the top and steps onto the wall.
 
 ## Climbing in Navigation
 
@@ -191,22 +193,22 @@ From [Navigation](Navigation.md#moves), climbing on climbable blocks is:
 
 # First Blocks
 
-Built from the model and texture graphs in `art/`, via `buildModels` and `buildTextures`. `oak_planks` and `oak_stairs` are in the base content with their looks, and `oak_log` has the `axis` kind and `axis_face` placing. The ladder's model and textures are built, waiting for its block.
+Built from the model and texture graphs in `art/`, via `buildModels` and `buildTextures`. `oak_planks` and `oak_stairs` are in the base content with their looks, and `oak_log` has the `axis` kind and `axis_face` placing, and `oak_ladder` has `facing_face` placing and its climbable front.
 
 | Block | Model graph | Texture graphs | Rules |
 | --- | --- | --- | --- |
 | `oak_planks` | `cube_all` | `oak_planks` | full |
 | `oak_stairs` | `stairs`, `stairs_inner_corner`, `stairs_outer_corner` | `oak_planks` | `stairs` orientation and placing |
-| `oak_ladder` | `ladder` | `oak`, `oak_upright` | as above |
+| `oak_ladder` | `ladder` (slots `rung`, `rail`) | `oak`, `oak_upright` | as above |
 
 Each block also gets an item of the same name ([Item Entities](Item%20Entities.md#items-for-blocks)).
 
 # Changes This Needs
 
-- **Factory-Core:** `support` and `climb` in block files and their schema; climbable-face masks; `Block` keeping its state id beside its name and state, so hot paths skip the lookup in `StateTable`.
+- **Factory-Core:** `support` in block files and its schema; `Block` keeping its state id beside its name and state, so hot paths skip the lookup in `StateTable`.
 - **Factory-Client:** `when` in looks.
 - **Inputs:** the alternate use button ([Abilities](../Gameplay/Abilities.md)).
-- **Climbing** in `PlayerSimulation`, climb moves in `MoveGenerator`, links in `Hierarchy`, and the path follower.
+- **Climbing in navigation:** climb moves in `MoveGenerator`, links in `Hierarchy`, and the path follower, reading `BlockView.climbFaces` (or `StateTable.climbFaces` by state id) as players' movement does.
 
 # Steps
 
