@@ -39,8 +39,8 @@ Next to the kind, tags (shared names, like every tag):
 
 - **Climbable** (`climbable`) marks ladders, vines and the like for content; navigation goes by their climbable faces.
 - **Unclimbable** (`unclimbable`) for slick or very smooth blocks (polished stone, ice, glass) that not even `any` climbers can hold.
-- **Doors and gates** (`door`, a kind of `openable`). Creatures that open doors pass through at a cost; for the rest a closed door is a wall.
-- **Avoid** costs from tags such as `harmful` (fire, lava, cactus): extra cost, or no entry for creatures that care.
+- **Doors and gates** (`door`, a kind of `openable`). Creatures that open doors pass through at a cost; for the rest a closed door is a wall. A door's state key `open` is `true` or `false`; a door without one is closed. Its collision is panels no deeper than 3/16 m against a side of each half's cell, in every state, and navigation leaves them out the way it leaves out boards, so it sees a doorway whether the door is open or not and decides from the state who goes through ([Doors and Harm](#doors-and-harm)).
+- **Harmful** (`harmful`): fire, lava, cactus and the like. Creatures that avoid harm pay extra to go in, and some never do.
 - **Roads** (`road`). Profiles that like roads (people) get a discount on them, so they keep to streets when it's not much longer. Roads are blocks like any other: a player can dig one up or lay a new one, and navigation follows.
 
 Each block state's boxes are summarized once, when the registry loads, into a **nav shape**:
@@ -62,14 +62,15 @@ A creature kind names a **movement profile**: data, like everything else a creat
   - how much fall damage it accepts: a drop that hurts costs extra time per point of damage, so a creature takes it only when the way round is much longer. A drop that would kill it is never a move.
 - **Climbing:** `climbing` is `none` (the default), `climbable` (blocks with climbable faces only) or `any` (every solid face that isn't `unclimbable`, ceilings included), and `climb_speed` in m/s (2.35 by default). A player climbs ladders at the speed movement climbs them.
 - **Swimming:** swim speed, or none. Whether it can leave the fluid at all (a fish can't).
-- **Doors:** whether it opens doors and gates (people do; animals and zombies don't).
+- **Doors:** `doors`, whether it opens doors and gates (people do; animals and zombies don't). False by default.
+- **Harm:** `harmful` is `ignore`, `avoid` (the default) or `refuse`, and `harmful_cost` is what going into harm costs one that avoids it, in ms (5,000 by default, about 20 blocks' walk).
 - **Flying:** fly speed, or none.
 - **Special moves** split by cooldown ([Abilities](../Gameplay/Abilities.md)):
   - **Without a cooldown** (a frog's long jump, a creature that blinks every step): planned with, as moves of the profile with their reach.
   - **With a cooldown** (a teleport spell): never planned with. The path follower uses one on the spot when it is ready and saves time, such as teleporting across a chasm the path goes around.
 
   **Why:** a cooldown makes a move's cost depend on when the creature gets there, and costs precomputed per chunk can't know that.
-- **Costs:** extra cost per avoid tag and per medium, like Minecraft's path-type penalties, and a discount for roads. The search's estimate uses the cheapest cost per meter the profile can get, discount included, so it never overestimates.
+- **Costs:** the harmful cost, extra cost per medium, like Minecraft's path-type penalties, and a discount for roads. The search's estimate uses the cheapest cost per meter the profile can get, discount included, so it never overestimates.
 
 **Costs are time,** in whole milliseconds, which is 1/16 of a command frame (a frame is exactly 16 ms): one block walked at 4.3 m/s costs 233. That lets a swim, a climb and a walk compare fairly, the way Baritone counts game ticks.
 
@@ -78,7 +79,7 @@ A creature kind names a **movement profile**: data, like everything else a creat
 
 **Why not whole frames:** a walked block is 14.5 frames. Rounding every move to a frame would add up to half a frame of error per move, a few percent over a long path, enough to tip choices between routes. Milliseconds keep that error under 1% and are still frames, just in sixteenths.
 
-**The keys** are `size`, `walk_speed`, `sprint_speed`, `jump_height`, `gap` (in blocks), `safe_drop`, `max_drop` and `hurt_cost` (ms per meter past the safe drop, until there is fall damage). Bots have player bodies, so they use the player's profile, built into the code from the player's movement numbers rather than read from content.
+**The keys** are `size`, `walk_speed`, `sprint_speed`, `jump_height`, `gap` (in blocks), `safe_drop`, `max_drop` and `hurt_cost` (ms per meter past the safe drop, until there is fall damage), with `climbing`, `climb_speed`, `doors`, `harmful` and `harmful_cost` above. Bots have player bodies, so they use the player's profile, built into the code from the player's movement numbers rather than read from content.
 
 **Profiles are few:** a world has a handful (a person, a critter, a spider, a fish, a bird, a big beast), and many creature kinds share one. Profiles store no graph data of their own: they read the graph of their size class ([Hierarchy](#hierarchy)).
 
@@ -186,12 +187,10 @@ Gaps are the one place this isn't exact: the generator takes the first landing w
 - Costs above level 0 are estimates: crossing a group is costed as walking straight from where the chain enters it to where it leaves. The exact moves come from refining.
 - **Why not better costs inside groups:** exact costs, a level 0 search for every crossing, brought paths on the fixture terrain less than a point nearer optimal for ten times the query time, so costs between representatives, their cheap version, would gain less still. The gap was in refining instead ([Queries](#queries)).
 
-**Counts:** each group counts the places in it that hold a door or a block with an avoid tag (`harmful`). They wait for doors and the `harmful` tag ([Changes This Needs](#changes-this-needs)): until then there is nothing to count. These can stop some creatures without any edit: a closed door stops an animal, an open one doesn't. A search that cares about a count looks inside a group whose count isn't zero ([Queries](#queries)).
-
 **Shared and per size class:**
 - **Shared by every class:** the nav chunk, meaning the summary of a chunk's blocks (each cell's kind, medium and nav shape, the places, and their clearance). It is built once per chunk.
 - **Per size class:** groups and links, because the places a body fits depend on its size. A class's levels are built when a creature of that class needs them, and dropped when none is nearby.
-- **Per profile:** nothing is stored. Jump height, gap, safe drop, climb kind, doors and speeds are read off the links' requirements and costs at search time. Avoid costs and road discounts apply in level 0 searches.
+- **Per profile:** nothing is stored. Jump height, gap, safe drop, climb kind, doors, harm and speeds are read off the links' requirements and costs at search time. Road discounts apply in level 0 searches.
 
 **Why groups and not HPA*'s transitions:**
 - HPA* needs a search between every pair of transitions in a cluster after every edit. A 16^3 chunk has six faces plus jumps and drops that leave it, so that is many searches, and per profile. Grouping is a flood fill and a union of links.
@@ -202,14 +201,27 @@ Gaps are the one place this isn't exact: the generator takes the first landing w
 
 **Swimmers and fliers:** their places are the leaves of an octree of free space per chunk, the way Warframe's flight does it, so open sky and deep water are a few big leaves, not thousands of cells. Each octree node keeps the smallest clearance in it. The leaves are grouped like any other places.
 
-**Reachability:** two places in the same group, at any level, reach each other. Otherwise a search over the top level, a few hundred groups for the whole simulated area, decides it, with links filtered by the profile's requirements. The answer is exact, except where a count makes the search look inside a group.
+**Reachability:** two places in the same group, at any level, reach each other. Otherwise a search over the top level, a few hundred groups for the whole simulated area, decides it, with links filtered by the profile's requirements and the doors as they are now. The answer is exact.
+
+## Doors and Harm
+
+**Marks:** a place is in a door when its body's box overlaps a door's cell, and harmful when the box overlaps a harmful block's cell or its feet rest on one. Navigation also marks whether that door is closed now.
+
+**Kinds of place:** plain, door and harmful places are kept in separate groups, but for the one exception below. A move needs something only when it goes **into** a door or harmful place from outside one: opening doors, or going into harm. So a creature can always walk out, and a stretch of harmful ground or a double door is one group. The move's link carries what it needs, like any other requirement:
+- **Doors:** a profile that opens doors makes the link; one that doesn't makes it only while the door is open, which the search reads from the nav chunk as it is now.
+- **Harm:** a profile that refuses harm never makes the link; one that avoids it pays its harmful cost on top.
+- Doors join the groups around them when every profile of the class opens doors. Harmful places never do, even when every profile goes in, so a search over groups always sees what going in costs.
+
+Level 0 searches use the same rules on every move, and a closed door costs a creature that opens it half a second. Smoothing never pulls a path straight across a door or harmful place.
+
+**Why groups of their own and not counts:** a group that counted the doors and harmful places inside it would have to be searched through its children whenever its count mattered, down to level 0, and reachability would stop being exact. With their own groups, the existing link requirements answer it exactly, and the groups don't depend on whether a door is open: opening one changes a mark in the nav chunk, and the groups built again come out the same.
 
 # Queries
 
 - **Short trips:** start and goal under about 24 blocks apart use plain A* at level 0 (hierarchies lose there), once reachability says the goal can be reached: a plain search to a goal that can't be reached floods everything reachable first.
 - **Longer trips** run one A* over the levels at once, with three rules from Castle Story:
   - **Finer near the ends:** a place reached is searched as its group at the coarsest level whose box holds neither the goal nor the start and is at least two box widths from both. Nearer, a finer level is used, down to level 2. Fine near the start keeps the groups the first piece refines small: coarse there, a piece could refine boxes 128 blocks wide, and p99 was 4 to 5.5 ms instead of 1.2 to 1.6.
-  - **Pessimistic:** a group whose counts matter to the creature (doors for one that doesn't open them, harmful blocks for one that avoids them) is searched through its children, down to level 0 where needed, against the blocks' current state. A coarse path never assumes a closed door is open.
+  - **Doors as they are:** a link into a door is taken by a creature that doesn't open doors only while the door is open, so a coarse path never assumes a closed door is open. Links into harm add the creature's harmful cost.
   - **Converge quickly:** a node whose parent was already expanded isn't expanded again.
 
   A group's cost to cross is estimated as walking straight from where the chain enters it to where its exit link starts. The result is a chain of groups, coarse far ahead and fine near the goal.
@@ -245,7 +257,7 @@ Gaps are the one place this isn't exact: the generator takes the first landing w
 
   Before any merged links or upper box near a marked chunk is handed out, the marked chunk is grouped again, so a search never mixes old and new numbering.
 - **Edits that change nothing for a class** (in the sky, or deep in rock) cost only the check that the rebuilt groups are the same.
-- **Opening and closing a door isn't an edit for navigation:** the counts make searches check doors as they are. Placing or breaking one is.
+- **Opening and closing a door** is a block change like any other: the nav chunk is built again with the door's new state, and the groups come out the same, since whether a door is open isn't part of them. Paths through it are stamped stale, so a creature that can't open doors finds out a door closed on its way and mends its path.
 - **Loading** a chunk builds the nav chunks (and groups) of it and of each neighbor whose 26 neighbors are now all loaded. **Unloading** drops them for it and its neighbors, and the links into them.
 - **Every level 1 box an edit marks gets a version:** the count of edits and loads when it changed, kept by navigation across all classes. A load or unload stamps its chunk and the chunks around it. A creature reads the count when it asks for a path; each frame it asks whether any place its moves still start from, any cell a long straight walk crosses, or where it ends, was stamped later. So it knows its path is stale before walking into the change. After 65,536 stamps they are all forgotten, and every older path counts as stale once.
 - **`ServerWorld` tells navigation** when a chunk has loaded, when one is unloaded, and the block changes of each frame as one batch, with copies of the chunks that changed. A nav chunk is rebuilt whole when any cell its places look at changed: about 0.1 ms.
@@ -284,7 +296,7 @@ Gaps are the one place this isn't exact: the generator takes the first landing w
 # Testing
 
 - **Fixture worlds:**
-  - Small worlds drawn as text, one layer per block of height, in Factory-Server's test resources. The characters stand for full, air, water, slab, stair, ladder and cobweb.
+  - Small worlds drawn as text, one layer per block of height, in Factory-Server's test resources. The characters stand for full, air, water, slab, stair, ladder, cobweb, door (open or closed), fire and magma.
   - A test block registry, not Lotomation's content.
 - **Moves:** one test per move kind and size, such as:
   - a gap one longer than a profile can jump;
@@ -299,6 +311,7 @@ Gaps are the one place this isn't exact: the generator takes the first landing w
   - After every frame of a seeded random run of edits (one to three blocks a frame, among pillars, pits and floating ledges for long drops), each class's groups and the upper boxes over them equal a fresh build of the same world: `TestEdits`, for medium, large and gargantuan bodies.
   - A bot whose way is walled off mid-walk mends its path and arrives; one walled off from side to side gives up short of the wall (`TestRepair`).
   - Climbing (`TestClimbing`): on a tower only a ladder reaches, only climbers find a way up, and one that won't drop that far climbs down; a bot climbs up and back down; and on generated terrain with ladders up pillars and the wall, search over the levels agrees with plain A*. The random edit runs scatter ladders too.
+  - Doors and harm (`TestDoorsAndHarm`): a closed door stops only profiles that don't open doors, and opening it changes no groups; profiles that ignore, barely avoid, strongly avoid or refuse harm cross a magma band or go around it as their costs say; and on generated terrain with magma in the floor and a closed door in the wall's gap, search over the levels agrees with plain A* for each kind of profile, within 2.5% of its cost on average. The random edit runs scatter doors, fire and magma too.
 - **Every move works in the movement code:** each kind of move the generator makes is replayed through the real movement step from its start place, and must land at its end place within a tolerance. This keeps navigation and movement from drifting apart.
 - **Scenarios:**
   - Start and goal pairs on seeded generated terrain, with each pair's optimal cost stored, like the Moving AI benchmark files: Factory-Server's `TestScenarios`, with `nav/scenarios.txt` and a copy of Factory-Core's fixture worldgen data (not Lotomation's) in its test resources. Two worlds 192 blocks across, 60 pairs each.
@@ -335,15 +348,15 @@ Measured by the scenario runs on generated fixture terrain 192 blocks across, wa
 
 # Changes This Needs
 
-- **The `harmful` tag** for fire, lava and the like.
-- **Doors and gates** as blocks that open and close (not in the game yet), with their state readable by searches without an edit.
+- **Harmful blocks** in content (fire, lava, cactus), tagged `harmful`. The tag exists; nothing has it yet.
+- **Doors and gates** as blocks that open and close (not in the game yet), with the `open` state and thin panels described in [Blocks for Navigation](#blocks-for-navigation), and a way for the server to open and close one.
 - **Fall damage** with a rule the costs can use (health comes with survival).
 - **Movement:** swimming, climbing surfaces for `any` climbers, and flight for creatures. Also bodies sized per entity, and movement numbers per creature kind, which answers the [Command Frames](Command%20Frames.md#open-questions) question about where movement numbers live.
 - **World frames** with creature entities ([Command Frames](Command%20Frames.md#steps), step 2).
 
 # Steps
 
-1. **Counts,** once doors and the `harmful` tag exist.
+1. **Opening doors,** once doors are in the game: the follower opens a closed door on its path and waits for it, the player's profile (which bots use) opens doors, and `nav.iks` sends a bot through a door. Until then the player's profile doesn't open doors, so bots don't plan through closed ones.
 2. **Any-surface climbers:** clinging to solid faces and ceilings, and over edges between them, once movement climbs them.
 3. **Swimming and flying:** volume octrees per chunk, take-off and landing, Lazy Theta*.
 4. **Special moves:** cooldown-free abilities as profile moves, and the follower using cooldown abilities on the spot.
