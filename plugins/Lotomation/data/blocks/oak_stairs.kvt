@@ -1,0 +1,14 @@
+{
+  material:"wood",
+  break:{action:"chop", hardness:0.6},
+  states:{facing:[T;"north", "east", "south", "west"], half:[T;"bottom", "top"],
+          shape:[T;"straight", "inner_left", "inner_right", "outer_left", "outer_right"]},
+  orient:"stairs",
+  place:"stairs",
+  forms:{
+    straight:{collision:[N;{from:[I;0, 0, 0], to:[I;16, 8, 16]}, {from:[I;0, 8, 0], to:[I;16, 16, 8]}]},
+    inner:{collision:[N;{from:[I;0, 0, 0], to:[I;16, 8, 16]}, {from:[I;0, 8, 0], to:[I;16, 16, 8]},
+                        {from:[I;0, 8, 8], to:[I;8, 16, 16]}]},
+    outer:{collision:[N;{from:[I;0, 0, 0], to:[I;16, 8, 16]}, {from:[I;0, 8, 0], to:[I;8, 16, 8]}]}
+  }
+}

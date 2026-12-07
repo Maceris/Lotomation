@@ -33,7 +33,9 @@ A block file lists its state keys and their values, the first value being the de
 
 - **States are small and fixed,** as the [Save File Format](../User%20Data/Save%20File%20Format.md#state-and-block-entities) says: they live in the chunk palette, so a block with 40 states costs nothing until those states appear. Anything that changes freely (a chest's contents) is block entity data, never state.
 - **State ids:** the registry numbers every state of every block, densely, at load. A chunk's palette entry resolves to a state id once; collision, nav shapes, looks, tags, solid faces and climbable faces are arrays by state id. State ids are only for the running game: disk and the network carry names and state values, so mods loading in another order change nothing saved.
-- **Unknown values:** a state value the definition doesn't list (an old save, a removed mod) falls back to that key's default, and is logged once per palette entry.
+- **Unknown values:** a state value the definition doesn't list (an old save, a removed mod) falls back to that key's default, and is logged once per value.
+- **Blocks keep every value:** the server writes each block's state out in full before it goes in a chunk, so two ways of naming the same state make the same palette entry, and the client compares blocks by value.
+- **In code:** `StateList` (keys, values, state numbers, `k=v,k=v` text), `OrientKind`, `PlaceKind` and `Orientation` (the 24 turns) in Factory-Core; `BlockDefinition.States` holds a block's list, kind, forms and placement; `StateTable` numbers every state at load and keeps the per-state arrays (form, orientation, turned shape, nav shape, solid faces); `BlockShapes` answers by state through it.
 
 ## Orientation
 
@@ -100,7 +102,7 @@ Both are predicted, like movement ([Command Frames: Blocks in Frames](Command%20
 - **Holding** the place button places in the frame it goes down, then every 0.2 s (12 frames) while it stays down, as in Minecraft; a quicker second click waits for the repeat. The server refuses places closer together than that. Each place is a press in that frame's input, with the selected slot, so the server places from the same movement, look and slot the client did ([Command Frames: Inputs](Command%20Frames.md#inputs)).
 - **On screen:** a small cross marks the middle of the screen, and the boxes of the aimed block's shape are outlined.
 - **In code:** `Aim` (the ray), `Placing` (where a block goes, what it replaces, overlap with players), `Breaking` (the system that counts up breaking, and the cap), `BreakRule` and `Hardness` (times from block files) in Factory-Core, used alike by `ServerWorld` and the client's `ClientSession`; `CrackOverlay` in Factory-Client draws the cracks.
-- **Checked in game** by `plugins/Factory-Client/scripts/checks/placing.iks`, run headless like the other checks: it builds a wall, then places against it with and without dirt, holding the button, toward the player, and in creative. `breaking.iks` breaks dirt by holding and letting go early, holds on steel by hand, and breaks a row in creative. Check scripts hold mouse buttons for the game's controls with `t.holdKey("mouse_right")`.
+- **Checked in game** by `plugins/Factory-Client/scripts/checks/placing.iks`, run headless like the other checks: it builds a wall, then places against it with and without dirt, holding the button, toward the player, and in creative. `states.iks` places an oak log against a wall (lying along z), stairs against the wall's upper half (upside down), and stairs beside a west-facing stair (an outer corner), and sets stairs by `/setblock` with state. `breaking.iks` breaks dirt by holding and letting go early, holds on steel by hand, and breaks a row in creative. Check scripts hold mouse buttons for the game's controls with `t.holdKey("mouse_right")`.
 - **Breaking** is holding the use button (the left mouse button by default) on a block. It takes time:
   - a block file's `break` gives the action and tier a tool needs ([Tools: Actions](../Types%20of%20Things/Tools.md)) and `hardness`, the seconds it takes with the right tool at speed 1, such as `break:{action:"dig", hardness:0.15}` for dirt or `break:{tier:1, hardness:5}` for steel. Left out, the action is `break`, the tier 0 and the hardness 1 s. The base blocks use Minecraft's times: dirt 0.75 s by hand, stone 7.5 s, a log 3 s;
   - a tool with the right action and a high enough tier breaks it at the tool's speed; the wrong action, or bare hands, takes five times as long; with too low a tier, breaking makes no progress at all, since the tier is what decides how deep a player digs. Blocks tagged `indestructible` never break outside creative;
@@ -116,7 +118,7 @@ Both are predicted, like movement ([Command Frames: Blocks in Frames](Command%20
 
 Placing works out the state, then checks the block may stand there.
 
-- **Placement kinds** set the state from how it was placed. `place` in the block file names one:
+- **Placement kinds** set the state from how it was placed, the same way on the client and the server (`Placing.placed`), which reads the neighbors for stair corners. `place` in the block file names one:
 
 | Kind | Sets | For |
 | --- | --- | --- |
@@ -129,7 +131,7 @@ Placing works out the state, then checks the block may stand there.
 
 - **Support:** `support` names a face, relative to the block's orientation, that must be against a **solid face** of the neighboring block. A ladder has `support:"front"` (the wall it hangs on). Solid faces come from collision ([Forms](#forms)): the flat back of stairs holds a ladder; air, water, a bottom slab's side and a grass tuft don't.
 - **Refused placing** leaves everything as it was, and the client's predicted block is put back ([Command Frames: Blocks in Frames](Command%20Frames.md#blocks-in-frames)).
-- **`/setblock` takes state,** `/setblock ~ ~ ~ oak_ladder[facing=east]`, skips placement kinds and support (an operator can put anything anywhere), and still runs neighbor updates on the blocks around it.
+- **`/setblock` takes state,** `/setblock ~ ~ ~ oak_ladder[facing=east]`, skips placement kinds and support (an operator can put anything anywhere), and still runs neighbor updates on the blocks around it. Keys left out take their defaults; a key the block doesn't have, or a value it doesn't list, is refused with the values it does.
 
 # Neighbor Updates
 
@@ -186,7 +188,7 @@ From [Navigation](Navigation.md#moves), climbing on climbable blocks is:
 
 # First Blocks
 
-Built from the model and texture graphs already started, via `buildModels` and `buildTextures`:
+Built from the model and texture graphs already started, via `buildModels` and `buildTextures`. The block files for `oak_planks` and `oak_stairs` (with its three forms) are in the base content, and `oak_log` has the `axis` kind and `axis_face` placing; until their looks exist they draw as placeholder cubes.
 
 | Block | Model graph | Texture graphs | Rules |
 | --- | --- | --- | --- |
@@ -198,9 +200,7 @@ Each block also gets an item of the same name ([Item Entities](Item%20Entities.m
 
 # Changes This Needs
 
-- **Factory-Core:** `states`, `orient`, `forms`, `place`, `support` and `climb` in block files and their schema; state ids in `BlockRegistry`; `BlockShape` turned all 24 ways; `BlockShapes` and `NavShape` indexed by state id instead of name and `facing`; solid-face and climbable-face masks; `Block` keeping its state id beside its name and state.
-- **Network:** `BlockChanges` carries each change's state, not only its name, so a turned stair placed during play no longer reaches clients facing north. `BlockHistory` keeps state ids.
-- **`/setblock`** with `[key=value,...]`.
+- **Factory-Core:** `support` and `climb` in block files and their schema; climbable-face masks; `Block` keeping its state id beside its name and state, so hot paths skip the lookup in `StateTable`.
 - **Factory-Client:** looks with forms, slots and `when`; turned meshes, hidden faces and far colors; meshing by state id.
 - **Looks with slots:** generated meshes need their slots' materials and a repeating texture wrap (`BlockLooks` uses clamp).
 - **Inputs:** the alternate use button ([Abilities](../Gameplay/Abilities.md)).

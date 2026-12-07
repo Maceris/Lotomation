@@ -1,0 +1,83 @@
+// A check of block states in a running game: placing works out a block's state from how it was
+// placed (a log along the face clicked, stairs facing the way the player looks, upside down against
+// the upper half of a wall, turning a corner beside other stairs), and /setblock takes a state.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/states.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+string stone = "lotomation:stone";
+string log = "lotomation:oak_log";
+string stairs = "lotomation:oak_stairs";
+string air = "factory:air";
+
+game.check(game.newWorld("States check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+game.command("/gamemode creative");
+
+// A wall three blocks north at eye height, the cells before it cleared, on a stone floor
+int x = (int) Math.floor(game.playerX());
+int y = (int) Math.floor(game.playerY() + 0.01);
+int z = (int) Math.floor(game.playerZ());
+for (int i = 1; i <= 2; i = i + 1) {
+    game.command("/setblock " + x + " " + y + " " + (z - i) + " air");
+    game.command("/setblock " + x + " " + (y + 1) + " " + (z - i) + " air");
+    game.command("/setblock " + x + " " + (y - 1) + " " + (z - i) + " " + stone);
+}
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 3) + " " + stone);
+game.check(game.waitForBlock(x, y + 1, z - 3, stone, 5), "/setblock made the wall");
+game.look(0, 0);
+game.sleep(500);
+
+// A log placed against the wall's south face lies along z
+game.pointSlot(0, log);
+game.sleep(300);
+t.holdKey("mouse_right");
+game.sleep(100);
+t.releaseKey("mouse_right");
+game.check(game.waitForBlock(x, y + 1, z - 2, log, 5), "placed a log against the wall");
+game.check(game.blockState(x, y + 1, z - 2) == "axis=z", "the log lies along z, got " + game.blockState(x, y + 1, z - 2));
+
+// Stairs against the upper half of the wall hang upside down, facing north, the way we look. The
+// command waits for the server to place the log first, as it would otherwise come before it.
+game.sleep(500);
+game.check(game.waitingBlocks() == 0, "the server placed the log");
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 2) + " air");
+game.check(game.waitForBlock(x, y + 1, z - 2, air, 5), "took the log away");
+game.pointSlot(0, stairs);
+game.sleep(600);
+t.holdKey("mouse_right");
+game.sleep(100);
+t.releaseKey("mouse_right");
+game.check(game.waitForBlock(x, y + 1, z - 2, stairs, 5), "placed stairs against the wall");
+string top = game.blockState(x, y + 1, z - 2);
+game.check(top == "facing=north,half=top,shape=straight", "top stairs facing north, got " + top);
+
+// On the floor, behind a stair facing west: an outer corner on the left
+game.command("/setblock " + x + " " + y + " " + (z - 2) + " " + stairs + "[facing=west]");
+game.check(game.waitForBlock(x, y, z - 2, stairs, 5), "/setblock made stairs facing west");
+game.check(game.blockState(x, y, z - 2) == "facing=west,half=bottom,shape=straight", "/setblock set the state, got " + game.blockState(x, y, z - 2));
+game.look(0, -58);
+game.sleep(600);
+string floor = x + " " + (y - 1) + " " + (z - 1) + " 3";
+game.check(game.aimed() == floor, "aims at the floor's top, got " + game.aimed());
+t.holdKey("mouse_right");
+game.sleep(100);
+t.releaseKey("mouse_right");
+game.check(game.waitForBlock(x, y, z - 1, stairs, 5), "placed stairs on the floor");
+string corner = game.blockState(x, y, z - 1);
+game.check(corner == "facing=north,half=bottom,shape=outer_left", "an outer corner on the left, got " + corner);
+game.sleep(500);
+game.check(game.waitingBlocks() == 0, "the server kept every placed state");
+game.look(0, -35);
+await(t.frames(5));
+await(t.saveWindow(folder + "/stairs.png"));
+
+// A state the block doesn't have changes nothing
+game.command("/setblock " + x + " " + y + " " + (z - 2) + " " + stairs + "[facing=up]");
+game.sleep(500);
+game.check(game.blockState(x, y, z - 2) == "facing=west,half=bottom,shape=straight", "a bad state changed nothing");

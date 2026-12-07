@@ -1,1 +1,1 @@
-{material:"wood", break:{action:"chop", hardness:0.6}}
+{material:"wood", break:{action:"chop", hardness:0.6}, states:{axis:[T;"y", "x", "z"]}, orient:"axis", place:"axis_face"}
