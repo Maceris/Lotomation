@@ -1,0 +1,53 @@
+model graph: 1
+preview:
+  rung: '../../textures/block/oak.texgraph.yml'
+  rail: '../../textures/block/oak_upright.texgraph.yml'
+nodes:
+  box1:
+    type: model/box
+    version: 1
+    at: [-144, -104]
+    set:
+      from: '1, 0, 0'
+      name: Rail
+      slot: rail
+      to: '2, 16, 1'
+  box2:
+    type: model/box
+    version: 1
+    at: [-144, 96]
+    set:
+      from: '0, 3, 1'
+      name: Step
+      slot: rung
+      to: '16, 4, 2'
+  join2:
+    type: model/join
+    version: 1
+    at: [328, 24]
+  output1:
+    type: model/output
+    version: 1
+    at: [616, -40]
+    set:
+      slots: 'rung, rail'
+  repeat1:
+    type: model/repeat
+    version: 1
+    at: [96, -88]
+    set:
+      count: '2'
+      step: '13, 0,  0'
+  repeat2:
+    type: model/repeat
+    version: 1
+    at: [96, 96]
+    set:
+      count: '4'
+      step: '0, 4, 0'
+links:
+  - box1.parts > repeat1.parts
+  - box2.parts > repeat2.parts
+  - join2.parts > output1.parts
+  - repeat1.parts > join2.first
+  - repeat2.parts > join2.second

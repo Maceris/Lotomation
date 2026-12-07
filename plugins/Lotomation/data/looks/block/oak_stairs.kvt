@@ -1,0 +1,6 @@
+/* Each form's model faces north; the block's state turns it. The one slot, body, is planks. */
+{model:"lotomation:block/stairs",
+ forms:{straight:{model:"lotomation:block/stairs"},
+        inner:{model:"lotomation:block/stairs_inner_corner"},
+        outer:{model:"lotomation:block/stairs_outer_corner"}},
+ slots:{body:{texture:"lotomation:block/oak_planks", material:"lotomation:block/oak_planks"}}}

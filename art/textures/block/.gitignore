@@ -21,6 +21,10 @@ grass_tuft.height.png
 grass_tuft.normal.png
 grass_tuft.orm.png
 grass_tuft.png
+oak.height.png
+oak.normal.png
+oak.orm.png
+oak.png
 oak_leaves.height.png
 oak_leaves.normal.png
 oak_leaves.orm.png
@@ -29,6 +33,14 @@ oak_log.height.png
 oak_log.normal.png
 oak_log.orm.png
 oak_log.png
+oak_planks.height.png
+oak_planks.normal.png
+oak_planks.orm.png
+oak_planks.png
+oak_upright.height.png
+oak_upright.normal.png
+oak_upright.orm.png
+oak_upright.png
 sand.height.png
 sand.normal.png
 sand.orm.png

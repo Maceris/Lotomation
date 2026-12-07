@@ -1,0 +1,48 @@
+texture graph: 1
+size: [16, 16]
+seed: 9
+data: '../../../plugins/Lotomation/data'
+maps: '..'
+texture: 'block/oak_upright'
+model: 'block/cube_all'
+nodes:
+  all1:
+    type: output/all
+    version: 1
+    at: [960, 0]
+  constant1:
+    type: input/constant
+    version: 1
+    at: [720, 480]
+    set:
+      value: '0.7'
+  expression1:
+    type: math/expression
+    version: 1
+    at: [240, 0]
+    set:
+      formula: 'max(0, min(1, 0.45 + (fract(sin(floor(px / 4) * 91.7) * 4375.5) - 0.5) * 0.15 + b * 0.12 - (fract(sin(px * 12.9898 + floor(((py + px * 5) % 16) / 4) * 78.233) * 43758.5453) > 0.72 ? 0.3 : 0)))'
+  expression2:
+    type: math/expression
+    version: 1
+    at: [240, 240]
+    set:
+      formula: '(fract(sin(px * 12.9898 + floor(((py + px * 5) % 16) / 4) * 78.233) * 43758.5453) > 0.72) ? 0.8 : 1'
+  gradient_map1:
+    type: color/gradient_map
+    version: 1
+    at: [480, 0]
+    set:
+      stops: '0:#6e4e2c 0.5:#9a7347 1:#b98f5c'
+  white1:
+    type: noise/white
+    version: 1
+    at: [0, 0]
+    set:
+      size: '1'
+links:
+  - constant1.value > all1.roughness
+  - expression1.result > gradient_map1.value
+  - expression2.result > all1.height
+  - gradient_map1.color > all1.color
+  - white1.value > expression1.b

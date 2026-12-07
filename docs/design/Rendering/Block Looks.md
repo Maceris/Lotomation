@@ -53,6 +53,7 @@ Text KVT, like the worldgen data. A look names three pieces and holds no values 
 - **Names** are namespaced paths under the `models`, `textures` or `render_materials` folder of the plugin the namespace names, without the extension; with no namespace, `lotomation`. Another plugin's `overrides/<namespace>/` wins over the plugin's own file.
 - **The texture is the base color**, under the material's values. A block with no material is a matte non-metal (roughness 0.85, specular 0.5), see-through if it is a fluid; a material that is missing or broken is logged and drawn the same way.
 - A block with no look file is drawn as a cube in a color picked from its name, so new blocks are never invisible.
+- **Forms and slots:** a block whose states take different shapes names a model per form (`forms`), and a generated model's named material slots each take a texture and material (`slots`), slots left out taking the look's own; see [Block States: Looks by State](../Simulation/Block%20States.md#looks-by-state). Slotted models come from model graphs, whose texture coordinates are positions in meters, so their textures repeat; hand-made models pick parts of their texture, so theirs clamp.
 
 ## Materials
 
@@ -118,7 +119,7 @@ Base color comes from a graph, or for a texture no graph makes, is painted by ha
 
 ## Far Away
 
-Far sections are drawn as flat colors, each triangle its material's average, with separate materials for faces pointing up and down. Since a block has one texture, `BlockMeshes` works out from the model's UVs what its up, down and side faces show (`FaceAverages`, holes left out). Where they differ, as grass's green top and dirt sides do, it gives the material top and bottom variants that draw the same up close and state their own far color (Graphics' `Material.averageColor`).
+Far sections are drawn as flat colors, each triangle its material's average, with separate materials for faces pointing up and down. `BlockMeshes` works out from each material's triangles and UVs what its up, down and side faces show once the block is turned (`FaceAverages`, holes left out), so a log on its side shows bark on top. Where they differ, as grass's green top and dirt sides do, it gives the material top and bottom variants that draw the same up close and state their own far color (Graphics' `Material.averageColor`).
 
 # Models
 
@@ -134,7 +135,7 @@ Many blocks aren't cubes and aren't very voxel-like either: chests, lecterns, to
 | `cube_bottom_top` | 48x16: the sides, the top, then the bottom | grass |
 
 - **Made in the asset editor.** Models are authored or imported in the asset editor and exported in the engine's own `.ika` format to `models/block/<name>.ika`; the game doesn't read source formats like OBJ or glTF. The file holds one mesh (a `MESH` section: vertices, triangles, bounds) and no materials, since the look file chooses those.
-- **Sources** live in the repo under `art/models/block/`, as files the asset editor imports (OBJ for now). A block model fills its cell from 0 to 1 m; sources centered on their bottom, as Blockbench and Minecraft models are, are moved to the cell's corner on export.
+- **Sources** live in the repo under `art/models/block/`: model graphs (`<name>.modelgraph.yml`), which `bin/buildModels` in the editor repo builds into meshes with named material slots (Asset-Converter's `docs/design/Model Graphs.md`), and files the asset editor imports (OBJ for now). A block model fills its cell from 0 to 1 m; sources centered on their bottom, as Blockbench and Minecraft models are, are moved to the cell's corner on export.
 - **Exporting:** open the source in the asset editor's workbench, and use the Export section (whole scene or the selected node, with "The file's origin is the middle of the bottom" for Blockbench-style sources). It reports the vertex and triangle counts, the bounds and any vertices off the 1/16 m grid. Scripts can do the same without the window: `converter.exportMesh(source, target, bottomCenter)`, to re-export every model in one go.
 - Vertices sit on 1/16 m steps, and UVs map one texture pixel to 1/16 m, except for the rare exceptions.
 - A look file names the model, and the one texture its UVs read.
@@ -150,7 +151,7 @@ Many blocks aren't cubes and aren't very voxel-like either: chests, lecterns, to
 
 # Open Questions
 
-- **Model authoring:** which tools feed the asset editor (Blockbench, Blender, or both), and what the export holds besides the mesh: and whether a model can be turned to face the way it was placed.
+- **Model authoring:** which tools feed the asset editor (Blockbench, Blender, or both), and what the export holds besides the mesh.
 - **Animated textures,** such as flowing water or lava: frames in one image, or a shader effect.
 - **Connected textures,** such as glass panes that join seamlessly.
 - **Light from blocks:** whether emissive blocks also cast light (point lights per lamp, or the emission alone).

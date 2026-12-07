@@ -87,11 +87,13 @@ Looks stay client owned ([Mods: Rules and Looks](../User%20Data/Mods.md#rules-an
 
 - **Slots are named for the part, not the material,** since the same model is drawn in many: the stair models have one slot, `body`, which oak stairs fill with planks and cobblestone or concrete stairs with theirs. The ladder's `rung` and `rail` are parts too.
 - **A model per form,** turned by the state's orientation. The model library's meshes are untextured and carry named material slots (Asset-Converter's `docs/design/Model Graphs.md`), so a look gives each slot a texture and material. A look with one texture and no `slots` (every look today) still works: it fills every slot.
-- **Swaps by state:** `when` lists state matches, in order, each replacing some slots' texture or material. A running machine glows by swapping in an emissive material; a plant's stages are forms, each its own model.
+- **Swaps by state:** `when` lists state matches, in order, each replacing some slots' texture or material. A running machine glows by swapping in an emissive material; a plant's stages are forms, each its own model. `when` waits for the first block that needs it.
 - **Turning a mesh** turns positions, normals and tangents. UVs stay as they are, so a ladder's grain turns with it.
 - **Hidden faces** come from the turned mesh: the faces of the cell it covers are worked out per form, then turned, so a top stair hides its neighbor above, not below.
 - **Far away,** a form's up and down colors are turned too: a log lying on its side shows bark on top.
-- **Meshing** looks up each block's state id in a table of (mesh, orientation, slot materials), built once from the looks, so chunk meshing reads one array per block and never the state values.
+- **Meshing** asks once per chunk palette entry how its state is drawn: the parts (a mesh and material per slot) and the turn, made the first time a form is seen turned that way, so chunk meshing never reads state values. Parts are shared by the turns that leave the same side of the model on top, since only far colors differ between them. Every part of a block is its own placement in the same cell, and which faces neighbors hide is worked out once from the whole model.
+- **In code:** `BlockLook` (forms and slots) and `BlockLooks` (slot lists from the model's `SLOT` section, repeating textures) in Factory-Client's `render.looks`; `BlockMeshes` makes each state's parts and matches `Orientation` with Graphics' `CubeRotations`, which the section baker turns placements by; `ChunkSections` places them; `FaceAverages` works out far colors from the turned faces.
+- **Checked in game** by `plugins/Factory-Client/scripts/checks/looks.iks`, which sets rows of stairs, planks and logs in every kind of state and saves a picture of each row to compare by eye.
 
 # Placing and Breaking
 
@@ -188,7 +190,7 @@ From [Navigation](Navigation.md#moves), climbing on climbable blocks is:
 
 # First Blocks
 
-Built from the model and texture graphs already started, via `buildModels` and `buildTextures`. The block files for `oak_planks` and `oak_stairs` (with its three forms) are in the base content, and `oak_log` has the `axis` kind and `axis_face` placing; until their looks exist they draw as placeholder cubes.
+Built from the model and texture graphs in `art/`, via `buildModels` and `buildTextures`. `oak_planks` and `oak_stairs` are in the base content with their looks, and `oak_log` has the `axis` kind and `axis_face` placing. The ladder's model and textures are built, waiting for its block.
 
 | Block | Model graph | Texture graphs | Rules |
 | --- | --- | --- | --- |
@@ -201,12 +203,9 @@ Each block also gets an item of the same name ([Item Entities](Item%20Entities.m
 # Changes This Needs
 
 - **Factory-Core:** `support` and `climb` in block files and their schema; climbable-face masks; `Block` keeping its state id beside its name and state, so hot paths skip the lookup in `StateTable`.
-- **Factory-Client:** looks with forms, slots and `when`; turned meshes, hidden faces and far colors; meshing by state id.
-- **Looks with slots:** generated meshes need their slots' materials and a repeating texture wrap (`BlockLooks` uses clamp).
+- **Factory-Client:** `when` in looks.
 - **Inputs:** the alternate use button ([Abilities](../Gameplay/Abilities.md)).
 - **Climbing** in `PlayerSimulation`, climb moves in `MoveGenerator`, links in `Hierarchy`, and the path follower.
-- **Exported models** for planks, stairs (straight, inner, outer) and the ladder, and their textures.
-- **Stair model graphs:** the slot `planks` renamed `body`, and the outer corner's top quarter moved to the north-west (it is on the south-east, so it is an outer corner facing south as drawn).
 
 # Steps
 

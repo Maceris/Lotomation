@@ -1,0 +1,81 @@
+// A check of blocks drawn by state: each form's model turned as its state says. It sets rows of
+// four blocks in front of the player with /setblock and saves a picture of each row, which a
+// person compares with the states named in the comments; the checks only make sure each row is
+// there, in its states.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/looks.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+
+game.check(game.newWorld("Looks check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+
+// A flat stone floor in front of the player, cleared above
+int x = (int) Math.floor(game.playerX());
+int y = (int) Math.floor(game.playerY() + 0.01);
+int z = (int) Math.floor(game.playerZ());
+for (int dz = 1; dz <= 6; dz = dz + 1) {
+    for (int dx = -5; dx <= 5; dx = dx + 1) {
+        game.command("/setblock " + (x + dx) + " " + (y - 1) + " " + (z - dz) + " lotomation:stone");
+        game.command("/setblock " + (x + dx) + " " + y + " " + (z - dz) + " air");
+        game.command("/setblock " + (x + dx) + " " + (y + 1) + " " + (z - dz) + " air");
+    }
+}
+game.look(0, -28);
+
+// Left to right: bottom stairs facing north, east, south and west
+game.command("/setblock " + (x + -3) + " " + y + " " + (z - 3) + " lotomation:oak_stairs[facing=north]");
+game.command("/setblock " + (x + -1) + " " + y + " " + (z - 3) + " lotomation:oak_stairs[facing=east]");
+game.command("/setblock " + (x + 1) + " " + y + " " + (z - 3) + " lotomation:oak_stairs[facing=south]");
+game.command("/setblock " + (x + 3) + " " + y + " " + (z - 3) + " lotomation:oak_stairs[facing=west]");
+game.check(game.waitForBlock(x + 3, y, z - 3, "lotomation:oak_stairs", 5), "set the row: stairs_bottom");
+game.sleep(500);
+string state = game.blockState(x + 3, y, z - 3);
+game.check(state == "facing=west,half=bottom,shape=straight", "the last block is facing=west,half=bottom,shape=straight, got " + state);
+game.sleep(1500);
+await(t.frames(10));
+await(t.saveWindow(folder + "/stairs_bottom.png"));
+
+// Left to right: top stairs facing north and east; an inner corner on the left and an outer one on the right
+game.command("/setblock " + (x + -3) + " " + y + " " + (z - 3) + " lotomation:oak_stairs[facing=north,half=top]");
+game.command("/setblock " + (x + -1) + " " + y + " " + (z - 3) + " lotomation:oak_stairs[facing=east,half=top]");
+game.command("/setblock " + (x + 1) + " " + y + " " + (z - 3) + " lotomation:oak_stairs[shape=inner_left]");
+game.command("/setblock " + (x + 3) + " " + y + " " + (z - 3) + " lotomation:oak_stairs[shape=outer_right]");
+game.check(game.waitForBlock(x + 3, y, z - 3, "lotomation:oak_stairs", 5), "set the row: stairs_top");
+game.sleep(500);
+state = game.blockState(x + 3, y, z - 3);
+game.check(state == "facing=north,half=bottom,shape=outer_right", "the last block is facing=north,half=bottom,shape=outer_right, got " + state);
+game.sleep(1500);
+await(t.frames(10));
+await(t.saveWindow(folder + "/stairs_top.png"));
+
+// Left to right: corners the other way: inner right, outer left, then both upside down
+game.command("/setblock " + (x + -3) + " " + y + " " + (z - 3) + " lotomation:oak_stairs[shape=inner_right]");
+game.command("/setblock " + (x + -1) + " " + y + " " + (z - 3) + " lotomation:oak_stairs[shape=outer_left]");
+game.command("/setblock " + (x + 1) + " " + y + " " + (z - 3) + " lotomation:oak_stairs[half=top,shape=inner_left]");
+game.command("/setblock " + (x + 3) + " " + y + " " + (z - 3) + " lotomation:oak_stairs[half=top,shape=outer_left]");
+game.check(game.waitForBlock(x + 3, y, z - 3, "lotomation:oak_stairs", 5), "set the row: stairs_corners");
+game.sleep(500);
+state = game.blockState(x + 3, y, z - 3);
+game.check(state == "facing=north,half=top,shape=outer_left", "the last block is facing=north,half=top,shape=outer_left, got " + state);
+game.sleep(1500);
+await(t.frames(10));
+await(t.saveWindow(folder + "/stairs_corners.png"));
+
+// Left to right: planks, then logs along x, y and z
+game.command("/setblock " + (x + -3) + " " + y + " " + (z - 3) + " lotomation:oak_planks");
+game.command("/setblock " + (x + -1) + " " + y + " " + (z - 3) + " lotomation:oak_log[axis=x]");
+game.command("/setblock " + (x + 1) + " " + y + " " + (z - 3) + " lotomation:oak_log[axis=y]");
+game.command("/setblock " + (x + 3) + " " + y + " " + (z - 3) + " lotomation:oak_log[axis=z]");
+game.check(game.waitForBlock(x + 3, y, z - 3, "lotomation:oak_log", 5), "set the row: wood");
+game.sleep(500);
+state = game.blockState(x + 3, y, z - 3);
+game.check(state == "axis=z", "the last block is axis=z, got " + state);
+game.sleep(1500);
+await(t.frames(10));
+await(t.saveWindow(folder + "/wood.png"));
