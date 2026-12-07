@@ -62,7 +62,7 @@ A creature kind names a **movement profile**: data, like everything else a creat
   - how much fall damage it accepts: a drop that hurts costs extra time per point of damage, so a creature takes it only when the way round is much longer. A drop that would kill it is never a move.
 - **Climbing:** `climbing` is `none` (the default), `climbable` (blocks with climbable faces only) or `any` (every solid face that isn't `unclimbable`, ceilings included), and `climb_speed` in m/s (2.35 by default). A player climbs ladders at the speed movement climbs them.
 - **Swimming:** swim speed, or none. Whether it can leave the fluid at all (a fish can't).
-- **Doors:** `doors`, whether it opens doors and gates (people do; animals and zombies don't). False by default.
+- **Doors:** `doors`, whether it opens doors and gates (people and players do; animals and zombies don't). False by default.
 - **Harm:** `harmful` is `ignore`, `avoid` (the default) or `refuse`, and `harmful_cost` is what going into harm costs one that avoids it, in ms (5,000 by default, about 20 blocks' walk).
 - **Flying:** fly speed, or none.
 - **Special moves** split by cooldown ([Abilities](../Gameplay/Abilities.md)):
@@ -279,6 +279,7 @@ Level 0 searches use the same rules on every move, and a closed door costs a cre
 - **Mending:** when a move ahead fails (a new wall, a door that closed), it first searches for a patch from where it stands to a later point on its own path, within 16 blocks and 4,000 places. Only when that fails does it ask for a new path.
 - **It asks for a new path** when mending fails, or when it makes no progress for a second and a mend from where it stands didn't help.
 - **Ladders:** climbing up, it holds jump until its feet reach the place climbed to, steering for it all the while; at the top that pushes it against the wall until it clears the top and steps over. Getting on and going down, it lets go to slide and sneaks to hold on once its feet are at the place, and stops steering once over the ladder, since moving toward its face would climb it. Walking off a ladder, it climbs or holds on to keep its feet level with the floor beside. A climb that ends a path ends hanging anywhere in the ladder's cell.
+- **Doors:** a creature that opens doors stops short of a closed door in its next two moves, within 1.6 m of the door's cell, looks at the door and presses the place button, as a player opens one. It waits half a second for the door to open before pressing again, and after four presses leaves it to the follower, which gets stuck and mends. It doesn't close doors behind it.
 - **Its own path:** a creature pushed off its path gets stuck, and the mend it tries then walks it back to its path with a short search, not a new long one.
 
 # Many Agents
@@ -311,7 +312,7 @@ Level 0 searches use the same rules on every move, and a closed door costs a cre
   - After every frame of a seeded random run of edits (one to three blocks a frame, among pillars, pits and floating ledges for long drops), each class's groups and the upper boxes over them equal a fresh build of the same world: `TestEdits`, for medium, large and gargantuan bodies.
   - A bot whose way is walled off mid-walk mends its path and arrives; one walled off from side to side gives up short of the wall (`TestRepair`).
   - Climbing (`TestClimbing`): on a tower only a ladder reaches, only climbers find a way up, and one that won't drop that far climbs down; a bot climbs up and back down; and on generated terrain with ladders up pillars and the wall, search over the levels agrees with plain A*. The random edit runs scatter ladders too.
-  - Doors and harm (`TestDoorsAndHarm`): a closed door stops only profiles that don't open doors, and opening it changes no groups; profiles that ignore, barely avoid, strongly avoid or refuse harm cross a magma band or go around it as their costs say; and on generated terrain with magma in the floor and a closed door in the wall's gap, search over the levels agrees with plain A* for each kind of profile, within 2.5% of its cost on average. The random edit runs scatter doors, fire and magma too.
+  - Doors and harm (`TestDoorsAndHarm`): a closed door stops only profiles that don't open doors, and opening it changes no groups; a bot that opens doors presses the place button at a closed door once and walks through, while one that doesn't never arrives; profiles that ignore, barely avoid, strongly avoid or refuse harm cross a magma band or go around it as their costs say; and on generated terrain with magma in the floor and a closed door in the wall's gap, search over the levels agrees with plain A* for each kind of profile, within 2.5% of its cost on average. The random edit runs scatter doors, fire and magma too.
 - **Every move works in the movement code:** each kind of move the generator makes is replayed through the real movement step from its start place, and must land at its end place within a tolerance. This keeps navigation and movement from drifting apart.
 - **Scenarios:**
   - Start and goal pairs on seeded generated terrain, with each pair's optimal cost stored, like the Moving AI benchmark files: Factory-Server's `TestScenarios`, with `nav/scenarios.txt` and a copy of Factory-Core's fixture worldgen data (not Lotomation's) in its test resources. Two worlds 192 blocks across, 60 pairs each.
@@ -322,6 +323,7 @@ Level 0 searches use the same rules on every move, and a closed door costs a cre
   2. The bot is sent across; a wall with gaps at both ends goes up across its way mid-walk, and it must go around to the goal.
   3. It comes back, the gaps are closed, and it is sent across again: it must stay on its own side.
   4. A ladder goes up the closed wall's near side, and it is sent across once more: it must climb onto the wall and drop down the far side to the goal.
+  5. A closed door goes into the wall, and it is sent back: with no ladder on the far side, it must open the door and walk through.
 - **Debug view:** `/nav` commands for operators draw lines in the asking player's game, on channels a new set replaces:
   - `/nav path <x> <y> <z>` draws the path from the player, colored by move (walk green, jump yellow, gap magenta, drop blue, climb orange), with a red line on to a goal it can't reach;
   - `/nav places [radius]` draws a cross at each standing place nearby, cyan where a player fits and grey where not, with a tick as tall as the classes that fit;
@@ -349,15 +351,13 @@ Measured by the scenario runs on generated fixture terrain 192 blocks across, wa
 # Changes This Needs
 
 - **Harmful blocks** in content (fire, lava, cactus), tagged `harmful`. The tag exists; nothing has it yet.
-- **Doors and gates** as blocks that open and close (not in the game yet), with the `open` state and thin panels described in [Blocks for Navigation](#blocks-for-navigation), and a way for the server to open and close one.
 - **Fall damage** with a rule the costs can use (health comes with survival).
 - **Movement:** swimming, climbing surfaces for `any` climbers, and flight for creatures. Also bodies sized per entity, and movement numbers per creature kind, which answers the [Command Frames](Command%20Frames.md#open-questions) question about where movement numbers live.
 - **World frames** with creature entities ([Command Frames](Command%20Frames.md#steps), step 2).
 
 # Steps
 
-1. **Opening doors,** once doors are in the game: the follower opens a closed door on its path and waits for it, the player's profile (which bots use) opens doors, and `nav.iks` sends a bot through a door. Until then the player's profile doesn't open doors, so bots don't plan through closed ones.
-2. **Any-surface climbers:** clinging to solid faces and ceilings, and over edges between them, once movement climbs them.
-3. **Swimming and flying:** volume octrees per chunk, take-off and landing, Lazy Theta*.
-4. **Special moves:** cooldown-free abilities as profile moves, and the follower using cooldown abilities on the spot.
+1. **Any-surface climbers:** clinging to solid faces and ceilings, and over edges between them, once movement climbs them.
+2. **Swimming and flying:** volume octrees per chunk, take-off and landing, Lazy Theta*.
+3. **Special moves:** cooldown-free abilities as profile moves, and the follower using cooldown abilities on the spot.
 

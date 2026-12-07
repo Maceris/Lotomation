@@ -1,6 +1,7 @@
 // A check of navigation in a running world: a bot walks to a goal, a wall goes up across its way
 // while it walks and it finds the way around, a wall from side to side leaves it short of the
-// goal on its own side, and a ladder up that wall takes it over. Run it from the install folder with
+// goal on its own side, a ladder up that wall takes it over, and it comes back through a closed door
+// in the wall, opening it as a player would. Run it from the install folder with
 //   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
 //       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/nav.iks
 // Headless, so nothing moves the player: the arena is built relative to where they stand.
@@ -12,6 +13,7 @@
 // The player stands just outside it at x 0, z 0; the bot starts 2 m in front, at z -2, and walks
 // toward z -12. The wall across goes up at z -8, leaving gaps at x 4 and 5 on each side. The ladder
 // goes up its near side at x -2, z -7, three high, with the cells over the wall's top there cleared.
+// The door goes into the wall at x 0, two high under its top block.
 Object t = ui.test();
 
 game.check(game.newWorld("Nav check", "1"), "made a world");
@@ -141,6 +143,32 @@ game.check(arrived, "Walker climbed the ladder over the wall to the goal, ending
         + (game.otherX(0) - px) + ", " + (game.otherZ(0) - pz) + " from the player");
 game.check(highest > game.playerY() + 2.5, "Walker got up onto the wall, " + (highest - game.playerY())
         + " above the player's feet");
+
+// Back through a closed door in the wall: no ladder on the far side, so the door is the only way
+string door = "lotomation:oak_door";
+game.command("/setblock ~0 ~0 ~-8 " + door + "[facing=north,half=lower,hinge=left,open=false]");
+game.command("/setblock ~0 ~1 ~-8 " + door + "[facing=north,half=upper,hinge=left,open=false]");
+int doorX = (int) Math.floor(px);
+int doorY = (int) Math.floor(game.playerY() + 0.01);
+int doorZ = (int) Math.floor(pz) - 8;
+game.check(game.waitForBlock(doorX, doorY + 1, doorZ, door, 5), "the door is in the wall");
+game.check(game.blockState(doorX, doorY, doorZ) == "facing=north,half=lower,hinge=left,open=false",
+        "the door is closed, " + game.blockState(doorX, doorY, doorZ));
+game.sleep(1000);
+game.command("/bot do Walker goto ~ ~ ~-3");
+arrived = false;
+looks = 0;
+while (!arrived && looks < 200) {
+    game.sleep(100);
+    double dx = game.otherX(0) - px;
+    double dz = game.otherZ(0) - (pz - 3);
+    arrived = dx * dx + dz * dz < 2;
+    looks = looks + 1;
+}
+game.check(arrived, "Walker came back through the door, ending "
+        + (game.otherX(0) - px) + ", " + (game.otherZ(0) - pz) + " from the player");
+game.check(game.blockState(doorX, doorY, doorZ) == "facing=north,half=lower,hinge=left,open=true",
+        "Walker opened the door, " + game.blockState(doorX, doorY, doorZ));
 
 await(t.frames(60));
 game.command("/bot remove all");
