@@ -168,7 +168,7 @@ A ladder is a thin board against one face of its cell. The rest of the cell is o
 
 - **Facing** is the way the climber faces, toward the wall. A north-facing ladder hangs on the north face of its cell, which is how the ladder model graph is built.
 - **Collision:** 2/16 m against the wall, as deep as the model's rails and rungs. A body 0.6 m wide fits in the rest.
-- **`climb`** names the climbable face relative to the orientation (`front`, `back`, `left`, `right`, `up`, `down`, as `RelativeFace`; `none` when left out). Each state gets a climbable-face mask, turned like its collision: `StateTable.climbFaces`, read through `BlockShapes.climbFaces` and `BlockView.climbFaces`, and kept in the client's `BlockHistory` so replayed frames climb as the server did. The `climbable` tag marks the block for navigation's climb kinds. Vines will hang on any face with support, so their mask will come from state too.
+- **`climb`** names the climbable face relative to the orientation (`front`, `back`, `left`, `right`, `up`, `down`, as `RelativeFace`; `none` when left out). Each state gets a climbable-face mask, turned like its collision: `StateTable.climbFaces`, read through `BlockShapes.climbFaces` and `BlockView.climbFaces`, and kept in the client's `BlockHistory` so replayed frames climb as the server did. Navigation climbs by the same faces; the `climbable` tag marks the block for content. Vines will hang on any face with support, so their mask will come from state too.
 - **Support** is the same face (`support:"front"`): a ladder can't be placed without a solid face to hang on, and breaking the wall, or replacing it with something without a solid face there, drops the ladder in the same frame ([Neighbor Updates](#neighbor-updates)). Ladders don't hold each other up, so each in a column needs its own wall. A ladder can't be placed on a top or bottom face.
 
 ## Climbing Movement
@@ -180,18 +180,18 @@ Movement ([Command Frames: Movement](Command%20Frames.md#movement)) gets a climb
 - **Holding still:** sneaking holds the body where it is.
 - **Down:** with neither, the body slides down at most 3 m/s.
 - **Getting off:** at the top, climbing lifts the feet above the top rung, and stepping forward walks onto the block above the wall (a step up of at most half a block). Stepping backward or sideways out of the cell lets go.
-- These numbers are Minecraft's: `PlayerSimulation.CLIMB_SPEED` and `CLIMB_SLIDE_SPEED`, in `PlayerSimulation.walk`. They are to become the `climb` speed of the player's movement profile when navigation plans climbs.
+- These numbers are Minecraft's: `PlayerSimulation.CLIMB_SPEED` and `CLIMB_SLIDE_SPEED`, in `PlayerSimulation.walk`. The player's movement profile climbs at `CLIMB_SPEED`.
 - **Checked** by `TestClimbing` in Factory-Core, and in game by `plugins/Factory-Client/scripts/checks/ladders.iks`: it places a ladder against a wall (facing it), stacks it three high, climbs part way, holds on sneaking, slides down, then climbs to the top and steps onto the wall.
 
 ## Climbing in Navigation
 
-From [Navigation](Navigation.md#moves), climbing on climbable blocks is:
+The details are in [Navigation](Navigation.md#moves); in short:
 
-- **Entering** the ladder cell from the cell in front of the face (a walk). From behind, the wall is in the way; from the side, a body walks in only if nothing stops it.
-- **Climbing** up or down between ladder cells stacked with the same climbable face, at the profile's climb speed. A ladder wall two or three wide also allows sideways moves between ladder cells.
-- **Leaving** at the top onto the block above the wall, at the bottom onto the floor, or by stepping back out the front.
-- Climbs are links with a `climbable` requirement, not basic moves, so groups don't join across a ladder: it is a link up and a link down, and creatures that can't climb never see it.
-- The path follower climbs the way a player does: it holds forward into the face to climb, sneaks to wait, and lets go to come down. `TestMoves` replays every generated climb through `PlayerSimulation.step`.
+- **The board isn't a wall:** navigation leaves a ladder's board out of its cell, so a body stands at a ladder's foot and nothing stands on its top ([Navigation: Blocks for Navigation](Navigation.md#blocks-for-navigation)).
+- **Clinging places** are the ladder's cells above its foot, where only climbers are held.
+- **Moves:** climbing up to the next rung or over the top onto the wall, sliding down to the next rung or off the bottom, and getting on from the top, the side or the next ladder over. From a rung a climber also walks or drops off sideways.
+- **Groups:** a ladder joins the ground around it only when every profile of the size class climbs; otherwise climbs are links with a climbing requirement, and creatures that can't climb never take them.
+- **The path follower** climbs the way a player does: it holds jump to climb, sneaks to hold on, and lets go to slide down. `TestClimbing` in Factory-Server replays every climb through `PlayerSimulation.step`, and `nav.iks` sends a bot up a ladder over a wall.
 
 # First Blocks
 
@@ -210,7 +210,6 @@ Each block also gets an item of the same name ([Item Entities](Item%20Entities.m
 - **Factory-Core:** `Block` keeping its state id beside its name and state, so hot paths skip the lookup in `StateTable`.
 - **Factory-Client:** `when` in looks.
 - **Inputs:** the alternate use button ([Abilities](../Gameplay/Abilities.md)).
-- **Climbing in navigation:** climb moves in `MoveGenerator`, links in `Hierarchy`, and the path follower, reading `BlockView.climbFaces` (or `StateTable.climbFaces` by state id) as players' movement does.
 
 # Steps
 

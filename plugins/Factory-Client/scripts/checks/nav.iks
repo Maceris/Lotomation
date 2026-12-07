@@ -1,6 +1,6 @@
 // A check of navigation in a running world: a bot walks to a goal, a wall goes up across its way
-// while it walks and it finds the way around, and a wall from side to side leaves it short of the
-// goal on its own side. Run it from the install folder with
+// while it walks and it finds the way around, a wall from side to side leaves it short of the
+// goal on its own side, and a ladder up that wall takes it over. Run it from the install folder with
 //   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
 //       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/nav.iks
 // Headless, so nothing moves the player: the arena is built relative to where they stand.
@@ -10,7 +10,8 @@
 // The arena is built around the player with /setblock and ~, so it doesn't depend on the terrain:
 // a concrete floor under the player's feet, 11 by 12 blocks of air above it, walled in three high.
 // The player stands just outside it at x 0, z 0; the bot starts 2 m in front, at z -2, and walks
-// toward z -12. The wall across goes up at z -8, leaving gaps at x 4 and 5 on each side.
+// toward z -12. The wall across goes up at z -8, leaving gaps at x 4 and 5 on each side. The ladder
+// goes up its near side at x -2, z -7, three high, with the cells over the wall's top there cleared.
 Object t = ui.test();
 
 game.check(game.newWorld("Nav check", "1"), "made a world");
@@ -110,6 +111,36 @@ game.command("/bot do Walker goto ~ ~ ~-12");
 game.sleep(15000);
 game.check(game.otherZ(0) > pz - 8, "Walker stayed on its side of the closed wall, at z "
         + (game.otherZ(0) - pz));
+
+// A ladder up the closed wall's near side: Walker climbs it, steps onto the wall and drops down the
+// far side, three blocks, to the goal
+for (int z = -9; z <= -7; z = z + 1) {
+    for (int y = 3; y <= 5; y = y + 1) {
+        game.command("/setblock ~-2 ~" + y + " ~" + z + " air");
+    }
+}
+for (int y = 0; y <= 2; y = y + 1) {
+    game.command("/setblock ~-2 ~" + y + " ~-7 lotomation:oak_ladder[facing=north]");
+}
+game.check(game.waitForBlock((int) Math.floor(px) - 2, (int) Math.floor(game.playerY() + 0.01) + 2,
+        (int) Math.floor(pz) - 7, "lotomation:oak_ladder", 5), "the ladder is up");
+game.sleep(1000);
+game.command("/bot do Walker goto ~ ~ ~-12");
+arrived = false;
+looks = 0;
+double highest = game.otherY(0);
+while (!arrived && looks < 300) {
+    game.sleep(100);
+    double dx = game.otherX(0) - px;
+    double dz = game.otherZ(0) - (pz - 12);
+    arrived = dx * dx + dz * dz < 2;
+    highest = Math.max(highest, game.otherY(0));
+    looks = looks + 1;
+}
+game.check(arrived, "Walker climbed the ladder over the wall to the goal, ending "
+        + (game.otherX(0) - px) + ", " + (game.otherZ(0) - pz) + " from the player");
+game.check(highest > game.playerY() + 2.5, "Walker got up onto the wall, " + (highest - game.playerY())
+        + " above the player's feet");
 
 await(t.frames(60));
 game.command("/bot remove all");

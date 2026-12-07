@@ -31,9 +31,13 @@ Navigation sorts every block state into one of three kinds:
 
 **In a block file**, `collision` is `"full"` (the default), `"none"`, or boxes in 1/16 m steps within the block's cell, written as the block faces north. A slab is `collision:[N;{from:[I;0,0,0], to:[I;16,8,16]}]`. A block whose state has a `facing` of `east`, `south` or `west` has its boxes turned clockwise (seen from above) to match. `medium` is `"air"` (the default), `"fluid"` or `"thick"`. Movement steps against the same boxes, and walks up anything half a block high or less without a jump. `outline` gives other boxes to aim at, for blocks without collision ([Block States: Placing and Breaking](Block%20States.md#placing-and-breaking)); navigation ignores it.
 
+**Climbable faces:** a block file's `climb` names the face a body inside the cell climbs by, such as a ladder's board ([Block States: Ladders](Block%20States.md#ladders)), turned with the state like its boxes. Navigation reads the same faces movement climbs by (`StateTable.climbFaces`), kept per state in its cells, so the two can't disagree.
+
+**Boards:** a box against a climbable face and no more than 3/16 m deep is a board, and navigation leaves it out of the cell's boxes. A climber has to be inside the cell, and the class boxes are as wide as the cell, so a ladder's board would otherwise make its cell a wall and its top a floor. Bodies are narrower than their class's box by more than a board on each side (a person is 0.6 m wide), and the face's neighbor holds the board up, so nothing comes through from that side. Other boxes in a climbable cell stay.
+
 Next to the kind, tags (shared names, like every tag):
 
-- **Climbable** (`climbable`) for ladders, vines and the like, and may say which faces.
+- **Climbable** (`climbable`) marks ladders, vines and the like for content; navigation goes by their climbable faces.
 - **Unclimbable** (`unclimbable`) for slick or very smooth blocks (polished stone, ice, glass) that not even `any` climbers can hold.
 - **Doors and gates** (`door`, a kind of `openable`). Creatures that open doors pass through at a cost; for the rest a closed door is a wall.
 - **Avoid** costs from tags such as `harmful` (fire, lava, cactus): extra cost, or no entry for creatures that care.
@@ -56,7 +60,7 @@ A creature kind names a **movement profile**: data, like everything else a creat
   - walk and sprint speeds;
   - jump height and the longest gap it jumps;
   - how much fall damage it accepts: a drop that hurts costs extra time per point of damage, so a creature takes it only when the way round is much longer. A drop that would kill it is never a move.
-- **Climbing:** `none`, `climbable` (tagged blocks only) or `any` (every solid face, ceilings included), and a climb speed.
+- **Climbing:** `climbing` is `none` (the default), `climbable` (blocks with climbable faces only) or `any` (every solid face that isn't `unclimbable`, ceilings included), and `climb_speed` in m/s (2.35 by default). A player climbs ladders at the speed movement climbs them.
 - **Swimming:** swim speed, or none. Whether it can leave the fluid at all (a fish can't).
 - **Doors:** whether it opens doors and gates (people do; animals and zombies don't).
 - **Flying:** fly speed, or none.
@@ -113,9 +117,11 @@ The nodes. Each place is a cell plus how the body is held there:
 
 A cell whose boxes fill it from bottom to top, like a stair, is stood on from the cell above, never in.
 
+**Clinging places** are cells with a climbable face and no floor where the class fits with its feet at the cell's bottom: up a ladder, every cell but the one at its foot, which is a standing place. Only climbers are held there; for everything else they are open air.
+
 Most cells are none of these (solid rock, open sky), so most chunks have few places.
 
-**The nav chunk** holds each cell's summary (collision boxes, nav shape and medium) and each place's floor and clearance: one byte for the cell, as an index into the chunk's few distinct cells, and one byte for the place. A chunk of one block, and a chunk without places, keep neither array. A chunk has a nav chunk only while it and its 26 neighbors are loaded, since its places look up to four cells into them; so chunks at the edge of the loaded area have none, and a path never reaches into unloaded chunks.
+**The nav chunk** holds each cell's summary (collision boxes, nav shape, medium and climbable faces) and each place's floor and clearance, with a bit for a clinging place: one byte for the cell, as an index into the chunk's few distinct cells, and one byte for the place. A chunk of one block, and a chunk without places, keep neither array. A chunk has a nav chunk only while it and its 26 neighbors are loaded, since its places look up to four cells into them; so chunks at the edge of the loaded area have none, and a path never reaches into unloaded chunks.
 
 ## Moves
 
@@ -127,10 +133,14 @@ The edges. One generator makes them from a place and a profile:
 | Jump up | Straight, not diagonal: rise more than a step and up to the jump height, with headroom above the start |
 | Jump gap | Straight, where walking that way finds no floor: across a pit up to the profile's gap length, landing no higher than the start and at most the safe drop lower, with room for the arc above the pit |
 | Drop | In 8 directions, off an edge to the first floor below, down to the profile's longest drop. Free within the safe height, then costlier per meter (later, with the damage it does); one that would kill the creature at full health is never made. Landing in a fluid does less damage |
-| Climb | Along climbable faces; for `any` climbers, onto any solid face that isn't unclimbable, walls and ceilings included, and over edges between them. A climber that stops holds on |
+| Climb up | From a cell with a climbable face to the clinging place above; from the top one, out onto a floor beside it in the 4 straight directions, at most a step above the ladder's top, with room to rise out. Costs the height at the climb speed, plus a block's walk over the top |
+| Climb down | From a clinging place to the one below, or off the bottom onto the floor under it, at the climb speed |
+| Climb on | Straight, from a place beside a ladder onto the highest clinging place in the next column within a block and a step below the feet: over the top or in from the side. From a clinging place, across to one beside it at the same height |
 | Swim | 26 directions within fluid; out onto a floor at the surface |
 | Fly | Through air volume; take off from and land on standing places |
 | Special | A move from an ability without a cooldown, such as a long jump within its reach |
+
+From a clinging place a climber also walks off onto a floor beside it and drops off sideways, but doesn't jump. For `any` climbers, faces of solid blocks and ceilings come later; for now they climb what `climbable` ones do.
 
 **Why jumps and gaps are straight:** the movement code jumps along the way the body faces, and a diagonal jump off a cell's corner misses ledges a straight one makes. Diagonal walks and drops follow the body's path closely enough to replay.
 
@@ -149,7 +159,8 @@ Each level cuts the world into boxes, and a node at a level is a **group**: a co
 - Groups are formed by a flood fill over **common moves** only: moves every profile of the size class that has asked can make, in both directions. These are walking and wading between standing places, the jumps up and drops down within the class's common reach (below), and moving through one fluid or one stretch of air for swimmers and fliers.
 
   **Why jumps and drops join groups:** generated terrain is full of one-block rises, which a walker climbs with a jump and comes down with a drop. Joined by walks alone, every terrace edge split a group: on the fixture terrain a query took 10 ms at the median and reachability 16 ms, against 0.6 ms and under 0.001 ms with them joined, and the groups took half the memory.
-- A group never mixes ways of moving: standing, clinging, swimming and flying places are in separate groups.
+- Climbs join groups only when every profile of the class that asked climbs: then a ladder is part of the group around it. Otherwise clinging places are left out of groups for a class nobody climbs in, and a ladder column with someone climbing forms groups of its own, reached by climbing links that only climbers take.
+- Swimming and flying places are in separate groups from standing ones.
 - Everything else is a **link** between groups: jumps and drops beyond the common reach, gaps, climbs, special moves, getting out of a fluid, taking off and landing. Most of these go one way.
 - So a group is strongly connected inside its box: from any place in it, every other place in it can be reached without leaving the box. The graph's one-way moves only show up between groups.
 - When in doubt, don't merge. A group may be split where it needn't be, never merged where it shouldn't be.
@@ -255,6 +266,7 @@ Gaps are the one place this isn't exact: the generator takes the first landing w
 - **Every frame** it asks whether anything ahead on its path was stamped since it asked for the path. If so, it checks the moves ahead against the nav data as it is now: the generator must still make each one from where it starts, and a long straight walk must still be walkable. Moves that still work are kept, so an edit beside the path costs nothing more.
 - **Mending:** when a move ahead fails (a new wall, a door that closed), it first searches for a patch from where it stands to a later point on its own path, within 16 blocks and 4,000 places. Only when that fails does it ask for a new path.
 - **It asks for a new path** when mending fails, or when it makes no progress for a second and a mend from where it stands didn't help.
+- **Ladders:** climbing up, it holds jump until its feet reach the place climbed to, steering for it all the while; at the top that pushes it against the wall until it clears the top and steps over. Getting on and going down, it lets go to slide and sneaks to hold on once its feet are at the place, and stops steering once over the ladder, since moving toward its face would climb it. Walking off a ladder, it climbs or holds on to keep its feet level with the floor beside. A climb that ends a path ends hanging anywhere in the ladder's cell.
 - **Its own path:** a creature pushed off its path gets stuck, and the mend it tries then walks it back to its path with a short search, not a new long one.
 
 # Many Agents
@@ -272,7 +284,7 @@ Gaps are the one place this isn't exact: the generator takes the first landing w
 # Testing
 
 - **Fixture worlds:**
-  - Small worlds drawn as text, one layer per block of height, in Factory-Server's test resources. The characters stand for full, air, water, ladder, slab, stair and cobweb.
+  - Small worlds drawn as text, one layer per block of height, in Factory-Server's test resources. The characters stand for full, air, water, slab, stair, ladder and cobweb.
   - A test block registry, not Lotomation's content.
 - **Moves:** one test per move kind and size, such as:
   - a gap one longer than a profile can jump;
@@ -286,6 +298,7 @@ Gaps are the one place this isn't exact: the generator takes the first landing w
   - The reachability answer always matches plain A*'s.
   - After every frame of a seeded random run of edits (one to three blocks a frame, among pillars, pits and floating ledges for long drops), each class's groups and the upper boxes over them equal a fresh build of the same world: `TestEdits`, for medium, large and gargantuan bodies.
   - A bot whose way is walled off mid-walk mends its path and arrives; one walled off from side to side gives up short of the wall (`TestRepair`).
+  - Climbing (`TestClimbing`): on a tower only a ladder reaches, only climbers find a way up, and one that won't drop that far climbs down; a bot climbs up and back down; and on generated terrain with ladders up pillars and the wall, search over the levels agrees with plain A*. The random edit runs scatter ladders too.
 - **Every move works in the movement code:** each kind of move the generator makes is replayed through the real movement step from its start place, and must land at its end place within a tolerance. This keeps navigation and movement from drifting apart.
 - **Scenarios:**
   - Start and goal pairs on seeded generated terrain, with each pair's optimal cost stored, like the Moving AI benchmark files: Factory-Server's `TestScenarios`, with `nav/scenarios.txt` and a copy of Factory-Core's fixture worldgen data (not Lotomation's) in its test resources. Two worlds 192 blocks across, 60 pairs each.
@@ -295,8 +308,9 @@ Gaps are the one place this isn't exact: the generator takes the first landing w
   1. It builds a walled concrete arena around the player with `/setblock ~`, and adds a bot in it.
   2. The bot is sent across; a wall with gaps at both ends goes up across its way mid-walk, and it must go around to the goal.
   3. It comes back, the gaps are closed, and it is sent across again: it must stay on its own side.
+  4. A ladder goes up the closed wall's near side, and it is sent across once more: it must climb onto the wall and drop down the far side to the goal.
 - **Debug view:** `/nav` commands for operators draw lines in the asking player's game, on channels a new set replaces:
-  - `/nav path <x> <y> <z>` draws the path from the player, colored by move (walk green, jump yellow, gap magenta, drop blue), with a red line on to a goal it can't reach;
+  - `/nav path <x> <y> <z>` draws the path from the player, colored by move (walk green, jump yellow, gap magenta, drop blue, climb orange), with a red line on to a goal it can't reach;
   - `/nav places [radius]` draws a cross at each standing place nearby, cyan where a player fits and grey where not, with a tick as tall as the classes that fit;
   - `/nav clear` removes them.
 
@@ -321,17 +335,16 @@ Measured by the scenario runs on generated fixture terrain 192 blocks across, wa
 
 # Changes This Needs
 
-- **Climb moves and links** over ladders: the blocks are in the game, with climbable faces per state (`StateTable.climbFaces`) and players climbing them ([Block States: Ladders](Block%20States.md#ladders)).
 - **The `harmful` tag** for fire, lava and the like.
 - **Doors and gates** as blocks that open and close (not in the game yet), with their state readable by searches without an edit.
 - **Fall damage** with a rule the costs can use (health comes with survival).
-- **Movement:** swimming, climbing (ladders, and surfaces for `any` climbers), and flight for creatures. Also bodies sized per entity, and movement numbers per creature kind, which answers the [Command Frames](Command%20Frames.md#open-questions) question about where movement numbers live.
+- **Movement:** swimming, climbing surfaces for `any` climbers, and flight for creatures. Also bodies sized per entity, and movement numbers per creature kind, which answers the [Command Frames](Command%20Frames.md#open-questions) question about where movement numbers live.
 - **World frames** with creature entities ([Command Frames](Command%20Frames.md#steps), step 2).
 
 # Steps
 
 1. **Counts,** once doors and the `harmful` tag exist.
-2. **Climbing:** climbable blocks, then any-surface climbers.
+2. **Any-surface climbers:** clinging to solid faces and ceilings, and over edges between them, once movement climbs them.
 3. **Swimming and flying:** volume octrees per chunk, take-off and landing, Lazy Theta*.
 4. **Special moves:** cooldown-free abilities as profile moves, and the follower using cooldown abilities on the spot.
 
