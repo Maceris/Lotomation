@@ -29,7 +29,7 @@ Navigation sorts every block state into one of three kinds:
 | **Shaped** | Slabs, stairs, fences, posts | Collision boxes on the 1/16 m grid. Traversable where the boxes leave room for the body |
 | **Open** | Air, water, cobwebs, grass tufts | No collision. Each has a **medium**: air, fluid (swimmable), or thick (passable but slow, like a cobweb) |
 
-**In a block file**, `collision` is `"full"` (the default), `"none"`, or boxes in 1/16 m steps within the block's cell, written as the block faces north. A slab is `collision:[N;{from:[I;0,0,0], to:[I;16,8,16]}]`. A block whose state has a `facing` of `east`, `south` or `west` has its boxes turned clockwise (seen from above) to match. `medium` is `"air"` (the default), `"fluid"` or `"thick"`. Movement steps against the same boxes, and walks up anything half a block high or less without a jump.
+**In a block file**, `collision` is `"full"` (the default), `"none"`, or boxes in 1/16 m steps within the block's cell, written as the block faces north. A slab is `collision:[N;{from:[I;0,0,0], to:[I;16,8,16]}]`. A block whose state has a `facing` of `east`, `south` or `west` has its boxes turned clockwise (seen from above) to match. `medium` is `"air"` (the default), `"fluid"` or `"thick"`. Movement steps against the same boxes, and walks up anything half a block high or less without a jump. `outline` gives other boxes to aim at, for blocks without collision ([Block States: Placing and Breaking](Block%20States.md#placing-and-breaking)); navigation ignores it.
 
 Next to the kind, tags (shared names, like every tag):
 

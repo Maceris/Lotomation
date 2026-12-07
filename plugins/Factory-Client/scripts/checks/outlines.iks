@@ -1,0 +1,64 @@
+// A check of outline boxes in a running game: a grass tuft has no collision, but its outline box can
+// be aimed at, outlined, broken, and placed into, since it is replaceable.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/outlines.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+string dirt = "lotomation:dirt";
+string tuft = "lotomation:grass_tuft";
+string air = "factory:air";
+
+game.check(game.newWorld("Outlines check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+
+// A tuft on dirt two blocks north at the feet, with the cells before and above it cleared
+int x = (int) Math.floor(game.playerX());
+int y = (int) Math.floor(game.playerY() + 0.01);
+int z = (int) Math.floor(game.playerZ());
+game.command("/setblock " + x + " " + y + " " + (z - 1) + " air");
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 1) + " air");
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 2) + " air");
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 3) + " air");
+game.command("/setblock " + x + " " + y + " " + (z - 3) + " air");
+game.command("/setblock " + x + " " + (y - 1) + " " + (z - 2) + " " + dirt);
+game.command("/setblock " + x + " " + y + " " + (z - 2) + " " + tuft);
+game.check(game.waitForBlock(x, y, z - 2, tuft, 5), "/setblock made the tuft");
+
+// Looking down at it: the ray meets the tuft's box through its south face
+game.look(0, -30);
+game.sleep(500);
+string tuftSouth = x + " " + y + " " + (z - 2) + " 5";
+game.check(game.aimed() == tuftSouth, "aims at the tuft's south face, got " + game.aimed());
+await(t.saveWindow(folder + "/tuft_outline.png"));
+
+// Looking over its 13/16 m top, the ray passes it, to whatever is beyond
+game.look(0, -14);
+game.sleep(300);
+game.check(game.aimed() != tuftSouth, "looks over the tuft, got " + game.aimed());
+
+// Placing dirt while aiming at it replaces it, rather than building in front of it
+game.look(0, -30);
+game.command("/give " + dirt + " 1");
+game.check(game.waitForItemCount(dirt, 1, 5), "/give gave 1 dirt");
+game.pointSlot(0, dirt);
+game.sleep(300);
+t.holdKey("mouse_right");
+game.check(game.waitForBlock(x, y, z - 2, dirt, 5), "placing replaced the tuft with dirt");
+t.releaseKey("mouse_right");
+game.sleep(300);
+game.check(game.blockAt(x, y, z - 1) == air, "nothing built in front of it");
+
+// A tuft breaks at once with the use button
+game.command("/setblock " + x + " " + y + " " + (z - 2) + " " + tuft);
+game.check(game.waitForBlock(x, y, z - 2, tuft, 5), "/setblock made the tuft again");
+game.sleep(300);
+t.holdKey("mouse_left");
+game.check(game.waitForBlock(x, y, z - 2, air, 5), "holding use broke the tuft");
+t.releaseKey("mouse_left");
+game.sleep(500);
+game.check(game.waitingBlocks() == 0, "nothing left waiting for the server");

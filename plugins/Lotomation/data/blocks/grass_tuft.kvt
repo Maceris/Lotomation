@@ -1,1 +1,2 @@
-{tags:[T;"organic", "no_spawn", "replaceable"], collision:"none", break:{action:"chop", hardness:0}}
+{tags:[T;"organic", "no_spawn", "replaceable"], collision:"none", outline:[N;{from:[I;2, 0, 2], to:[I;14, 13, 14]}],
+ break:{action:"chop", hardness:0}}
