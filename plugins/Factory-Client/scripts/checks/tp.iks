@@ -1,0 +1,73 @@
+// A check of /tp in a running game: a short hop with ~, then a long jump into land that isn't
+// loaded yet, where the player waits in the air until the chunks come, then falls to the ground and
+// walks on as usual. Pictures are taken after each jump.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/tp.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+
+game.check(game.newWorld("Teleport check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+
+// A short hop along x, keeping the height
+double startX = game.playerX();
+double startY = game.playerY();
+double startZ = game.playerZ();
+game.command("/tp ~8 ~ ~");
+int waited = 0;
+while (Math.abs(game.playerX() - (startX + 8)) > 0.01 && waited < 50) {
+    game.sleep(100);
+    waited = waited + 1;
+}
+game.check(Math.abs(game.playerX() - (startX + 8)) < 0.01, "/tp ~8 ~ ~ moved 8 m along x, x " + game.playerX() + " from " + startX);
+game.check(Math.abs(game.playerZ() - startZ) < 0.01, "and kept z, " + game.playerZ() + " from " + startZ);
+game.sleep(1000);
+await(t.saveWindow(folder + "/hop.png"));
+
+// A long jump, high up, into land that isn't loaded yet
+game.command("/tp 2000 200 2000");
+waited = 0;
+while (Math.abs(game.playerX() - 2000.5) > 0.01 && waited < 50) {
+    game.sleep(100);
+    waited = waited + 1;
+}
+game.check(Math.abs(game.playerX() - 2000.5) < 0.01 && Math.abs(game.playerZ() - 2000.5) < 0.01, "/tp 2000 200 2000 went to the middle of the cell, at " + game.playerX() + ", " + game.playerZ());
+
+// Wait for the ground: the height stops changing below where the jump left the player
+double lastY = game.playerY();
+int still = 0;
+waited = 0;
+while (still < 10 && waited < 600) {
+    game.sleep(100);
+    waited = waited + 1;
+    double nowY = game.playerY();
+    if (Math.abs(nowY - lastY) < 0.001 && nowY < 199.9) {
+        still = still + 1;
+    } else {
+        still = 0;
+    }
+    lastY = nowY;
+}
+game.check(still >= 10, "came to rest on the ground, feet at " + game.playerY() + " after " + waited + " waits");
+int feetX = (int) Math.floor(game.playerX());
+int feetY = (int) Math.floor(game.playerY() + 0.01);
+int feetZ = (int) Math.floor(game.playerZ());
+game.check(game.blockAt(feetX, feetY - 1, feetZ) != "lotomation:air", "standing on " + game.blockAt(feetX, feetY - 1, feetZ));
+game.sleep(2000);
+await(t.saveWindow(folder + "/landed.png"));
+
+// Walking still works where the player landed
+double beforeZ = game.playerZ();
+double beforeX = game.playerX();
+t.holdKey("w");
+game.sleep(1000);
+t.releaseKey("w");
+game.sleep(500);
+double moved = Math.abs(game.playerZ() - beforeZ) + Math.abs(game.playerX() - beforeX);
+game.check(moved > 1, "walked " + moved + " m after landing");
+await(t.saveWindow(folder + "/walked.png"));

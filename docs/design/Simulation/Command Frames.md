@@ -133,6 +133,7 @@ Rollback only works if the client and server compute exactly the same result fro
   - If it differs, that is a **mispredict:** the client takes the server's state for F, then replays its stored inputs from F+1 to now, each frame against the blocks as they were at that frame ([Blocks in Frames](#blocks-in-frames)), and overwrites its predictions as it goes.
   - If F has already left the ring, the client takes the server's state and replays what the ring still holds.
 - **Drawing:** the camera interpolates between the last two predicted frames by how far the wall clock is into the current frame. After a mispredict, the jump between the old and new prediction fades out over about 0.1 s. The fade only affects what is drawn, never the simulation.
+- **Teleports** (`/tp`) are a move the server makes that no input asked for: it sets the player's place, keeps their look and stops them, and the client learns it as a mispredict and replays its newer inputs from there. Chunks are sent nearest the player's new place first. Until they arrive, missing chunks are solid on both sides, so a player sent into land not yet loaded hangs where they are and falls once the ground is there. The `tp.iks` check jumps 8 m, then 2 km up into the air, and walks on after landing.
 - **Other players, and later NPCs,** aren't predicted. They are drawn interpolated between the server states they last received, a little in the past. Lag compensation on the server makes up for that delay.
 
 # Other Players
