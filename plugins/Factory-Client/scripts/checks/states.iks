@@ -57,7 +57,9 @@ game.check(game.waitForBlock(x, y + 1, z - 2, stairs, 5), "placed stairs against
 string top = game.blockState(x, y + 1, z - 2);
 game.check(top == "facing=north,half=top,shape=straight", "top stairs facing north, got " + top);
 
-// On the floor, behind a stair facing west: an outer corner on the left
+// On the floor, behind a stair facing west: an outer corner on the left. A stair to its east
+// facing west turns a corner of its own when this one goes beside it, at once and on the server.
+game.command("/setblock " + (x + 1) + " " + y + " " + (z - 1) + " " + stairs + "[facing=west]");
 game.command("/setblock " + x + " " + y + " " + (z - 2) + " " + stairs + "[facing=west]");
 game.check(game.waitForBlock(x, y, z - 2, stairs, 5), "/setblock made stairs facing west");
 game.check(game.blockState(x, y, z - 2) == "facing=west,half=bottom,shape=straight", "/setblock set the state, got " + game.blockState(x, y, z - 2));
@@ -71,8 +73,12 @@ t.releaseKey("mouse_right");
 game.check(game.waitForBlock(x, y, z - 1, stairs, 5), "placed stairs on the floor");
 string corner = game.blockState(x, y, z - 1);
 game.check(corner == "facing=north,half=bottom,shape=outer_left", "an outer corner on the left, got " + corner);
+string beside = game.blockState(x + 1, y, z - 1);
+game.check(beside == "facing=west,half=bottom,shape=outer_right", "the stair beside turned at once, got " + beside);
 game.sleep(500);
 game.check(game.waitingBlocks() == 0, "the server kept every placed state");
+beside = game.blockState(x + 1, y, z - 1);
+game.check(beside == "facing=west,half=bottom,shape=outer_right", "the server turned the stair beside, got " + beside);
 game.look(0, -35);
 await(t.frames(5));
 await(t.saveWindow(folder + "/stairs.png"));
@@ -81,3 +87,10 @@ await(t.saveWindow(folder + "/stairs.png"));
 game.command("/setblock " + x + " " + y + " " + (z - 2) + " " + stairs + "[facing=up]");
 game.sleep(500);
 game.check(game.blockState(x, y, z - 2) == "facing=west,half=bottom,shape=straight", "a bad state changed nothing");
+
+// Taking the west stair away straightens the corner beside it
+game.command("/setblock " + x + " " + y + " " + (z - 2) + " air");
+game.check(game.waitForBlock(x, y, z - 2, air, 5), "took the west stair away");
+game.sleep(300);
+corner = game.blockState(x, y, z - 1);
+game.check(corner == "facing=north,half=bottom,shape=straight", "the corner straightened, got " + corner);
