@@ -1,0 +1,40 @@
+// A look at item icons in a running game: the hotbar is pointed at blocks of every shape, and
+// pictures are taken of it and of the inventory screen, whose creative menu shows every item.
+// Blocks with a look show a picture of the block; other items keep a square with their initials.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/icons.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+
+game.check(game.newWorld("Icon check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.command("/gamemode creative");
+game.sleep(1000);
+
+// Full blocks, a model with slots, a stair, a plant, see-through glass and a block in a material
+game.pointSlot(0, "lotomation:stone");
+game.pointSlot(1, "lotomation:grass");
+game.pointSlot(2, "lotomation:oak_log");
+game.pointSlot(3, "lotomation:oak_stairs");
+game.pointSlot(4, "lotomation:grass_tuft");
+game.pointSlot(5, "lotomation:oak_ladder");
+game.pointSlot(6, "lotomation:glass");
+game.pointSlot(7, "lotomation:oak_leaves");
+game.pointSlot(8, "lotomation:steel");
+game.sleep(500);
+game.check(game.hotbarItem(3) == "lotomation:oak_stairs", "slot 4 shows oak stairs");
+await(t.frames(10));
+await(t.saveWindow(folder + "/hotbar.png"));
+
+// E opens the screen, whose creative menu lists every item
+t.holdKey("e");
+game.sleep(200);
+t.releaseKey("e");
+game.sleep(300);
+game.check(game.inventoryOpen(), "E opened the inventory screen");
+await(t.frames(10));
+await(t.saveWindow(folder + "/inventory.png"));

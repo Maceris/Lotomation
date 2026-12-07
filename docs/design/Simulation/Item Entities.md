@@ -83,4 +83,4 @@ Built: world frames with item entities in them (components, physics, resting, me
 
 # Open Questions
 
-- **Item looks:** whether every item gets a hand-made icon, or icons are made from block models and graphs.
+- **Item looks:** whether items that aren't blocks get hand-made icons or icons made from graphs. Block items' icons are drawn from their block's model ([Inventories](../Types%20of%20Things/Inventories.md)).

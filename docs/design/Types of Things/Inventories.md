@@ -151,7 +151,7 @@ A second grid, beside the inventory's in creative mode, holding every item the g
 - **Hotbar:** clicking an item from the menu onto a hotbar slot, or pressing a slot's number key over it, points the slot at it, and adds nothing to the inventory, since slots hold no items ([Hotbars](#hotbars)). In creative, using the slot takes nothing, so it works whether or not the player has the item. Back in survival the slot shows the player's count, 0 if they have none.
 - **Destroying:** dropping a held stack onto the menu's grid destroys it.
 - **The server checks:** taking from the menu is a request the server refuses unless the player is in creative mode.
-- **Item icons:** until items have looks of their own, a block item shows its block's look and any other item a colored square picked from its name, with its initials. Drawing block looks in the grids comes with block looks by state ([Block States: Steps](../Simulation/Block%20States.md#steps)); until then every item shows the square.
+- **Item icons:** a block item shows a picture of its block: its look's own model, unturned as an item lying in the world is, seen from above with the top, south and east sides showing. The client draws each icon on the CPU the first time it is shown, 64 by 64 pixels, with sharp texels, faces shaded by the way they point (top brightest, then south, then east), see-through texels left as holes, and a 1 m cell filling the picture so a slab or a tuft looks as small beside a full block as it does in the world. Every other item, and a block without a look, shows a colored square picked from its name, with its initials, until items have looks of their own. The `icons.iks` check takes pictures of the hotbar and the inventory screen to look at.
 
 # Moving Items
 

@@ -121,6 +121,10 @@ Base color comes from a graph, or for a texture no graph makes, is painted by ha
 
 Far sections are drawn as flat colors, each triangle its material's average, with separate materials for faces pointing up and down. `BlockMeshes` works out from each material's triangles and UVs what its up, down and side faces show once the block is turned (`FaceAverages`, holes left out), so a log on its side shows bark on top. Where they differ, as grass's green top and dirt sides do, it gives the material top and bottom variants that draw the same up close and state their own far color (Graphics' `Material.averageColor`).
 
+## Item Icons
+
+A block item's icon is its look drawn on the CPU (`IconRaster`), not by the renderer: the look's own model and the CPU copies of its textures that `BlockLooks` already keeps for far colors, seen from above with the top, south and east sides showing. `ItemIcons` makes each icon the first time a slot shows it and uploads it as a small texture for the interface. Drawing them on the CPU keeps them out of the frame: no render target, no scene and no lights, and an icon looks the same by day and night ([Inventories](../Types%20of%20Things/Inventories.md)).
+
 # Models
 
 Many blocks aren't cubes and aren't very voxel-like either: chests, lecterns, torches, desk lamps, tall grass, flowers, fence posts, ladders. They are ordinary meshes of vertices and indices with UVs into 16x16-pixel textures, so a model is free in shape but keeps the pixel grid:
