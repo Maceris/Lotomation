@@ -9,10 +9,10 @@ The game's own screens and overlays: key bindings, the menus, chat, and the debu
 # Key Bindings
 
 - **Actions, not keys.** Code asks whether an action is held or was just pressed, never about a key. An action has a namespaced id (`lotomation:jump`), a category and a name to show, and a default binding. Plugins and mods register their own through their graphics context, like a jetpack toggle or a key to open their menu, and they go when the plugin unloads.
-- **Bindings** are a keyboard key or mouse button, optionally with Ctrl, Shift and Alt, written as text like `space`, `f3`, `mouse_right` or `ctrl+f3`. A binding without modifiers matches whatever modifiers are held, so sprinting with Ctrl doesn't stop W. When two held bindings share a key, the one with more modifiers wins, so Ctrl+F3 doesn't also press F3. Gamepads come later.
+- **Bindings** are a keyboard key, a mouse button or a turn of the mouse wheel, optionally with Ctrl, Shift and Alt, written as text like `space`, `f3`, `mouse_right`, `wheel_down` or `ctrl+f3`. Each wheel direction binds like a key of its own (`wheel_up`, `wheel_down`), and each notch it turns is a press. The wheel counts only over the scene, not over the GUI, and scripts turn it with `t.turnWheel(notches)`. A binding without modifiers matches whatever modifiers are held, so sprinting with Ctrl doesn't stop W. When two held bindings share a key, the one with more modifiers wins, so Ctrl+F3 doesn't also press F3. Gamepads come later.
 - **Reading keys:** the bindings are read once per drawn frame. Keyboard actions read as up while a text field has the keyboard, and mouse actions while the GUI has the mouse. Command frames sample held actions; menus and toggles use presses.
 - **Saving:** only the bindings that differ from the defaults are saved, in `<home>/settings/controls.yml`. Bindings for actions nobody registered, as when a mod is unloaded, are kept.
-- **The Controls screen** (Options, Controls) lists every action by category. Clicking a binding waits for the next key or mouse button, with the modifiers held; pressing a modifier alone and letting go binds the modifier itself; Escape cancels. A binding another action shares is marked, and each changed one has Reset, with Reset All at the bottom. While it waits, every action reads as up, so the key pressed doesn't also act.
+- **The Controls screen** (Options, Controls) lists every action by category. Clicking a binding waits for the next key, mouse button or turn of the wheel, with the modifiers held; pressing a modifier alone and letting go binds the modifier itself; Escape cancels. A binding another action shares is marked, and each changed one has Reset, with Reset All at the bottom. While it waits, every action reads as up, so the key pressed doesn't also act.
 
 Lotomation's actions:
 
@@ -29,10 +29,13 @@ Lotomation's actions:
 | Interface | Inventory | E |
 | Hotbar | Select slot 1-10 | 1-9, 0 |
 | Hotbar | Show hotbar 1-10 | Ctrl + 1-9, 0 |
+| Hotbar | Next, previous hotbar slot | Mouse wheel down, up |
+| Hotbar | Next, previous hotbar | Ctrl + mouse wheel down, up |
 | Actions | Place a block | Right mouse button |
 | Actions | Break a block | Left mouse button |
 | Actions | Throw one of the selected item | Q |
 | Actions | Throw all of the selected item | Ctrl + Q |
+| Actions | Pick the block aimed at into the selected slot | Middle mouse button |
 | Debug | Debug overlay (Ikala-Graphics) | F3 |
 
 - **The mouse looks around while playing:** the cursor is hidden and held in the window, the camera turns as it moves, and the GUI ignores it, so nothing behind it gets hovered or clicked. Opening a menu or the chat lets it go, and so does holding the free-mouse key, to click the debug overlay or a tool window. Mouse buttons bound to actions still work while it is held.

@@ -1,0 +1,52 @@
+// A check of the mouse wheel on the hotbar in a running game: down selects the next slot, up the
+// previous one, wrapping around the bar; with Ctrl held it shows the next or previous hotbar.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/hotbar_wheel.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+string dirt = "lotomation:dirt";
+string stone = "lotomation:stone";
+string sand = "lotomation:sand";
+
+game.check(game.newWorld("Hotbar wheel check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+
+// Slots 1, 2 and 10 of the first hotbar show different items, and slot 1 is selected
+game.pointSlot(0, dirt);
+game.pointSlot(1, stone);
+game.pointSlot(9, sand);
+t.holdKey("1");
+await(t.frames(3));
+t.releaseKey("1");
+game.sleep(300);
+game.check(game.selectedItem() == dirt, "slot 1 selected, showing " + game.selectedItem());
+
+// Down selects the next slot, up goes back, and up again wraps to the last
+t.turnWheel(-1);
+game.sleep(200);
+game.check(game.selectedItem() == stone, "the wheel down selected slot 2, showing " + game.selectedItem());
+t.turnWheel(1);
+game.sleep(200);
+game.check(game.selectedItem() == dirt, "the wheel up went back to slot 1, showing " + game.selectedItem());
+t.turnWheel(1);
+game.sleep(200);
+game.check(game.selectedItem() == sand, "the wheel up wrapped to slot 10, showing " + game.selectedItem());
+await(t.saveWindow(folder + "/slot10.png"));
+
+// With Ctrl held, the wheel shows the next and previous hotbars, keeping the selected slot
+t.holdKey("left_control");
+await(t.frames(3));
+t.turnWheel(-1);
+game.sleep(200);
+game.check(game.shownBar() == 1, "Ctrl and the wheel down showed hotbar 2, got " + (game.shownBar() + 1));
+t.turnWheel(1);
+game.sleep(200);
+game.check(game.shownBar() == 0, "Ctrl and the wheel up went back to hotbar 1, got " + (game.shownBar() + 1));
+t.releaseKey("left_control");
+game.sleep(200);
+game.check(game.selectedItem() == sand, "slot 10 still selected, showing " + game.selectedItem());

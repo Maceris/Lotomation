@@ -94,12 +94,15 @@ A scrolling grid of item icons (or models) with their counts, a search bar above
 | 1-0 | Select a slot in the shown hotbar |
 | 1-0 over an item, with the inventory screen open | Point that slot of the shown hotbar at the item |
 | Left Ctrl + 1-0 | Show that hotbar |
-| Mouse wheel | Move the selection along the shown hotbar |
-| Left Ctrl + mouse wheel | Cycle through the hotbars |
+| Mouse wheel | Move the selection along the shown hotbar: down for the next slot, wrapping around |
+| Left Ctrl + mouse wheel | Cycle through the hotbars, keeping the selected slot |
+| Middle mouse button | Pick block: point the selected slot at the item of the block aimed at, in any game mode, as slots hold no items; nothing happens aimed at nothing or at a block no item places |
 
 - **On the inventory screen,** the shown hotbar sits below the grids. Clicking a slot while holding items points it at their item, and the items stay where they came from; right-clicking a slot empties it.
 
 Left Ctrl is also sprint, so while sprinting the number keys switch hotbars rather than slots. Left Alt isn't used because holding it frees the mouse ([Game Interface](../Rendering/Game%20Interface.md#key-bindings)), so the wheel would scroll whatever GUI is under the cursor.
+
+Each of these is a control the player can rebind ([Game Interface: Key Bindings](../Rendering/Game%20Interface.md#key-bindings)). Checked in game by `plugins/Factory-Client/scripts/checks/hotbar_wheel.iks` (the wheel, with and without Ctrl) and `pick.iks` (picking a ladder, and the sky).
 
 A clickable hotbar switcher like Factorio's may come later.
 

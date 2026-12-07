@@ -1,0 +1,47 @@
+// A check of picking blocks in a running game: the middle mouse button points the selected hotbar
+// slot at the item of the block aimed at, in survival too; aiming at nothing leaves it.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/pick.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+string dirt = "lotomation:dirt";
+string ladder = "lotomation:oak_ladder";
+
+game.check(game.newWorld("Pick check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+
+// A ladder three blocks north at eye height, with the cells before it cleared
+int x = (int) Math.floor(game.playerX());
+int y = (int) Math.floor(game.playerY() + 0.01);
+int z = (int) Math.floor(game.playerZ());
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 1) + " air");
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 2) + " air");
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 3) + " " + ladder + "[facing=south]");
+game.check(game.waitForBlock(x, y + 1, z - 3, ladder, 5), "/setblock made the ladder");
+game.pointSlot(0, dirt);
+game.sleep(300);
+game.check(game.selectedItem() == dirt, "the selected slot shows dirt, got " + game.selectedItem());
+
+// Middle click on the ladder points the slot at it
+game.look(0, 0);
+game.sleep(500);
+t.holdKey("mouse_middle");
+await(t.frames(3));
+t.releaseKey("mouse_middle");
+game.sleep(300);
+game.check(game.selectedItem() == ladder, "picking pointed the slot at the ladder, got " + game.selectedItem());
+await(t.saveWindow(folder + "/picked.png"));
+
+// Looking at the sky picks nothing, and the slot keeps the ladder
+game.look(0, 80);
+game.sleep(300);
+t.holdKey("mouse_middle");
+await(t.frames(3));
+t.releaseKey("mouse_middle");
+game.sleep(500);
+game.check(game.selectedItem() == ladder, "picking the sky left the slot, got " + game.selectedItem());
