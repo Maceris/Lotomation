@@ -1,0 +1,62 @@
+// A check of world saving in a running game: blocks changed by command and an item entity lying
+// on the ground are still there after leaving to the main menu and opening the save again.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/saving.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+string name = "Saving check";
+string ladder = "lotomation:oak_ladder";
+string stone = "lotomation:stone";
+string air = "factory:air";
+
+game.check(game.newWorld(name, "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+
+// A stone pillar three high, six blocks north, on a stone floor, with a ladder on its south side
+// and the cells around it cleared
+int x = (int) Math.floor(game.playerX());
+int y = (int) Math.floor(game.playerY() + 0.01);
+int z = (int) Math.floor(game.playerZ());
+int up = 0;
+while (up < 4) {
+    game.command("/setblock " + x + " " + (y + up) + " " + (z - 5) + " air");
+    if (up < 3) {
+        game.command("/setblock " + x + " " + (y + up) + " " + (z - 6) + " " + stone);
+    } else {
+        game.command("/setblock " + x + " " + (y + up) + " " + (z - 6) + " air");
+    }
+    up = up + 1;
+}
+game.command("/setblock " + x + " " + (y - 1) + " " + (z - 5) + " " + stone);
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 5) + " " + ladder + "[facing=north]");
+game.check(game.waitForBlock(x, y + 1, z - 5, ladder, 5), "hung a ladder on the pillar");
+
+// Taking the pillar's middle away drops the ladder's item on the floor
+int itemsBefore = game.itemEntities();
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 6) + " air");
+game.check(game.waitForBlock(x, y + 1, z - 5, air, 5), "the ladder fell");
+game.check(game.waitForItemEntities(itemsBefore + 1, 5), "its item dropped");
+game.sleep(2000);
+int items = game.itemEntities();
+game.look(0, -10);
+game.sleep(500);
+await(t.saveWindow(folder + "/before.png"));
+
+game.check(game.leaveWorld(30), "left to the main menu");
+game.sleep(1000);
+game.check(game.openWorld(name), "found the save");
+game.check(game.waitForJoin(120), "joined it again");
+game.check(game.waitForBlock(x, y + 2, z - 6, stone, 30), "the pillar's top is still there");
+game.check(game.blockAt(x, y + 1, z - 6) == air, "its middle is still gone");
+game.check(game.blockAt(x, y, z - 6) == stone, "its bottom is still there");
+game.check(game.blockAt(x, y + 1, z - 5) == air, "the ladder didn't come back");
+game.check(game.waitForItemEntities(items, 10), "the dropped item is still there");
+game.check(game.itemEntities() == items, "and no more items than before: " + game.itemEntities());
+game.look(0, -10);
+game.sleep(1000);
+await(t.saveWindow(folder + "/after.png"));

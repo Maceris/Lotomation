@@ -70,16 +70,15 @@ Every block has an item of the same name, made by the registry when no item file
 
 # Saving
 
-In each chunk's entity file ([Save File Format: Entity Contents](../User%20Data/Save%20File%20Format.md#entity-contents)), with the key and count in `data`. Until chunks are saved ([Command Frames, step 3](Command%20Frames.md#steps)) items are lost when the server stops.
+In each chunk's entity file ([Save File Format: Entity Contents](../User%20Data/Save%20File%20Format.md#entity-contents)), with the item and count in `data`, saved and loaded with their chunk ([When Chunks Are Saved](../User%20Data/Save%20File%20Format.md#when-chunks-are-saved)). Despawn and pickup times are kept as frames left, so an item saved with a minute to go still has a minute when it comes back.
 
 # Steps
 
-Built: world frames with item entities in them (components, physics, resting, merging and despawning), drops from blocks broken in survival, throwing, replication with client interpolation, looks for block items, and pickup into the inventory. Still to come:
+Built: world frames with item entities in them (components, physics, resting, merging and despawning), drops from blocks broken in survival, throwing, replication with client interpolation, looks for block items, pickup into the inventory, and saving with their chunks. Still to come:
 
-1. **Saving** items with their chunks, once chunks are saved.
-2. **Pickup lists** that refuse or void items.
-3. **Friction by block, and fluids** carrying and floating items.
-4. **Item looks** for items that aren't blocks.
+1. **Pickup lists** that refuse or void items.
+2. **Friction by block, and fluids** carrying and floating items.
+3. **Item looks** for items that aren't blocks.
 
 # Open Questions
 

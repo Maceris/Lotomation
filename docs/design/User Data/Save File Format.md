@@ -90,6 +90,15 @@ A world has three sets of region files with the same layout, so each can be load
 | `entities/` | Entities | Per chunk, near players |
 | `factory/` | The factory network | Whole, when the world starts |
 
+## When Chunks Are Saved
+
+- **Changed chunks** are saved when they are dropped (no player has been near for 30 s), every 30 s while loaded, and when the world closes. A chunk is saved only if it changed since it was last saved, and a saved chunk loads instead of being generated.
+- **Item entities** are saved with the chunk they lie in, at the same times. A chunk's saved items appear once it loads, and dropping it saves its items and removes them. Items that end up in a chunk that was never loaded, such as one thrown past the loaded world, wait in memory and are added to that chunk's saved items when the world closes.
+- **Writing is in the background.** The tick thread encodes a chunk's node; one thread per folder compresses and writes them in order. Reading a chunk whose write is still waiting gets what was written, so a chunk dropped and loaded again at once comes back as it was.
+- **A save that can't be read** (a broken record, a newer format, a compression type the game doesn't read) is logged, the chunk is generated instead, and it is never saved over, so the file is kept for repair.
+
+Factory-Core's `RegionFile` reads and writes one region file, `ChunkStore` holds a folder of them with the background writer, `ChunkCodec` encodes block chunks and `EntityChunks` encodes entity chunks.
+
 ## Region Files
 
 A region file holds a cube of 16x16x16 chunks. Chunks are 16x16x16 blocks ([Cubic Chunk Generation](../World%20Generation/Cubic%20Chunk%20Generation.md)), so a region covers a 256-block cube.
@@ -118,7 +127,7 @@ A location is four bytes: a three-byte offset in 4 KiB sectors from the start of
 
 A timestamp is a signed 64-bit integer: the chunk's last modification time in epoch seconds.
 
-An opacity mask is 64 bits, one per 4x4x4 cell of blocks in the chunk, set when every block in the cell is opaque. Cell `(cx, cy, cz)` is bit `cx + 4 * (cz + 4 * cy)`, with bit 0 the least significant. The gameplay sky light check reads these without loading chunks ([Cubic Chunk Generation](../World%20Generation/Cubic%20Chunk%20Generation.md#gameplay-server)). Masks are rebuilt when a chunk is saved. When the opacity rules hash in `world.kvt` no longer matches, for example after a mod update, the server rebuilds every mask as it goes. `entities/` and `factory/` files leave the table zero.
+An opacity mask is 64 bits, one per 4x4x4 cell of blocks in the chunk, set when every block in the cell is opaque. Cell `(cx, cy, cz)` is bit `cx + 4 * (cz + 4 * cy)`, with bit 0 the least significant. The gameplay sky light check reads these without loading chunks ([Cubic Chunk Generation](../World%20Generation/Cubic%20Chunk%20Generation.md#gameplay-server)). Masks are rebuilt when a chunk is saved. Until the sky light check reads them, the game writes them as zero, which claims no cell is opaque, and `world.kvt` has no opacity rules hash yet. When the opacity rules hash in `world.kvt` no longer matches, for example after a mod update, the server rebuilds every mask as it goes. `entities/` and `factory/` files leave the table zero.
 
 ### Chunk Records
 
@@ -132,13 +141,13 @@ Compression types, in order of preference:
 
 | **Type** | **Method** |
 | --- | --- |
-| 1 | Zstandard. What the game writes. |
+| 1 | Zstandard. What the game is to write. |
 | 2 | LZ4 (reserved) |
-| 3 | Zlib (RFC 1950) |
+| 3 | Zlib (RFC 1950). What the game writes for now. |
 | 4 | GZip (RFC 1952) |
 | 5 | Uncompressed, the same format as in memory |
 
-Type 0 is invalid. Zstandard comes from the `zstd-jni` library, through the plugin `libraries` setup.
+Type 0 is invalid. The game reads zlib, GZip and uncompressed records and writes zlib, which Java has built in. Zstandard replaces zlib for writing once the `zstd-jni` library is added through the plugin `libraries` setup; until then a Zstandard record is refused like any other unreadable one.
 
 ### Oversized Chunks
 
@@ -195,6 +204,8 @@ A chunk in `entities/` is `{version:<Integer>, entities:[N;...]}`, holding the e
 | `rot` | Float Array | Yaw and pitch. |
 | `data` | Node | The entity type's own data. |
 | `mods` | Node | Mod data, keyed by mod id. |
+
+- **Item entities** have `id` `lotomation:item`, `vel` in meters a second and `rot` zero. Their `data` is `{item, count, despawnIn, pickupIn, onGround, resting}`, the two times in world frames left, so they don't depend on the world's frame count. Their `uuid` is new at each save, since nothing refers to an item by its id yet.
 
 Players are not entities on disk; they have their own files.
 

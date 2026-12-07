@@ -185,7 +185,7 @@ Fake players ("bots") let one game test what other players do, without a second 
 - **This is safe because clients never simulate blocks.** They only apply changes and put them back; fire, fluids and falling blocks run on the server alone, and their results arrive as changes.
 - **A player's own placing and breaking are predicted:** the client changes the block at once, stamped with its input's frame, through the same log. After a frame where a player pressed place or broke a block, the frame they let go of use, and every 8 frames while they hold it, the server sends them an answer for that frame (`BlockActionsAnswered`), after the frame's block changes on the same reliable stream. The answers while use is held put back a break the client predicted but the server didn't make within a few frames. The client keeps each predicted block with what the server last said is there; once the server has answered for its frame, or 128 frames have gone by with no answer (its input was lost), the client puts back the server's block where it differs. A place the server accepted came back as a change, so it stays; a refused one goes back. Minecraft does the same with numbered acknowledgements. A spell's direct effect on blocks can be predicted the same way; what follows from it can't.
 - **The server keeps the same log** for about a second, for questions about the past.
-- **On the server,** a change copies its chunk the first time, since a generation thread may still be encoding the original, and a chunk sent while a change happened is encoded again before it goes. Changed chunks stay loaded until chunks can be saved, since generating them again would lose the change.
+- **On the server,** a change copies its chunk the first time, since a generation thread may still be encoding the original, and a chunk sent while a change happened is encoded again before it goes. A changed chunk is saved before it is dropped, so it loads again as it was ([Save File Format: When Chunks Are Saved](../User%20Data/Save%20File%20Format.md#when-chunks-are-saved)).
 - **For now,** operators change blocks with `/setblock <x> <y> <z> <block>[key=value,...]`, where `~` is relative to them and a block's name can leave out its namespace when only one block has it.
 - **In code:** `BlockChanges` messages, one per frame stamp, and `BlockHistory` in Factory-Core: primitive arrays and a `LongIntMap` from Ikala-Core, so replaying allocates nothing.
 
@@ -246,13 +246,12 @@ The first system. Its numbers are starting points to tune by feel.
 - **Movement:** unit tests against small built worlds: falling onto a floor, walking into a wall, jumping onto a block, being blocked by a ceiling, standing at the edge of a missing chunk, standing on slabs, walking up stairs (but not from behind), a slab ceiling too low to pass, and slipping past a thin post.
 - **Other players:** `plugins/Factory-Client/scripts/checks/bots.iks` makes a single player world with a fixed seed, then adds, steers, records for, and removes bots, checking each step as the client sees it: the chat reply, the other players it holds, where they are drawn, and how many are drawn as characters. Run it with `-Dikala.test.script=<it> -Dikala.test.exitAfterScript=true`; a failed check makes the run exit with 1.
 - **Two games:** `two_games.iks` and `two_games_walker.iks` in the same folder check a real second player over the network. Start a dedicated server, then a watching game and a headless walking game, each with its own `-Dikala.home` and `-Dikala.username` (every game joins as `Player` without it, until the join screen asks for a name), both with `-Dikala.connect=127.0.0.1:25640` and their script. The walker waits to see the watcher, walks forward for 3 seconds and leaves; the watcher checks the walker is near, drawn, walks 2 m, then leaves and stops being drawn. A dedicated server holds new accounts for an operator, so the first time, both names are accepted from the server console (`accept <name>`) and the games run again.
-- **Check scripts** reach the game through the `game` global (Factory-Client `GameScripts`): new worlds, commands as the player, waits on chat, joining and other players, and `game.check`.
+- **Check scripts** reach the game through the `game` global (Factory-Client `GameScripts`): new worlds, leaving a world and opening a save again, commands as the player, waits on chat, joining and other players, and `game.check`.
 
 # Steps
 
 1. **Predicted breaking,** the same way as placing.
 2. **World frames:** the first things that aren't players, such as projectiles, and lag compensation with its cap.
-3. **Saving changed chunks,** so they can be dropped from memory again.
 
 # Open Questions
 
