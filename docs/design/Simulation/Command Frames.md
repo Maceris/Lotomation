@@ -206,7 +206,8 @@ The first system. Its numbers are starting points to tune by feel.
 - **Health** comes to survival later; creative and spectator won't take damage.
 - **Collision:** the box sweeps through the blocks one axis at a time, y first, then x, then z, and stops flush against the first box of a block's shape: the whole block, or the boxes on the 1/16 m grid of a slab or stair ([Navigation](Navigation.md#blocks-for-navigation)). Hitting something stops the speed along that axis; landing sets the on-ground flag. A box already inside a shape isn't pushed out.
 - **Stepping up:** walking on the ground that runs into something tries the same move again from up to half a block higher, then back down, and keeps it if it got further. So slabs and stairs are walked up without jumping, in one frame each.
-- **Later:** sneaking at ledges, swimming, ladders.
+- **Other bodies:** walking takes a body and a gait, and the player's are these numbers. Creatures get theirs from their kind and movement profile ([Creatures](Creatures.md#bodies-and-gaits)).
+- **Later:** sneaking at ledges, swimming.
 
 # Transport
 
@@ -255,5 +256,4 @@ The first system. Its numbers are starting points to tune by feel.
 
 # Open Questions
 
-- **Where movement numbers live:** constants for now. Whether they become data (per mode, or per entity type for NPCs) is open.
 - **Menus for multiplayer:** joining a server by address, and opening a single-player world to others, need menu screens; what they look like is open.

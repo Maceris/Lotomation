@@ -1,0 +1,80 @@
+---
+status: draft
+---
+
+# Creatures
+
+Things that move on their own and aren't players: people, animals, monsters. This page covers how they move, how they are made, driven, sent and drawn. What they want and where they go are in [People](../People/People.md) and [Navigation](Navigation.md). Companion to [Command Frames](Command%20Frames.md), which runs their movement.
+
+**Core rule: a creature moves like a player.** It runs the same movement code against the same blocks, from an input of buttons and a look. Only its body and its numbers differ. What makes the input is a behavior on the server, as for bots ([Fake Players](Command%20Frames.md#fake-players)), so nothing a creature does is beyond what movement allows.
+
+# Bodies and Gaits
+
+Movement takes two records where it used the player's constants:
+
+- **Body:** half its width, its height and its eye height. A box, like the player's, swept through block shapes by `BoxSweep`.
+- **Gait:** walking and sprinting speeds, the speed a jump starts with, and climbing speeds (up, the fastest slide down, across). Gravity, the fastest fall and how quickly speed changes on the ground and in the air are the same for everyone.
+
+The player's body and gait are built into the code from the numbers in [Movement](Command%20Frames.md#movement), so a player moves exactly as before, bit for bit.
+
+- **A creature's gait comes from its movement profile** ([Movement Profiles](Navigation.md#movement-profiles)), so navigation and movement read the same numbers and can't disagree about how far a creature jumps. This answers where movement numbers live: in the profile, per creature kind.
+- **The jump speed is found by stepping:** the smallest speed, in fixed-point units, whose jump rises at least the profile's `jump_height` under the movement code's own gravity. A square root on doubles would be close, but stepping matches what movement does frame by frame.
+- **Step height** stays half a block for every body, as navigation assumes for every size class ([Sizes](Navigation.md#sizes)).
+- **A body must fit its size class:** no wider or taller than the class box. A kind whose body doesn't fit is refused on load, since navigation plans with the class box.
+
+# Creature Kinds
+
+Content, one file per kind in `creatures/<name>.kvt`:
+
+- `movement`: the movement profile's full name.
+- `width`, `height` and `eye_height`, in meters: the body. A person's (0.6, 1.8 and 1.62) when left out.
+- `color`: the box it is drawn as, as `#rrggbb` ([Looks](#looks)). Optional.
+
+Kinds load after movement profiles and are registered like other definitions, so mods can override them the usual way. A kind that names no profile, or whose body doesn't fit its profile's size class, is skipped with a warning.
+
+# Creature Entities
+
+- **Components:** the same `Movement` and `PlayerInput` a player has, and a `Creature`: the kind's name, its body and its gait. The players' movement system skips entities with a `Creature`.
+- **Blocks:** the server's loaded world; missing chunks are solid, so a creature at the edge of the loaded area stops instead of falling. A creature in a chunk that isn't loaded waits, as items do, and its behavior isn't asked for input.
+- **They step in world frames,** with item entities, so `/tick` freezing, stepping and changing the rate apply to them ([Clocks](Command%20Frames.md#clocks)). A world frame is 16 ms like a command frame, so the follower and behaviors work the same on both.
+- **Inputs come from behaviors:** the bot behaviors (idle, walk, circle, follow, replay) and the path follower (`GoTo`) with the kind's own profile, which already only make inputs. A behavior runs just before the world frame it makes the input for. Behaviors are given the command frame's number, so the crowd's claims and a door's wait count on the same clock as bots'.
+- **Bots stay players.** They step in command frames with their player body, as now; creatures are a separate kind of entity.
+- **No collision with each other or with players,** as players don't collide yet. The crowd's claims keep followers apart ([Many Agents](Navigation.md#many-agents)).
+- **Not saved for now.** Saving comes with spawning, since what a person is lives in their person record, not the entity ([Population](../People/Population.md)).
+- **Commands, for tests:**
+  - `/creature add <kind> [x y z]` puts one in the middle of a block, or with no block in front of the sender, facing them (from the console, in front of the first person who joined, or at the spawn). A kind's name can leave out its namespace when only one kind has it. It answers with the creature's number, its entity.
+  - `/creature remove <number|all>` and `/creature list`.
+  - `/creature do <number> <behavior>`, with the bots' behaviors.
+  - They need `lotomation.command.creature`, which operators have.
+
+# Network
+
+- **Server authority:** clients don't predict creatures, as with items. Each frame the server sends each player one `CreatureUpdates` message, only when something changed: a creature's kind the first time that player sees it, its movement when it changes, and the creatures gone.
+- **Interest:** clients get the creatures in chunks they have, like blocks and items.
+- **Drawing:** clients interpolate between states, a couple of frames behind, the same way as other players and items ([Other Players](Command%20Frames.md#other-players)).
+
+# Looks
+
+- **For now, every creature is a box** the size of its collision box, so what is drawn is exactly what moves.
+- **Colored by kind:** the kind's `color`, or one picked from a hash of its name when it has none, so kinds side by side tell apart.
+- **Its kind's name above it** while the debug overlay (F3) is open, for scenes with many kinds.
+- **Later, looks come from a [character](../Rendering/Characters.md) body plan,** made by hand or by a recipe for variety. That waits on body plans, parts, skeletons and animations for non-humans, and on more human costume parts.
+
+# Testing
+
+- **Unit tests** in Factory-Core (`TestBodies`): the player's movement is unchanged (a fixed course of inputs hashes to the same positions), a small body walks under a gap a player can't, a gait's jump rises its profile's height and less than a frame's rise over it, and a body is checked against its size class.
+- **Kinds** (`TestDefinitionLoader`): a kind loads with its profile, body and color, gets a person's body and a picked color when it leaves them out, and is skipped when it names no profile or its body is too big for the profile's size.
+- **Stepping** (`TestCreatures`): a creature walks at its own gait, the players' system and the creatures' step leave each other's entities alone, and a creature outside the simulated world waits.
+- **On the server** (`TestServerCreatures`): `/creature` adds, lists, steers and removes creatures, a creature walks at its kind's speed, and a frozen clock holds it.
+- **Following:** a follower brings a small creature through a gap a medium one can't pass.
+- **In the game:** a `creatures.iks` check, headless, adds a small and a medium creature, sends both to a goal past a low gap, and checks that only the small one goes through it.
+
+# Steps
+
+1. **Sending and drawing:** `CreatureUpdates`, interpolation, and colored boxes.
+2. **Navigation on creatures:** the follower drives a creature with its own body (its eye height when it opens doors), a test kind or two in content for the game check, and `creatures.iks`.
+3. **Clinging:** a movement mode for `any` climbers that holds a body on solid faces and ceilings, which [Navigation](Navigation.md#steps) step 1 then plans with.
+
+# Open Questions
+
+- **Step height by size class:** half a block for every class now. Half a block for tiny, small and medium, a block for large and huge, and two blocks for gargantuan would suit big bodies better. Navigation needs a change first: a big body stands only where nothing under its footprint is higher than its own cell's floor, so a taller step does nothing for it until it can stand on the highest floor under its footprint within its step. On the generated fixture terrain today, with a player's jump, the largest connected area holds 99.9% of a medium body's places, 45 to 50% of a large one's, 4 to 5% of a huge one's and 3 to 4.5% of a gargantuan one's.

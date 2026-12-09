@@ -352,8 +352,8 @@ Measured by the scenario runs on generated fixture terrain 192 blocks across, wa
 
 - **Harmful blocks** in content (fire, lava, cactus), tagged `harmful`. The tag exists; nothing has it yet.
 - **Fall damage** with a rule the costs can use (health comes with survival).
-- **Movement:** swimming, climbing surfaces for `any` climbers, and flight for creatures. Also bodies sized per entity, and movement numbers per creature kind, which answers the [Command Frames](Command%20Frames.md#open-questions) question about where movement numbers live.
-- **World frames** with creature entities ([Command Frames](Command%20Frames.md#steps), step 2).
+- **Movement:** swimming, climbing surfaces for `any` climbers, and flight for creatures.
+- **Creature entities** with bodies and gaits per kind, stepped in world frames ([Creatures](Creatures.md#steps)).
 
 # Steps
 
