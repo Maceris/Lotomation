@@ -55,7 +55,8 @@ Content itself (blocks, recipes, worldgen) comes from the mod's data folder ([Co
 
 ```
 plugins/<Plugin>/data/
-  blocks/  items/  tags/  materials/  recipes/  worldgen/   rules: read by the server and the client
+  tags.yml                                                  the tags it declares, not namespaced
+  blocks/  items/  materials/  recipes/  worldgen/          rules: read by the server and the client
   looks/  models/  textures/  render_materials/  sounds/    looks: read only by the client
   characters/                                               character definitions: read only by the client
   overrides/<namespace>/...                                 replacing another plugin's files
@@ -67,7 +68,25 @@ plugins/<Plugin>/data/
 - **Rules and looks share the folder,** split by kind rather than by a top-level folder. A dedicated server skips the look kinds; a client reads both. A block's look is in the same namespace as the block, so they always travel together.
 - **`materials` are gameplay materials** (bronze, steel: what things are made of, see [Materials](../Types%20of%20Things/Materials.md)). How a surface reflects light is a **render material**, in `render_materials`. A look's `material` key still names a render material, since looks are client only and can't mean the other kind.
 - **Overrides** replace a file of another namespace: a plugin that restyles the base game's stone puts its texture at `overrides/lotomation/textures/block/stone.png`. Overrides are rare and deliberate, and the folder makes them easy to see. A plugin that overrides another must load after it, as a dependency or through "load after", so which one wins is always defined. [Resource packs](Resource%20Packs.md) are made only of overrides.
+- **Tags are a shared vocabulary, not content.** See [Tags](#tags).
 - **What isn't content stays put:** an engine plugin's own files, such as Ikala-Graphics' shaders and fonts or Factory-Client's interface images, are not read as content.
+
+## Tags
+
+A tag is a word that describes things in a generic way: `frozen`, `flammable`, `door`. It is just `frozen`, never `lotomation:frozen`, and it either exists or it doesn't. A mod that adds tags extends the vocabulary; a mod that reads them decides which ones it cares about.
+
+Each plugin declares its tags in one `tags.yml` in its data folder, nested under their parents, with a comment saying what each means:
+
+```yaml
+cold: # Typically or inherently cold. Like ice cream, liquid nitrogen.
+  frozen: # Something that is liquid at room temp, which has been frozen solid. Like ice.
+flammable: # Can be burned, or is particularly prone to burning. Like wood, oil.
+```
+
+- **Declaring a tag that exists changes nothing.** Two mods that both declare `magnetic` mean the same tag.
+- **Nesting under a tag declares it too,** so a mod can put `cryogenic` under the base game's `cold` by writing `cold:` with `cryogenic:` under it. Writing a tag at the top says nothing about its parent.
+- **A tag keeps the parent it was first declared under,** in load order. A later file that nests it somewhere else is warned about and changes nothing. There are no tag overrides: `overrides/<namespace>/` never holds tags.
+- Tag names are lowercase letters, digits, `_`, `.` and `-`.
 
 # Sides
 
@@ -85,7 +104,7 @@ plugins/<Plugin>/data/
 
 Registries are filled in three phases:
 
-1. **Files:** every enabled plugin's content folder is read, in dependency order, so the base game comes first. Within that, kinds load in a fixed order, since each refers to the ones before it: tags, materials, blocks (which register their items), items, recipes, worldgen. A file replaces one with the same ID read earlier, which is how overrides win.
+1. **Files:** every enabled plugin's content folder is read, in dependency order, so the base game comes first. Within that, kinds load in a fixed order, since each refers to the ones before it: tags, materials, blocks (which register their items), items, recipes, worldgen. A file replaces one with the same ID read earlier, which is how overrides win; tags only add to the vocabulary ([Tags](#tags)).
 2. **Edit:** mods with code add, change and remove entries through the official APIs, in dependency order. Each kind fires its `Loading` event after its files are read, and its `Completed` event after the edits.
 3. **Freeze:** no more changes. Numeric ids are assigned for this run, or synced from the server on a client. Saves store names, never numeric ids ([Save File Format](Save%20File%20Format.md#names-not-numeric-ids)).
 

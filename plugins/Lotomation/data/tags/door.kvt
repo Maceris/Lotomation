@@ -1,2 +1,0 @@
-/* A door or gate: creatures that open doors pass it, others treat it as a wall. */
-{parent:"openable"}
