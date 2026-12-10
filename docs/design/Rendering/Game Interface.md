@@ -44,8 +44,9 @@ Lotomation's actions:
 
 - **Main menu:** Single Player, Character (the [character creator](Characters.md#character-creator)), Multiplayer (not built), Options, Quit Game. A note above the buttons says why the last game ended, like a server turning the player away.
 - **Pause menu:** Back to Game, Options, Exit to Main Menu; see [Starting a Game](../Simulation/Starting%20a%20Game.md#player) for what pausing stops.
-- **Options:** Controls for now; graphics and sound settings later. Back goes to whichever menu opened it.
-- **The pause key goes back a step** in any of them: Controls to Options, Options to where it came from, the pause menu to the game.
+- **Options:** Controls and Graphics; sound settings later. Back goes to whichever menu opened it.
+- **The Graphics screen** (Options, Graphics) lists the graphics options, each with a list of choices: quality, anti-aliasing, bloom, ambient occlusion, point light shadows, translucent shadows and a frame rate limit. A choice takes effect at once. Only the choices that differ from the defaults are saved, in `<home>/settings/graphics.yml`, and read when the game starts; headless runs, like checks, ignore the file and keep the defaults. Reset All puts every option back. The screen and the options belong to Ikala-Graphics (`GraphicsOptions`, `GraphicsOptionsScreen`), so any game's menu can open it.
+- **The pause key goes back a step** in any of them: Controls or Graphics to Options, Options to where it came from, the pause menu to the game.
 - While a menu or the chat is open, the player's inputs are empty, so they stand still, keeping flight if it was on.
 
 # Chat
