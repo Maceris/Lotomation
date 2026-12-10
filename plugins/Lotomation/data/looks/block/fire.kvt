@@ -1,0 +1,7 @@
+/* Flames on two crossed planes and four planes just inside the cell's sides, glowing in the
+   texture's colors, with a flickering warm light, a few rising licks and sparks, and thin smoke. */
+{model:"lotomation:block/fire", texture:"lotomation:block/fire", material:"lotomation:block/fire",
+ light:{color:[D;1.0, 0.55, 0.22], intensity:100.0F, range:12.0F, flicker:0.3F, at:[I;8, 6, 8]},
+ effects:[N;{effect:"lotomation:fire_flames", at:[I;8, 2, 8]},
+            {effect:"lotomation:fire_embers", at:[I;8, 4, 8]},
+            {effect:"lotomation:fire_smoke", at:[I;8, 15, 8]}]}

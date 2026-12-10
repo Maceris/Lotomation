@@ -1,0 +1,2 @@
+/* Struck to set fire to the block it is used on; never wears out, for now. */
+{material:"flint", use:{place:"lotomation:fire"}}

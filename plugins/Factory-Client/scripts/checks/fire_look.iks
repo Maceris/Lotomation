@@ -1,0 +1,73 @@
+// A check of how fire looks in a running game: a fire block shows its flames, a flickering point
+// light and its particle effects; a row of many fires shows a light for each but particles only
+// for the nearest few. Pictures by day and at midnight.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/fire_look.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+string fire = "lotomation:fire";
+string stone = "lotomation:stone";
+
+game.check(game.newWorld("Fire look check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+game.command("/gamemode creative");
+game.command("/time set noon");
+
+// A stone pad three blocks north with a stone wall behind it, and one fire on the pad
+int x = (int) Math.floor(game.playerX());
+int y = (int) Math.floor(game.playerY() + 0.01);
+int z = (int) Math.floor(game.playerZ());
+for (int dx = -2; dx <= 2; dx = dx + 1) {
+    for (int dz = -4; dz <= -2; dz = dz + 1) {
+        game.command("/setblock " + (x + dx) + " " + (y - 1) + " " + (z + dz) + " " + stone);
+        game.command("/setblock " + (x + dx) + " " + y + " " + (z + dz) + " air");
+        game.command("/setblock " + (x + dx) + " " + (y + 1) + " " + (z + dz) + " air");
+    }
+    game.command("/setblock " + (x + dx) + " " + y + " " + (z - 5) + " " + stone);
+    game.command("/setblock " + (x + dx) + " " + (y + 1) + " " + (z - 5) + " " + stone);
+}
+game.check(game.waitForBlock(x + 2, y + 1, z - 5, stone, 5), "/setblock made the pad and wall");
+game.command("/setblock " + x + " " + y + " " + (z - 3) + " " + fire);
+game.check(game.waitForBlock(x, y, z - 3, fire, 5), "/setblock set fire");
+game.look(0, -20);
+game.sleep(1500);
+game.check(game.blockLights() == 1, "one fire shows one light, got " + game.blockLights());
+game.check(game.blockEmitters() == 3, "and its three effects, got " + game.blockEmitters());
+await(t.frames(10));
+await(t.saveWindow(folder + "/fire_noon.png"));
+
+game.command("/time set midnight");
+game.sleep(2500);
+await(t.frames(10));
+await(t.saveWindow(folder + "/fire_midnight.png"));
+game.sleep(130);
+await(t.saveWindow(folder + "/fire_midnight_2.png"));
+
+// Putting it out takes its light and effects away
+game.command("/setblock " + x + " " + y + " " + (z - 3) + " air");
+game.check(game.waitForBlock(x, y, z - 3, "factory:air", 5), "/setblock put the fire out");
+game.sleep(800);
+game.check(game.blockLights() == 0, "no light without fire, got " + game.blockLights());
+game.check(game.blockEmitters() == 0, "and no effects, got " + game.blockEmitters());
+
+// Fifteen fires past where the wall was: a light each, effects for only the nearest few
+for (int dx = -2; dx <= 2; dx = dx + 1) {
+    game.command("/setblock " + (x + dx) + " " + y + " " + (z - 5) + " air");
+    game.command("/setblock " + (x + dx) + " " + (y + 1) + " " + (z - 5) + " air");
+}
+for (int dx = -7; dx <= 7; dx = dx + 1) {
+    game.command("/setblock " + (x + dx) + " " + (y - 1) + " " + (z - 8) + " " + stone);
+    game.command("/setblock " + (x + dx) + " " + y + " " + (z - 8) + " " + fire);
+}
+game.check(game.waitForBlock(x + 7, y, z - 8, fire, 5), "/setblock set a row of fires");
+game.look(0, -5);
+game.sleep(1500);
+game.check(game.blockLights() == 15, "fifteen fires show fifteen lights, got " + game.blockLights());
+game.check(game.blockEmitters() == 32, "but only 32 effects, got " + game.blockEmitters());
+await(t.frames(10));
+await(t.saveWindow(folder + "/fires_midnight.png"));

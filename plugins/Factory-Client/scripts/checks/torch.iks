@@ -1,0 +1,88 @@
+// A check of torches in a running game: placed against the side of a block, a torch hangs there in
+// its sconce facing into it, aimed at by its own outline; it breaks and drops when the wall goes.
+// Placed on top of a block it stands; each gives off a flickering light. Pictures of both by day and
+// at midnight.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/torch.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+string torch = "lotomation:torch";
+string stone = "lotomation:stone";
+string air = "factory:air";
+
+game.check(game.newWorld("Torch check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+game.command("/time set noon");
+
+// A wall three blocks north at eye height, the two cells before it cleared, nothing under the
+// cell next to the wall
+int x = (int) Math.floor(game.playerX());
+int y = (int) Math.floor(game.playerY() + 0.01);
+int z = (int) Math.floor(game.playerZ());
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 1) + " air");
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 2) + " air");
+game.command("/setblock " + x + " " + y + " " + (z - 2) + " air");
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 3) + " " + stone);
+game.check(game.waitForBlock(x, y + 1, z - 3, stone, 5), "/setblock made the wall");
+game.check(game.waitForBlock(x, y, z - 2, air, 5), "/setblock cleared under the torch's cell");
+game.look(0, 0);
+game.command("/give " + torch + " 2");
+game.check(game.waitForItemCount(torch, 2, 5), "/give gave two torches");
+game.pointSlot(0, torch);
+game.sleep(500);
+
+// Against the wall: it hangs there, facing into it
+t.holdKey("mouse_right");
+game.sleep(100);
+t.releaseKey("mouse_right");
+game.check(game.waitForBlock(x, y + 1, z - 2, torch, 5), "placed a torch against the wall");
+game.check(game.blockState(x, y + 1, z - 2) == "attach=wall,facing=north", "it hangs facing north, got " + game.blockState(x, y + 1, z - 2));
+game.check(game.waitForItemCount(torch, 1, 5), "placing took a torch");
+game.sleep(500);
+string hung = x + " " + (y + 1) + " " + (z - 2) + " 5";
+game.check(game.aimed() == hung, "aims at the sconce's front, got " + game.aimed());
+game.check(game.blockLights() == 1, "it gives off a light, got " + game.blockLights());
+game.check(game.blockEmitters() == 3, "and shows its three effects, got " + game.blockEmitters());
+await(t.frames(5));
+await(t.saveWindow(folder + "/torch_wall.png"));
+
+// Without its wall it breaks and drops
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 3) + " air");
+game.check(game.waitForBlock(x, y + 1, z - 2, air, 5), "the torch broke with its wall gone");
+game.sleep(500);
+game.check(game.itemEntities() == 1, "it dropped, got " + game.itemEntities());
+game.check(game.blockLights() == 0, "its light went, got " + game.blockLights());
+
+// On top of a block it stands
+game.command("/setblock " + x + " " + y + " " + (z - 2) + " " + stone);
+game.check(game.waitForBlock(x, y, z - 2, stone, 5), "/setblock put stone down");
+game.look(0, -20);
+game.sleep(500);
+string top = x + " " + y + " " + (z - 2) + " 3";
+game.check(game.aimed() == top, "aims at the stone's top, got " + game.aimed());
+t.holdKey("mouse_right");
+game.sleep(100);
+t.releaseKey("mouse_right");
+game.check(game.waitForBlock(x, y + 1, z - 2, torch, 5), "placed a torch on the stone");
+game.check(game.blockState(x, y + 1, z - 2) == "attach=floor,facing=north", "it stands, got " + game.blockState(x, y + 1, z - 2));
+game.sleep(500);
+game.check(game.waitingBlocks() == 0, "nothing left waiting for the server");
+
+// A wall torch beside it for the pictures, on a wall a step back
+game.command("/setblock " + (x + 1) + " " + (y + 1) + " " + (z - 3) + " " + stone);
+game.command("/setblock " + (x + 1) + " " + (y + 1) + " " + (z - 2) + " " + torch + "[attach=wall,facing=north]");
+game.check(game.waitForBlock(x + 1, y + 1, z - 2, torch, 5), "/setblock hung a torch");
+game.look(20, -10);
+game.sleep(1500);
+game.check(game.blockLights() == 2, "two torches, two lights, got " + game.blockLights());
+await(t.frames(10));
+await(t.saveWindow(folder + "/torches_noon.png"));
+game.command("/time set midnight");
+game.sleep(2500);
+await(t.frames(10));
+await(t.saveWindow(folder + "/torches_midnight.png"));

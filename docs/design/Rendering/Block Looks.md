@@ -54,6 +54,34 @@ Text KVT, like the worldgen data. A look names three pieces and holds no values 
 - **The texture is the base color**, under the material's values. A block with no material is a matte non-metal (roughness 0.85, specular 0.5), see-through if it is a fluid; a material that is missing or broken is logged and drawn the same way.
 - A block with no look file is drawn as a cube in a color picked from its name, so new blocks are never invisible.
 - **Forms and slots:** a block whose states take different shapes names a model per form (`forms`), and a generated model's named material slots each take a texture and material (`slots`), slots left out taking the look's own; see [Block States: Looks by State](../Simulation/Block%20States.md#looks-by-state). Slotted models come from model graphs, whose texture coordinates are positions in meters, so their textures repeat; hand-made models pick parts of their texture, so theirs clamp.
+- **Light and effects:** a look may give off a point light (`light`) and show particle effects (`effects`), as fire does. Places in the cell are in sixteenths as the block faces north, and turn with the block.
+
+## Light and Effects
+
+Emissive pixels only light themselves: nothing gathers their glow onto other surfaces. A block that lights its surroundings, like fire or a torch, does it with a point light from its look, and its emissive material and particles are only what it looks like.
+
+```
+/* fire.kvt */
+{model:"lotomation:block/fire", texture:"lotomation:block/fire", material:"lotomation:block/fire",
+ light:{color:[D;1.0, 0.55, 0.22], intensity:100.0F, range:12.0F, flicker:0.3F, at:[I;8, 6, 8]},
+ effects:[N;{effect:"lotomation:fire_flames", at:[I;8, 2, 8]},
+            {effect:"lotomation:fire_smoke", at:[I;8, 15, 8]}]}
+```
+
+| Key | Meaning | Default |
+| --- | --- | --- |
+| `light.color` | Linear RGB, brightest channel 1 | `[1, 1, 1]` |
+| `light.intensity` | Candela; a block fire about 100, a torch a few tens. 0 gives no light | 0 |
+| `light.range` | How far it reaches in meters, so a flicker doesn't change its reach; 0 follows the intensity | 0 |
+| `light.flicker` | The most of its intensity a flicker takes away, 0 to 1; each block flickers out of step with the others | 0 |
+| `light.at`, `effects[].at` | Where in the cell, in sixteenths | `[8, 8, 8]` |
+| `effects[].effect` | A particle effect, `effects/<name>.effect.yml` under the namespace's folder, in Graphics' effect format | required |
+
+- **Forms may have their own,** `forms:{wall:{model:..., light:{...}, effects:[N;...]}}`, where the flame sits elsewhere, as on a torch's wall sconce; forms that leave them out take the look's.
+- **Only the nearest show.** The client lights the nearest 256 lit blocks within 48 m of the camera, and shows the effects of the nearest 32 within 24 m, choosing again a few times a second, so a village of torches doesn't fill the scene with particles. Light past 48 m is left out; fire at that distance is its glowing texture alone.
+- **Keep effects sparse:** a few particles a second each, or a dozen or two for a small flame that lives a fraction of a second. Particles are discs; smoke that is lit by its own fire reads as warm puffs at night.
+- **Particle glow is `emissive`,** in cd/m^2 like a material's, with the color as its tint. Flames and sparks are `lit: true`, so they also pick up the sun, sky and lamps around them; an unlit particle shows only its emission (none at `emissive: 0`) and skips the scene's lighting, which is cheaper.
+- **Emission is set for night.** A real flame is about 10,000 cd/m^2, but with one exposure for the whole view that clips to flat white at night. Fire's material glows at 20 cd/m^2 and a torch's head at 5, bright and still colored at night; the torch lights less around it, so the view is exposed brighter. By day the sunlit texture carries them.
 
 ## Materials
 
@@ -158,4 +186,4 @@ Many blocks aren't cubes and aren't very voxel-like either: chests, lecterns, to
 - **Model authoring:** which tools feed the asset editor (Blockbench, Blender, or both), and what the export holds besides the mesh.
 - **Animated textures,** such as flowing water or lava: frames in one image, or a shader effect.
 - **Connected textures,** such as glass panes that join seamlessly.
-- **Light from blocks:** whether emissive blocks also cast light (point lights per lamp, or the emission alone).
+- **Bright emission:** physical flame brightness wants local exposure from Graphics (bloom alone spreads the glow but still clips the flame), so a fire glows and keeps its color at the same time.

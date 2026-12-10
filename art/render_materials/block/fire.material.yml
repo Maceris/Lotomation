@@ -1,0 +1,7 @@
+# Flames: holes where the texture is clear, glowing in the texture's colors. A real flame is about
+# 10,000 cd/m^2, but with one exposure for the whole view that clips to white at night, and bloom
+# spreads it, so this is set for night, where fire matters: bright but still colored. By day the
+# sunlit texture carries it
+transparency: cutout
+roughness: 1
+emissive: [20, 20, 20]

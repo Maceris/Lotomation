@@ -1,0 +1,17 @@
+/* A stick with a burning head: standing on a floor, or upright in an iron sconce on a wall. Placed
+   against the side of a block it hangs there, facing into it; on top of one, or where the side
+   wouldn't hold it, it stands on the block below. Either way it breaks when what holds it goes.
+   Walked through, but aimed at. */
+{
+  material:"wood",
+  tags:[T;"burning"],
+  break:{hardness:0},
+  collision:"none",
+  states:{attach:[T;"floor", "wall"], facing:[T;"north", "east", "south", "west"]},
+  orient:"facing",
+  place:"floor_or_wall",
+  forms:{
+    floor:{collision:"none", outline:[N;{from:[I;7, 0, 7], to:[I;9, 11, 9]}], support:"down"},
+    wall:{collision:"none", outline:[N;{from:[I;6, 1, 0], to:[I;10, 12, 7]}], support:"front"}
+  }
+}

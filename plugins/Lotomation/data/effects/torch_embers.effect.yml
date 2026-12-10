@@ -1,0 +1,15 @@
+# Now and then a spark off a torch's flame
+rate: 0.5
+lifetime: [0.6, 1.2]
+speed: [0.2, 0.5]
+direction: [0, 1, 0]
+spread: 30
+spawnBox: [0.08, 0.05, 0.08]
+acceleration: [0, 0.3, 0]
+drag: 0.4
+size: [0.02, 0.008]
+color:
+  start: [1, 0.55, 0.15, 1]
+  end: [0.9, 0.15, 0.02, 0]
+emissive: 10
+lit: true

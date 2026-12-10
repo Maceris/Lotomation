@@ -1,0 +1,17 @@
+/* Each form's model faces north; the wall form's sconce is against the wall on its north side. The
+   stick is oak, the sconce steel, and the head glows. Its flame is small glowing licks rising off
+   the head, with a flickering light just above it, a faint thread of smoke and the odd spark. */
+{model:"lotomation:block/torch_floor",
+ forms:{floor:{model:"lotomation:block/torch_floor"},
+        wall:{model:"lotomation:block/torch_wall",
+              light:{color:[D;1.0, 0.55, 0.22], intensity:30.0F, range:10.0F, flicker:0.2F, at:[I;8, 12, 5]},
+              effects:[N;{effect:"lotomation:torch_flames", at:[I;8, 11, 5]},
+                         {effect:"lotomation:torch_embers", at:[I;8, 12, 5]},
+                         {effect:"lotomation:torch_smoke", at:[I;8, 15, 5]}]}},
+ slots:{stick:{texture:"lotomation:block/oak_upright", material:"lotomation:block/oak_planks"},
+        sconce:{texture:"lotomation:block/steel", material:"lotomation:block/steel"},
+        head:{texture:"lotomation:block/torch", material:"lotomation:block/torch"}},
+ light:{color:[D;1.0, 0.55, 0.22], intensity:30.0F, range:10.0F, flicker:0.2F, at:[I;8, 12, 8]},
+ effects:[N;{effect:"lotomation:torch_flames", at:[I;8, 11, 8]},
+            {effect:"lotomation:torch_embers", at:[I;8, 12, 8]},
+            {effect:"lotomation:torch_smoke", at:[I;8, 15, 8]}]}

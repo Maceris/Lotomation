@@ -1,0 +1,128 @@
+model graph: 1
+preview:
+  stick: '../../textures/block/oak_upright.texgraph.yml'
+  sconce: '../../textures/block/steel.texgraph.yml'
+  head: '../../textures/block/torch.texgraph.yml'
+nodes:
+  box1:
+    type: model/box
+    version: 1
+    at: [-144, -600]
+    set:
+      from: '6, 2, 0'
+      name: Plate
+      slot: sconce
+      to: '10, 8, 1'
+  box2:
+    type: model/box
+    version: 1
+    at: [-144, -480]
+    set:
+      from: '7, 5, 1'
+      name: Arm
+      slot: sconce
+      to: '9, 6, 3'
+  box3:
+    type: model/box
+    version: 1
+    at: [-144, -360]
+    set:
+      from: '6, 5, 3'
+      name: Ring Back
+      slot: sconce
+      to: '10, 6, 4'
+  box4:
+    type: model/box
+    version: 1
+    at: [-144, -240]
+    set:
+      from: '6, 5, 6'
+      name: Ring Front
+      slot: sconce
+      to: '10, 6, 7'
+  box5:
+    type: model/box
+    version: 1
+    at: [-144, -120]
+    set:
+      from: '6, 5, 4'
+      name: Ring West
+      slot: sconce
+      to: '7, 6, 6'
+  box6:
+    type: model/box
+    version: 1
+    at: [-144, 0]
+    set:
+      from: '9, 5, 4'
+      name: Ring East
+      slot: sconce
+      to: '10, 6, 6'
+  box7:
+    type: model/box
+    version: 1
+    at: [-144, 120]
+    set:
+      from: '7, 1, 4'
+      name: Stick
+      slot: stick
+      to: '9, 9, 6'
+  box8:
+    type: model/box
+    version: 1
+    at: [-144, 240]
+    set:
+      from: '7, 9, 4'
+      name: Head
+      slot: head
+      to: '9, 11, 6'
+  join1:
+    type: model/join
+    version: 1
+    at: [200, 0]
+  join2:
+    type: model/join
+    version: 1
+    at: [320, 0]
+  join3:
+    type: model/join
+    version: 1
+    at: [440, 0]
+  join4:
+    type: model/join
+    version: 1
+    at: [560, 0]
+  join5:
+    type: model/join
+    version: 1
+    at: [680, 0]
+  join6:
+    type: model/join
+    version: 1
+    at: [800, 0]
+  join7:
+    type: model/join
+    version: 1
+    at: [920, 0]
+  output1:
+    type: model/output
+    version: 1
+    at: [1360, 0]
+    set:
+      slots: 'sconce, stick, head'
+links:
+  - box1.parts > join1.first
+  - box2.parts > join1.second
+  - join1.parts > join2.first
+  - box3.parts > join2.second
+  - join2.parts > join3.first
+  - box4.parts > join3.second
+  - join3.parts > join4.first
+  - box5.parts > join4.second
+  - join4.parts > join5.first
+  - box6.parts > join5.second
+  - join5.parts > join6.first
+  - box7.parts > join6.second
+  - join6.parts > join7.first
+  - box8.parts > join7.second
+  - join7.parts > output1.parts

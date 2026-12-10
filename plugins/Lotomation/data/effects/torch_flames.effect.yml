@@ -1,0 +1,15 @@
+# A torch's flame: small glowing licks rising off its head, a few at a time, glowing in cd/m^2 like
+# a material and lit by what is around them
+rate: 18
+lifetime: [0.2, 0.45]
+speed: [0.1, 0.25]
+direction: [0, 1, 0]
+spread: 10
+spawnBox: [0.08, 0.02, 0.08]
+acceleration: [0, 0.8, 0]
+size: [0.1, 0.02]
+color:
+  start: [1, 0.7, 0.3, 1]
+  end: [1, 0.2, 0.03, 0]
+emissive: 5
+lit: true

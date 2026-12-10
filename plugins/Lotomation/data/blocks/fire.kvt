@@ -1,0 +1,4 @@
+/* Flames on the block below it. No item: a flint and steel sets it, a punch puts it out without a
+   drop, and a placed block takes its place. Walked through, but aimed at. */
+{material:"fire", tags:[T;"harmful", "replaceable"], item:false, collision:"none",
+ outline:[N;{from:[I;0, 0, 0], to:[I;16, 16, 16]}], support:"down", break:{hardness:0}}

@@ -1,0 +1,98 @@
+// A check of fire in a running game: a flint and steel used on a face sets fire in the cell beside
+// it if that cell has a block below to burn on, and isn't used up; a punch puts fire out with no
+// drop; a placed block takes fire's place; fire whose block below goes away goes out.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/fire.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+string flint = "lotomation:flint_and_steel";
+string fire = "lotomation:fire";
+string dirt = "lotomation:dirt";
+string stone = "lotomation:stone";
+string air = "factory:air";
+
+game.check(game.newWorld("Fire check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+
+// A wall three blocks north at eye height, the two cells before it cleared, nothing under the
+// cell next to the wall yet
+int x = (int) Math.floor(game.playerX());
+int y = (int) Math.floor(game.playerY() + 0.01);
+int z = (int) Math.floor(game.playerZ());
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 1) + " air");
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 2) + " air");
+game.command("/setblock " + x + " " + y + " " + (z - 2) + " air");
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 3) + " " + stone);
+game.check(game.waitForBlock(x, y + 1, z - 3, stone, 5), "/setblock made the wall");
+game.check(game.waitForBlock(x, y, z - 2, air, 5), "/setblock cleared under the fire's cell");
+game.look(0, 0);
+game.command("/give " + flint + " 1");
+game.check(game.waitForItemCount(flint, 1, 5), "/give gave a flint and steel");
+game.pointSlot(0, flint);
+game.sleep(500);
+
+// Nothing to burn on: no fire
+t.holdKey("mouse_right");
+game.sleep(100);
+t.releaseKey("mouse_right");
+game.sleep(500);
+game.check(game.blockAt(x, y + 1, z - 2) == air, "no fire without a block below");
+game.check(game.waitingBlocks() == 0, "nothing left waiting for the server");
+
+// A block below: fire, and the flint and steel stays
+game.command("/setblock " + x + " " + y + " " + (z - 2) + " " + stone);
+game.check(game.waitForBlock(x, y, z - 2, stone, 5), "/setblock put stone under the fire's cell");
+game.sleep(300);
+t.holdKey("mouse_right");
+game.sleep(100);
+t.releaseKey("mouse_right");
+game.check(game.waitForBlock(x, y + 1, z - 2, fire, 5), "the flint and steel set fire");
+game.sleep(500);
+game.check(game.itemCount(flint) == 1, "the flint and steel wasn't used up");
+string burning = x + " " + (y + 1) + " " + (z - 2) + " 5";
+game.check(game.aimed() == burning, "aims at the fire, got " + game.aimed());
+await(t.frames(5));
+await(t.saveWindow(folder + "/fire.png"));
+
+// A punch puts it out, dropping nothing
+t.holdKey("mouse_left");
+game.sleep(150);
+t.releaseKey("mouse_left");
+game.check(game.waitForBlock(x, y + 1, z - 2, air, 5), "a punch put the fire out");
+game.sleep(500);
+game.check(game.itemEntities() == 0, "putting it out dropped nothing, got " + game.itemEntities());
+game.check(game.waitingBlocks() == 0, "nothing left waiting for the server");
+
+// A placed block takes fire's place
+game.sleep(300);
+t.holdKey("mouse_right");
+game.sleep(100);
+t.releaseKey("mouse_right");
+game.check(game.waitForBlock(x, y + 1, z - 2, fire, 5), "set fire again");
+game.command("/give " + dirt + " 1");
+game.check(game.waitForItemCount(dirt, 1, 5), "/give gave dirt");
+game.pointSlot(1, dirt);
+t.holdKey("2");
+await(t.frames(3));
+t.releaseKey("2");
+game.sleep(300);
+game.check(game.selectedItem() == dirt, "slot 2 selected, showing " + game.selectedItem());
+t.holdKey("mouse_right");
+game.sleep(100);
+t.releaseKey("mouse_right");
+game.check(game.waitForBlock(x, y + 1, z - 2, dirt, 5), "placed dirt into the fire");
+game.check(game.waitForItemCount(dirt, 0, 5), "placing took the dirt");
+
+// Fire goes out when its block below goes
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 2) + " " + fire);
+game.check(game.waitForBlock(x, y + 1, z - 2, fire, 5), "/setblock set fire");
+game.command("/setblock " + x + " " + y + " " + (z - 2) + " air");
+game.check(game.waitForBlock(x, y + 1, z - 2, air, 5), "fire went out with nothing below");
+game.sleep(500);
+game.check(game.itemEntities() == 0, "going out dropped nothing, got " + game.itemEntities());
+game.check(game.waitingBlocks() == 0, "nothing left waiting for the server");

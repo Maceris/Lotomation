@@ -61,6 +61,7 @@ Later, a block may give a table from state to form and turn when no kind fits.
 
 - **Forms are named by the block,** and a state key picks one: for stairs, `shape` through the `stairs` kind; for a plant, `age` (`forms:{age_0:{...}, age_1:{...}}`); a block without forms has one, unnamed.
 - **Each form has its own collision:** `"full"`, `"none"` or boxes in 1/16 m steps, as today's `collision` ([Navigation](Navigation.md#blocks-for-navigation)), written facing north, right way up. A block with one form writes `collision` at the top level, as it does now.
+- **A form may have its own outline and support,** where they differ from the block's: a torch on a floor is aimed at by its stick and stands on the block below, and one on a wall by its sconce and hangs on the wall ([Torches](#torches)). Forms that leave them out take the block's (`BlockDefinition.formOutline`, `formSupport`).
 - **Turning boxes:** the orientation turns each box about the cell's middle. Every box stays on the 1/16 m grid, since a quarter turn maps the grid onto itself. `BlockShape.turned` grows from quarter turns about up to all 24.
 - **Derived per state at load,** from the turned boxes: the nav shape (top, bottom, rise per side), and the **solid faces**, a 6-bit mask of the cell faces the boxes cover entirely (a full block: all six; stairs: the bottom and the back; a bottom slab: the bottom only).
 
@@ -133,6 +134,9 @@ Placing works out the state, then checks the block may stand there.
 | `stairs` | `facing` from the player, `half:"top"` against a ceiling or the upper half of a side, then `shape` from the neighbors | stairs |
 | `slab` | `half` the same way | slabs |
 | `door` | `facing` from the player, `half:"lower"`, and `hinge` from the blocks beside it; the upper half goes above | doors ([Doors](#doors)) |
+| `floor_or_wall` | `attach:"wall"` and `facing` into the side clicked, or else `attach:"floor"` and `facing` from the player: on the top or bottom of a block, or where the side wouldn't hold it | torches ([Torches](#torches)) |
+
+- **A place kind needs its states:** a block whose kind sets a key it lacks, or a value it doesn't list, is refused at load with a warning (`PlaceKind.problem`), as an orient kind's are.
 
 - **Support:** `support` names a face, relative to the block's orientation (`front`, `back`, `left`, `right`, `up`, `down`, as `RelativeFace`; `none` when left out), that must be against a **solid face** of the neighboring block. A ladder has `support:"front"` (the wall it hangs on). Solid faces come from collision ([Forms](#forms)): the flat back of stairs holds a ladder; air, water, a bottom slab's side, a stair's stepped front and a grass tuft don't. Each state's support faces are turned like its collision (`StateTable.supportFaces`), and `StateTable.supported` checks them. Blocks the table doesn't know count as whole, as they do for collision, and so do places whose chunk isn't known, so nothing falls at the edge of what is loaded. Placing where the block wouldn't have its support is refused (`Placing.placed`).
 - **Refused placing** leaves everything as it was, and the client's predicted block is put back ([Command Frames: Blocks in Frames](Command%20Frames.md#blocks-in-frames)).
@@ -242,6 +246,34 @@ A door is two cells tall, placed and broken as one block, and opens and closes w
 - **`/setblock`** sets one half, as it sets any block, so an operator sets both.
 - **In code:** `OrientKind.DOOR`, `PlaceKind.DOOR`, `Doors` (hinges, the upper half, what opening changes) and `StateTable.otherHalf` and `whole` in Factory-Core; `ServerWorld.place`, `setBlocks` and the door methods in Factory-Server; `ClientSession.predictPlace` in Factory-Client.
 - **Checked** by `TestDoors` in Factory-Core, `TestServerDoors` in Factory-Server and `TestPredictedDoors` in Factory-Client, and in game by `plugins/Factory-Client/scripts/checks/doors.iks`: it places a door on the floor, walks into it closed, opens it, walks through, shuts it, places a second door beside it (hinged on the far side), opens the pair from one, and breaks the second by its upper half.
+
+# Torches
+
+A torch is one block with two forms: standing on a floor, or upright in an iron sconce on a wall, a plate against the wall with an arm out to a ring that holds the stick, so nothing tilts off the grid.
+
+```
+/* torch.kvt */
+{
+  material:"wood",
+  tags:[T;"burning"],
+  break:{hardness:0},
+  collision:"none",
+  states:{attach:[T;"floor", "wall"], facing:[T;"north", "east", "south", "west"]},
+  orient:"facing",
+  place:"floor_or_wall",
+  forms:{
+    floor:{collision:"none", outline:[N;{from:[I;7, 0, 7], to:[I;9, 11, 9]}], support:"down"},
+    wall:{collision:"none", outline:[N;{from:[I;6, 1, 0], to:[I;10, 12, 7]}], support:"front"}
+  }
+}
+```
+
+- **`attach` picks the form,** as a state key whose values name forms does, and `facing` turns it. The wall form is written facing north against the wall on its north side, as a ladder is; the floor form turns too, which only spins its square stick.
+- **Placing** against the side of a block hangs it there facing into it. On the top of a block, under a ceiling, or against a side that wouldn't hold it, such as a fence post's or glass's edge, it stands on the block below instead, if there is one; else nothing is placed.
+- **Support** is the form's own: the floor form needs a solid face below, the wall form a solid face in front. Either breaks and drops when that goes ([Neighbor Updates](#neighbor-updates)).
+- **No collision;** each form is aimed at by its own outline, the stick or the sconce.
+- **Looks:** `torch_floor` and `torch_wall` model graphs, with slots `stick` (oak), `sconce` (steel) and `head` (glowing embers). The model has no flame: the flame is a particle effect rising off the head, beside a faint thread of smoke and the odd spark. Each form has its own light and effects, since the head sits 5/16 m from the wall on a sconce and in the middle of the cell on a floor ([Block Looks: Light and Effects](../Rendering/Block%20Looks.md#light-and-effects)).
+- **Checked** by `TestTorchPlacing` in Factory-Core and in game by `plugins/Factory-Client/scripts/checks/torch.iks`: it hangs a torch on a wall, aims at its sconce, takes the wall away (it drops), stands one on stone, and takes pictures by day and at midnight.
 
 # First Blocks
 

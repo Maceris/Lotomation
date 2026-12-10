@@ -11,6 +11,8 @@ dirt.height.png
 dirt.normal.png
 dirt.orm.png
 dirt.png
+fire.orm.png
+fire.png
 glass.orm.png
 glass.png
 grass.height.png
@@ -53,5 +55,7 @@ stone.height.png
 stone.normal.png
 stone.orm.png
 stone.png
+torch.orm.png
+torch.png
 water.orm.png
 water.png

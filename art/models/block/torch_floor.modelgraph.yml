@@ -1,0 +1,37 @@
+model graph: 1
+preview:
+  stick: '../../textures/block/oak_upright.texgraph.yml'
+  head: '../../textures/block/torch.texgraph.yml'
+nodes:
+  box1:
+    type: model/box
+    version: 1
+    at: [-144, -600]
+    set:
+      from: '7, 0, 7'
+      name: Stick
+      slot: stick
+      to: '9, 9, 9'
+  box2:
+    type: model/box
+    version: 1
+    at: [-144, -480]
+    set:
+      from: '7, 9, 7'
+      name: Head
+      slot: head
+      to: '9, 11, 9'
+  join1:
+    type: model/join
+    version: 1
+    at: [200, 0]
+  output1:
+    type: model/output
+    version: 1
+    at: [640, 0]
+    set:
+      slots: 'stick, head'
+links:
+  - box1.parts > join1.first
+  - box2.parts > join1.second
+  - join1.parts > output1.parts
