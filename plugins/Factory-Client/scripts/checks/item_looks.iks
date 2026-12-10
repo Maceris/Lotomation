@@ -1,0 +1,68 @@
+// A look at items drawn from pictures in a running game: the flint and steel's and the torch's
+// icons in the hotbar are their 16 by 16 pictures, and thrown, each lies as its picture a pixel
+// thick, half a meter across; the torch's item look wins over its block's. Pictures of the hotbar and of the two
+// lying on the ground.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/item_looks.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+string flint = "lotomation:flint_and_steel";
+string torch = "lotomation:torch";
+
+game.check(game.newWorld("Item look check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+game.command("/time set noon");
+
+// A flat stone yard ahead with nothing on it, so what is thrown lands in plain sight
+int x = (int) Math.floor(game.playerX());
+int y = (int) Math.floor(game.playerY() + 0.01);
+int z = (int) Math.floor(game.playerZ());
+for (int dx = -3; dx <= 3; dx = dx + 1) {
+    for (int dz = 1; dz <= 6; dz = dz + 1) {
+        game.command("/setblock " + (x + dx) + " " + (y - 1) + " " + (z - dz) + " lotomation:stone");
+        game.command("/setblock " + (x + dx) + " " + y + " " + (z - dz) + " air");
+        game.command("/setblock " + (x + dx) + " " + (y + 1) + " " + (z - dz) + " air");
+    }
+}
+game.check(game.waitForBlock(x + 3, y + 1, z - 6, "factory:air", 5), "/setblock cleared the yard");
+game.command("/give " + flint + " 1");
+game.command("/give " + torch + " 1");
+game.check(game.waitForItemCount(flint, 1, 5), "/give gave a flint and steel");
+game.check(game.waitForItemCount(torch, 1, 5), "/give gave a torch");
+game.pointSlot(0, flint);
+game.pointSlot(1, torch);
+game.sleep(500);
+game.check(game.hotbarItem(0) == flint, "slot 1 holds the flint and steel");
+await(t.frames(10));
+await(t.saveWindow(folder + "/item_hotbar.png"));
+
+// Q throws each, a little apart
+game.look(-10, 0);
+game.pointSlot(0, flint);
+game.sleep(300);
+t.holdKey("q");
+game.sleep(100);
+t.releaseKey("q");
+game.check(game.waitForItemCount(flint, 0, 5), "Q threw the flint and steel");
+game.look(10, 0);
+// The selected slot is the first; point it at the torch now the flint and steel is gone
+game.pointSlot(0, torch);
+game.sleep(300);
+t.holdKey("q");
+game.sleep(100);
+t.releaseKey("q");
+game.check(game.waitForItemCount(torch, 0, 5), "Q threw the torch");
+game.sleep(1500);
+game.check(game.itemEntities() == 2, "both are lying, items " + game.itemEntities());
+// They spin, so a few pictures a moment apart catch them at different turns
+game.look(0, -40);
+for (int i = 0; i < 3; i = i + 1) {
+    await(t.frames(5));
+    await(t.saveWindow(folder + "/items_lying_" + i + ".png"));
+    game.sleep(600);
+}

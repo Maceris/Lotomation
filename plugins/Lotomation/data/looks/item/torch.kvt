@@ -1,0 +1,2 @@
+/* Its item is a picture of a torch, 4 pixels wide and 14 tall, rather than its small block */
+{texture:"lotomation:item/torch"}

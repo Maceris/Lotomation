@@ -53,8 +53,8 @@ Items are the first world things, so they arrive with world frames ([Command Fra
 
 Drawn by the client alone; nothing here is simulated:
 
-- **Block items** draw their block's look (default state) at 0.25 m.
-- **Other items** draw their icon as a flat cutout 1/16 m thick, a voxel per pixel, as Minecraft does. That needs item looks (`looks/item/<id>.kvt`), which don't exist yet; until then an item draws as a colored cube picked from its name, as blocks with no look do.
+- **Block items** draw their block's look (default state) at 0.25 m, unless they have an item look of their own, as a torch does.
+- **Other items**, and block items with an item look, draw its picture a pixel thick, a cube per pixel that isn't clear, half a meter across (1/32 m pixels), as Minecraft does ([Block Looks: Item Looks](../Rendering/Block%20Looks.md#item-looks)). An item with no look draws as a colored cube picked from its name, as blocks with no look do.
 - **More of them** draws up to four copies, slightly apart, by the count (1, 2+, 16+, 64+), so a big pile reads as a pile.
 - **Bobbing and spinning** are drawing only, from the client's clock.
 
@@ -74,12 +74,8 @@ In each chunk's entity file ([Save File Format: Entity Contents](../User%20Data/
 
 # Steps
 
-Built: world frames with item entities in them (components, physics, resting, merging and despawning), drops from blocks broken in survival, throwing, replication with client interpolation, looks for block items, pickup into the inventory, and saving with their chunks. Still to come:
+Built: world frames with item entities in them (components, physics, resting, merging and despawning), drops from blocks broken in survival, throwing, replication with client interpolation, looks for block items and other items, pickup into the inventory, and saving with their chunks. Still to come:
 
 1. **Pickup lists** that refuse or void items.
 2. **Friction by block, and fluids** carrying and floating items.
-3. **Item looks** for items that aren't blocks.
 
-# Open Questions
-
-- **Item looks:** whether items that aren't blocks get hand-made icons or icons made from graphs. Block items' icons are drawn from their block's model ([Inventories](../Types%20of%20Things/Inventories.md)).
