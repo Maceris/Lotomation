@@ -43,7 +43,7 @@ Creatures whose profile climbs `any` surface (their gait `clings`) hold on to wa
 - **The box never turns,** on walls or ceilings, so what is drawn is still exactly what moves.
 - **Slick blocks can't be held:** blocks tagged `unclimbable`, glass among them, are walls and ceilings like any other, but nothing clings to them.
 - **Outside edges:** a body crawling off a ceiling's edge falls; it doesn't wrap around onto the face above the edge.
-- **Navigation doesn't plan clinging yet** ([Navigation](Navigation.md#steps) step 1): it plans `any` climbers as it plans ladder climbers, so a clinging creature following a path may climb a wall it walks into.
+- **Navigation plans walls, not ceilings:** a climb up or down a wall is one move from the floor at its foot to the floor on top ([Moves](Navigation.md#moves)). Movement holds a creature on a ceiling, but no path goes across one.
 
 # Creature Entities
 
@@ -87,11 +87,11 @@ Creatures whose profile climbs `any` surface (their gait `clings`) hold on to wa
 - **Doors** (`TestServerDoors`): a small creature that opens doors opens one it looks a little up at; from a player's eyes the same look passes over the door, and a kind that doesn't open doors leaves it shut.
 - **Looks in the game:** the `creature_look.iks` check, headless, adds a person and a critter, checks that both are sent and drawn and that a walking one moves on the client, takes pictures with and without names, and removes them.
 - **Clinging** (`TestClinging`): only `any` climbers cling; walking into a wall climbs it at the climbing speed and over the top, and neither a body that doesn't cling nor one at a slick wall leaves the ground; sneaking holds on a wall, nothing pressed slides down, and walking along a wall stays on the ground; a jump to a ceiling hangs from it, crawls along it and lets go when sneaking, but not at a slick ceiling; climbing into a corner holds at the ceiling, turning away crawls along it, and letting go slides down the wall.
-- **Navigation in the game:** the `creatures.iks` check, headless, sends a critter and a person to a goal past a wall with an opening a block high, checks that only the critter goes through, then puts a closed door in the wall and checks that the person opens it and comes through, and last walks a spider into the wall and checks that it climbs it and goes over.
+- **Navigation in the game:** the `creatures.iks` check, headless, sends a critter and a person to a goal past a wall with an opening a block high, checks that only the critter goes through, then puts a closed door in the wall and checks that the person opens it and comes through, walks a spider into the wall and checks that it climbs it and goes over, and last sends the spider to the top of a pillar nine blocks high and back down to the floor, which it reaches only by climbing.
 
 # Steps
 
-None left here: navigation over walls and ceilings is [Navigation](Navigation.md#steps) step 1.
+None left here.
 
 # Open Questions
 

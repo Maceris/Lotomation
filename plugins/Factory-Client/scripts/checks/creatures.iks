@@ -1,8 +1,8 @@
 // A check of creatures finding their way with their own bodies in a running world: a critter
 // crawls through an opening a block high in a wall that a person can't pass, the person then
 // comes through a closed door in the wall, opening it with its own eyes, and a spider climbs over
-// the wall. Run it from the install
-// folder with
+// the wall, then finds its way up a pillar too tall to jump and back down it, too tall to drop.
+// Run it from the install folder with
 //   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
 //       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/creatures.iks
 // Headless, so nothing moves the player: the arena is built relative to where they stand.
@@ -123,6 +123,35 @@ while (!through && looks < 200) {
 }
 game.check(highest > 2.9, "the spider climbed to the wall's top, " + highest + " up");
 game.check(through, "and went over it, at z " + (game.creatureZ(2) - pz));
+
+// A pillar a block wide and nine high on the near side: the spider is sent to its top, and plans
+// climbs up the wall and the pillar; then back to the floor, which only climbing down reaches
+for (int y = 0; y <= 8; y = y + 1) {
+    game.command("/setblock ~4 ~" + y + " ~-3 concrete");
+}
+game.check(game.waitForBlock(baseX + 4, baseY + 8, baseZ - 3, "lotomation:concrete", 10), "the pillar is built");
+game.sleep(1000);
+game.command("/creature do " + spider + " goto ~4 ~9 ~-3");
+game.check(game.waitForChatStart("Creature " + spider + " will", 5), "the spider was sent up the pillar");
+boolean there = false;
+looks = 0;
+while (!there && looks < 300) {
+    game.sleep(100);
+    there = game.creatureY(2) > baseY + 8.9 && (int) Math.floor(game.creatureX(2)) == baseX + 4
+            && (int) Math.floor(game.creatureZ(2)) == baseZ - 3;
+    looks = looks + 1;
+}
+game.check(there, "the spider climbed onto the pillar, " + (game.creatureY(2) - baseY) + " up");
+game.command("/creature do " + spider + " goto ~0 ~ ~-4");
+there = false;
+looks = 0;
+while (!there && looks < 300) {
+    game.sleep(100);
+    there = game.creatureY(2) < baseY + 0.1 && Math.abs(game.creatureZ(2) - (pz - 4)) < 1
+            && Math.abs(game.creatureX(2) - game.playerX()) < 1;
+    looks = looks + 1;
+}
+game.check(there, "and climbed back down to the floor, at y " + (game.creatureY(2) - baseY));
 
 game.command("/creature remove all");
 game.check(game.waitForChat("Removed 3 creatures.", 5), "all three were removed");

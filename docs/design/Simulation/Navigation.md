@@ -109,7 +109,7 @@ Each class is a box the creature must fit in. Navigation checks the class box, n
 The nodes. Each place is a cell plus how the body is held there:
 
 - **Standing:** on a floor, with the floor height in 1/16 m and the largest class that fits. A creature may stand in fluid shallower than its class box is tall: a medium creature wades through water one block deep, while a small one, one block tall, has to swim it.
-- **Clinging:** on a climbable face, or for `any` climbers on any solid face (walls and ceilings), with the face.
+- **Clinging:** on a climbable face, with the face. An `any` climber on a plain wall has no places of its own: a climb up or down a wall is one move between standing places (below).
 - **Volume:** in a fluid or in the air, for swimmers and fliers.
 
 **Standing places** come from the cell and the one under it:
@@ -137,11 +137,15 @@ The edges. One generator makes them from a place and a profile:
 | Climb up | From a cell with a climbable face to the clinging place above; from the top one, out onto a floor beside it in the 4 straight directions, at most a step above the ladder's top, with room to rise out. Costs the height at the climb speed, plus a block's walk over the top |
 | Climb down | From a clinging place to the one below, or off the bottom onto the floor under it, at the climb speed |
 | Climb on | Straight, from a place beside a ladder onto the highest clinging place in the next column within a block and a step below the feet: over the top or in from the side. From a clinging place, across to one beside it at the same height |
+| Wall up | `any` climbers only. Straight, from a standing place against a wall higher than a jump, up the wall to the first floor on top, at most 16 blocks up. Every block of the wall from the feet to the top must be solid and not `unclimbable`, and the climber's column open the whole way. Costs the height at the climb speed, plus a block's walk over the top |
+| Wall down | `any` climbers only. Straight, off the edge of a standing place and down the face under it to the first floor, at most 16 blocks down, where that floor is further than a safe drop. The face must be solid and not `unclimbable` the whole way. Costs a block's walk and the height at the climb speed |
 | Swim | 26 directions within fluid; out onto a floor at the surface |
 | Fly | Through air volume; take off from and land on standing places |
 | Special | A move from an ability without a cooldown, such as a long jump within its reach |
 
-From a clinging place a climber also walks off onto a floor beside it and drops off sideways, but doesn't jump. For `any` climbers, faces of solid blocks and ceilings come later; for now they are planned as climbing what `climbable` ones do, though movement already holds them on any wall or ceiling ([Clinging](Creatures.md#clinging)).
+From a clinging place a climber also walks off onto a floor beside it and drops off sideways, but doesn't jump.
+
+**Why walls are single moves:** an `any` climber's reason to climb a wall is to get over it, and a move from the foot to the top says that without a place for every block of wall. The nav chunk's place byte has no room left for a wall's face, and the groups stay the same as for walkers of the class. Wall climbs are links between groups, like jumps, so classes whose profiles don't climb walls never see them. A shorter drop is still a drop, even when it hurts, if that costs less than climbing down. Movement holds an `any` climber on ceilings too ([Clinging](Creatures.md#clinging)), but paths don't cross ceilings.
 
 **Why jumps and gaps are straight:** the movement code jumps along the way the body faces, and a diagonal jump off a cell's corner misses ledges a straight one makes. Diagonal walks and drops follow the body's path closely enough to replay.
 
@@ -246,7 +250,8 @@ Level 0 searches use the same rules on every move, and a closed door costs a cre
   - along x and z, a gap's length and one more block, plus the body's reach past its cell on both ends;
   - below the block, a jump's height and the body's height, for jumps and their arcs;
   - above it, the safe drop, for gaps landing lower;
-  - above it in the columns next to it, the longest drop, but only up to the first block over the changed one in any of those columns: a drop falls through open cells only, so nothing above that block drops past it.
+  - above it in the columns next to it, the longest drop, but only up to the first block over the changed one in any of those columns: a drop falls through open cells only, so nothing above that block drops past it;
+  - for classes with `any` climbers, the highest wall climb, 16 blocks, below the block for climbs up past it and above it for climbs down.
 
   Each margin has one block of slack. The edit test checks that a margin one block smaller makes the update differ from a fresh build, so the margins are as tight as they can be and the slack is a real buffer.
 - **The update works bottom up, and only where the change reached:**
@@ -278,6 +283,7 @@ Level 0 searches use the same rules on every move, and a closed door costs a cre
 - **Every frame** it asks whether anything ahead on its path was stamped since it asked for the path. If so, it checks the moves ahead against the nav data as it is now: the generator must still make each one from where it starts, and a long straight walk must still be walkable. Moves that still work are kept, so an edit beside the path costs nothing more.
 - **Mending:** when a move ahead fails (a new wall, a door that closed), it first searches for a patch from where it stands to a later point on its own path, within 16 blocks and 4,000 places. Only when that fails does it ask for a new path.
 - **It asks for a new path** when mending fails, or when it makes no progress for a second and a mend from where it stands didn't help.
+- **Walls:** climbing a wall up, it walks into the wall, which climbs it, until it steps over the top. Climbing down, it walks off the edge carefully, backs toward the wall until it touches, then lets go of the keys: touching, it is held and slides down at the climb slide speed, while pressing into the wall would climb it back up.
 - **Ladders:** climbing up, it holds jump until its feet reach the place climbed to, steering for it all the while; at the top that pushes it against the wall until it clears the top and steps over. Getting on and going down, it lets go to slide and sneaks to hold on once its feet are at the place, and stops steering once over the ladder, since moving toward its face would climb it. Walking off a ladder, it climbs or holds on to keep its feet level with the floor beside. A climb that ends a path ends hanging anywhere in the ladder's cell.
 - **Doors:** a creature that opens doors stops short of a closed door in its next two moves, within 1.6 m of the door's cell, looks at the door and presses the place button, as a player opens one. It waits half a second for the door to open before pressing again, and after four presses leaves it to the follower, which gets stuck and mends. It doesn't close doors behind it.
 - **Its own path:** a creature pushed off its path gets stuck, and the mend it tries then walks it back to its path with a short search, not a new long one.
@@ -297,7 +303,7 @@ Level 0 searches use the same rules on every move, and a closed door costs a cre
 # Testing
 
 - **Fixture worlds:**
-  - Small worlds drawn as text, one layer per block of height, in Factory-Server's test resources. The characters stand for full, air, water, slab, stair, ladder, cobweb, door (open or closed), fire and magma.
+  - Small worlds drawn as text, one layer per block of height, in Factory-Server's test resources. The characters stand for full, air, water, slab, stair, ladder, cobweb, door (open or closed), fire, magma and glass (`unclimbable`).
   - A test block registry, not Lotomation's content.
 - **Moves:** one test per move kind and size, such as:
   - a gap one longer than a profile can jump;
@@ -313,6 +319,7 @@ Level 0 searches use the same rules on every move, and a closed door costs a cre
   - A bot whose way is walled off mid-walk mends its path and arrives; one walled off from side to side gives up short of the wall (`TestRepair`).
   - Climbing (`TestClimbing`): on a tower only a ladder reaches, only climbers find a way up, and one that won't drop that far climbs down; a bot climbs up and back down; and on generated terrain with ladders up pillars and the wall, search over the levels agrees with plain A*. The random edit runs scatter ladders too.
   - Doors and harm (`TestDoorsAndHarm`): a closed door stops only profiles that don't open doors, and opening it changes no groups; a bot that opens doors presses the place button at a closed door once and walks through, while one that doesn't never arrives; profiles that ignore, barely avoid, strongly avoid or refuse harm cross a magma band or go around it as their costs say; and on generated terrain with magma in the floor and a closed door in the wall's gap, search over the levels agrees with plain A* for each kind of profile, within 2.5% of its cost on average. The random edit runs scatter doors, fire and magma too.
+  - Wall climbs (`TestWallClimbs`): an `any` climber gets a climb up a stone cliff and none up a glass one, and something that only climbs ladders gets neither; it follows paths up the cliff and down one too high to drop, while one that only climbs ladders finds no way down; and glazing a block high up a tall wall, far above the foot it is climbed from, takes the climb away in the hierarchy as in a fresh build. The random edit runs also run a small class that climbs walls.
 - **Every move works in the movement code:** each kind of move the generator makes is replayed through the real movement step from its start place, and must land at its end place within a tolerance. This keeps navigation and movement from drifting apart.
 - **Scenarios:**
   - Start and goal pairs on seeded generated terrain, with each pair's optimal cost stored, like the Moving AI benchmark files: Factory-Server's `TestScenarios`, with `nav/scenarios.txt` and a copy of Factory-Core's fixture worldgen data (not Lotomation's) in its test resources. Two worlds 192 blocks across, 60 pairs each.
@@ -352,12 +359,11 @@ Measured by the scenario runs on generated fixture terrain 192 blocks across, wa
 
 - **Harm in movement:** fire is tagged `harmful`, so navigation keeps creatures out of it, but fire does no damage yet, so walking through it costs nothing real. Lava and cactus come later, tagged the same way.
 - **Fall damage** with a rule the costs can use (health comes with survival).
-- **Movement:** swimming, climbing surfaces for `any` climbers, and flight for creatures.
+- **Movement:** swimming and flight for creatures.
 - **Creature entities** with bodies and gaits per kind, stepped in world frames ([Creatures](Creatures.md#steps)).
 
 # Steps
 
-1. **Any-surface climbers:** planning over solid faces and ceilings, and over edges between them, as movement holds them ([Clinging](Creatures.md#clinging)).
-2. **Swimming and flying:** volume octrees per chunk, take-off and landing, Lazy Theta*.
-3. **Special moves:** cooldown-free abilities as profile moves, and the follower using cooldown abilities on the spot.
+1. **Swimming and flying:** volume octrees per chunk, take-off and landing, Lazy Theta*.
+2. **Special moves:** cooldown-free abilities as profile moves, and the follower using cooldown abilities on the spot.
 
