@@ -54,6 +54,12 @@ Creatures whose profile has a `fly_speed` (their gait `flies`) fly the way creat
 - **No sprinting in the air:** a creature flies at its fly speed alone.
 - **Navigation plans the flight:** taking off, flying through leaves of open air, and landing are moves of their own ([Moves](Navigation.md#moves)), and the follower holds the button through them and while it hovers at a goal in the air.
 
+# Swimming
+
+Creatures swim by the players' rule ([Movement](Command%20Frames.md#movement)), at their profile's `swim_speed`; one without it sinks and walks the bottom. A fish's profile has `leaves_fluid: false`, which holds it in the water. Navigation plans swimming in, through leaves of open water, and out ([Moves](Navigation.md#moves)); the follower holds jump and sneak to rise and sink through them, and jump into the bank to climb out.
+
+The base content gives people a swim speed of 2 m/s, critters 1 m/s, and a fish 3 m/s; birds and spiders don't swim.
+
 # Creature Entities
 
 - **Components:** the same `Movement` and `PlayerInput` a player has, and a `Creature`: the kind's name, its body and its gait. The players' movement system skips entities with a `Creature`.
@@ -97,7 +103,7 @@ Creatures whose profile has a `fly_speed` (their gait `flies`) fly the way creat
 - **Doors** (`TestServerDoors`): a small creature that opens doors opens one it looks a little up at; from a player's eyes the same look passes over the door, and a kind that doesn't open doors leaves it shut.
 - **Looks in the game:** the `creature_look.iks` check, headless, adds a person and a critter, checks that both are sent and drawn and that a walking one moves on the client, takes pictures with and without names, and removes them.
 - **Clinging** (`TestClinging`): only `any` climbers cling; walking into a wall climbs it at the climbing speed and over the top, and neither a body that doesn't cling nor one at a slick wall leaves the ground; sneaking holds on a wall, nothing pressed slides down, and walking along a wall stays on the ground; a jump to a ceiling hangs from it, crawls along it and lets go when sneaking, but not at a slick ceiling; climbing into a corner holds at the ceiling, turning away crawls along it, and letting go slides down the wall.
-- **Navigation in the game:** the `creatures.iks` check, headless, sends a critter and a person to a goal past a wall with an opening a block high, checks that only the critter goes through, then puts a closed door in the wall and checks that the person opens it and comes through, walks a spider into the wall and checks that it climbs it and goes over, sends the spider to the top of a pillar nine blocks high and back down to the floor, which it reaches only by climbing, and last sends a bird onto the pillar, which it reaches only by flying, and then to a point in the air, where it must hover.
+- **Navigation in the game:** the `creatures.iks` check, headless, sends a critter and a person to a goal past a wall with an opening a block high, checks that only the critter goes through, then puts a closed door in the wall and checks that the person opens it and comes through, walks a spider into the wall and checks that it climbs it and goes over, sends the spider to the top of a pillar nine blocks high and back down to the floor, which it reaches only by climbing, sends a bird onto the pillar, which it reaches only by flying, and then to a point in the air, where it must hover, and last fills a pool across the arena, sends a person across it, which it crosses only by swimming and climbing out, and a fish to the pool's far end and then onto the bank, where it must not go.
 
 # Steps
 

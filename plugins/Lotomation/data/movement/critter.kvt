@@ -1,2 +1,2 @@
-/* A small animal, a cat or a fox: quick, hops up a block, and no doors or ladders. */
-{size:"small", walk_speed:3, sprint_speed:7, jump_height:1.1, gap:2, safe_drop:4, max_drop:8}
+/* A small animal, a cat or a fox: quick, hops up a block, swims slowly, and no doors or ladders. */
+{size:"small", walk_speed:3, sprint_speed:7, jump_height:1.1, gap:2, safe_drop:4, max_drop:8, swim_speed:1}

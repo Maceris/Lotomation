@@ -61,7 +61,7 @@ A creature kind names a **movement profile**: data, like everything else a creat
   - jump height and the longest gap it jumps;
   - how much fall damage it accepts: a drop that hurts costs extra time per point of damage, so a creature takes it only when the way round is much longer. A drop that would kill it is never a move.
 - **Climbing:** `climbing` is `none` (the default), `climbable` (blocks with climbable faces only) or `any` (every solid face that isn't `unclimbable`, ceilings included), and `climb_speed` in m/s (2.35 by default). A player climbs ladders at the speed movement climbs them.
-- **Swimming:** swim speed, or none. Whether it can leave the fluid at all (a fish can't).
+- **Swimming:** `swim_speed` in m/s, 0 (the default) for one that sinks and walks the bottom at half its walk speed. `leaves_fluid`, true by default, is false for a fish, which never leaves the water and must have a swim speed. Movement swims a body once the fluid reaches two thirds of its height ([Command Frames](Command%20Frames.md#movement)); players swim at 2 m/s.
 - **Doors:** `doors`, whether it opens doors and gates (people and players do; animals and zombies don't). False by default.
 - **Harm:** `harmful` is `ignore`, `avoid` (the default) or `refuse`, and `harmful_cost` is what going into harm costs one that avoids it, in ms (5,000 by default, about 20 blocks' walk).
 - **Flying:** `fly_speed` in m/s, 0 (the default) for one that doesn't fly. Movement flies a creature the way creative flight hovers a player, at its own fly speed.
@@ -110,7 +110,7 @@ The nodes. Each place is a cell plus how the body is held there:
 
 - **Standing:** on a floor, with the floor height in 1/16 m and the largest class that fits. A creature may stand in fluid shallower than its class box is tall: a medium creature wades through water one block deep, while a small one, one block tall, has to swim it.
 - **Clinging:** on a climbable face, with the face. An `any` climber on a plain wall has no places of its own: a climb up or down a wall is one move between standing places (below).
-- **Air:** a leaf of open air, for fliers (below). Swimmers will have leaves in fluids the same way.
+- **Air and water:** a leaf of open air for fliers, or of open water for swimmers (below).
 
 **Standing places** come from the cell and the one under it:
 - on top of the cell below, when that cell's boxes reach the top of their cell (a full block, or the top of a stair), and this cell is open or its boxes start above its bottom (an upper slab);
@@ -122,11 +122,13 @@ A cell whose boxes fill it from bottom to top, like a stair, is stood on from th
 
 **Air leaves** are open air a class fits in with its feet at the cell's bottom: cells that aren't solid, a fluid, a climbable face, a door or harmful, nor a standing or clinging place. Each cell keeps its clearance, the largest class that fits there, and the cells of each level 1 box (4 x 4 x 4) are split into aligned cubes of side 4, 2 or 1 whose cells all have the same clearance: one cube where the box is all open sky, down to single cells next to blocks. A leaf is a place for the classes its clearance holds, named by its lowest corner.
 
+**Water leaves** are the same in fluids, for swimmers: cells of fluid that aren't a climbable face or a standing place, where the class fits with its feet at the cell's bottom and the fluid reaches two thirds of its height, so movement swims it there. Their clearance is the largest class that fits and is that deep, and a leaf is water or air, never both. The water's bottom stays standing places, so a body that doesn't swim walks it.
+
 **Why leaves:** a place in every open cell would make a chunk of sky 4,096 places and many thousand moves, each one a link wherever it leaves a group. In leaves, open sky is 64 places a chunk, and only cells near blocks are fine. **Why the leaves stay inside boxes:** a leaf larger than a box would belong to several boxes, and a group is a set of places inside one box.
 
 Most cells are neither standing nor clinging places (solid rock, open sky), so most chunks have few places.
 
-**The nav chunk** holds each cell's summary (collision boxes, nav shape, medium and climbable faces) and each place's floor and clearance, with a bit for a clinging place: one byte for the cell, as an index into the chunk's few distinct cells, and one byte for the place. A third byte per cell holds its air clearance and the size of its leaf. A chunk of one block, a chunk without places, and a chunk whose air is all one kind (open sky) keep none of these arrays. A chunk has a nav chunk only while it and its 26 neighbors are loaded, since its places look up to four cells into them; so chunks at the edge of the loaded area have none, and a path never reaches into unloaded chunks.
+**The nav chunk** holds each cell's summary (collision boxes, nav shape, medium and climbable faces) and each place's floor and clearance, with a bit for a clinging place: one byte for the cell, as an index into the chunk's few distinct cells, and one byte for the place. A third byte per cell holds its air or water clearance, the size of its leaf, and whether it is water. A chunk of one block, a chunk without places, and a chunk whose air is all one kind (open sky) keep none of these arrays. A chunk has a nav chunk only while it and its 26 neighbors are loaded, since its places look up to four cells into them; so chunks at the edge of the loaded area have none, and a path never reaches into unloaded chunks.
 
 ## Moves
 
@@ -143,13 +145,17 @@ The edges. One generator makes them from a place and a profile:
 | Climb on | Straight, from a place beside a ladder onto the highest clinging place in the next column within a block and a step below the feet: over the top or in from the side. From a clinging place, across to one beside it at the same height |
 | Wall up | `any` climbers only. Straight, from a standing place against a wall higher than a jump, up the wall to the first floor on top, at most 16 blocks up. Every block of the wall from the feet to the top must be solid and not `unclimbable`, and the climber's column open the whole way. Costs the height at the climb speed, plus a block's walk over the top |
 | Wall down | `any` climbers only. Straight, off the edge of a standing place and down the face under it to the first floor, at most 16 blocks down, where that floor is further than a safe drop. The face must be solid and not `unclimbable` the whole way. Costs a block's walk and the height at the climb speed |
-| Swim | 26 directions within fluid; out onto a floor at the surface |
+| Swim in | Swimmers only. From a standing place up into the water leaf there, or off a bank straight out to a side and down to the first water leaf below: the water under a bank, or a pool's surface below a drop. Costs the straight line at the swim speed |
+| Swim | Swimmers only. From a water leaf to each water leaf touching one of its six faces. Costs the straight line between the leaves' middles at the swim speed |
+| Swim out | Swimmers that leave the water. From a water leaf to a standing place touching one of its faces, or onto a bank beside the water's surface no higher than a jump above it, as movement climbs out. Costs the straight line at the swim speed |
 | Take off | Fliers only. From a standing place up, or straight out to a side, into the air leaf there, with room for the body on the way. Costs the straight line from the feet to the leaf's middle at the fly speed |
 | Fly | Fliers only. From an air leaf to each leaf touching one of its six faces. Costs the straight line between the leaves' middles at the fly speed |
 | Land | Fliers only. From an air leaf to a standing place touching one of its faces. Costs the straight line from the leaf's middle to the feet at the fly speed |
 | Special | A move from an ability without a cooldown, such as a long jump within its reach |
 
-From a clinging place a climber also walks off onto a floor beside it and drops off sideways, but doesn't jump.
+From a clinging place a climber also walks off onto a floor beside it and drops off sideways, but doesn't jump. Nothing jumps from a standing place where the water is two thirds of its height deep: movement swims it up instead. Walking there costs a swimmer half again its swim time, so it keeps off the bottom where it can swim, and anything else twice its walk time, as wading does.
+
+A fish never leaves the water: the generator keeps only moves that end in a water leaf or with the whole body in water, and its searches skip the groups, which assume every profile of the class walks on land.
 
 **Why walls are single moves:** an `any` climber's reason to climb a wall is to get over it, and a move from the foot to the top says that without a place for every block of wall. The nav chunk's place byte has no room left for a wall's face, and the groups stay the same as for walkers of the class. Wall climbs are links between groups, like jumps, so classes whose profiles don't climb walls never see them. A shorter drop is still a drop, even when it hurts, if that costs less than climbing down. Movement holds an `any` climber on ceilings too ([Clinging](Creatures.md#clinging)), but paths don't cross ceilings.
 
@@ -172,6 +178,7 @@ Each level cuts the world into boxes, and a node at a level is a **group**: a co
   **Why jumps and drops join groups:** generated terrain is full of one-block rises, which a walker climbs with a jump and comes down with a drop. Joined by walks alone, every terrace edge split a group: on the fixture terrain a query took 10 ms at the median and reachability 16 ms, against 0.6 ms and under 0.001 ms with them joined, and the groups took half the memory.
 - Climbs join groups only when every profile of the class that asked climbs: then a ladder is part of the group around it. Otherwise clinging places are left out of groups for a class nobody climbs in, and a ladder column with someone climbing forms groups of its own, reached by climbing links that only climbers take.
 - Flights join air leaves into groups, for any class: only fliers are ever in air places. Taking off and landing join air groups to standing ones only when every profile of the class that asked flies; otherwise they are links that only fliers take.
+- Swims join water leaves the same way, and swimming in and out join them to standing groups only when every profile of the class that asked swims.
 - Everything else is a **link** between groups: jumps and drops beyond the common reach, gaps, climbs, special moves, getting out of a fluid, taking off and landing. Most of these go one way.
 - So a group is strongly connected inside its box: from any place in it, every other place in it can be reached without leaving the box. The graph's one-way moves only show up between groups.
 - When in doubt, don't merge. A group may be split where it needn't be, never merged where it shouldn't be.
@@ -262,6 +269,8 @@ Level 0 searches use the same rules on every move, and a closed door costs a cre
   - for classes with `any` climbers, the highest wall climb, 16 blocks, below the block for climbs up past it and above it for climbs down;
   - for classes with fliers, on every side, two boxes plus the largest class's height and reach past its cell. A block changes the clearance of the cells whose box for any class reaches it, since the leaves are cut by every class's clearance; that changes the leaves in those cells' boxes, which the leaves and standing places around them fly to. Random edits alone didn't catch a missing margin here; a test sets a block in open sky at every distance from each face of a chunk.
 
+    Water leaves need no margin of their own: every move into, through and out of them reaches only the next cell or leaf, where a take-off or landing can reach from far below. A test sets a block in deep water at every distance from each face, and random edits run around lakes; neither fails with the air margin given to swimmers left out.
+
   Each margin has one block of slack. The edit test checks that a margin one block smaller makes the update differ from a fresh build, so the margins are as tight as they can be and the slack is a real buffer.
 - **The update works bottom up, and only where the change reached:**
   1. Navigation rebuilds the nav chunks whose places look at a changed block, whole (about 0.1 ms each).
@@ -295,6 +304,7 @@ Level 0 searches use the same rules on every move, and a closed door costs a cre
 - **Walls:** climbing a wall up, it walks into the wall, which climbs it, until it steps over the top. Climbing down, it walks off the edge carefully, backs toward the wall until it touches, then lets go of the keys: touching, it is held and slides down at the climb slide speed, while pressing into the wall would climb it back up.
 - **Ladders:** climbing up, it holds jump until its feet reach the place climbed to, steering for it all the while; at the top that pushes it against the wall until it clears the top and steps over. Getting on and going down, it lets go to slide and sneaks to hold on once its feet are at the place, and stops steering once over the ladder, since moving toward its face would climb it. Walking off a ladder, it climbs or holds on to keep its feet level with the floor beside. A climb that ends a path ends hanging anywhere in the ladder's cell.
 - **Flying:** it holds the flight button and steers for the middle of each leaf along x and z, rising or sinking toward the leaf's bottom middle cell. A take-off is a flight from the floor. Landing, it flies level until it is within 0.2 m of the place's middle, then sinks until movement lands it. A move into a leaf is reached anywhere in the leaf. When a path ends in a leaf larger than a block, the last flight is aimed at the goal's cell instead, so a creature sent to a point in the air stops there and not anywhere in the leaf. A flier that has stopped in the air, arrived or waiting for a path, keeps holding the flight button and hovers.
+- **Swimming:** it steers for the middle of each water leaf along x and z, holding jump to rise and sneak to sink toward the leaf's bottom middle cell, and lets go to sink slowly when level. Swimming out, it swims level to the bank, then holds jump into it, which climbs it out. Walking in water it paces itself at the speed movement gives it there: its swim speed along the bottom, half its walk speed wading.
 - **Doors:** a creature that opens doors stops short of a closed door in its next two moves, within 1.6 m of the door's cell, looks at the door and presses the place button, as a player opens one. It waits half a second for the door to open before pressing again, and after four presses leaves it to the follower, which gets stuck and mends. It doesn't close doors behind it.
 - **Its own path:** a creature pushed off its path gets stuck, and the mend it tries then walks it back to its path with a short search, not a new long one.
 
@@ -331,6 +341,7 @@ Level 0 searches use the same rules on every move, and a closed door costs a cre
   - Doors and harm (`TestDoorsAndHarm`): a closed door stops only profiles that don't open doors, and opening it changes no groups; a bot that opens doors presses the place button at a closed door once and walks through, while one that doesn't never arrives; profiles that ignore, barely avoid, strongly avoid or refuse harm cross a magma band or go around it as their costs say; and on generated terrain with magma in the floor and a closed door in the wall's gap, search over the levels agrees with plain A* for each kind of profile, within 2.5% of its cost on average. The random edit runs scatter doors, fire and magma too.
   - Flying (`TestFlying`, `aviary.txt`, a wall and a pillar eight blocks high): air over the floor is in leaves up to a box; a bird takes off, flies and lands where something that doesn't fly has no moves; it flies over the wall and lands on the pillar, where a walker finds no way; sent to a cell in the air, it stops in that cell and hovers; on generated terrain, search over the levels agrees with plain A* for trips to standing places and into the air; and a block set in open sky at every distance from each face of a chunk updates the hierarchy as a fresh build. The random edit runs also run a small class that flies.
   - Wall climbs (`TestWallClimbs`): an `any` climber gets a climb up a stone cliff and none up a glass one, and something that only climbs ladders gets neither; it follows paths up the cliff and down one too high to drop, while one that only climbs ladders finds no way down; and glazing a block high up a tall wall, far above the foot it is climbed from, takes the climb away in the hierarchy as in a fresh build. The random edit runs also run a small class that climbs walls.
+  - Swimming (`TestSwimmers`, `pond.txt`, a pond four blocks deep with an island a block above the water): water is in water leaves and its bottom in standing places; a swimmer swims in off the bank, across, and out onto the island, where a walker finds no way; sent to a cell in the water, it swims there; a fish swims across but never onto the bank, and along the bottom at its swim speed; on generated terrain with lakes, search over the levels agrees with plain A* for trips to standing places and into the water; and a block set in deep water at every distance from each face of a chunk updates the hierarchy as a fresh build. The random edit runs also run a small class that swims, among lakes.
 - **Every move works in the movement code:** each kind of move the generator makes is replayed through the real movement step from its start place, and must land at its end place within a tolerance. This keeps navigation and movement from drifting apart.
 - **Scenarios:**
   - Start and goal pairs on seeded generated terrain, with each pair's optimal cost stored, like the Moving AI benchmark files: Factory-Server's `TestScenarios`, with `nav/scenarios.txt` and a copy of Factory-Core's fixture worldgen data (not Lotomation's) in its test resources. Two worlds 192 blocks across, 60 pairs each.
@@ -343,7 +354,7 @@ Level 0 searches use the same rules on every move, and a closed door costs a cre
   4. A ladder goes up the closed wall's near side, and it is sent across once more: it must climb onto the wall and drop down the far side to the goal.
   5. A closed door goes into the wall, and it is sent back: with no ladder on the far side, it must open the door and walk through.
 - **Debug view:** `/nav` commands for operators draw lines in the asking player's game, on channels a new set replaces:
-  - `/nav path <x> <y> <z>` draws the path from the player, colored by move (walk green, jump yellow, gap magenta, drop blue, climb orange, flight light blue), with a red line on to a goal it can't reach;
+  - `/nav path <x> <y> <z>` draws the path from the player, colored by move (walk green, jump yellow, gap magenta, drop blue, climb orange, flight light blue, swimming deep blue), with a red line on to a goal it can't reach;
   - `/nav places [radius]` draws a cross at each standing place nearby, cyan where a player fits and grey where not, with a tick as tall as the classes that fit;
   - `/nav clear` removes them.
 
@@ -371,11 +382,9 @@ Measured by the scenario runs on generated fixture terrain 192 blocks across, wa
 
 - **Harm in movement:** fire is tagged `harmful`, so navigation keeps creatures out of it, but fire does no damage yet, so walking through it costs nothing real. Lava and cactus come later, tagged the same way.
 - **Fall damage** with a rule the costs can use (health comes with survival).
-- **Movement:** swimming, for creatures and players alike ([Command Frames](Command%20Frames.md)).
 - **Creature entities** with bodies and gaits per kind, stepped in world frames ([Creatures](Creatures.md#steps)).
 
 # Steps
 
-1. **Swimming:** water physics in movement for everyone (sinking slowly, swimming at a swim speed, jump swims up, climbing out at the surface); `swim_speed` and whether it can leave the fluid in profiles; leaves in fluids like air leaves; moves into and out of the water.
-2. **Special moves:** cooldown-free abilities as profile moves, and the follower using cooldown abilities on the spot.
+1. **Special moves:** cooldown-free abilities as profile moves, and the follower using cooldown abilities on the spot.
 

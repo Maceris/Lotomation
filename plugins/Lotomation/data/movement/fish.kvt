@@ -1,0 +1,2 @@
+/* A fish: small and quick in water, and never leaves it. */
+{size:"small", walk_speed:1, sprint_speed:1, jump_height:0, gap:0, swim_speed:3, leaves_fluid:false}

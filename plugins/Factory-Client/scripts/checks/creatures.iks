@@ -2,7 +2,8 @@
 // crawls through an opening a block high in a wall that a person can't pass, the person then
 // comes through a closed door in the wall, opening it with its own eyes, a spider climbs over
 // the wall, then finds its way up a pillar too tall to jump and back down it, too tall to drop,
-// and a bird flies onto the pillar and then to a point in the air, where it hovers.
+// a bird flies onto the pillar and then to a point in the air, where it hovers, a person swims
+// across a pool and climbs out, and a fish swims across the pool but never leaves it.
 // Run it from the install folder with
 //   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
 //       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/creatures.iks
@@ -189,3 +190,76 @@ game.check(hover > 4.5 && hover < 6, "and hovers there, " + hover + " up");
 
 game.command("/creature remove all");
 game.check(game.waitForChat("Removed 4 creatures.", 5), "all four were removed");
+
+// A pool from wall to wall across the arena at z -6 to -4, three blocks deep, its water level
+// with the floor: a person on the near side goes to the far side and has to swim
+for (int x = -5; x <= 5; x = x + 1) {
+    game.command("/setblock ~" + x + " ~-4 ~-5 concrete");
+    for (int z = -7; z <= -3; z = z + 1) {
+        for (int y = -3; y <= -2; y = y + 1) {
+            if (z == -7 || z == -3) {
+                game.command("/setblock ~" + x + " ~" + y + " ~" + z + " concrete");
+            }
+        }
+    }
+    for (int z = -6; z <= -4; z = z + 1) {
+        game.command("/setblock ~" + x + " ~-4 ~" + z + " concrete");
+        for (int y = -3; y <= -1; y = y + 1) {
+            game.command("/setblock ~" + x + " ~" + y + " ~" + z + " water");
+        }
+    }
+}
+for (int z = -6; z <= -4; z = z + 1) {
+    for (int y = -3; y <= -2; y = y + 1) {
+        game.command("/setblock ~-6 ~" + y + " ~" + z + " concrete");
+        game.command("/setblock ~6 ~" + y + " ~" + z + " concrete");
+    }
+}
+game.check(game.waitForBlock(baseX + 5, baseY - 1, baseZ - 4, "lotomation:water", 10), "the pool is filled");
+game.sleep(2000);
+game.command("/creature add person ~0 ~ ~-2");
+game.check(game.waitForChatStart("Added lotomation:person", 5), "a person was added by the pool");
+game.check(game.waitForCreatureBoxes(1, 30), "the person is drawn");
+int swimmer = game.creatureId(0);
+game.command("/creature do " + swimmer + " goto ~0 ~ ~-7");
+game.check(game.waitForChatStart("Creature " + swimmer + " will", 5), "the person was sent across the pool");
+there = false;
+double lowest = baseY;
+looks = 0;
+while (!there && looks < 300) {
+    game.sleep(100);
+    lowest = Math.min(lowest, game.creatureY(0));
+    there = Math.abs(game.creatureY(0) - baseY) < 0.01
+            && (int) Math.floor(game.creatureZ(0)) == baseZ - 7;
+    looks = looks + 1;
+}
+game.check(lowest < baseY - 0.5, "the person swam, down to " + (lowest - baseY));
+game.check(there, "and climbed out on the far side, at z " + (game.creatureZ(0) - baseZ));
+
+// A fish in the pool swims to its far end, and when sent onto the bank stays in the water
+game.command("/creature add fish ~-4 ~-2 ~-5");
+game.check(game.waitForChatStart("Added lotomation:fish", 5), "a fish was added in the pool");
+game.check(game.waitForCreatureBoxes(2, 30), "the fish is drawn");
+int fish = game.creatureId(1);
+game.command("/creature do " + fish + " goto ~4 ~-2 ~-5");
+there = false;
+looks = 0;
+while (!there && looks < 300) {
+    game.sleep(100);
+    there = (int) Math.floor(game.creatureX(1)) == baseX + 4
+            && (int) Math.floor(game.creatureZ(1)) == baseZ - 5;
+    looks = looks + 1;
+}
+game.check(there, "the fish swam to the far end, at x " + (game.creatureX(1) - baseX));
+game.command("/creature do " + fish + " goto ~0 ~ ~-2");
+boolean wet = true;
+looks = 0;
+while (looks < 30) {
+    game.sleep(100);
+    wet = wet && game.creatureY(1) < baseY - 0.2 && game.creatureZ(1) < baseZ - 3;
+    looks = looks + 1;
+}
+game.check(wet, "and stays in the water when sent onto the bank, at y " + (game.creatureY(1) - baseY));
+
+game.command("/creature remove all");
+game.check(game.waitForChat("Removed 2 creatures.", 5), "both were removed");

@@ -1,2 +1,2 @@
-/* A person: walks and sprints as a player does, climbs ladders, opens doors and keeps out of harm. */
-{size:"medium", climbing:"climbable", doors:true}
+/* A person: walks, sprints and swims as a player does, climbs ladders, opens doors and keeps out of harm. */
+{size:"medium", climbing:"climbable", doors:true, swim_speed:2}
