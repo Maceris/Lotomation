@@ -39,7 +39,8 @@ The base content has two test kinds until real animals and people come: `person`
 - **Components:** the same `Movement` and `PlayerInput` a player has, and a `Creature`: the kind's name, its body and its gait. The players' movement system skips entities with a `Creature`.
 - **Blocks:** the server's loaded world; missing chunks are solid, so a creature at the edge of the loaded area stops instead of falling. A creature in a chunk that isn't loaded waits, as items do, and its behavior isn't asked for input.
 - **They step in world frames,** with item entities, so `/tick` freezing, stepping and changing the rate apply to them ([Clocks](Command%20Frames.md#clocks)). A world frame is 16 ms like a command frame, so the follower and behaviors work the same on both.
-- **Inputs come from behaviors:** the bot behaviors (idle, walk, circle, follow, replay) and the path follower (`GoTo`) with the kind's own profile, which already only make inputs. A behavior runs just before the world frame it makes the input for. Behaviors are given the command frame's number, so the crowd's claims and a door's wait count on the same clock as bots'.
+- **Inputs come from behaviors:** the bot behaviors (idle, walk, circle, follow, replay) and the path follower (`GoTo`) with the kind's own profile, which already only make inputs. A behavior runs just before the world frame it makes the input for. Behaviors are given the command frame's number, so the crowd's claims and a door's wait count on the same clock as bots'. The follower drives a creature with its kind's body, so it aims at doors from the creature's own eyes.
+- **Doors are all they use:** a creature whose kind opens doors and that presses the place button opens or closes the door it aims at, from its own eyes with a survival player's reach, no more often than a player can place. It doesn't place blocks or use items.
 - **Bots stay players.** They step in command frames with their player body, as now; creatures are a separate kind of entity.
 - **No collision with each other or with players,** as players don't collide yet. The crowd's claims keep followers apart ([Many Agents](Navigation.md#many-agents)).
 - **Not saved for now.** Saving comes with spawning, since what a person is lives in their person record, not the entity ([Population](../People/Population.md)).
@@ -71,14 +72,14 @@ The base content has two test kinds until real animals and people come: `person`
 - **Stepping** (`TestCreatures`): a creature walks at its own gait, the players' system and the creatures' step leave each other's entities alone, and a creature outside the simulated world waits.
 - **On the server** (`TestServerCreatures`): `/creature` adds, lists, steers and removes creatures, a creature walks at its kind's speed, and a frozen clock holds it.
 - **On the client** (`TestClientCreatures`, `TestCreatureRenderer`): creatures are drawn between the places sent, a little behind, and go once the frame they went in is drawn; a move for a creature the client hasn't been told of is ignored; the box is the body, facing out.
-- **Following:** a follower brings a small creature through a gap a medium one can't pass.
+- **Following** (`TestCreatureGoTo`): a follower brings a small creature through an opening a block high, the only way past a wall, and a person-sized one gives up.
+- **Doors** (`TestServerDoors`): a small creature that opens doors opens one it looks a little up at; from a player's eyes the same look passes over the door, and a kind that doesn't open doors leaves it shut.
 - **Looks in the game:** the `creature_look.iks` check, headless, adds a person and a critter, checks that both are sent and drawn and that a walking one moves on the client, takes pictures with and without names, and removes them.
-- **Navigation in the game:** a `creatures.iks` check, headless, adds a small and a medium creature, sends both to a goal past a low gap, and checks that only the small one goes through it.
+- **Navigation in the game:** the `creatures.iks` check, headless, sends a critter and a person to a goal past a wall with an opening a block high, checks that only the critter goes through, then puts a closed door in the wall and checks that the person opens it and comes through.
 
 # Steps
 
-1. **Navigation on creatures:** the follower drives a creature with its own body (its eye height when it opens doors), and `creatures.iks` with the test kinds.
-2. **Clinging:** a movement mode for `any` climbers that holds a body on solid faces and ceilings, which [Navigation](Navigation.md#steps) step 1 then plans with.
+1. **Clinging:** a movement mode for `any` climbers that holds a body on solid faces and ceilings, which [Navigation](Navigation.md#steps) step 1 then plans with.
 
 # Open Questions
 

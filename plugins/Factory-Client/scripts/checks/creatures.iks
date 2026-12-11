@@ -1,0 +1,108 @@
+// A check of creatures finding their way with their own bodies in a running world: a critter
+// crawls through an opening a block high in a wall that a person can't pass, and the person then
+// comes through a closed door in the wall, opening it with its own eyes. Run it from the install
+// folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/creatures.iks
+// Headless, so nothing moves the player: the arena is built relative to where they stand.
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+//
+// The arena is built around the player with /setblock and ~, as in nav.iks: a concrete floor under
+// the player's feet, 11 by 12 blocks of air above it, walled in three high. The player stands just
+// outside it at x 0, z 0. A wall across it at z -8 has one opening, at x 3, a block high. The
+// creatures start at z -4 and go to x 0, z -12. The door goes into the wall at x -3.
+Object t = ui.test();
+
+game.check(game.newWorld("Creature check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.command("/gamemode creative");
+game.sleep(1000);
+game.command("/time set noon");
+game.look(0, 0);
+// The arena is built relative to the player, so wait until they have landed and stand still
+double lastY = game.playerY();
+int still = 0;
+int waits = 0;
+while (still < 5 && waits < 300) {
+    game.sleep(200);
+    double y = game.playerY();
+    if (y == lastY) {
+        still = still + 1;
+    } else {
+        still = 0;
+    }
+    lastY = y;
+    waits = waits + 1;
+}
+game.check(still >= 5, "the player stands still, at y " + lastY);
+
+for (int x = -6; x <= 6; x = x + 1) {
+    for (int z = -14; z <= -1; z = z + 1) {
+        game.command("/setblock ~" + x + " ~-1 ~" + z + " concrete");
+        boolean edge = x == -6 || x == 6 || z == -14 || z == -1;
+        boolean wall = z == -8;
+        for (int y = 0; y <= 2; y = y + 1) {
+            boolean opening = wall && x == 3 && y == 0;
+            if (edge || (wall && !opening)) {
+                game.command("/setblock ~" + x + " ~" + y + " ~" + z + " concrete");
+            } else {
+                game.command("/setblock ~" + x + " ~" + y + " ~" + z + " air");
+            }
+        }
+    }
+}
+int baseX = (int) Math.floor(game.playerX());
+int baseY = (int) Math.floor(game.playerY() + 0.01);
+int baseZ = (int) Math.floor(game.playerZ());
+game.check(game.waitForBlock(baseX + 5, baseY + 2, baseZ - 13, "factory:air", 10), "the arena is built");
+game.sleep(2000);
+double pz = game.playerZ();
+
+game.command("/creature add person ~-2 ~ ~-4");
+game.check(game.waitForChatStart("Added lotomation:person", 5), "a person was added");
+game.command("/creature add critter ~2 ~ ~-4");
+game.check(game.waitForChatStart("Added lotomation:critter", 5), "a critter was added");
+game.check(game.waitForCreatureBoxes(2, 30), "both are drawn");
+int person = game.creatureId(0);
+int critter = game.creatureId(1);
+
+// Both go for the far side: only the critter fits through the opening
+game.command("/creature do " + person + " goto ~ ~ ~-12");
+game.check(game.waitForChatStart("Creature " + person + " will", 5), "the person was told to go");
+game.command("/creature do " + critter + " goto ~ ~ ~-12");
+game.check(game.waitForChatStart("Creature " + critter + " will", 5), "the critter was told to go");
+boolean through = false;
+int looks = 0;
+while (!through && looks < 200) {
+    game.sleep(100);
+    through = game.creatureZ(1) < pz - 11;
+    looks = looks + 1;
+}
+game.check(through, "the critter crawled through to the far side, at z " + (game.creatureZ(1) - pz));
+game.sleep(3000);
+game.check(game.creatureZ(0) > pz - 8, "the person stayed on the near side, at z "
+        + (game.creatureZ(0) - pz));
+
+// A closed door in the wall: the person opens it and comes through
+string door = "lotomation:oak_door";
+game.command("/setblock ~-3 ~0 ~-8 " + door + "[facing=north,half=lower,hinge=left,open=false]");
+game.command("/setblock ~-3 ~1 ~-8 " + door + "[facing=north,half=upper,hinge=left,open=false]");
+game.check(game.waitForBlock(baseX - 3, baseY + 1, baseZ - 8, door, 5), "the door is in the wall");
+game.check(game.blockState(baseX - 3, baseY, baseZ - 8) == "facing=north,half=lower,hinge=left,open=false",
+        "the door is closed, " + game.blockState(baseX - 3, baseY, baseZ - 8));
+game.sleep(1000);
+game.command("/creature do " + person + " goto ~ ~ ~-12");
+through = false;
+looks = 0;
+while (!through && looks < 300) {
+    game.sleep(100);
+    through = game.creatureZ(0) < pz - 11;
+    looks = looks + 1;
+}
+game.check(through, "the person came through the door, at z " + (game.creatureZ(0) - pz));
+game.check(game.blockState(baseX - 3, baseY, baseZ - 8) == "facing=north,half=lower,hinge=left,open=true",
+        "the person opened the door, " + game.blockState(baseX - 3, baseY, baseZ - 8));
+
+game.command("/creature remove all");
+game.check(game.waitForChat("Removed 2 creatures.", 5), "both were removed");
