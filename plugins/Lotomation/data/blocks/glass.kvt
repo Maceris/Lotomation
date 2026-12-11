@@ -1,1 +1,1 @@
-{material:"glass", break:{hardness:0.09}}
+{material:"glass", tags:[T;"unclimbable"], break:{hardness:0.09}}

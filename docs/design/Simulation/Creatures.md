@@ -32,7 +32,18 @@ Content, one file per kind in `creatures/<name>.kvt`:
 
 Kinds load after movement profiles and are registered like other definitions, so mods can override them the usual way. A kind that names no profile, or whose body doesn't fit its profile's size class, is skipped with a warning.
 
-The base content has two test kinds until real animals and people come: `person` (a player's body and movement, opening doors and climbing ladders) and `critter` (a small animal, 0.5 m wide and 0.6 m tall, quick, no doors or ladders), with movement profiles of the same names.
+The base content has three test kinds until real animals and people come: `person` (a player's body and movement, opening doors and climbing ladders), `critter` (a small animal, 0.5 m wide and 0.6 m tall, quick, no doors or ladders) and `spider` (small, clinging to any surface), with movement profiles of the same names.
+
+# Clinging
+
+Creatures whose profile climbs `any` surface (their gait `clings`) hold on to walls and ceilings, as spiders do. Clinging isn't a movement mode: each frame movement looks at what the body's box touches, so nothing more is kept or sent.
+
+- **Walls are ladders:** a solid collision box touching a side of the body counts as a ladder's face, with the ladder's rules: moving into it or holding jump climbs at the climbing speed, sneaking holds, and with neither the body slides down. Past the top, the body rises clear and walks on over the edge, as at a ladder's top. On the ground a wall it only touches isn't climbed, so walking along one stays walking.
+- **Ceilings hold:** off the ground, with its top against a solid box, the body stops falling and the keys move it along at the climbing speed across. Sneaking lets go. In a corner, a wall below the ceiling, letting go of every key slides down the wall instead, so a climber comes down from the ceiling by the corner.
+- **The box never turns,** on walls or ceilings, so what is drawn is still exactly what moves.
+- **Slick blocks can't be held:** blocks tagged `unclimbable`, glass among them, are walls and ceilings like any other, but nothing clings to them.
+- **Outside edges:** a body crawling off a ceiling's edge falls; it doesn't wrap around onto the face above the edge.
+- **Navigation doesn't plan clinging yet** ([Navigation](Navigation.md#steps) step 1): it plans `any` climbers as it plans ladder climbers, so a clinging creature following a path may climb a wall it walks into.
 
 # Creature Entities
 
@@ -75,11 +86,12 @@ The base content has two test kinds until real animals and people come: `person`
 - **Following** (`TestCreatureGoTo`): a follower brings a small creature through an opening a block high, the only way past a wall, and a person-sized one gives up.
 - **Doors** (`TestServerDoors`): a small creature that opens doors opens one it looks a little up at; from a player's eyes the same look passes over the door, and a kind that doesn't open doors leaves it shut.
 - **Looks in the game:** the `creature_look.iks` check, headless, adds a person and a critter, checks that both are sent and drawn and that a walking one moves on the client, takes pictures with and without names, and removes them.
-- **Navigation in the game:** the `creatures.iks` check, headless, sends a critter and a person to a goal past a wall with an opening a block high, checks that only the critter goes through, then puts a closed door in the wall and checks that the person opens it and comes through.
+- **Clinging** (`TestClinging`): only `any` climbers cling; walking into a wall climbs it at the climbing speed and over the top, and neither a body that doesn't cling nor one at a slick wall leaves the ground; sneaking holds on a wall, nothing pressed slides down, and walking along a wall stays on the ground; a jump to a ceiling hangs from it, crawls along it and lets go when sneaking, but not at a slick ceiling; climbing into a corner holds at the ceiling, turning away crawls along it, and letting go slides down the wall.
+- **Navigation in the game:** the `creatures.iks` check, headless, sends a critter and a person to a goal past a wall with an opening a block high, checks that only the critter goes through, then puts a closed door in the wall and checks that the person opens it and comes through, and last walks a spider into the wall and checks that it climbs it and goes over.
 
 # Steps
 
-1. **Clinging:** a movement mode for `any` climbers that holds a body on solid faces and ceilings, which [Navigation](Navigation.md#steps) step 1 then plans with.
+None left here: navigation over walls and ceilings is [Navigation](Navigation.md#steps) step 1.
 
 # Open Questions
 

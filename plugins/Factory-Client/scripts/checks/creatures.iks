@@ -1,6 +1,7 @@
 // A check of creatures finding their way with their own bodies in a running world: a critter
-// crawls through an opening a block high in a wall that a person can't pass, and the person then
-// comes through a closed door in the wall, opening it with its own eyes. Run it from the install
+// crawls through an opening a block high in a wall that a person can't pass, the person then
+// comes through a closed door in the wall, opening it with its own eyes, and a spider climbs over
+// the wall. Run it from the install
 // folder with
 //   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
 //       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/creatures.iks
@@ -104,5 +105,24 @@ game.check(through, "the person came through the door, at z " + (game.creatureZ(
 game.check(game.blockState(baseX - 3, baseY, baseZ - 8) == "facing=north,half=lower,hinge=left,open=true",
         "the person opened the door, " + game.blockState(baseX - 3, baseY, baseZ - 8));
 
+// A spider walks into the wall, climbs it, and goes over the top to the far side
+game.command("/creature add spider ~0 ~ ~-4");
+game.check(game.waitForChatStart("Added lotomation:spider", 5), "a spider was added");
+game.check(game.waitForCreatureBoxes(3, 30), "the spider is drawn");
+int spider = game.creatureId(2);
+game.command("/creature do " + spider + " walk forward");
+game.check(game.waitForChatStart("Creature " + spider + " will", 5), "the spider was told to walk");
+double highest = 0;
+through = false;
+looks = 0;
+while (!through && looks < 200) {
+    game.sleep(100);
+    highest = Math.max(highest, game.creatureY(2) - baseY);
+    through = game.creatureZ(2) < pz - 9;
+    looks = looks + 1;
+}
+game.check(highest > 2.9, "the spider climbed to the wall's top, " + highest + " up");
+game.check(through, "and went over it, at z " + (game.creatureZ(2) - pz));
+
 game.command("/creature remove all");
-game.check(game.waitForChat("Removed 2 creatures.", 5), "both were removed");
+game.check(game.waitForChat("Removed 3 creatures.", 5), "all three were removed");

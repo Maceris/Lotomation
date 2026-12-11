@@ -1,0 +1,2 @@
+/* A spider, drawn as a box until creatures have character looks. */
+{movement:"lotomation:spider", width:0.5, height:0.5, eye_height:0.35, color:"#303030"}

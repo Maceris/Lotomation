@@ -141,7 +141,7 @@ The edges. One generator makes them from a place and a profile:
 | Fly | Through air volume; take off from and land on standing places |
 | Special | A move from an ability without a cooldown, such as a long jump within its reach |
 
-From a clinging place a climber also walks off onto a floor beside it and drops off sideways, but doesn't jump. For `any` climbers, faces of solid blocks and ceilings come later; for now they climb what `climbable` ones do.
+From a clinging place a climber also walks off onto a floor beside it and drops off sideways, but doesn't jump. For `any` climbers, faces of solid blocks and ceilings come later; for now they are planned as climbing what `climbable` ones do, though movement already holds them on any wall or ceiling ([Clinging](Creatures.md#clinging)).
 
 **Why jumps and gaps are straight:** the movement code jumps along the way the body faces, and a diagonal jump off a cell's corner misses ledges a straight one makes. Diagonal walks and drops follow the body's path closely enough to replay.
 
@@ -357,7 +357,7 @@ Measured by the scenario runs on generated fixture terrain 192 blocks across, wa
 
 # Steps
 
-1. **Any-surface climbers:** clinging to solid faces and ceilings, and over edges between them, once movement climbs them.
+1. **Any-surface climbers:** planning over solid faces and ceilings, and over edges between them, as movement holds them ([Clinging](Creatures.md#clinging)).
 2. **Swimming and flying:** volume octrees per chunk, take-off and landing, Lazy Theta*.
 3. **Special moves:** cooldown-free abilities as profile moves, and the follower using cooldown abilities on the spot.
 

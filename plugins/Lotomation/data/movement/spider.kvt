@@ -1,0 +1,2 @@
+/* A spider: small and quick, climbs any surface that is not too slick, walls and ceilings both. */
+{size:"small", walk_speed:3, sprint_speed:5, jump_height:1.1, gap:2, safe_drop:4, max_drop:8, climbing:"any", climb_speed:2}
