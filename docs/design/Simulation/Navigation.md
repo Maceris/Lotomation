@@ -64,7 +64,7 @@ A creature kind names a **movement profile**: data, like everything else a creat
 - **Swimming:** swim speed, or none. Whether it can leave the fluid at all (a fish can't).
 - **Doors:** `doors`, whether it opens doors and gates (people and players do; animals and zombies don't). False by default.
 - **Harm:** `harmful` is `ignore`, `avoid` (the default) or `refuse`, and `harmful_cost` is what going into harm costs one that avoids it, in ms (5,000 by default, about 20 blocks' walk).
-- **Flying:** fly speed, or none.
+- **Flying:** `fly_speed` in m/s, 0 (the default) for one that doesn't fly. Movement flies a creature the way creative flight hovers a player, at its own fly speed.
 - **Special moves** split by cooldown ([Abilities](../Gameplay/Abilities.md)):
   - **Without a cooldown** (a frog's long jump, a creature that blinks every step): planned with, as moves of the profile with their reach.
   - **With a cooldown** (a teleport spell): never planned with. The path follower uses one on the spot when it is ready and saves time, such as teleporting across a chasm the path goes around.
@@ -110,7 +110,7 @@ The nodes. Each place is a cell plus how the body is held there:
 
 - **Standing:** on a floor, with the floor height in 1/16 m and the largest class that fits. A creature may stand in fluid shallower than its class box is tall: a medium creature wades through water one block deep, while a small one, one block tall, has to swim it.
 - **Clinging:** on a climbable face, with the face. An `any` climber on a plain wall has no places of its own: a climb up or down a wall is one move between standing places (below).
-- **Volume:** in a fluid or in the air, for swimmers and fliers.
+- **Air:** a leaf of open air, for fliers (below). Swimmers will have leaves in fluids the same way.
 
 **Standing places** come from the cell and the one under it:
 - on top of the cell below, when that cell's boxes reach the top of their cell (a full block, or the top of a stair), and this cell is open or its boxes start above its bottom (an upper slab);
@@ -120,9 +120,13 @@ A cell whose boxes fill it from bottom to top, like a stair, is stood on from th
 
 **Clinging places** are cells with a climbable face and no floor where the class fits with its feet at the cell's bottom: up a ladder, every cell but the one at its foot, which is a standing place. Only climbers are held there; for everything else they are open air.
 
-Most cells are none of these (solid rock, open sky), so most chunks have few places.
+**Air leaves** are open air a class fits in with its feet at the cell's bottom: cells that aren't solid, a fluid, a climbable face, a door or harmful, nor a standing or clinging place. Each cell keeps its clearance, the largest class that fits there, and the cells of each level 1 box (4 x 4 x 4) are split into aligned cubes of side 4, 2 or 1 whose cells all have the same clearance: one cube where the box is all open sky, down to single cells next to blocks. A leaf is a place for the classes its clearance holds, named by its lowest corner.
 
-**The nav chunk** holds each cell's summary (collision boxes, nav shape, medium and climbable faces) and each place's floor and clearance, with a bit for a clinging place: one byte for the cell, as an index into the chunk's few distinct cells, and one byte for the place. A chunk of one block, and a chunk without places, keep neither array. A chunk has a nav chunk only while it and its 26 neighbors are loaded, since its places look up to four cells into them; so chunks at the edge of the loaded area have none, and a path never reaches into unloaded chunks.
+**Why leaves:** a place in every open cell would make a chunk of sky 4,096 places and many thousand moves, each one a link wherever it leaves a group. In leaves, open sky is 64 places a chunk, and only cells near blocks are fine. **Why the leaves stay inside boxes:** a leaf larger than a box would belong to several boxes, and a group is a set of places inside one box.
+
+Most cells are neither standing nor clinging places (solid rock, open sky), so most chunks have few places.
+
+**The nav chunk** holds each cell's summary (collision boxes, nav shape, medium and climbable faces) and each place's floor and clearance, with a bit for a clinging place: one byte for the cell, as an index into the chunk's few distinct cells, and one byte for the place. A third byte per cell holds its air clearance and the size of its leaf. A chunk of one block, a chunk without places, and a chunk whose air is all one kind (open sky) keep none of these arrays. A chunk has a nav chunk only while it and its 26 neighbors are loaded, since its places look up to four cells into them; so chunks at the edge of the loaded area have none, and a path never reaches into unloaded chunks.
 
 ## Moves
 
@@ -140,7 +144,9 @@ The edges. One generator makes them from a place and a profile:
 | Wall up | `any` climbers only. Straight, from a standing place against a wall higher than a jump, up the wall to the first floor on top, at most 16 blocks up. Every block of the wall from the feet to the top must be solid and not `unclimbable`, and the climber's column open the whole way. Costs the height at the climb speed, plus a block's walk over the top |
 | Wall down | `any` climbers only. Straight, off the edge of a standing place and down the face under it to the first floor, at most 16 blocks down, where that floor is further than a safe drop. The face must be solid and not `unclimbable` the whole way. Costs a block's walk and the height at the climb speed |
 | Swim | 26 directions within fluid; out onto a floor at the surface |
-| Fly | Through air volume; take off from and land on standing places |
+| Take off | Fliers only. From a standing place up, or straight out to a side, into the air leaf there, with room for the body on the way. Costs the straight line from the feet to the leaf's middle at the fly speed |
+| Fly | Fliers only. From an air leaf to each leaf touching one of its six faces. Costs the straight line between the leaves' middles at the fly speed |
+| Land | Fliers only. From an air leaf to a standing place touching one of its faces. Costs the straight line from the leaf's middle to the feet at the fly speed |
 | Special | A move from an ability without a cooldown, such as a long jump within its reach |
 
 From a clinging place a climber also walks off onto a floor beside it and drops off sideways, but doesn't jump.
@@ -165,7 +171,7 @@ Each level cuts the world into boxes, and a node at a level is a **group**: a co
 
   **Why jumps and drops join groups:** generated terrain is full of one-block rises, which a walker climbs with a jump and comes down with a drop. Joined by walks alone, every terrace edge split a group: on the fixture terrain a query took 10 ms at the median and reachability 16 ms, against 0.6 ms and under 0.001 ms with them joined, and the groups took half the memory.
 - Climbs join groups only when every profile of the class that asked climbs: then a ladder is part of the group around it. Otherwise clinging places are left out of groups for a class nobody climbs in, and a ladder column with someone climbing forms groups of its own, reached by climbing links that only climbers take.
-- Swimming and flying places are in separate groups from standing ones.
+- Flights join air leaves into groups, for any class: only fliers are ever in air places. Taking off and landing join air groups to standing ones only when every profile of the class that asked flies; otherwise they are links that only fliers take.
 - Everything else is a **link** between groups: jumps and drops beyond the common reach, gaps, climbs, special moves, getting out of a fluid, taking off and landing. Most of these go one way.
 - So a group is strongly connected inside its box: from any place in it, every other place in it can be reached without leaving the box. The graph's one-way moves only show up between groups.
 - When in doubt, don't merge. A group may be split where it needn't be, never merged where it shouldn't be.
@@ -203,7 +209,7 @@ Gaps are the one place this isn't exact: the generator takes the first landing w
 
 **Why one graph per size class and not one per profile:** HAA* annotates edges with capability sets and clearances, and numeric abilities (jump height, gap length, safe drop) would multiply those. Here grouping uses only moves every profile of the class makes, so each link, at every level, carries the one requirement of the move it came from, and a comparison filters it.
 
-**Swimmers and fliers:** their places are the leaves of an octree of free space per chunk, the way Warframe's flight does it, so open sky and deep water are a few big leaves, not thousands of cells. Each octree node keeps the smallest clearance in it. The leaves are grouped like any other places.
+**Fliers:** their places in the air are the leaves above, like a small octree in each box, the way Warframe's flight does it. The leaves are grouped like any other places. Search estimates use the faster of a profile's walking and flying, so that they never overestimate. The levels above use the player's walking speed for flights, as they do for walks, so an estimate over groups doesn't depend on the profile.
 
 **Reachability:** two places in the same group, at any level, reach each other. Otherwise a search over the top level, a few hundred groups for the whole simulated area, decides it, with links filtered by the profile's requirements and the doors as they are now. The answer is exact.
 
@@ -239,7 +245,9 @@ Level 0 searches use the same rules on every move, and a closed door costs a cre
 - **Per-query costs:** a creature can add costs of its own, such as fear of a place where it saw a wolf. Like avoid tags and roads, they apply only in level 0 searches (short trips, refining, mending), since links are shared by the whole size class.
 - **Smoothing:**
   - Walkers pull the path straight wherever the straight line keeps a walkable floor and room for the body: a run of walks becomes one walk while, at every 1/8 block along the line, the places at the grid positions around the body all fit it, on one flat floor. For a body at least a block wide, the boxes at those (up to) four positions touch or overlap, so together they hold the box at any point between them, and the check answers for the whole body. Tiny bodies, half a block wide, leave gaps between them, so they aren't smoothed. Jumps, gaps and drops stay as they are. On rough seeded ground this saves about 2%; on open floors it turns a staircase of eighths into one line.
-  - Swimmers and fliers use Lazy Theta* through the volume octree.
+  - Fliers pull runs of flights straight the same way: a run becomes one flight while the line between the leaves' middles, checked every 1/8 block, stays in air leaves the class fits, at the grid positions around the body. Taking off and landing stay as they are.
+
+    **Why not Lazy Theta*:** the leaves already make a flight across open sky a few moves, and pulling the path straight after the search gets most of what any-angle search would, with one search for walkers and fliers alike. A flight pulled straight past leaves still counts as valid when the follower checks its path against an edit, as long as its line is still open.
 - **Hurting drops at current health:** link costs assume full health. When a path is refined, a drop that would kill the creature at its current health is refused, and that piece is searched again without it.
 - **Failure:** when the goal can't be reached, the result says so and gives the closest reachable place. The chain search finds that cheaply: it ends at the group it reached nearest the goal, and the last piece's search inside that group's box ends at the place nearest the goal. A plain search would flood everything reachable first. [Settlements](../People/Settlements.md#navigation) turns that into a story, not a stuck NPC. A search that runs out of budget keeps a path to the best place it reached, so the creature can start toward it.
 - **Unloaded chunks** count as solid, as they do for movement. A path never leaves the loaded area.
@@ -251,7 +259,8 @@ Level 0 searches use the same rules on every move, and a closed door costs a cre
   - below the block, a jump's height and the body's height, for jumps and their arcs;
   - above it, the safe drop, for gaps landing lower;
   - above it in the columns next to it, the longest drop, but only up to the first block over the changed one in any of those columns: a drop falls through open cells only, so nothing above that block drops past it;
-  - for classes with `any` climbers, the highest wall climb, 16 blocks, below the block for climbs up past it and above it for climbs down.
+  - for classes with `any` climbers, the highest wall climb, 16 blocks, below the block for climbs up past it and above it for climbs down;
+  - for classes with fliers, on every side, two boxes plus the largest class's height and reach past its cell. A block changes the clearance of the cells whose box for any class reaches it, since the leaves are cut by every class's clearance; that changes the leaves in those cells' boxes, which the leaves and standing places around them fly to. Random edits alone didn't catch a missing margin here; a test sets a block in open sky at every distance from each face of a chunk.
 
   Each margin has one block of slack. The edit test checks that a margin one block smaller makes the update differ from a fresh build, so the margins are as tight as they can be and the slack is a real buffer.
 - **The update works bottom up, and only where the change reached:**
@@ -285,6 +294,7 @@ Level 0 searches use the same rules on every move, and a closed door costs a cre
 - **It asks for a new path** when mending fails, or when it makes no progress for a second and a mend from where it stands didn't help.
 - **Walls:** climbing a wall up, it walks into the wall, which climbs it, until it steps over the top. Climbing down, it walks off the edge carefully, backs toward the wall until it touches, then lets go of the keys: touching, it is held and slides down at the climb slide speed, while pressing into the wall would climb it back up.
 - **Ladders:** climbing up, it holds jump until its feet reach the place climbed to, steering for it all the while; at the top that pushes it against the wall until it clears the top and steps over. Getting on and going down, it lets go to slide and sneaks to hold on once its feet are at the place, and stops steering once over the ladder, since moving toward its face would climb it. Walking off a ladder, it climbs or holds on to keep its feet level with the floor beside. A climb that ends a path ends hanging anywhere in the ladder's cell.
+- **Flying:** it holds the flight button and steers for the middle of each leaf along x and z, rising or sinking toward the leaf's bottom middle cell. A take-off is a flight from the floor. Landing, it flies level until it is within 0.2 m of the place's middle, then sinks until movement lands it. A move into a leaf is reached anywhere in the leaf. When a path ends in a leaf larger than a block, the last flight is aimed at the goal's cell instead, so a creature sent to a point in the air stops there and not anywhere in the leaf. A flier that has stopped in the air, arrived or waiting for a path, keeps holding the flight button and hovers.
 - **Doors:** a creature that opens doors stops short of a closed door in its next two moves, within 1.6 m of the door's cell, looks at the door and presses the place button, as a player opens one. It waits half a second for the door to open before pressing again, and after four presses leaves it to the follower, which gets stuck and mends. It doesn't close doors behind it.
 - **Its own path:** a creature pushed off its path gets stuck, and the mend it tries then walks it back to its path with a short search, not a new long one.
 
@@ -319,6 +329,7 @@ Level 0 searches use the same rules on every move, and a closed door costs a cre
   - A bot whose way is walled off mid-walk mends its path and arrives; one walled off from side to side gives up short of the wall (`TestRepair`).
   - Climbing (`TestClimbing`): on a tower only a ladder reaches, only climbers find a way up, and one that won't drop that far climbs down; a bot climbs up and back down; and on generated terrain with ladders up pillars and the wall, search over the levels agrees with plain A*. The random edit runs scatter ladders too.
   - Doors and harm (`TestDoorsAndHarm`): a closed door stops only profiles that don't open doors, and opening it changes no groups; a bot that opens doors presses the place button at a closed door once and walks through, while one that doesn't never arrives; profiles that ignore, barely avoid, strongly avoid or refuse harm cross a magma band or go around it as their costs say; and on generated terrain with magma in the floor and a closed door in the wall's gap, search over the levels agrees with plain A* for each kind of profile, within 2.5% of its cost on average. The random edit runs scatter doors, fire and magma too.
+  - Flying (`TestFlying`, `aviary.txt`, a wall and a pillar eight blocks high): air over the floor is in leaves up to a box; a bird takes off, flies and lands where something that doesn't fly has no moves; it flies over the wall and lands on the pillar, where a walker finds no way; sent to a cell in the air, it stops in that cell and hovers; on generated terrain, search over the levels agrees with plain A* for trips to standing places and into the air; and a block set in open sky at every distance from each face of a chunk updates the hierarchy as a fresh build. The random edit runs also run a small class that flies.
   - Wall climbs (`TestWallClimbs`): an `any` climber gets a climb up a stone cliff and none up a glass one, and something that only climbs ladders gets neither; it follows paths up the cliff and down one too high to drop, while one that only climbs ladders finds no way down; and glazing a block high up a tall wall, far above the foot it is climbed from, takes the climb away in the hierarchy as in a fresh build. The random edit runs also run a small class that climbs walls.
 - **Every move works in the movement code:** each kind of move the generator makes is replayed through the real movement step from its start place, and must land at its end place within a tolerance. This keeps navigation and movement from drifting apart.
 - **Scenarios:**
@@ -332,7 +343,7 @@ Level 0 searches use the same rules on every move, and a closed door costs a cre
   4. A ladder goes up the closed wall's near side, and it is sent across once more: it must climb onto the wall and drop down the far side to the goal.
   5. A closed door goes into the wall, and it is sent back: with no ladder on the far side, it must open the door and walk through.
 - **Debug view:** `/nav` commands for operators draw lines in the asking player's game, on channels a new set replaces:
-  - `/nav path <x> <y> <z>` draws the path from the player, colored by move (walk green, jump yellow, gap magenta, drop blue, climb orange), with a red line on to a goal it can't reach;
+  - `/nav path <x> <y> <z>` draws the path from the player, colored by move (walk green, jump yellow, gap magenta, drop blue, climb orange, flight light blue), with a red line on to a goal it can't reach;
   - `/nav places [radius]` draws a cross at each standing place nearby, cyan where a player fits and grey where not, with a tick as tall as the classes that fit;
   - `/nav clear` removes them.
 
@@ -354,16 +365,17 @@ Measured by the scenario runs on generated fixture terrain 192 blocks across, wa
 - Reachability takes under 0.001 ms at the median.
 - An edit's nav chunks and the class's groups and boxes over them rebuild in 0.7 to 1.9 ms at the median, 2 to 5.5 ms at p99, all on one thread. Rebuilding a whole neighborhood of chunks instead took 5.5 to 8.5 ms. An edit regroups about 3.4 chunks in part, 11 of their 64 boxes each; most of what is left is each chunk's fixed cost of regrouping and the upper boxes over it.
 - A nav chunk takes 4.3 KB, and one class's groups about 35 KB a chunk, most of it links.
+- Air leaves double the time to build nav chunks of generated terrain: 108 chunks in 9.6 ms against 4.8 ms without, about 0.05 ms more a chunk. Every chunk pays it, whether or not anything flies; open sky takes a shortcut and costs nothing more.
 
 # Changes This Needs
 
 - **Harm in movement:** fire is tagged `harmful`, so navigation keeps creatures out of it, but fire does no damage yet, so walking through it costs nothing real. Lava and cactus come later, tagged the same way.
 - **Fall damage** with a rule the costs can use (health comes with survival).
-- **Movement:** swimming and flight for creatures.
+- **Movement:** swimming, for creatures and players alike ([Command Frames](Command%20Frames.md)).
 - **Creature entities** with bodies and gaits per kind, stepped in world frames ([Creatures](Creatures.md#steps)).
 
 # Steps
 
-1. **Swimming and flying:** volume octrees per chunk, take-off and landing, Lazy Theta*.
+1. **Swimming:** water physics in movement for everyone (sinking slowly, swimming at a swim speed, jump swims up, climbing out at the surface); `swim_speed` and whether it can leave the fluid in profiles; leaves in fluids like air leaves; moves into and out of the water.
 2. **Special moves:** cooldown-free abilities as profile moves, and the follower using cooldown abilities on the spot.
 

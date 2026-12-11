@@ -197,6 +197,7 @@ The first system. Its numbers are starting points to tune by feel.
 - **Game modes** decide how a player moves. A player's game mode is a simulated component, so it rolls back and replays with their movement; only the server changes it (`/gamemode`), and it is saved in their player file.
   - **Survival:** walks. The fly button does nothing.
   - **Creative:** walks, and tapping jump twice within 0.3 s toggles flight. The client holds the fly button in every input while flight is on, so a lost input can't drop the player out of the air. Flight hovers when no key is held, goes where the keys point, turned by the yaw, with jump and sneak rising and sinking straight up and down, at 10 m/s, 20 m/s sprinting, and blocks stop it like walking. Coming down onto the ground ends flight, and so does leaving creative.
+  - **Creatures** that fly use creative flight's rule at their own fly speed, without sprinting ([Flight](Creatures.md#flight)).
   - **Spectator:** a free camera. Level flight the same way at 10 m/s, 40 m/s sprinting, through everything.
 - **Walking:**
   - accelerates toward where the keys point, relative to the yaw, closing a quarter of the gap to the wanted speed each frame on the ground and a thirty-second in the air;

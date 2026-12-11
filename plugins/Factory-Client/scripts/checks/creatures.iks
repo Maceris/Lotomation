@@ -1,7 +1,8 @@
 // A check of creatures finding their way with their own bodies in a running world: a critter
 // crawls through an opening a block high in a wall that a person can't pass, the person then
-// comes through a closed door in the wall, opening it with its own eyes, and a spider climbs over
-// the wall, then finds its way up a pillar too tall to jump and back down it, too tall to drop.
+// comes through a closed door in the wall, opening it with its own eyes, a spider climbs over
+// the wall, then finds its way up a pillar too tall to jump and back down it, too tall to drop,
+// and a bird flies onto the pillar and then to a point in the air, where it hovers.
 // Run it from the install folder with
 //   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
 //       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/creatures.iks
@@ -153,5 +154,38 @@ while (!there && looks < 300) {
 }
 game.check(there, "and climbed back down to the floor, at y " + (game.creatureY(2) - baseY));
 
+// A bird on the floor flies onto the pillar's top, then to a point in the air, and hovers there
+game.command("/creature add bird ~-2 ~ ~-4");
+game.check(game.waitForChatStart("Added lotomation:bird", 5), "a bird was added");
+game.check(game.waitForCreatureBoxes(4, 30), "the bird is drawn");
+int bird = game.creatureId(3);
+game.command("/creature do " + bird + " goto ~4 ~9 ~-3");
+game.check(game.waitForChatStart("Creature " + bird + " will", 5), "the bird was sent onto the pillar");
+there = false;
+highest = 0;
+looks = 0;
+while (!there && looks < 300) {
+    game.sleep(100);
+    there = Math.abs(game.creatureY(3) - (baseY + 9)) < 0.01
+            && (int) Math.floor(game.creatureX(3)) == baseX + 4
+            && (int) Math.floor(game.creatureZ(3)) == baseZ - 3;
+    looks = looks + 1;
+}
+game.check(there, "the bird landed on the pillar, " + (game.creatureY(3) - baseY) + " up");
+game.command("/creature do " + bird + " goto ~-2 ~5 ~-6");
+there = false;
+looks = 0;
+while (!there && looks < 300) {
+    game.sleep(100);
+    double up = game.creatureY(3) - baseY;
+    there = up > 4.5 && up < 6 && Math.abs(game.creatureX(3) - (baseX - 1.5)) < 1
+            && Math.abs(game.creatureZ(3) - (baseZ - 5.5)) < 1;
+    looks = looks + 1;
+}
+game.check(there, "the bird flew to the point in the air, " + (game.creatureY(3) - baseY) + " up");
+game.sleep(2000);
+double hover = game.creatureY(3) - baseY;
+game.check(hover > 4.5 && hover < 6, "and hovers there, " + hover + " up");
+
 game.command("/creature remove all");
-game.check(game.waitForChat("Removed 3 creatures.", 5), "all three were removed");
+game.check(game.waitForChat("Removed 4 creatures.", 5), "all four were removed");

@@ -45,6 +45,15 @@ Creatures whose profile climbs `any` surface (their gait `clings`) hold on to wa
 - **Outside edges:** a body crawling off a ceiling's edge falls; it doesn't wrap around onto the face above the edge.
 - **Navigation plans walls, not ceilings:** a climb up or down a wall is one move from the floor at its foot to the floor on top ([Moves](Navigation.md#moves)). Movement holds a creature on a ceiling, but no path goes across one.
 
+# Flight
+
+Creatures whose profile has a `fly_speed` (their gait `flies`) fly the way creative flight hovers a player: one rule of movement for both, with the body and speed as its only inputs.
+
+- **The flight button flies:** while it is held, the creature hovers when no other key is held, goes where the keys point, turned by the yaw, with jump and sneak rising and sinking straight up and down, all at its fly speed, and blocks stop it as they stop walking. Coming down onto the ground marks it on the ground.
+- **Letting go walks:** without the button, it walks, jumps and falls as any creature does, so letting go in the air starts a fall from rest. A creature that doesn't fly walks whether or not the button is held.
+- **No sprinting in the air:** a creature flies at its fly speed alone.
+- **Navigation plans the flight:** taking off, flying through leaves of open air, and landing are moves of their own ([Moves](Navigation.md#moves)), and the follower holds the button through them and while it hovers at a goal in the air.
+
 # Creature Entities
 
 - **Components:** the same `Movement` and `PlayerInput` a player has, and a `Creature`: the kind's name, its body and its gait. The players' movement system skips entities with a `Creature`.
@@ -83,11 +92,12 @@ Creatures whose profile climbs `any` surface (their gait `clings`) hold on to wa
 - **Stepping** (`TestCreatures`): a creature walks at its own gait, the players' system and the creatures' step leave each other's entities alone, and a creature outside the simulated world waits.
 - **On the server** (`TestServerCreatures`): `/creature` adds, lists, steers and removes creatures, a creature walks at its kind's speed, and a frozen clock holds it.
 - **On the client** (`TestClientCreatures`, `TestCreatureRenderer`): creatures are drawn between the places sent, a little behind, and go once the frame they went in is drawn; a move for a creature the client hasn't been told of is ignored; the box is the body, facing out.
+- **Flight** (`TestCreatureFlight`): a bird flies up at its fly speed until a ceiling stops it, hovers, flies forward, and falls back to the floor when it lets go; a walker holding the flight button only jumps.
 - **Following** (`TestCreatureGoTo`): a follower brings a small creature through an opening a block high, the only way past a wall, and a person-sized one gives up.
 - **Doors** (`TestServerDoors`): a small creature that opens doors opens one it looks a little up at; from a player's eyes the same look passes over the door, and a kind that doesn't open doors leaves it shut.
 - **Looks in the game:** the `creature_look.iks` check, headless, adds a person and a critter, checks that both are sent and drawn and that a walking one moves on the client, takes pictures with and without names, and removes them.
 - **Clinging** (`TestClinging`): only `any` climbers cling; walking into a wall climbs it at the climbing speed and over the top, and neither a body that doesn't cling nor one at a slick wall leaves the ground; sneaking holds on a wall, nothing pressed slides down, and walking along a wall stays on the ground; a jump to a ceiling hangs from it, crawls along it and lets go when sneaking, but not at a slick ceiling; climbing into a corner holds at the ceiling, turning away crawls along it, and letting go slides down the wall.
-- **Navigation in the game:** the `creatures.iks` check, headless, sends a critter and a person to a goal past a wall with an opening a block high, checks that only the critter goes through, then puts a closed door in the wall and checks that the person opens it and comes through, walks a spider into the wall and checks that it climbs it and goes over, and last sends the spider to the top of a pillar nine blocks high and back down to the floor, which it reaches only by climbing.
+- **Navigation in the game:** the `creatures.iks` check, headless, sends a critter and a person to a goal past a wall with an opening a block high, checks that only the critter goes through, then puts a closed door in the wall and checks that the person opens it and comes through, walks a spider into the wall and checks that it climbs it and goes over, sends the spider to the top of a pillar nine blocks high and back down to the floor, which it reaches only by climbing, and last sends a bird onto the pillar, which it reaches only by flying, and then to a point in the air, where it must hover.
 
 # Steps
 

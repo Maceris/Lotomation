@@ -1,0 +1,2 @@
+/* A bird: small, hops slowly on the ground and flies quickly. */
+{size:"small", walk_speed:1.5, sprint_speed:2, jump_height:0.6, gap:1, safe_drop:3, max_drop:6, fly_speed:6}

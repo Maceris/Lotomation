@@ -1,0 +1,2 @@
+/* A bird, drawn as a box until creatures have character looks. */
+{movement:"lotomation:bird", width:0.4, height:0.4, eye_height:0.3, color:"#3070D0"}
