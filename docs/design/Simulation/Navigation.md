@@ -350,7 +350,7 @@ Measured by the scenario runs on generated fixture terrain 192 blocks across, wa
 
 # Changes This Needs
 
-- **Harmful blocks** in content (fire, lava, cactus), tagged `harmful`. The tag exists; nothing has it yet.
+- **Harm in movement:** fire is tagged `harmful`, so navigation keeps creatures out of it, but fire does no damage yet, so walking through it costs nothing real. Lava and cactus come later, tagged the same way.
 - **Fall damage** with a rule the costs can use (health comes with survival).
 - **Movement:** swimming, climbing surfaces for `any` climbers, and flight for creatures.
 - **Creature entities** with bodies and gaits per kind, stepped in world frames ([Creatures](Creatures.md#steps)).

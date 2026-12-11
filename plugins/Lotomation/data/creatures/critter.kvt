@@ -1,0 +1,2 @@
+/* A small animal, drawn as a box until creatures have character looks. */
+{movement:"lotomation:critter", width:0.5, height:0.6, eye_height:0.45, color:"#c08030"}

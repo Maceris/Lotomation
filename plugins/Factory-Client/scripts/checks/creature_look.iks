@@ -1,0 +1,74 @@
+// A check of how creatures look in a running game: each is a box the size of its body in its
+// kind's color, sent to the client and drawn between the places the server sends, and gone once
+// removed. Pictures with and without the kind names over them.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/creature_look.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+string stone = "lotomation:stone";
+
+game.check(game.newWorld("Creature look check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+game.command("/gamemode creative");
+game.command("/time set noon");
+
+// A stone pad in front, cleared three blocks up
+int x = (int) Math.floor(game.playerX());
+int y = (int) Math.floor(game.playerY() + 0.01);
+int z = (int) Math.floor(game.playerZ());
+for (int dx = -3; dx <= 3; dx = dx + 1) {
+    for (int dz = -8; dz <= -2; dz = dz + 1) {
+        game.command("/setblock " + (x + dx) + " " + (y - 1) + " " + (z + dz) + " " + stone);
+        game.command("/setblock " + (x + dx) + " " + y + " " + (z + dz) + " air");
+        game.command("/setblock " + (x + dx) + " " + (y + 1) + " " + (z + dz) + " air");
+        game.command("/setblock " + (x + dx) + " " + (y + 2) + " " + (z + dz) + " air");
+    }
+}
+game.check(game.waitForBlock(x + 3, y - 1, z - 8, stone, 5), "/setblock made the pad");
+
+// A person and a critter side by side, four blocks north
+game.command("/creature add person " + (x - 1) + " " + y + " " + (z - 4));
+game.check(game.waitForChatStart("Added lotomation:person", 5), "a person was added");
+game.command("/creature add critter " + (x + 1) + " " + y + " " + (z - 4));
+game.check(game.waitForChatStart("Added lotomation:critter", 5), "a critter was added");
+game.check(game.waitForCreatureBoxes(2, 30), "both are drawn, got " + game.creatureBoxes());
+game.check(game.creatures() == 2, "the client knows two creatures, got " + game.creatures());
+int person = game.creatureId(0);
+int critter = game.creatureId(1);
+game.check(person > 0 && critter > 0, "they have numbers, " + person + " and " + critter);
+double personX = game.creatureX(0);
+game.check(
+    Math.abs(personX - (x - 0.5)) < 0.01, "the person stands mid-block, x " + personX);
+
+game.look(0, -25);
+game.sleep(1500);
+await(t.frames(10));
+await(t.saveWindow(folder + "/creatures.png"));
+game.creatureLabels(true);
+await(t.frames(10));
+await(t.saveWindow(folder + "/creatures_named.png"));
+game.creatureLabels(false);
+
+// The critter walks; the client is told and draws it moving
+double before = game.creatureZ(1);
+game.command("/creature do " + critter + " walk back");
+game.check(game.waitForChatStart("Creature " + critter + " will walk back", 5), "told to walk");
+game.sleep(600);
+double after = game.creatureZ(1);
+game.check(after > before + 0.5, "the critter walked toward the player, z " + before + " to " + after);
+game.command("/creature do " + critter + " idle");
+game.sleep(500);
+await(t.frames(10));
+await(t.saveWindow(folder + "/critter_walked.png"));
+
+// Removing them takes their boxes away
+game.command("/creature remove all");
+game.check(game.waitForChat("Removed 2 creatures.", 5), "both were removed");
+game.sleep(500);
+game.check(game.creatureBoxes() == 0, "no boxes left, got " + game.creatureBoxes());
+game.check(game.creatures() == 0, "the client knows none, got " + game.creatures());

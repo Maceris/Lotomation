@@ -1,0 +1,2 @@
+/* A person-sized creature, drawn as a box until creatures have character looks. */
+{movement:"lotomation:person", color:"#3070c0"}

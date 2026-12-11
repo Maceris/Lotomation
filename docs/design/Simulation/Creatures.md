@@ -28,9 +28,11 @@ Content, one file per kind in `creatures/<name>.kvt`:
 
 - `movement`: the movement profile's full name.
 - `width`, `height` and `eye_height`, in meters: the body. A person's (0.6, 1.8 and 1.62) when left out.
-- `color`: the box it is drawn as, as `#rrggbb` ([Looks](#looks)). Optional.
+- `color`: the box it is drawn as, as `#rrggbb` ([Looks](#looks)). Optional. It goes away once creatures have character looks.
 
 Kinds load after movement profiles and are registered like other definitions, so mods can override them the usual way. A kind that names no profile, or whose body doesn't fit its profile's size class, is skipped with a warning.
+
+The base content has two test kinds until real animals and people come: `person` (a player's body and movement, opening doors and climbing ladders) and `critter` (a small animal, 0.5 m wide and 0.6 m tall, quick, no doors or ladders), with movement profiles of the same names.
 
 # Creature Entities
 
@@ -49,7 +51,7 @@ Kinds load after movement profiles and are registered like other definitions, so
 
 # Network
 
-- **Server authority:** clients don't predict creatures, as with items. Each frame the server sends each player one `CreatureUpdates` message, only when something changed: a creature's kind the first time that player sees it, its movement when it changes, and the creatures gone.
+- **Server authority:** clients don't predict creatures, as with items. Each frame the server sends each player one `CreatureUpdates` message, only when something changed: a creature's kind the first time that player sees it, its feet and facing when they change, and the creatures gone.
 - **Interest:** clients get the creatures in chunks they have, like blocks and items.
 - **Drawing:** clients interpolate between states, a couple of frames behind, the same way as other players and items ([Other Players](Command%20Frames.md#other-players)).
 
@@ -57,7 +59,9 @@ Kinds load after movement profiles and are registered like other definitions, so
 
 - **For now, every creature is a box** the size of its collision box, so what is drawn is exactly what moves.
 - **Colored by kind:** the kind's `color`, or one picked from a hash of its name when it has none, so kinds side by side tell apart.
-- **Its kind's name above it** while the debug overlay (F3) is open, for scenes with many kinds.
+- **Unturned:** the box doesn't turn with the creature's facing, since its collision box doesn't.
+- **Its kind's name above it** while the debug overlay's entity boxes (F3) are on, for scenes with many kinds.
+- **A kind the client doesn't have** is drawn as a gray box with a player's body.
 - **Later, looks come from a [character](../Rendering/Characters.md) body plan,** made by hand or by a recipe for variety. That waits on body plans, parts, skeletons and animations for non-humans, and on more human costume parts.
 
 # Testing
@@ -66,14 +70,15 @@ Kinds load after movement profiles and are registered like other definitions, so
 - **Kinds** (`TestDefinitionLoader`): a kind loads with its profile, body and color, gets a person's body and a picked color when it leaves them out, and is skipped when it names no profile or its body is too big for the profile's size.
 - **Stepping** (`TestCreatures`): a creature walks at its own gait, the players' system and the creatures' step leave each other's entities alone, and a creature outside the simulated world waits.
 - **On the server** (`TestServerCreatures`): `/creature` adds, lists, steers and removes creatures, a creature walks at its kind's speed, and a frozen clock holds it.
+- **On the client** (`TestClientCreatures`, `TestCreatureRenderer`): creatures are drawn between the places sent, a little behind, and go once the frame they went in is drawn; a move for a creature the client hasn't been told of is ignored; the box is the body, facing out.
 - **Following:** a follower brings a small creature through a gap a medium one can't pass.
-- **In the game:** a `creatures.iks` check, headless, adds a small and a medium creature, sends both to a goal past a low gap, and checks that only the small one goes through it.
+- **Looks in the game:** the `creature_look.iks` check, headless, adds a person and a critter, checks that both are sent and drawn and that a walking one moves on the client, takes pictures with and without names, and removes them.
+- **Navigation in the game:** a `creatures.iks` check, headless, adds a small and a medium creature, sends both to a goal past a low gap, and checks that only the small one goes through it.
 
 # Steps
 
-1. **Sending and drawing:** `CreatureUpdates`, interpolation, and colored boxes.
-2. **Navigation on creatures:** the follower drives a creature with its own body (its eye height when it opens doors), a test kind or two in content for the game check, and `creatures.iks`.
-3. **Clinging:** a movement mode for `any` climbers that holds a body on solid faces and ceilings, which [Navigation](Navigation.md#steps) step 1 then plans with.
+1. **Navigation on creatures:** the follower drives a creature with its own body (its eye height when it opens doors), and `creatures.iks` with the test kinds.
+2. **Clinging:** a movement mode for `any` climbers that holds a body on solid faces and ceilings, which [Navigation](Navigation.md#steps) step 1 then plans with.
 
 # Open Questions
 
