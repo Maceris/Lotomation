@@ -66,10 +66,15 @@ A creature kind names a **movement profile**: data, like everything else a creat
 - **Harm:** `harmful` is `ignore`, `avoid` (the default) or `refuse`, and `harmful_cost` is what going into harm costs one that avoids it, in ms (5,000 by default, about 20 blocks' walk).
 - **Flying:** `fly_speed` in m/s, 0 (the default) for one that doesn't fly. Movement flies a creature the way creative flight hovers a player, at its own fly speed.
 - **Special moves** split by cooldown ([Abilities](../Gameplay/Abilities.md)):
-  - **Without a cooldown** (a frog's long jump, a creature that blinks every step): planned with, as moves of the profile with their reach.
+  - **Without a cooldown** (a frog's leap, a squirrel's glide, a creature that blinks every step): planned with, as moves of the profile with their reach.
   - **With a cooldown** (a teleport spell): never planned with. The path follower uses one on the spot when it is ready and saves time, such as teleporting across a chasm the path goes around.
 
   **Why:** a cooldown makes a move's cost depend on when the creature gets there, and costs precomputed per chunk can't know that.
+
+  The special moves so far:
+  - **Leap:** `leap`, how many blocks out a leap lands at most (up to 16), and `leap_height` in meters, how high it rises. Movement leaps a creature that holds the ability button on the ground, at a speed that carries it its leap on level ground, and it steers in the air.
+  - **Glide:** `glide_speed` and `glide_sink` in m/s. Holding the ability button in the air, movement carries a glider across at its glide speed and lets it sink no faster than its glide sink.
+  - **Teleport:** `teleport`, in blocks (up to 16), `teleport_time` in seconds, and `teleport_cooldown` in seconds, 0 (the default) for one that blinks. Movement doesn't teleport: the server moves the creature when its behavior asks and its body fits where it lands ([Teleports](Creatures.md#special-moves)).
 - **Costs:** the harmful cost, extra cost per medium, like Minecraft's path-type penalties, and a discount for roads. The search's estimate uses the cheapest cost per meter the profile can get, discount included, so it never overestimates.
 
 **Costs are time,** in whole milliseconds, which is 1/16 of a command frame (a frame is exactly 16 ms): one block walked at 4.3 m/s costs 233. That lets a swim, a climb and a walk compare fairly, the way Baritone counts game ticks.
@@ -79,7 +84,7 @@ A creature kind names a **movement profile**: data, like everything else a creat
 
 **Why not whole frames:** a walked block is 14.5 frames. Rounding every move to a frame would add up to half a frame of error per move, a few percent over a long path, enough to tip choices between routes. Milliseconds keep that error under 1% and are still frames, just in sixteenths.
 
-**The keys** are `size`, `walk_speed`, `sprint_speed`, `jump_height`, `gap` (in blocks), `safe_drop`, `max_drop` and `hurt_cost` (ms per meter past the safe drop, until there is fall damage), with `climbing`, `climb_speed`, `doors`, `harmful` and `harmful_cost` above. Bots have player bodies, so they use the player's profile, built into the code from the player's movement numbers rather than read from content.
+**The keys** are `size`, `walk_speed`, `sprint_speed`, `jump_height`, `gap` (in blocks), `safe_drop`, `max_drop` and `hurt_cost` (ms per meter past the safe drop, until there is fall damage), with `climbing`, `climb_speed`, `doors`, `harmful`, `harmful_cost`, `swim_speed`, `leaves_fluid`, `fly_speed` and the special moves' keys above. Bots have player bodies, so they use the player's profile, built into the code from the player's movement numbers rather than read from content.
 
 **Profiles are few:** a world has a handful (a person, a critter, a spider, a fish, a bird, a big beast), and many creature kinds share one. Profiles store no graph data of their own: they read the graph of their size class ([Hierarchy](#hierarchy)).
 
@@ -151,7 +156,9 @@ The edges. One generator makes them from a place and a profile:
 | Take off | Fliers only. From a standing place up, or straight out to a side, into the air leaf there, with room for the body on the way. Costs the straight line from the feet to the leaf's middle at the fly speed |
 | Fly | Fliers only. From an air leaf to each leaf touching one of its six faces. Costs the straight line between the leaves' middles at the fly speed |
 | Land | Fliers only. From an air leaf to a standing place touching one of its faces. Costs the straight line from the leaf's middle to the feet at the fly speed |
-| Special | A move from an ability without a cooldown, such as a long jump within its reach |
+| Leap | Leapers only. Straight, up to the profile's leap out, landing on a floor from its leap height above the start down to the safe drop below it. The arc is stepped frame by frame as movement steps it, and every column it passes must be clear for the body. A leap one block out is made only where it rises more than a jump. Costs its time in the air |
+| Glide | Gliders only. Straight, off an edge: the glide's line, stepped frame by frame, lands on each floor within a block below it from two blocks out, until a column isn't clear, it meets a fluid, or it is 16 blocks out or down. Costs half a block's walk, the time across, and the time sinking to the floor |
+| Blink | Creatures that teleport without a cooldown. From a standing place to every standing place within the teleport's reach, through walls: straight up and down, and out in the 8 directions. Costs the teleport's time |
 
 From a clinging place a climber also walks off onto a floor beside it and drops off sideways, but doesn't jump. Nothing jumps from a standing place where the water is two thirds of its height deep: movement swims it up instead. Walking there costs a swimmer half again its swim time, so it keeps off the bottom where it can swim, and anything else twice its walk time, as wading does.
 
@@ -160,6 +167,10 @@ A fish never leaves the water: the generator keeps only moves that end in a wate
 **Why walls are single moves:** an `any` climber's reason to climb a wall is to get over it, and a move from the foot to the top says that without a place for every block of wall. The nav chunk's place byte has no room left for a wall's face, and the groups stay the same as for walkers of the class. Wall climbs are links between groups, like jumps, so classes whose profiles don't climb walls never see them. A shorter drop is still a drop, even when it hurts, if that costs less than climbing down. Movement holds an `any` climber on ceilings too ([Clinging](Creatures.md#clinging)), but paths don't cross ceilings.
 
 **Why jumps and gaps are straight:** the movement code jumps along the way the body faces, and a diagonal jump off a cell's corner misses ledges a straight one makes. Diagonal walks and drops follow the body's path closely enough to replay.
+
+**Why leaps and glides are straight:** for the reason jumps are. A glide ends where its floor rises to meet the line, so one glide off a ledge has a move for each floor it can land on, and a search picks the one it needs.
+
+**Why a blink has no line of its own:** a blink goes through walls, so where it lands is all that matters. A cooldown teleport is never a move; the follower uses it ([Following a Path](#following-a-path)).
 
 Jumps, drops and special moves make the graph far more connected than a grid, and they make it **directed**: a creature can drop down a ledge it can't jump back up. Both matter below.
 
@@ -198,7 +209,7 @@ Each level cuts the world into boxes, and a node at a level is a **group**: a co
 - **Groups** are joined with the **common reach**, the least of each number among those profiles, so every group is strongly connected for each of them and reachability stays exact.
 - A profile that reaches further than the links, or less far than the common reach, replaces the class's hierarchy with one serving every profile so far. Profiles are few and known at start-up, so this is rare. A creature that can't jump at all splits its class's groups at every rise; that is the price of one graph per class.
 
-Gaps are the one place this isn't exact: the generator takes the first landing within the safe drop, with the arc of the widest jump, so a profile with a lower jump or safe drop than the class's reach could have a gap the links don't. Profiles of one class that differ there are rare, and the level 0 search that refines a path finds such a gap anyway.
+Special moves are links unless every profile of the class makes them. Gaps, leaps and glides are where this isn't exact: the generator takes the first landing within the safe drop, with the arc of the widest jump, so a profile with a lower jump or safe drop than the class's reach could have a gap the links don't. A leap or glide made with the class's reach is the arc or line of its strongest profile, which a weaker one may not follow. Blinks are exact: a link keeps the distance the blink goes. Profiles of one class that differ there are rare, and the level 0 search that refines a path finds such a gap anyway.
 
 **Representatives:** each group picks a representative child, the one nearest the middle of the group. Following representatives down ends at a **representative place**.
 - Costs above level 0 are estimates: crossing a group is costed as walking straight from where the chain enters it to where it leaves. The exact moves come from refining.
@@ -267,6 +278,7 @@ Level 0 searches use the same rules on every move, and a closed door costs a cre
   - above it, the safe drop, for gaps landing lower;
   - above it in the columns next to it, the longest drop, but only up to the first block over the changed one in any of those columns: a drop falls through open cells only, so nothing above that block drops past it;
   - for classes with `any` climbers, the highest wall climb, 16 blocks, below the block for climbs up past it and above it for climbs down;
+  - for classes with special moves, along x and z the longest leap, glide (16 blocks) or blink; below the block, a leap's height or a blink; above it, a glide's 16 blocks down or a blink. A test sets a block at every distance from each face of a chunk where each kind of move crosses it, and each fails with its own margin left out;
   - for classes with fliers, on every side, two boxes plus the largest class's height and reach past its cell. A block changes the clearance of the cells whose box for any class reaches it, since the leaves are cut by every class's clearance; that changes the leaves in those cells' boxes, which the leaves and standing places around them fly to. Random edits alone didn't catch a missing margin here; a test sets a block in open sky at every distance from each face of a chunk.
 
     Water leaves need no margin of their own: every move into, through and out of them reaches only the next cell or leaf, where a take-off or landing can reach from far below. A test sets a block in deep water at every distance from each face, and random edits run around lakes; neither fails with the air margin given to swimmers left out.
@@ -306,6 +318,10 @@ Level 0 searches use the same rules on every move, and a closed door costs a cre
 - **Flying:** it holds the flight button and steers for the middle of each leaf along x and z, rising or sinking toward the leaf's bottom middle cell. A take-off is a flight from the floor. Landing, it flies level until it is within 0.2 m of the place's middle, then sinks until movement lands it. A move into a leaf is reached anywhere in the leaf. When a path ends in a leaf larger than a block, the last flight is aimed at the goal's cell instead, so a creature sent to a point in the air stops there and not anywhere in the leaf. A flier that has stopped in the air, arrived or waiting for a path, keeps holding the flight button and hovers.
 - **Swimming:** it steers for the middle of each water leaf along x and z, holding jump to rise and sneak to sink toward the leaf's bottom middle cell, and lets go to sink slowly when level. Swimming out, it swims level to the bank, then holds jump into it, which climbs it out. Walking in water it paces itself at the speed movement gives it there: its swim speed along the bottom, half its walk speed wading.
 - **Doors:** a creature that opens doors stops short of a closed door in its next two moves, within 1.6 m of the door's cell, looks at the door and presses the place button, as a player opens one. It waits half a second for the door to open before pressing again, and after four presses leaves it to the follower, which gets stuck and mends. It doesn't close doors behind it.
+- **Leaping:** it walks to a quarter block short of its cell's middle, then holds the ability button facing the landing, and in the air steers at the speed that brings it over the landing's middle as its feet come down to the floor.
+- **Gliding:** it walks carefully off the edge, then holds the ability button and glides for the landing, letting go of forward once it is over the landing so it sinks onto it.
+- **Blinking:** it stops and asks for a teleport to the move's end, then goes on with its path from there.
+- **Cooldown teleports:** on the ground, when its teleport is ready, it looks ahead along its path for the move ending within reach of a teleport that saves the most time, at least a second, against walking the path there. It asks for a teleport there and goes on from that move. It counts its own cooldown, and the server checks it too.
 - **Its own path:** a creature pushed off its path gets stuck, and the mend it tries then walks it back to its path with a short search, not a new long one.
 
 # Many Agents
@@ -341,6 +357,7 @@ Level 0 searches use the same rules on every move, and a closed door costs a cre
   - Doors and harm (`TestDoorsAndHarm`): a closed door stops only profiles that don't open doors, and opening it changes no groups; a bot that opens doors presses the place button at a closed door once and walks through, while one that doesn't never arrives; profiles that ignore, barely avoid, strongly avoid or refuse harm cross a magma band or go around it as their costs say; and on generated terrain with magma in the floor and a closed door in the wall's gap, search over the levels agrees with plain A* for each kind of profile, within 2.5% of its cost on average. The random edit runs scatter doors, fire and magma too.
   - Flying (`TestFlying`, `aviary.txt`, a wall and a pillar eight blocks high): air over the floor is in leaves up to a box; a bird takes off, flies and lands where something that doesn't fly has no moves; it flies over the wall and lands on the pillar, where a walker finds no way; sent to a cell in the air, it stops in that cell and hovers; on generated terrain, search over the levels agrees with plain A* for trips to standing places and into the air; and a block set in open sky at every distance from each face of a chunk updates the hierarchy as a fresh build. The random edit runs also run a small class that flies.
   - Wall climbs (`TestWallClimbs`): an `any` climber gets a climb up a stone cliff and none up a glass one, and something that only climbs ladders gets neither; it follows paths up the cliff and down one too high to drop, while one that only climbs ladders finds no way down; and glazing a block high up a tall wall, far above the foot it is climbed from, takes the climb away in the hierarchy as in a fresh build. The random edit runs also run a small class that climbs walls.
+  - Special moves (`TestSpecialMoves`, worlds built in the test): a frog leaps a pit three wide and onto a ledge higher than its jump, not five blocks out, and not under a ceiling in the way; a glider glides off a tower to ground further than it drops and finds no way back, and a wall takes the glides beyond it; a blinker blinks into a sealed room and onto its roof, where a walker can't go; a creature with a cooldown teleport plans its path round a chasm by a bridge and teleports across, in under half the walker's time; every leap and glide is replayed through movement; on generated terrain, search over the levels agrees with plain A* for a leaper, a glider and a blinker; and a block set at every distance from each face of a chunk where each kind of move crosses it updates the hierarchy as a fresh build.
   - Swimming (`TestSwimmers`, `pond.txt`, a pond four blocks deep with an island a block above the water): water is in water leaves and its bottom in standing places; a swimmer swims in off the bank, across, and out onto the island, where a walker finds no way; sent to a cell in the water, it swims there; a fish swims across but never onto the bank, and along the bottom at its swim speed; on generated terrain with lakes, search over the levels agrees with plain A* for trips to standing places and into the water; and a block set in deep water at every distance from each face of a chunk updates the hierarchy as a fresh build. The random edit runs also run a small class that swims, among lakes.
 - **Every move works in the movement code:** each kind of move the generator makes is replayed through the real movement step from its start place, and must land at its end place within a tolerance. This keeps navigation and movement from drifting apart.
 - **Scenarios:**
@@ -354,7 +371,7 @@ Level 0 searches use the same rules on every move, and a closed door costs a cre
   4. A ladder goes up the closed wall's near side, and it is sent across once more: it must climb onto the wall and drop down the far side to the goal.
   5. A closed door goes into the wall, and it is sent back: with no ladder on the far side, it must open the door and walk through.
 - **Debug view:** `/nav` commands for operators draw lines in the asking player's game, on channels a new set replaces:
-  - `/nav path <x> <y> <z>` draws the path from the player, colored by move (walk green, jump yellow, gap magenta, drop blue, climb orange, flight light blue, swimming deep blue), with a red line on to a goal it can't reach;
+  - `/nav path <x> <y> <z>` draws the path from the player, colored by move (walk green, jump yellow, gap magenta, drop blue, climb orange, flight light blue, swimming deep blue, leap lime, glide white, blink purple), with a red line on to a goal it can't reach;
   - `/nav places [radius]` draws a cross at each standing place nearby, cyan where a player fits and grey where not, with a tick as tall as the classes that fit;
   - `/nav clear` removes them.
 
@@ -386,5 +403,5 @@ Measured by the scenario runs on generated fixture terrain 192 blocks across, wa
 
 # Steps
 
-1. **Special moves:** cooldown-free abilities as profile moves, and the follower using cooldown abilities on the spot.
+None left here.
 

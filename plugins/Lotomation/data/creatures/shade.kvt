@@ -1,0 +1,2 @@
+/* A shade, drawn as a box until creatures have character looks. */
+{movement:"lotomation:shade", width:0.6, height:0.9, eye_height:0.8, color:"#503070"}

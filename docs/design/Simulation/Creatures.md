@@ -60,6 +60,21 @@ Creatures swim by the players' rule ([Movement](Command%20Frames.md#movement)), 
 
 The base content gives people a swim speed of 2 m/s, critters 1 m/s, and a fish 3 m/s; birds and spiders don't swim.
 
+# Special Moves
+
+Movement profiles give some creatures a move of their own ([Movement Profiles](Navigation.md#movement-profiles)), with the ability button, a held button like the others:
+
+- **Leaping:** on the ground, holding the ability button leaps, up the profile's leap height and at a speed that carries it its leap on level ground. In the air it steers at ground control while the button is held, so it lands where it aims.
+- **Gliding:** in the air, holding the ability button moves it across at its glide speed where the keys point and lets it sink no faster than its glide sink. Letting go falls.
+- **Teleports:** a creature's behavior asks for one with the feet it wants. The server moves it there before its movement step when its kind teleports, the place is within reach, its body fits there, and its teleport is ready again. That is a frame after a blink, and its cooldown after one with a cooldown. It lands at rest, walking.
+- **Not in water:** the ability button does nothing to a creature swimming or wading.
+
+**Why the ability button and not jump:** a leaper still jumps a block, and a glider still falls when it walks off an edge without meaning to glide.
+
+**Why the server teleports and not movement:** a teleport is an ability's effect, not a way of moving ([Abilities](../Gameplay/Abilities.md)), and only the server has a creature's cooldowns. Players will teleport through abilities.
+
+The base content has a `frog` (tiny, leaping 4 blocks and 2.2 m high), a `flying_squirrel` (tiny, gliding 4 m/s across, 1.5 m/s down), a `shade` (small, blinking 4 blocks in 0.4 s) and an `imp` (small, teleporting 8 blocks, then not again for 5 s).
+
 # Creature Entities
 
 - **Components:** the same `Movement` and `PlayerInput` a player has, and a `Creature`: the kind's name, its body and its gait. The players' movement system skips entities with a `Creature`.
@@ -99,11 +114,12 @@ The base content gives people a swim speed of 2 m/s, critters 1 m/s, and a fish 
 - **On the server** (`TestServerCreatures`): `/creature` adds, lists, steers and removes creatures, a creature walks at its kind's speed, and a frozen clock holds it.
 - **On the client** (`TestClientCreatures`, `TestCreatureRenderer`): creatures are drawn between the places sent, a little behind, and go once the frame they went in is drawn; a move for a creature the client hasn't been told of is ignored; the box is the body, facing out.
 - **Flight** (`TestCreatureFlight`): a bird flies up at its fly speed until a ceiling stops it, hovers, flies forward, and falls back to the floor when it lets go; a walker holding the flight button only jumps.
+- **Special moves** (Factory-Core `TestSpecialMoves`): a leaper leaps at least its leap and rises its leap height, steers in the air, and only jumps without the ability button; a player's ability button does nothing; a glider sinks no faster than its sink, goes across at its glide speed and lands about its glide ratio out, and falls straight without the button; a teleport lands at rest, on the ground when there is a floor, not into a block nor out of water for a fish; and a leap's frames in the air match movement's.
 - **Following** (`TestCreatureGoTo`): a follower brings a small creature through an opening a block high, the only way past a wall, and a person-sized one gives up.
 - **Doors** (`TestServerDoors`): a small creature that opens doors opens one it looks a little up at; from a player's eyes the same look passes over the door, and a kind that doesn't open doors leaves it shut.
 - **Looks in the game:** the `creature_look.iks` check, headless, adds a person and a critter, checks that both are sent and drawn and that a walking one moves on the client, takes pictures with and without names, and removes them.
 - **Clinging** (`TestClinging`): only `any` climbers cling; walking into a wall climbs it at the climbing speed and over the top, and neither a body that doesn't cling nor one at a slick wall leaves the ground; sneaking holds on a wall, nothing pressed slides down, and walking along a wall stays on the ground; a jump to a ceiling hangs from it, crawls along it and lets go when sneaking, but not at a slick ceiling; climbing into a corner holds at the ceiling, turning away crawls along it, and letting go slides down the wall.
-- **Navigation in the game:** the `creatures.iks` check, headless, sends a critter and a person to a goal past a wall with an opening a block high, checks that only the critter goes through, then puts a closed door in the wall and checks that the person opens it and comes through, walks a spider into the wall and checks that it climbs it and goes over, sends the spider to the top of a pillar nine blocks high and back down to the floor, which it reaches only by climbing, sends a bird onto the pillar, which it reaches only by flying, and then to a point in the air, where it must hover, and last fills a pool across the arena, sends a person across it, which it crosses only by swimming and climbing out, and a fish to the pool's far end and then onto the bank, where it must not go.
+- **Navigation in the game:** the `creatures.iks` check, headless, sends a critter and a person to a goal past a wall with an opening a block high, checks that only the critter goes through, then puts a closed door in the wall and checks that the person opens it and comes through, walks a spider into the wall and checks that it climbs it and goes over, sends the spider to the top of a pillar nine blocks high and back down to the floor, which it reaches only by climbing, sends a bird onto the pillar, which it reaches only by flying, and then to a point in the air, where it must hover, and last fills a pool across the arena, sends a person across it, which it crosses only by swimming and climbing out, and a fish to the pool's far end and then onto the bank, where it must not go. Then a frog leaps the pool, a flying squirrel glides from the pillar's top to the far side, a shade blinks into a sealed stone box, and an imp teleports across the pool rather than walking round it.
 
 # Steps
 

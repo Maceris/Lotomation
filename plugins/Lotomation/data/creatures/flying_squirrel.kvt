@@ -1,0 +1,2 @@
+/* A flying squirrel, drawn as a box until creatures have character looks. */
+{movement:"lotomation:flying_squirrel", width:0.3, height:0.3, eye_height:0.25, color:"#A08060"}

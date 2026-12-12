@@ -105,7 +105,7 @@ Rollback only works if the client and server compute exactly the same result fro
 
 # Inputs
 
-- **One input per frame:** a bitmask of buttons (forward, back, left, right, jump, sprint, sneak, fly, place), the look (yaw and pitch) and the selected hotbar slot. Ability buttons join later.
+- **One input per frame:** a bitmask of buttons (forward, back, left, right, jump, sprint, sneak, fly, place, ability), the look (yaw and pitch) and the selected hotbar slot. The ability button leaps and glides for creatures that can ([Special Moves](Creatures.md#special-moves)); a player's keys don't press it yet, until players have abilities.
 - **Held buttons and presses:** most buttons say what is held. Use, which breaks, is held like movement. Place is a press instead, set only in the frames where a place happens ([Block States: Placing and Breaking](Block%20States.md#placing-and-breaking)). When a frame's input never reaches the server, it repeats the last input's held buttons but not its presses, so a lost input can't place twice. The keys behind the buttons are the player's bindings ([Game Interface](../Rendering/Game%20Interface.md#key-bindings)).
 - **Sampling:** the client samples the input once per command frame. Mouse look turns the camera at render rate, so aiming never waits for a frame. The input carries the look as it was at the moment the frame was sampled.
 - **A sliding window:** every frame, the client sends all its inputs since the last frame the server acknowledged, run-length coded (a held key costs nothing extra). A lost packet's inputs arrive with the next one, so loss rarely causes a mispredict. The window is capped at 64 frames.

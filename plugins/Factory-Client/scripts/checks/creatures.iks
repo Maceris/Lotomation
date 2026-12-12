@@ -3,7 +3,10 @@
 // comes through a closed door in the wall, opening it with its own eyes, a spider climbs over
 // the wall, then finds its way up a pillar too tall to jump and back down it, too tall to drop,
 // a bird flies onto the pillar and then to a point in the air, where it hovers, a person swims
-// across a pool and climbs out, and a fish swims across the pool but never leaves it.
+// across a pool and climbs out, and a fish swims across the pool but never leaves it. Then come
+// special moves: a frog leaps the pool, a flying squirrel glides from the pillar's top to a
+// platform it can't otherwise reach, a shade blinks into a sealed box, and an imp teleports
+// through the wall when the door is shut rather than walking round by the opening.
 // Run it from the install folder with
 //   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
 //       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/creatures.iks
@@ -263,3 +266,106 @@ game.check(wet, "and stays in the water when sent onto the bank, at y " + (game.
 
 game.command("/creature remove all");
 game.check(game.waitForChat("Removed 2 creatures.", 5), "both were removed");
+
+// A frog by the pool goes to the far side: it leaps across rather than swimming
+game.command("/creature add frog ~0 ~ ~-2");
+game.check(game.waitForChatStart("Added lotomation:frog", 5), "a frog was added by the pool");
+game.check(game.waitForCreatureBoxes(1, 30), "the frog is drawn");
+game.command("/creature do " + game.creatureId(0) + " goto ~0 ~ ~-7");
+there = false;
+lowest = baseY;
+highest = 0;
+looks = 0;
+while (!there && looks < 300) {
+    game.sleep(100);
+    lowest = Math.min(lowest, game.creatureY(0));
+    highest = Math.max(highest, game.creatureY(0) - baseY);
+    there = Math.abs(game.creatureY(0) - baseY) < 0.01
+            && (int) Math.floor(game.creatureZ(0)) == baseZ - 7;
+    looks = looks + 1;
+}
+game.check(there, "the frog got across the pool, at z " + (game.creatureZ(0) - baseZ));
+game.check(highest > 0.5 && lowest > baseY - 0.2, "leaping, up to " + highest
+        + " and never down in the water, at " + (lowest - baseY));
+
+// A platform six high at z -3, x -5 to -1, which nothing walks, jumps or drops onto: a flying
+// squirrel on the pillar's top glides to it
+for (int x = -5; x <= -1; x = x + 1) {
+    for (int y = 0; y <= 5; y = y + 1) {
+        game.command("/setblock ~" + x + " ~" + y + " ~-3 concrete");
+    }
+}
+game.check(game.waitForBlock(baseX - 1, baseY + 5, baseZ - 3, "lotomation:concrete", 10), "the platform is built");
+game.sleep(1000);
+game.command("/creature add flying_squirrel ~4 ~9 ~-3");
+game.check(game.waitForChatStart("Added lotomation:flying_squirrel", 5), "a flying squirrel was added on the pillar");
+game.check(game.waitForCreatureBoxes(2, 30), "the flying squirrel is drawn");
+game.command("/creature do " + game.creatureId(1) + " goto ~-3 ~6 ~-3");
+there = false;
+looks = 0;
+while (!there && looks < 300) {
+    game.sleep(100);
+    there = Math.abs(game.creatureY(1) - (baseY + 6)) < 0.01
+            && (int) Math.floor(game.creatureX(1)) == baseX - 3
+            && (int) Math.floor(game.creatureZ(1)) == baseZ - 3;
+    looks = looks + 1;
+}
+game.check(there, "the flying squirrel glided onto the platform, at x " + (game.creatureX(1) - baseX)
+        + ", " + (game.creatureY(1) - baseY) + " up");
+
+// A sealed concrete box on the far side, its inside at x 2, z -11, two high: a shade blinks in
+game.command("/creature remove all");
+game.check(game.waitForChat("Removed 2 creatures.", 5), "the frog and squirrel were removed");
+for (int x = 1; x <= 3; x = x + 1) {
+    for (int z = -12; z <= -10; z = z + 1) {
+        for (int y = 0; y <= 2; y = y + 1) {
+            if (x != 2 || z != -11 || y == 2) {
+                game.command("/setblock ~" + x + " ~" + y + " ~" + z + " concrete");
+            }
+        }
+    }
+}
+game.check(game.waitForBlock(baseX + 3, baseY + 2, baseZ - 12, "lotomation:concrete", 10), "the box is built");
+game.sleep(1000);
+game.command("/creature add shade ~-2 ~ ~-11");
+game.check(game.waitForChatStart("Added lotomation:shade", 5), "a shade was added beside the box");
+game.check(game.waitForCreatureBoxes(1, 30), "the shade is drawn");
+game.command("/creature do " + game.creatureId(0) + " goto ~2 ~ ~-11");
+there = false;
+looks = 0;
+while (!there && looks < 300) {
+    game.sleep(100);
+    there = Math.abs(game.creatureY(0) - baseY) < 0.01
+            && (int) Math.floor(game.creatureX(0)) == baseX + 2
+            && (int) Math.floor(game.creatureZ(0)) == baseZ - 11;
+    looks = looks + 1;
+}
+game.check(there, "the shade blinked into the box, at x " + (game.creatureX(0) - baseX)
+        + ", z " + (game.creatureZ(0) - baseZ));
+
+// The door shut, an imp just past the pool goes through the wall: the way round is by the
+// opening at x 3, but it teleports across
+game.command("/setblock ~-3 ~0 ~-8 " + door + "[facing=north,half=lower,hinge=left,open=false]");
+game.command("/setblock ~-3 ~1 ~-8 " + door + "[facing=north,half=upper,hinge=left,open=false]");
+game.sleep(1000);
+game.check(game.blockState(baseX - 3, baseY, baseZ - 8) == "facing=north,half=lower,hinge=left,open=false",
+        "the door is shut, " + game.blockState(baseX - 3, baseY, baseZ - 8));
+game.command("/creature add imp ~-4 ~ ~-7");
+game.check(game.waitForChatStart("Added lotomation:imp", 5), "an imp was added past the pool");
+game.check(game.waitForCreatureBoxes(2, 30), "the imp is drawn");
+game.command("/creature do " + game.creatureId(1) + " goto ~-4 ~ ~-10");
+there = false;
+double east = -10;
+looks = 0;
+while (!there && looks < 300) {
+    game.sleep(100);
+    east = Math.max(east, game.creatureX(1) - baseX);
+    there = (int) Math.floor(game.creatureX(1)) == baseX - 4
+            && (int) Math.floor(game.creatureZ(1)) == baseZ - 10;
+    looks = looks + 1;
+}
+game.check(there, "the imp got through the wall, at z " + (game.creatureZ(1) - baseZ));
+game.check(east < 0, "by teleporting, never further east than x " + east);
+
+game.command("/creature remove all");
+game.check(game.waitForChat("Removed 2 creatures.", 5), "the shade and imp were removed");

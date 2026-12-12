@@ -1,0 +1,2 @@
+/* A frog: tiny, hops slowly, swims, and leaps four blocks out and two up. */
+{size:"tiny", walk_speed:1, sprint_speed:1.5, jump_height:0.4, gap:1, safe_drop:3, max_drop:6, swim_speed:1.5, leap:4, leap_height:2.2}

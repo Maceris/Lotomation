@@ -1,0 +1,2 @@
+/* An imp: small, and teleports up to eight blocks, then not again for five seconds. */
+{size:"small", walk_speed:2, sprint_speed:3, jump_height:1.1, gap:2, safe_drop:3, max_drop:6, teleport:8, teleport_time:0.5, teleport_cooldown:5}

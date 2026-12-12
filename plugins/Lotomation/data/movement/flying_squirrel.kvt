@@ -1,0 +1,2 @@
+/* A flying squirrel: tiny and quick, and glides off heights, four meters across for each one and a half down. */
+{size:"tiny", walk_speed:2.5, sprint_speed:4, jump_height:0.6, gap:1, safe_drop:3, max_drop:5, glide_speed:4, glide_sink:1.5}

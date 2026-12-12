@@ -1,0 +1,2 @@
+/* A shade: small, slow on foot, and blinks up to four blocks through walls every step it likes. */
+{size:"small", walk_speed:1.5, sprint_speed:2, jump_height:0.6, gap:1, safe_drop:3, max_drop:6, teleport:4, teleport_time:0.4}
