@@ -1,4 +1,5 @@
-/* A fluorescent panel, cool white. Its light hangs just under the block, in the room below, so
-   the block's own faces never shadow it */
+/* A fluorescent panel, cool white, as bright as a real ceiling panel of about 4,000 lumens, and
+   as its glowing face. Its light hangs just under the block, in the room below, so the block's own
+   faces never shadow it */
 {model:"lotomation:block/cube_all", texture:"lotomation:block/fluorescent_light", material:"lotomation:block/fluorescent_light",
- light:{color:[D;0.9, 0.95, 1.0], intensity:100.0F, range:14.0F, at:[I;8, -2, 8]}}
+ light:{color:[D;0.9, 0.95, 1.0], intensity:800.0F, range:14.0F, at:[I;8, -2, 8]}}

@@ -1,5 +1,6 @@
-# A fluorescent panel's diffuser, glowing in its texture's colors. Like fire and torches, set for
-# night: a real one is a few thousand cd/m^2, which would clip to flat white under one exposure.
-# The light it casts comes from its look
+# A fluorescent panel's diffuser, glowing in its texture's colors at about the luminance of a real
+# one, a little under 1,000 cd/m^2. A face a meter square at that luminance casts about as many
+# candela, which its look's light gives. Next to the room it lights it shows near white, as a lamp
+# does to the eye
 roughness: 0.35
-emissive: [40, 40, 40]
+emissive: [800, 800, 800]
