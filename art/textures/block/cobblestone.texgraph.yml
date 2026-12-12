@@ -5,6 +5,7 @@ data: '../../../plugins/Lotomation/data'
 maps: '..'
 texture: 'block/cobblestone'
 model: 'block/cube_all'
+albedo: [0.170, 0.160, 0.140]
 nodes:
   f0_blend:
     type: ops/blend
@@ -29,15 +30,14 @@ nodes:
     set:
       formula: 'a * 0.85 + c * (b - 0.5) * 0.15'
   f0_pattern:
-    type: pattern/planks
+    type: noise/voronoi
     version: 1
     at: [960, 0]
     set:
-      width: '4'
-      length: '5'
-      gap: '1'
-      shift: '0.6'
-      bevel: '1'
+      size: '5'
+      jitter: '0.8'
+      gap: '1.2'
+      bevel: '1.5'
       seed: '451'
   f0_rough:
     type: input/constant
