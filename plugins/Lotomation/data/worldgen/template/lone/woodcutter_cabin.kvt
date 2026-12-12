@@ -1,0 +1,34 @@
+/* A woodcutter's cabin: plank walls between oak log corners on a cobblestone sill, a thatch roof
+   pitched east and west, one room with a bed, a table and chair, a barrel, a crate and a lantern.
+   The door is in the south wall. Rows run north to south, characters west to east. */
+{ground:1,
+ palette:[N;
+  {key:".", block:"air"},
+  {key:"c", block:"lotomation:cobblestone"},
+  {key:"p", block:"lotomation:oak_planks"},
+  {key:"l", block:"lotomation:oak_log[axis=y]"},
+  {key:"w", block:"lotomation:window[facing=north]"},
+  {key:"v", block:"lotomation:window[facing=east]"},
+  {key:"H", block:"lotomation:bed[facing=north,part=head]"},
+  {key:"F", block:"lotomation:bed[facing=north,part=foot]"},
+  {key:"b", block:"lotomation:barrel"},
+  {key:"t", block:"lotomation:table"},
+  {key:"C", block:"lotomation:chair[facing=west]"},
+  {key:"L", block:"lotomation:lantern[attach=floor,facing=north]"},
+  {key:"x", block:"lotomation:crate"},
+  {key:"D", block:"lotomation:oak_door[facing=north,half=lower,hinge=left,open=false]"},
+  {key:"U", block:"lotomation:oak_door[facing=north,half=upper,hinge=left,open=false]"},
+  {key:"E", block:"lotomation:thatch_stairs[facing=east,half=bottom,shape=straight]"},
+  {key:"W", block:"lotomation:thatch_stairs[facing=west,half=bottom,shape=straight]"},
+  {key:"s", block:"lotomation:thatch_slab[half=bottom]"}],
+ layers:[N;
+  /* The sill and floor, sunk into the ground */
+  {rows:[T;"ccccccc","cpppppc","cpppppc","cpppppc","cpppppc","cpppppc","cpppppc","cpppppc","ccccccc"]},
+  {rows:[T;"lpppppl","pH...bp","pF.tC.p","p.....p","p.....p","p.....p","p....Lp","p....xp","lppDppl"]},
+  {rows:[T;"lppwppl","p.....p","p.....p","p.....p","v.....v","p.....p","p.....p","p.....p","lppUppl"]},
+  {rows:[T;"lpppppl","p.....p","p.....p","p.....p","p.....p","p.....p","p.....p","p.....p","lpppppl"]},
+  /* The roof, with plank gables at the north and south ends */
+  {rows:[T;"EpppppW","E.....W","E.....W","E.....W","E.....W","E.....W","E.....W","E.....W","EpppppW"]},
+  {rows:[T;".EpppW.",".E...W.",".E...W.",".E...W.",".E...W.",".E...W.",".E...W.",".E...W.",".EpppW."]},
+  {rows:[T;"..EpW..","..E.W..","..E.W..","..E.W..","..E.W..","..E.W..","..E.W..","..E.W..","..EpW.."]},
+  {rows:[T;"...s...","...s...","...s...","...s...","...s...","...s...","...s...","...s...","...s..."]}]}

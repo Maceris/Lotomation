@@ -38,6 +38,7 @@ Cheap to build, useful from day one, and they run in CI.
 
 - **`worldgen check <data dirs>`** checks a data pack for errors (unknown types, missing references, cycles, out-of-range values). Modders run it before publishing.
 - **`worldgen render`** writes a PNG of any target / plane / area / colormap, for docs, bug reports and quick looks.
+- **`worldgen structures`** lists what each structure set's cells over an area hold: the structure, where it stands and how it is turned, or why the cell has none.
 - **Determinism tests:**
   - Generate a fixed set of chunks, each a hash of its block and biome data, for a few seeds. Store a golden hash file per game version. Any change fails the test until the file is deliberately updated.
   - Run the same set single-threaded, multi-threaded and in shuffled order. All hashes must match.

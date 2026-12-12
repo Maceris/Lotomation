@@ -1,0 +1,6 @@
+/* A well standing alone, as a waymark */
+{type:"template", template:"lotomation:lone/well", rotation:"random",
+ anchor:{min_air:5, max_step:2},
+ adapt:{foundation:{block:"lotomation:cobblestone", max_depth:3}, carve:{max_height:4},
+        budget:{cut:40, fill:40}},
+ clearance:1}

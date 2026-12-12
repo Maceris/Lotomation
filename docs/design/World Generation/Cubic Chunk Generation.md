@@ -169,7 +169,7 @@ Stages 1-5 are pure functions you can evaluate anywhere. Stages 6-7 pull in inst
 - `worldgen/biome/`: parameter ranges, exposure rules, features per stage, decoration palette
 - `worldgen/terrain_style/`: a terrain shape and where it applies (see [Terrain Styles](#terrain-styles))
 - `worldgen/exposure_rules/`, `worldgen/fluids/`, `worldgen/feature/`, `worldgen/structure/`, `worldgen/structure_set/`, `loot/`
-- `worldgen/world_type/`: the root density function, parameter list, biome list, fluids, structure sets, spawn rule
+- `worldgen/world_type/`: the root density function, parameter list, biome list, fluids, spawn rule; placed features and structure sets join a world type by naming its biomes
 
 ```
 {id:"lotomation:overworld",
@@ -177,7 +177,6 @@ Stages 1-5 are pure functions you can evaluate anywhere. Stages 6-7 pull in inst
  parameters:[T;"lotomation:temperature","lotomation:precipitation","lotomation:erosion","lotomation:weirdness","lotomation:enclosure"],
  biomes:[T;"lotomation:plains","lotomation:forest","lotomation:sky_meadow","lotomation:deep_cavern"],
  fluids:"lotomation:overworld/fluids",
- structure_sets:[T;"lotomation:villages","lotomation:sky_temples"],
  spawn:{type:"floor", origin:[I;0,0,0], radius:4096}}
 
 {id:"lotomation:overworld/terrain", type:"max", args:[N;

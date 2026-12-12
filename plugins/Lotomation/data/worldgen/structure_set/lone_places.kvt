@@ -1,0 +1,7 @@
+/* Lone places: one building and its yard, scattered between settlements */
+{structures:[N;
+  {id:"lotomation:lone/woodcutter_cabin", weight:3},
+  {id:"lotomation:lone/well", weight:2}],
+ spacing:640, separation:96, chance:0.6,
+ biomes:[T;"lotomation:plains","lotomation:forest"],
+ y_range:[I;-8,240]}

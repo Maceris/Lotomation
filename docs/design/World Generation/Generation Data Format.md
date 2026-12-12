@@ -40,7 +40,7 @@ Guiding rule: **the types are fixed in code, the configurations are data.** Ever
 | `worldgen/feature/`        | Placed things, any size           | `block`, `tree`, `column`, `blob`, `scatter`, `template`, ... |
 | `worldgen/placed_feature/` | Feature + where/how often         | placement modifiers                                          |
 | `worldgen/tree_species/`   | A kind of tree                    | shape types: `broadleaf`, `conifer`, `palm`, ...             |
-| `worldgen/structure/`      | Villages, ruins, buildings        | `template`, `jigsaw`                                         |
+| `worldgen/structure/`      | Villages, ruins, buildings        | `template`; parts and `jigsaw` later                         |
 | `worldgen/structure_set/`  | Structure grid placement          | one type                                                     |
 | `worldgen/network/`        | Settlement sites and their roads  | site, graph and route types                                  |
 | `worldgen/cover_rules/`    | The final pass: snow and ice      | rule and condition types, as block rules                     |
@@ -407,29 +407,58 @@ Placement modifiers:
 
 # Structures
 
+How structures are placed and fitted to the ground is in [Features and Structures](Features%20and%20Structures.md#structures).
+
 ```
-// structure
-{type:"jigsaw", start_pool:"lotomation:village/centers", max_depth:6, max_extent:[I;128,48,128],
- anchor:{type:"floor", min_air:8, terrain:{slope:[D;0.0,0.3], flatness:{samples:9, max_delta:3}}},
- adapt:{foundation:{max_depth:6}, carve:{max_height:8}, budget:{cut:2000, fill:1500}, per_piece:true}}
+// template: lotomation:lone/well
+{ground:3,
+ palette:[N;
+  {key:".", block:"air"},
+  {key:"c", block:"lotomation:cobblestone"},
+  {key:"~", block:"lotomation:water"},
+  {key:"f", block:"lotomation:oak_fence"},
+  {key:"s", block:"lotomation:roof_tile_slab[half=bottom]"}],
+ layers:[N;
+  {rows:[T;"     "," ccc "," ccc "," ccc ","     "]},
+  {rows:[T;"     "," ccc "," c~c "," ccc ","     "]},
+  ...
+  {rows:[T;"sssss","sssss","sssss","sssss","sssss"]}]}
 
-// structure: a village carved into a mountainside
-{type:"jigsaw", start_pool:"lotomation:cliff_village/centers", max_depth:5, max_extent:[I;96,64,96],
- anchor:{type:"floor", min_air:6, terrain:{slope:[D;0.8,2.5], height_span:[I;16,64]}},
- adapt:{carve:{max_height:12}, budget:{cut:6000, fill:500}, per_piece:true}}
+// structure: lotomation:lone/well
+{type:"template", template:"lotomation:lone/well", rotation:"random",
+ anchor:{min_air:5, max_step:2},
+ adapt:{foundation:{block:"lotomation:cobblestone", max_depth:3}, carve:{max_height:4},
+        budget:{cut:40, fill:40}},
+ clearance:1}
 
-// structure_set
-{structures:[N;{id:"lotomation:village", weight:3},{id:"lotomation:ruin", weight:1}],
- spacing:[I;512,0,512], separation:[I;128,0,128], salt:"lotomation:villages",
- biomes:"#lotomation:village_biomes",
- y_range:[I;-2000,4000]}
+// structure_set: lotomation:lone_places
+{structures:[N;
+  {id:"lotomation:lone/woodcutter_cabin", weight:3},
+  {id:"lotomation:lone/well", weight:2}],
+ spacing:640, separation:96, chance:0.6,
+ biomes:[T;"lotomation:plains","lotomation:forest"],
+ y_range:[I;-8,240]}
 ```
 
-- `spacing` 0 on an axis means one cell spans the whole world on that axis.
-- **Anchor types:** `floor`, `ceiling`, `cave`, `enclosed`, `open_air`, `fixed`.
-- **Terrain requirements** (`anchor.terrain`): `slope` (rise over run, sampled over the footprint), `flatness`, `height_span`. A structure that wants steep ground won't generate on flat land, and the other way around.
-- **Adaptation** (`adapt`): `foundation` (fill below down to solid, at most `max_depth`), `carve` (clear air above, at most `max_height`), `pave`, and a `budget` of how many blocks it may cut and fill. A candidate over budget is rejected. `per_piece` adapts each jigsaw piece on its own, so villages terrace down hills.
-- **Templates:** plain KVT like every other worldgen file, so they stay human readable and can be edited and extended by hand. A template is a palette plus block data and per-block KVT. A container references a loot table instead of fixed contents.
+- **Templates** are plain KVT like every other worldgen file, so they stay human readable and can be edited and extended by hand.
+  - `layers` go from the bottom up. Each layer's `rows` run north to south, and each row's characters west to east; every layer has the same rows and lengths.
+  - `palette` maps one character to a block, which can name states (`mod:name[key=value,...]`) or be `air`. A space keeps whatever the ground has there, so a well can sink into the ground without digging a pit around it.
+  - `ground` is how many layers go below the ground the structure stands on: 0 stands on it, 1 sinks a floor into it.
+  - A container will reference a loot table instead of fixed contents ([Loot Tables](#loot-tables)).
+- **Structures:**
+  - `type` is `template`, built from one template. Structures built from parts, and `jigsaw`, come later.
+  - `rotation` is `random`, a quarter turn rolled per instance, or `none`.
+  - **Anchor** (`anchor`): `min_air` (open blocks above the anchor, 4 by default) and `max_step` (how far any column's ground may be from the anchor's height, 3 by default). Terrain requirements that pick ground (`slope`, `height_span`) and anchor types other than the floor come later.
+  - **Adaptation** (`adapt`):
+    - `foundation`: `block` fills below down to the ground, at most `max_depth` (4 by default); without a block, gaps stay open.
+    - `carve`: `max_height` clears the ground above the template, at most that high (4 by default).
+    - `budget`: how many blocks it may `cut` and `fill`; a candidate over budget is rejected.
+  - `clearance` (2 by default) is how far across and above it trees and plants keep away.
+- **Structure sets:**
+  - `structures` (weighted), and `biomes` as IDs or `#tags`. A world type takes every set naming any of its biomes, as it does placed features, so a mod adds structures without editing the world type.
+  - `spacing` is the cells' size across, in blocks. A structure starts at least `separation` in from its cell's east and south edges, so neighbors never touch.
+  - `chance` (1 by default) is how likely a cell is to try.
+  - `y_range` bounds the anchor's height (-64 to 320 by default); the search for the ground starts at its top.
 
 # Networks
 
@@ -515,7 +544,6 @@ loot_groups:[N;
  fallback_style:"lotomation:plains",
  style_fade:64.0,
  fluids:"lotomation:overworld/fluids",
- structure_sets:"#lotomation:overworld_structures",
  spawn:{anchor:{type:"floor", min_air:3}, origin:[I;0,0,0], radius:4096, y_range:[I;-64,320]}}
 ```
 

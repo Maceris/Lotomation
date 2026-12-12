@@ -39,11 +39,19 @@ Layers run in a fixed order. Each one sees the terrain as edited by the layers a
 
 ## Footprints
 
-A layer never reads another layer's blocks, but it can ask about the instances of the layers above it, since those are pure too. Each instance has a **footprint**: a coarse mask of where it stands, much cheaper than its blocks. A tree candidate whose trunk falls in a village's footprint is dropped, so no oak grows through a house. A footprint part can say it keeps the ground clear (roads, floors, the ground under a trunk), and small features skip those parts.
+A layer never reads another layer's blocks, but it can ask about the instances of the layers above it, since those are pure too. Each instance has a **footprint**: a coarse mask of where it stands, much cheaper than its blocks.
+
+- **A structure's footprint is a box:** every block it changes, foundation and carving included, widened by its `clearance` across and above, and one block below.
+- **Trees keep out:** a tree candidate whose crown could reach a footprint is dropped, so no oak grows through a house, and no tree block is written inside one.
+- **Small features skip footprints,** so no tuft grows on a cabin's floor or on the foundation it added.
+- **Later, footprints get parts:** a village's footprint will be its pieces' boxes, and a part can say it keeps the ground clear (roads, floors, the ground under a trunk).
 
 ## Terrain Edits
 
-Structures and roads change the ground: foundations, carving, flattening, paving, road cuttings and embankments. They do it with **edit volumes** in their layouts (boxes, terraces, prisms along a road), not by writing blocks over terrain. Each layer sees the base terrain plus every edit from the layers above it that covers the point. That is still a pure function, so a tree grows on the new slope of a road cutting rather than floating over it, and tufts grow on a village's new embankment.
+Structures and roads change the ground: foundations, carving, flattening, paving, road cuttings and embankments.
+
+- **A structure's edits are blocks in its own layout,** inside its footprint: a foundation filled down to the ground and the ground cleared above it ([Structures](#structures)). Since the layers after it keep out of its footprint, none of them needs to know the ground changed, and every chunk stays pure.
+- **Roads need edit volumes** (terraces, prisms along a route) that later layers read: a road's cuttings and embankments run for kilometers, and trees and tufts should grow on their new slopes rather than keep away from them. Each layer then sees the base terrain plus every edit from the layers above it that covers the point, which is still a pure function.
 
 # Small Features
 
@@ -62,9 +70,19 @@ The chunk already knows which cells are solid, one block past its own edges incl
 
 # Structures
 
-- **Anchor terrain requirements:** a slope range, how flat the footprint must be, and a minimum and maximum height span. A mountainside village requires steep ground and won't generate on flat land; a farmstead requires flat ground.
-- **Adaptation within a budget.** The candidate samples the terrain over its footprint and works out how much it must cut and fill, and how deep its foundations go. Over the budget, the candidate is rejected, which is still deterministic. Under it, the edits go into its layout: foundations down to solid ground, clearance carved above, paving and terraces.
-- **Pieces adapt one by one,** so a village steps down a hill in terraces instead of sitting on one slab.
+A **structure set** places structures over a grid of cells, at most one in each; a **structure** says what it builds and the ground it needs. Data formats are in [Generation Data Format](Generation%20Data%20Format.md#structures).
+
+1. **Each cell rolls** whether it tries (`chance`), which structure (by weight), a random quarter turn, and where it starts, all from `hash(seed, set, cell)`. It starts at least `separation` in from the cell's east and south edges, so structures in neighboring cells never touch.
+2. **Its anchor** is the top of the ground in its middle column: looking down from the top of the set's `y_range`, the first open position with solid ground under it. The anchor must be in one of the set's biomes, with `min_air` open blocks above it, and not under water.
+3. **Every column of its footprint finds its own ground** within `max_step` of the anchor's height. Water, or ground outside that range, rejects it.
+4. **Adaptation within a budget:** where a column's ground is below the template's bottom, the foundation fills down to it, at most `max_depth`; where it is higher, the ground is cleared above the template, at most `max_height`. Over its `cut` or `fill` budget, the candidate is rejected, which is still deterministic.
+5. **Its layout** is the foundation, the template and the cleared ground, sorted by chunk and cached. It is stamped over whatever the terrain and block rules put there: a template cell of air clears the ground, and a space keeps it.
+
+- **Blocks turn with the template:** a quarter turn turns `facing`, the sides a fence joins and a horizontal `axis`, so stairs, beds, doors and logs face the right way.
+- **Each rejected cell says why** (no roll, biome, ground too steep, under water, over budget), which the [command line tools](Generation%20Debug%20Tooling.md#2-cli-tools) print.
+- **Still to come:**
+  - Terrain requirements that pick ground: a slope range or height span, so a mountainside village requires steep ground and a farmstead flat ground.
+  - Structures built from parts, whose pieces adapt one by one, so a village steps down a hill in terraces instead of sitting on one slab.
 - Placement over cells, loot and templates stay as in [Generation Data Format](Generation%20Data%20Format.md#structures).
 
 # Networks
@@ -91,7 +109,7 @@ Runs after every layer has stamped the chunk, so it knows the chunk's finished b
 # Order of Work
 
 1. **The final pass:** snow and ice with `sky_open`, once the fill channel exists.
-2. **Terrain edits, footprints and adapting structures,** with a village as the first user; trees then avoid its footprint.
+2. **Villages on the structure machinery:** buildings made of parts, then pieces that adapt one by one.
 3. **Networks:** sites, roads and cities that expand in levels.
 4. **Worldgen Lab:** show instances, footprints and edits, with a switch for each layer and placed feature, as each step lands.
 

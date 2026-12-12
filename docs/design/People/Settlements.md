@@ -133,6 +133,17 @@ Once generated, a settlement stays as it is. People don't build new houses, expa
 
 **Lone places matter more than their size.** A hermit in a cabin who knows where the old ruins are is cheap to make and memorable to find, and they fill the long stretches between towns. They are also the cheapest way to try the whole system (see the steps in [People](People.md#steps)).
 
+# Lone Places
+
+The `lotomation:lone_places` structure set ([Structures](../World%20Generation/Features%20and%20Structures.md#structures)) places them in plains and forests: a cell every 640 m, of which 60% try, so about one a square kilometer once rough ground and water turn some down.
+
+- **What it holds:**
+  - A woodcutter's cabin: plank walls between log corners, a thatch roof, one room with a bed, a table and chair, a barrel, a crate and a lantern.
+  - A well with a tiled roof.
+- **Nobody lives there yet:** people and anchors come with [Population](Population.md). A hermit's cabin is then a cabin with someone in it.
+- **The `settlements` option doesn't reach world generation yet,** so lone places appear in every overworld.
+- **Checked** in game by `plugins/Factory-Client/scripts/checks/structures.iks`, which visits a cabin and a well in the seed 1 world and pictures them by day and the cabin at night.
+
 # What a Settlement Plan Adds
 
 A settlement's layout already expands in levels: plan, districts, blocks and plots, buildings. For people, each level gains a little data, all of it pure:

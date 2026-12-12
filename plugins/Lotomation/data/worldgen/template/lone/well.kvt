@@ -1,0 +1,17 @@
+/* A village well: a cobblestone shaft with water at the bottom, a low wall around it, fence posts
+   at its corners and a tiled roof. Spaces keep the ground around it. */
+{ground:3,
+ palette:[N;
+  {key:".", block:"air"},
+  {key:"c", block:"lotomation:cobblestone"},
+  {key:"~", block:"lotomation:water"},
+  {key:"f", block:"lotomation:oak_fence"},
+  {key:"s", block:"lotomation:roof_tile_slab[half=bottom]"}],
+ layers:[N;
+  {rows:[T;"     "," ccc "," ccc "," ccc ","     "]},
+  {rows:[T;"     "," ccc "," c~c "," ccc ","     "]},
+  {rows:[T;"     "," ccc "," c~c "," ccc ","     "]},
+  {rows:[T;"     "," ccc "," c.c "," ccc ","     "]},
+  {rows:[T;"     "," f.f "," ... "," f.f ","     "]},
+  {rows:[T;"     "," f.f "," ... "," f.f ","     "]},
+  {rows:[T;"sssss","sssss","sssss","sssss","sssss"]}]}
