@@ -1,0 +1,94 @@
+block model: 1
+# A fence: a post with two rails toward each side it joins. Each form has its arms from the
+# north first, going clockwise; the game turns the form onto the sides a placed fence joins
+slots: [wood]
+name: fence_{form}
+variants:
+  form:
+    post: {}
+    end:
+      parts:
+      - name: north_low_end
+        box: {from: [7, 6, 0], to: [9, 8, 6]}
+        slot: wood
+      - name: north_high_end
+        box: {from: [7, 12, 0], to: [9, 14, 6]}
+        slot: wood
+    straight:
+      parts:
+      - name: north_low_straight
+        box: {from: [7, 6, 0], to: [9, 8, 6]}
+        slot: wood
+      - name: north_high_straight
+        box: {from: [7, 12, 0], to: [9, 14, 6]}
+        slot: wood
+      - name: south_low_straight
+        box: {from: [7, 6, 10], to: [9, 8, 16]}
+        slot: wood
+      - name: south_high_straight
+        box: {from: [7, 12, 10], to: [9, 14, 16]}
+        slot: wood
+    corner:
+      parts:
+      - name: north_low_corner
+        box: {from: [7, 6, 0], to: [9, 8, 6]}
+        slot: wood
+      - name: north_high_corner
+        box: {from: [7, 12, 0], to: [9, 14, 6]}
+        slot: wood
+      - name: east_low_corner
+        box: {from: [10, 6, 7], to: [16, 8, 9]}
+        slot: wood
+      - name: east_high_corner
+        box: {from: [10, 12, 7], to: [16, 14, 9]}
+        slot: wood
+    tee:
+      parts:
+      - name: north_low_tee
+        box: {from: [7, 6, 0], to: [9, 8, 6]}
+        slot: wood
+      - name: north_high_tee
+        box: {from: [7, 12, 0], to: [9, 14, 6]}
+        slot: wood
+      - name: east_low_tee
+        box: {from: [10, 6, 7], to: [16, 8, 9]}
+        slot: wood
+      - name: east_high_tee
+        box: {from: [10, 12, 7], to: [16, 14, 9]}
+        slot: wood
+      - name: south_low_tee
+        box: {from: [7, 6, 10], to: [9, 8, 16]}
+        slot: wood
+      - name: south_high_tee
+        box: {from: [7, 12, 10], to: [9, 14, 16]}
+        slot: wood
+    cross:
+      parts:
+      - name: north_low_cross
+        box: {from: [7, 6, 0], to: [9, 8, 6]}
+        slot: wood
+      - name: north_high_cross
+        box: {from: [7, 12, 0], to: [9, 14, 6]}
+        slot: wood
+      - name: east_low_cross
+        box: {from: [10, 6, 7], to: [16, 8, 9]}
+        slot: wood
+      - name: east_high_cross
+        box: {from: [10, 12, 7], to: [16, 14, 9]}
+        slot: wood
+      - name: south_low_cross
+        box: {from: [7, 6, 10], to: [9, 8, 16]}
+        slot: wood
+      - name: south_high_cross
+        box: {from: [7, 12, 10], to: [9, 14, 16]}
+        slot: wood
+      - name: west_low_cross
+        box: {from: [0, 6, 7], to: [6, 8, 9]}
+        slot: wood
+      - name: west_high_cross
+        box: {from: [0, 12, 7], to: [6, 14, 9]}
+        slot: wood
+parts:
+  - name: post
+    box: {from: [6, 0, 6], to: [10, 16, 10]}
+    slot: wood

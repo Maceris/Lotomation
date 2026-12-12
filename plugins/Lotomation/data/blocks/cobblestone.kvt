@@ -1,0 +1,3 @@
+/* Rounded field stones set in mortar: paving, foundations and rough walls. People walk its
+   streets as roads. */
+{tags:[T;"solid", "road"], break:{hardness:1.4}}

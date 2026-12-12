@@ -1,0 +1,29 @@
+block model: 1
+# A lantern hung from an iron bracket on the wall to its north
+slots: [cage, glass]
+parts:
+  - name: plate
+    box: {from: [7, 9, 0], to: [9, 14, 1]}
+    slot: cage
+  - name: arm
+    box: {from: [7, 12, 1], to: [9, 13, 8]}
+    slot: cage
+  - name: hook
+    box: {from: [7, 10, 7], to: [9, 12, 8]}
+    slot: cage
+  - name: base
+    box: {from: [5, 1, 5], to: [11, 2, 11]}
+    slot: cage
+  - name: glass
+    box: {from: [6, 2, 6], to: [10, 8, 10]}
+    slot: glass
+  - name: post
+    box: {from: [5, 2, 5], to: [6, 8, 6]}
+    slot: cage
+    mirror: [x, z]
+  - name: cap
+    box: {from: [5, 8, 5], to: [11, 9, 11]}
+    slot: cage
+  - name: top
+    box: {from: [6, 9, 6], to: [10, 10, 10]}
+    slot: cage

@@ -1,0 +1,4 @@
+# Linen cloth: fully rough, a little sheen
+roughness: 1
+specular: 0.35
+sheen: 0.3

@@ -1,0 +1,9 @@
+/* The lower or upper half of a cell, of stone bricks. */
+{
+  tags:[T;"solid"],
+  break:{hardness:1.5},
+  states:{half:[T;"bottom", "top"]},
+  orient:"slab",
+  place:"slab",
+  collision:[N;{from:[I;0, 0, 0], to:[I;16, 8, 16]}]
+}

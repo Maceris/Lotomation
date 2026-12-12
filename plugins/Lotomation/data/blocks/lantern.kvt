@@ -1,0 +1,16 @@
+/* An iron lantern with a glass chimney: standing on a floor, or hung from a bracket on a wall.
+   Placed against the side of a block it hangs there; on top of one, or where the side wouldn't
+   hold it, it stands on the block below. Either way it breaks when what holds it goes. */
+{
+  material:"metal",
+  tags:[T;"burning"],
+  break:{hardness:0.3},
+  collision:"none",
+  states:{attach:[T;"floor", "wall"], facing:[T;"north", "east", "south", "west"]},
+  orient:"facing",
+  place:"floor_or_wall",
+  forms:{
+    floor:{collision:[N;{from:[I;5, 0, 5], to:[I;11, 9, 11]}], support:"down"},
+    wall:{collision:"none", outline:[N;{from:[I;5, 1, 0], to:[I;11, 14, 11]}], support:"front"}
+  }
+}

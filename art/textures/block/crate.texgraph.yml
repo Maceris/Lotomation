@@ -1,0 +1,61 @@
+texture graph: 1
+size: [16, 16]
+seed: 83
+data: '../../../plugins/Lotomation/data'
+maps: '..'
+texture: 'block/crate'
+model: 'block/cube_all'
+nodes:
+  f0_grad:
+    type: color/gradient_map
+    version: 1
+    at: [0, 0]
+    set:
+      stops: '0:#4e3620 0.3:#6e4e2c 0.7:#9a7347 1:#b98f5c'
+  f0_height:
+    type: math/expression
+    version: 1
+    at: [240, 0]
+    set:
+      formula: '((px < 2) + (py < 2) + (px > 13) + (py > 13) > 0) ? 1 : 0.5 - (py % 4 == 3) * 0.4'
+  f0_rough:
+    type: input/constant
+    version: 1
+    at: [480, 0]
+    set:
+      value: '0.8'
+  f0_tone:
+    type: math/expression
+    version: 1
+    at: [720, 0]
+    set:
+      formula: '((px < 2) + (py < 2) + (px > 13) + (py > 13) > 0) ? 0.2 + (b - 0.5) * 0.2 : 0.6 + (b - 0.5) * 0.25 - (py % 4 == 3) * 0.35'
+  f0_white1:
+    type: noise/white
+    version: 1
+    at: [960, 0]
+    set:
+      size: '1'
+      seed: '582'
+  f0_white2:
+    type: noise/white
+    version: 1
+    at: [1200, 0]
+    set:
+      size: '1'
+      seed: '583'
+  out1:
+    type: output/all
+    version: 1
+    at: [0, 240]
+    set:
+      strength: '1.2'
+links:
+  - f0_grad.color > out1.color
+  - f0_height.result > out1.height
+  - f0_rough.value > out1.roughness
+  - f0_tone.result > f0_grad.value
+  - f0_white1.value > f0_height.b
+  - f0_white1.value > f0_tone.b
+  - f0_white2.value > f0_height.d
+  - f0_white2.value > f0_tone.d

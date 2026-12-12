@@ -1,0 +1,19 @@
+block model: 1
+# A barrel of oak staves bellied in the middle, with iron hoops
+slots: [staves, hoops]
+parts:
+  - name: staves
+    lathe:
+      center: [8, 8]
+      layers:
+        - {from: 0, to: 2, radius: 5}
+        - {from: 3, to: 13, radius: 6}
+        - {from: 14, to: 16, radius: 5}
+    slot: staves
+  - name: hoops
+    lathe:
+      center: [8, 8]
+      layers:
+        - {from: 2, to: 3, radius: 6}
+        - {from: 13, to: 14, radius: 6}
+    slot: hoops

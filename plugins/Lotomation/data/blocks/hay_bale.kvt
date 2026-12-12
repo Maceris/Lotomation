@@ -1,0 +1,3 @@
+/* A bound bale of hay, lying along any axis like a log. */
+{tags:[T;"organic", "flammable"], break:{action:"chop", hardness:0.2},
+ states:{axis:[T;"y", "x", "z"]}, orient:"axis", place:"axis_face"}

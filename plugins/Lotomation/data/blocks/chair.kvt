@@ -1,0 +1,9 @@
+/* A chair, facing whoever placed it; its seat is at half a meter. */
+{
+  material:"wood",
+  break:{action:"chop", hardness:0.5},
+  states:{facing:[T;"north", "east", "south", "west"]},
+  orient:"facing",
+  place:"facing_player",
+  collision:[N;{from:[I;2, 0, 2], to:[I;14, 9, 14]}]
+}

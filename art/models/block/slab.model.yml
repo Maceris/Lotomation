@@ -1,0 +1,7 @@
+block model: 1
+# The lower half of a cell; the block's state turns it upside down for a top slab
+slots: [body]
+parts:
+  - name: slab
+    box: {from: [0, 0, 0], to: [16, 8, 16]}
+    slot: body

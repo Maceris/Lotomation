@@ -1,0 +1,23 @@
+block model: 1
+# A lantern standing on the floor: an iron cage around a glass chimney, with a ring to carry it
+slots: [cage, glass]
+parts:
+  - name: base
+    box: {from: [5, 0, 5], to: [11, 1, 11]}
+    slot: cage
+  - name: glass
+    box: {from: [6, 1, 6], to: [10, 7, 10]}
+    slot: glass
+  - name: post
+    box: {from: [5, 1, 5], to: [6, 7, 6]}
+    slot: cage
+    mirror: [x, z]
+  - name: cap
+    box: {from: [5, 7, 5], to: [11, 8, 11]}
+    slot: cage
+  - name: top
+    box: {from: [6, 8, 6], to: [10, 9, 10]}
+    slot: cage
+  - name: ring
+    box: {from: [7, 9, 7], to: [9, 11, 9]}
+    slot: cage

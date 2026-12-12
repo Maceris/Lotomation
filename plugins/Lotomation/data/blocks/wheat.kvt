@@ -1,0 +1,3 @@
+/* Ripe wheat standing in a field. It doesn't grow yet. */
+{tags:[T;"organic", "flammable", "no_spawn", "replaceable"], collision:"none",
+ outline:[N;{from:[I;2, 0, 2], to:[I;14, 13, 14]}], break:{action:"chop", hardness:0}}

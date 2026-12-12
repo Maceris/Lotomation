@@ -1,0 +1,2 @@
+/* Earth packed hard by feet and carts: village lanes and paths. */
+{tags:[T;"solid", "road"], break:{action:"dig", hardness:0.18}}

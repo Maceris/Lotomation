@@ -1,0 +1,6 @@
+/* An oak barrel with iron hoops. It holds nothing until containers exist. */
+{
+  material:"wood",
+  break:{action:"chop", hardness:0.5},
+  collision:[N;{from:[I;2, 0, 2], to:[I;14, 16, 14]}]
+}

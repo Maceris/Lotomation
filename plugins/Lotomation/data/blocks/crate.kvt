@@ -1,0 +1,2 @@
+/* A plank crate. It holds nothing until containers exist. */
+{material:"wood", break:{action:"chop", hardness:0.5}}

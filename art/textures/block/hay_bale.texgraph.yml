@@ -1,0 +1,107 @@
+texture graph: 1
+size: [16, 16]
+seed: 79
+data: '../../../plugins/Lotomation/data'
+maps: '..'
+texture: 'block/hay_bale'
+model: 'block/cube_column'
+nodes:
+  f0_grad:
+    type: color/gradient_map
+    version: 1
+    at: [0, 0]
+    set:
+      stops: '0:#5a4a24 0.4:#9a8644 0.8:#b8a35a 1:#c8b46c'
+  f0_height:
+    type: math/expression
+    version: 1
+    at: [240, 0]
+    set:
+      formula: '0.5 + (b - 0.5) * 0.5 - ((py == 3) + (py == 12) > 0) * 0.4'
+  f0_rough:
+    type: input/constant
+    version: 1
+    at: [480, 0]
+    set:
+      value: '1'
+  f0_tone:
+    type: math/expression
+    version: 1
+    at: [720, 0]
+    set:
+      formula: '0.5 + (b - 0.5) * 0.5 - ((py == 3) + (py == 12) > 0) * 0.45'
+  f0_white1:
+    type: noise/white
+    version: 1
+    at: [960, 0]
+    set:
+      size: '1'
+      seed: '554'
+  f0_white2:
+    type: noise/white
+    version: 1
+    at: [1200, 0]
+    set:
+      size: '1'
+      seed: '555'
+  f1_grad:
+    type: color/gradient_map
+    version: 1
+    at: [0, 240]
+    set:
+      stops: '0:#5a4a24 0.4:#9a8644 0.8:#b8a35a 1:#c8b46c'
+  f1_height:
+    type: math/expression
+    version: 1
+    at: [240, 240]
+    set:
+      formula: 'b'
+  f1_rough:
+    type: input/constant
+    version: 1
+    at: [480, 240]
+    set:
+      value: '1'
+  f1_tone:
+    type: math/expression
+    version: 1
+    at: [720, 240]
+    set:
+      formula: '0.45 + (b - 0.5) * 0.7'
+  f1_white1:
+    type: noise/white
+    version: 1
+    at: [960, 240]
+    set:
+      size: '1'
+      seed: '557'
+  f1_white2:
+    type: noise/white
+    version: 1
+    at: [1200, 240]
+    set:
+      size: '1'
+      seed: '558'
+  out1:
+    type: output/column
+    version: 1
+    at: [0, 480]
+    set:
+      strength: '1.2'
+links:
+  - f0_grad.color > out1.side_color
+  - f0_height.result > out1.side_height
+  - f0_rough.value > out1.side_roughness
+  - f0_tone.result > f0_grad.value
+  - f0_white1.value > f0_height.b
+  - f0_white1.value > f0_tone.b
+  - f0_white2.value > f0_height.d
+  - f0_white2.value > f0_tone.d
+  - f1_grad.color > out1.end_color
+  - f1_height.result > out1.end_height
+  - f1_rough.value > out1.end_roughness
+  - f1_tone.result > f1_grad.value
+  - f1_white1.value > f1_height.b
+  - f1_white1.value > f1_tone.b
+  - f1_white2.value > f1_height.d
+  - f1_white2.value > f1_tone.d

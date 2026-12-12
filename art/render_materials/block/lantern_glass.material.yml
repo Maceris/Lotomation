@@ -1,0 +1,4 @@
+# A lantern's glass, lit by the flame inside: about as bright as a torch's head, in its
+# texture's warm colors. The light it casts is the look's point light
+roughness: 0.2
+emissive: [5, 5, 5]

@@ -1,0 +1,24 @@
+block model: 1
+# The head of a bed facing north, ahead of its foot: a headboard on the north side, the frame, the
+# end of the blanket, and the sheet and pillow above it
+slots: [frame, blanket, linen]
+parts:
+  - name: post
+    box: {from: [0, 0, 0], to: [2, 16, 2]}
+    slot: frame
+    mirror: [x]
+  - name: headboard
+    box: {from: [2, 4, 0], to: [14, 14, 2]}
+    slot: frame
+  - name: rail
+    box: {from: [0, 2, 2], to: [16, 4, 16]}
+    slot: frame
+  - name: sheet
+    box: {from: [1, 4, 2], to: [15, 8, 9]}
+    slot: linen
+  - name: blanket
+    box: {from: [1, 4, 9], to: [15, 9, 16]}
+    slot: blanket
+  - name: pillow
+    box: {from: [3, 8, 3], to: [13, 10, 7]}
+    slot: linen

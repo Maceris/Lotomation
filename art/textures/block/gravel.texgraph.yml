@@ -1,0 +1,61 @@
+texture graph: 1
+size: [16, 16]
+seed: 67
+data: '../../../plugins/Lotomation/data'
+maps: '..'
+texture: 'block/gravel'
+model: 'block/cube_all'
+nodes:
+  f0_grad:
+    type: color/gradient_map
+    version: 1
+    at: [0, 0]
+    set:
+      stops: '0:#4b4640 0.4:#6d675e 0.8:#8a8378 1:#a09a90'
+  f0_height:
+    type: math/expression
+    version: 1
+    at: [240, 0]
+    set:
+      formula: 'b'
+  f0_rough:
+    type: input/constant
+    version: 1
+    at: [480, 0]
+    set:
+      value: '0.95'
+  f0_tone:
+    type: math/expression
+    version: 1
+    at: [720, 0]
+    set:
+      formula: 'b * 0.8 + (d > 0.85) * 0.2'
+  f0_white1:
+    type: noise/white
+    version: 1
+    at: [960, 0]
+    set:
+      size: '1'
+      seed: '470'
+  f0_white2:
+    type: noise/white
+    version: 1
+    at: [1200, 0]
+    set:
+      size: '1'
+      seed: '471'
+  out1:
+    type: output/all
+    version: 1
+    at: [0, 240]
+    set:
+      strength: '1.2'
+links:
+  - f0_grad.color > out1.color
+  - f0_height.result > out1.height
+  - f0_rough.value > out1.roughness
+  - f0_tone.result > f0_grad.value
+  - f0_white1.value > f0_height.b
+  - f0_white1.value > f0_tone.b
+  - f0_white2.value > f0_height.d
+  - f0_white2.value > f0_tone.d

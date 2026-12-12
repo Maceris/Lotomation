@@ -1,0 +1,61 @@
+texture graph: 1
+size: [16, 16]
+seed: 59
+data: '../../../plugins/Lotomation/data'
+maps: '..'
+texture: 'block/thatch'
+model: 'block/cube_all'
+nodes:
+  f0_grad:
+    type: color/gradient_map
+    version: 1
+    at: [0, 0]
+    set:
+      stops: '0:#5e4a2a 0.4:#86703f 0.8:#a48b52 1:#b49b60'
+  f0_height:
+    type: math/expression
+    version: 1
+    at: [240, 0]
+    set:
+      formula: '0.3 + (py % 4) * 0.2 + (b - 0.5) * 0.3'
+  f0_rough:
+    type: input/constant
+    version: 1
+    at: [480, 0]
+    set:
+      value: '1'
+  f0_tone:
+    type: math/expression
+    version: 1
+    at: [720, 0]
+    set:
+      formula: '0.45 + (b - 0.5) * 0.5 + ((py % 4) - 1.5) * 0.08 - (py % 4 == 3) * 0.25'
+  f0_white1:
+    type: noise/white
+    version: 1
+    at: [960, 0]
+    set:
+      size: '1'
+      seed: '414'
+  f0_white2:
+    type: noise/white
+    version: 1
+    at: [1200, 0]
+    set:
+      size: '1'
+      seed: '415'
+  out1:
+    type: output/all
+    version: 1
+    at: [0, 240]
+    set:
+      strength: '1.2'
+links:
+  - f0_grad.color > out1.color
+  - f0_height.result > out1.height
+  - f0_rough.value > out1.roughness
+  - f0_tone.result > f0_grad.value
+  - f0_white1.value > f0_height.b
+  - f0_white1.value > f0_tone.b
+  - f0_white2.value > f0_height.d
+  - f0_white2.value > f0_tone.d

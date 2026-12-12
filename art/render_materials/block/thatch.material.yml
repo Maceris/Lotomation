@@ -1,0 +1,5 @@
+# A mat of straw: like grass, its many stalks shade most of the reflection, so it is fully
+# rough with a weaker specular
+roughness: 1
+specular: 0.35
+subsurface: 0.2

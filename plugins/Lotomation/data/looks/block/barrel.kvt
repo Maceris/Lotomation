@@ -1,0 +1,3 @@
+{model:"lotomation:block/barrel",
+ slots:{staves:{texture:"lotomation:block/oak_planks", material:"lotomation:block/oak_planks"},
+        hoops:{texture:"lotomation:block/steel", material:"lotomation:block/steel"}}}

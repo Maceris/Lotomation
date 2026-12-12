@@ -1,0 +1,9 @@
+/* Each form's model faces north; the wall form's bracket is against the wall on its north side.
+   Its flame lights the glass from inside, a little brighter and steadier than a torch's. */
+{model:"lotomation:block/lantern_floor",
+ forms:{floor:{model:"lotomation:block/lantern_floor"},
+        wall:{model:"lotomation:block/lantern_wall",
+              light:{color:[D;1.0, 0.62, 0.3], intensity:40.0F, range:11.0F, flicker:0.08F, at:[I;8, 5, 8]}}},
+ slots:{cage:{texture:"lotomation:block/steel", material:"lotomation:block/steel"},
+        glass:{texture:"lotomation:block/lantern_glass", material:"lotomation:block/lantern_glass"}},
+ light:{color:[D;1.0, 0.62, 0.3], intensity:40.0F, range:11.0F, flicker:0.08F, at:[I;8, 4, 8]}}

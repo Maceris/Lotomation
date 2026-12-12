@@ -1,0 +1,13 @@
+/* A bed two cells long: the foot where it is placed, facing whoever placed it, and the head ahead,
+   where the pillow is. Placed and broken whole. */
+{
+  material:"wood",
+  break:{action:"chop", hardness:0.4},
+  states:{facing:[T;"north", "east", "south", "west"], part:[T;"foot", "head"]},
+  orient:"bed",
+  place:"bed",
+  forms:{
+    foot:{collision:[N;{from:[I;0, 0, 0], to:[I;16, 9, 16]}]},
+    head:{collision:[N;{from:[I;0, 0, 0], to:[I;16, 9, 16]}]}
+  }
+}

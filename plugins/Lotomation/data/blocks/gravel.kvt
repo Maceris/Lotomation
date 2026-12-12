@@ -1,0 +1,2 @@
+/* Loose stones, the surface of roads between places. */
+{tags:[T;"solid", "road"], break:{action:"dig", hardness:0.2}}

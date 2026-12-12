@@ -1,0 +1,11 @@
+block model: 1
+# A plank table, its top at 7/8 m
+slots: [wood]
+parts:
+  - name: top
+    box: {from: [0, 12, 0], to: [16, 14, 16]}
+    slot: wood
+  - name: leg
+    box: {from: [1, 0, 1], to: [3, 12, 3]}
+    slot: wood
+    mirror: [x, z]

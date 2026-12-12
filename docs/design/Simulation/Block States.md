@@ -50,6 +50,8 @@ A block file lists its state keys and their values, the first value being the de
 | `stairs` | `facing`, `half`, `shape` | `facing` as above; `half:"top"` is the bottom form turned half a turn about its front-back line; `shape` picks the form | stairs |
 | `slab` | `half`: `bottom`, `top` | `top` is the bottom form turned half a turn | slabs |
 | `door` | `facing`, `half`: `lower`, `upper`, `hinge`: `left`, `right`, `open` | `facing` as above; an open door is the other hinge's form turned a quarter turn toward its hinge side | doors ([Doors](#doors)) |
+| `fence` | `north`, `east`, `south`, `west`: `false`, `true` | the joined sides pick one of six forms and turn it | fences ([Fences](#fences)) |
+| `bed` | `facing`, `part`: `foot`, `head` | `facing` as above; `part` is the form | beds ([Beds](#beds)) |
 
 **Facing means the way you face to use it.** You face north to walk up north-facing stairs, and to climb a north-facing ladder, which hangs on the north face of its cell. Stairs already work this way (`BlockShapes`). Minecraft's ladders face the other way (away from their wall); this keeps one rule for both.
 
@@ -134,7 +136,9 @@ Placing works out the state, then checks the block may stand there.
 | `stairs` | `facing` from the player, `half:"top"` against a ceiling or the upper half of a side, then `shape` from the neighbors | stairs |
 | `slab` | `half` the same way | slabs |
 | `door` | `facing` from the player, `half:"lower"`, and `hinge` from the blocks beside it; the upper half goes above | doors ([Doors](#doors)) |
-| `floor_or_wall` | `attach:"wall"` and `facing` into the side clicked, or else `attach:"floor"` and `facing` from the player: on the top or bottom of a block, or where the side wouldn't hold it | torches ([Torches](#torches)) |
+| `floor_or_wall` | `attach:"wall"` and `facing` into the side clicked, or else `attach:"floor"` and `facing` from the player: on the top or bottom of a block, or where the side wouldn't hold it | torches ([Torches](#torches)), lanterns |
+| `fence` | each side `true` toward a fence or a solid face, and again whenever a block beside it changes | fences ([Fences](#fences)) |
+| `bed` | `facing` from the player and `part:"foot"`; the head goes in the cell ahead, which must be free | beds ([Beds](#beds)) |
 
 - **A place kind needs its states:** a block whose kind sets a key it lacks, or a value it doesn't list, is refused at load with a warning (`PlaceKind.problem`), as an orient kind's are.
 
@@ -275,6 +279,21 @@ A torch is one block with two forms: standing on a floor, or upright in an iron 
 - **Looks:** `torch_floor` and `torch_wall` model graphs, with slots `stick` (oak), `sconce` (steel) and `head` (glowing embers). The model has no flame: the flame is a particle effect rising off the head, beside a faint thread of smoke and the odd spark. Each form has its own light and effects, since the head sits 5/16 m from the wall on a sconce and in the middle of the cell on a floor ([Block Looks: Light and Effects](../Rendering/Block%20Looks.md#light-and-effects)).
 - **Checked** by `TestTorchPlacing` in Factory-Core and in game by `plugins/Factory-Client/scripts/checks/torch.iks`: it hangs a torch on a wall, aims at its sconce, takes the wall away (it drops), stands one on stone, and takes pictures by day and at midnight.
 
+# Fences
+
+- **Four sides, six forms:** a fence's state is whether it joins each side (`north`, `east`, `south`, `west`). Those pick a form (`post` for none, `end`, `straight`, `corner`, `tee`, `cross`) and a quarter turn (`OrientKind.fenceTurn`). Each form is written with its arms from the north going clockwise: `end` north, `straight` north and south, `corner` north and east, `tee` north, east and south.
+- **What it joins:** another fence, or a block whose face toward it is solid, like a wall; not a torch, a slab's side or glass's edge. Placing works the sides out, and so does every change beside it, as stair corners are ([Neighbor Updates](#neighbor-updates)); a side whose block isn't known keeps what it had, so nothing changes at the edge of what is loaded.
+- **Collision** is each form's post and arms a full cell tall; a jump of 1.3 m still clears it.
+- **Looks:** one recipe, `fence.model.yml`, with a variant per form (`fence_post` to `fence_cross`), slot `wood`.
+- **Checked** by `TestFencePlacing` in Factory-Core, and in game by `settlement_blocks.iks`, which sets fences unjoined and checks they join each other and a stone block.
+
+# Beds
+
+- **Two cells long:** the foot where it is placed, facing the way the player looks, and the head in the cell ahead, which must be free. Each half is its own form and draws its own cell (`bed_foot`, `bed_head`), unlike a door, whose lower half draws both.
+- **Other halves are faces now:** `StateTable.otherHalf` names the face of the cell the other half is beyond (up and down for doors, ahead and behind for beds), so a broken half takes the other with it the same way for both ([Neighbor Updates](#neighbor-updates)).
+- **Beds are where people sleep:** a bed is the anchor a resident's night routine aims at ([Settlements](../People/Settlements.md#what-a-settlement-plan-adds)). Players don't sleep in them yet.
+- **Checked** by `TestBedPlacing` in Factory-Core, and in game by `settlement_blocks.iks`.
+
 # First Blocks
 
 Built from the model and texture graphs in `art/`, via `buildModels` and `buildTextures`. `oak_planks` and `oak_stairs` are in the base content with their looks, and `oak_log` has the `axis` kind and `axis_face` placing, and `oak_ladder` has `facing_face` placing and its climbable front.
@@ -285,6 +304,10 @@ Built from the model and texture graphs in `art/`, via `buildModels` and `buildT
 | `oak_stairs` | `stairs`, `stairs_inner_corner`, `stairs_outer_corner` | `oak_planks` | `stairs` orientation and placing |
 | `oak_ladder` | `ladder` (slots `rung`, `rail`) | `oak`, `oak_upright` | as above |
 | `oak_door` | `door` (meshes `door_left`, `door_right`; slots `panel`, `fittings`) | `oak_planks`, `steel` | [Doors](#doors) |
+| `oak_fence` | `fence` recipe, a variant per form | `oak_planks` | [Fences](#fences) |
+| `bed` | `bed_foot`, `bed_head` (slots `frame`, `blanket`, `linen`) | `oak_planks`, `wool_blanket`, `linen` | [Beds](#beds) |
+
+The settlement blocks are listed in [Settlements](../People/Settlements.md#blocks).
 
 Each block also gets an item of the same name ([Item Entities](Item%20Entities.md#items-for-blocks)).
 

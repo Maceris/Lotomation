@@ -1,0 +1,11 @@
+/* A casement window, set in a wall: an oak frame around glass panes, through the middle of its
+   cell. Placed facing whoever placed it. */
+{
+  material:"wood",
+  tags:[T;"transparent"],
+  break:{action:"chop", hardness:0.3},
+  states:{facing:[T;"north", "east", "south", "west"]},
+  orient:"facing",
+  place:"facing_player",
+  collision:[N;{from:[I;0, 0, 6], to:[I;16, 16, 10]}]
+}

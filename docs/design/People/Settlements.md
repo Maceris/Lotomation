@@ -146,6 +146,23 @@ A settlement's layout already expands in levels: plan, districts, blocks and plo
 
 **Anchor points** are what routines aim at: a bed per resident, a workstation per job slot (the anvil, the counter, the loom, the guard's post), seats at tables, a pew, a stall. They are written into building templates as markers, the way containers name loot tables, so a template author places them with the rest of the building. People never need to understand a building's blocks, only its anchors and doors.
 
+# Blocks
+
+What the base culture builds with ([Cultures](#cultures)). The textures are starting points made by texture graphs, to be painted over.
+
+| Use | Blocks |
+| --- | --- |
+| Walls | `stone_bricks` and `cobblestone` in cities, `bricks` in towns, `plaster` between `oak_log` timbers in villages, `oak_planks` for shacks and cabins; `window` set into any of them |
+| Roofs | `roof_tiles` in towns and cities, `thatch` in villages, each with stairs and slabs for pitches and ridges |
+| Streets and roads | `cobblestone` in cities, `gravel` on roads between places, `dirt_path` for lanes; all tagged `road` ([Navigation](#navigation)) |
+| Fields | `farmland`, `wheat`, `hay_bale`, `oak_fence` |
+| Furniture | `bed` (two cells), `table`, `chair`, `bench`, `barrel`, `crate`, `lantern` |
+| Stairs and slabs | of oak, cobblestone, stone bricks, bricks, thatch and roof tiles |
+
+- **Beds and work places are anchors:** a resident's bed and the table, bench or counter of their work are what routines aim at ([What a Settlement Plan Adds](#what-a-settlement-plan-adds)).
+- **Not yet:** barrels and crates hold nothing until containers exist, wheat doesn't grow, and there is no fence gate, sign or market stall.
+- **Checked** in game by `plugins/Factory-Client/scripts/checks/settlement_blocks.iks`, which sets each block in rows, takes a picture of each row by day and of the lanterns at night, and checks that fences join and a bed breaks whole.
+
 # Navigation
 
 People must walk through a world players can dig up and build over.
@@ -178,7 +195,10 @@ Caves of Qud gives every village two history events and derives the rest from th
 
 # Cultures
 
-A culture is data: name lists, building template pools, clothing for generated designs, line banks for dialog, and a few customs (a market day, a holy day, how they greet strangers). The base game might have one or two cultures; mods add more. Which culture a site has comes from its region, so neighboring settlements usually share one.
+A culture is data: name lists, building part pools, clothing for generated designs, line banks for dialog, and a few customs (a market day, a holy day, how they greet strangers). The base game might have one or two cultures; mods add more. Which culture a site has comes from its region, so neighboring settlements usually share one.
+
+- **The base culture is medieval to renaissance fantasy,** in the spirit of Tolkien and the Forgotten Realms. **Cities are stone and masonry:** cut stone, brick, tiled roofs, paved streets and walls. **Smaller places lean on timber:** villages are timber frame and plaster with thatch or shingles, and shacks and lone cabins are bare planks and logs. Towns sit between, a stone center inside timber streets.
+- **What a settlement builds with is data per culture and kind,** so the same building plan comes out as a stone townhouse in a city and a timber cottage in a village.
 
 # Costs
 

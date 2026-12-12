@@ -1,0 +1,18 @@
+block model: 1
+# The foot of a bed facing north, toward its head in the cell ahead: a footboard on the south side,
+# the frame, and the mattress under a blanket
+slots: [frame, blanket]
+parts:
+  - name: post
+    box: {from: [0, 0, 14], to: [2, 12, 16]}
+    slot: frame
+    mirror: [x]
+  - name: footboard
+    box: {from: [2, 4, 14], to: [14, 10, 16]}
+    slot: frame
+  - name: rail
+    box: {from: [0, 2, 0], to: [16, 4, 14]}
+    slot: frame
+  - name: blanket
+    box: {from: [1, 4, 0], to: [15, 9, 14]}
+    slot: blanket

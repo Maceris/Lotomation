@@ -1,0 +1,11 @@
+block model: 1
+# A plank bench running east to west, seated from the north or south
+slots: [wood]
+parts:
+  - name: seat
+    box: {from: [0, 7, 3], to: [16, 9, 13]}
+    slot: wood
+  - name: leg
+    box: {from: [1, 0, 4], to: [3, 7, 12]}
+    slot: wood
+    mirror: [x]

@@ -1,0 +1,9 @@
+/* A plank bench, running across whoever placed it. */
+{
+  material:"wood",
+  break:{action:"chop", hardness:0.5},
+  states:{facing:[T;"north", "east", "south", "west"]},
+  orient:"facing",
+  place:"facing_player",
+  collision:[N;{from:[I;0, 0, 3], to:[I;16, 9, 13]}]
+}

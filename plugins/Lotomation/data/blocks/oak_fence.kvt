@@ -1,0 +1,24 @@
+/* An oak fence: a post with two rails toward each side it joins, another fence or a solid
+   side like a wall. It joins when placed and whenever a block beside it changes. Each form
+   has its arms from the north first, going clockwise; the joined sides turn it. */
+{
+  material:"wood",
+  break:{action:"chop", hardness:0.5},
+  states:{north:[T;"false", "true"], east:[T;"false", "true"], south:[T;"false", "true"],
+          west:[T;"false", "true"]},
+  orient:"fence",
+  place:"fence",
+  forms:{
+    post:{collision:[N;{from:[I;6, 0, 6], to:[I;10, 16, 10]}]},
+    end:{collision:[N;{from:[I;6, 0, 6], to:[I;10, 16, 10]}, {from:[I;7, 0, 0], to:[I;9, 16, 6]}]},
+    straight:{collision:[N;{from:[I;6, 0, 6], to:[I;10, 16, 10]},
+                           {from:[I;7, 0, 0], to:[I;9, 16, 6]},
+                           {from:[I;7, 0, 10], to:[I;9, 16, 16]}]},
+    corner:{collision:[N;{from:[I;6, 0, 6], to:[I;10, 16, 10]},
+                         {from:[I;7, 0, 0], to:[I;9, 16, 6]}, {from:[I;10, 0, 7], to:[I;16, 16, 9]}]},
+    tee:{collision:[N;{from:[I;6, 0, 6], to:[I;10, 16, 10]}, {from:[I;7, 0, 0], to:[I;9, 16, 6]},
+                      {from:[I;10, 0, 7], to:[I;16, 16, 9]}, {from:[I;7, 0, 10], to:[I;9, 16, 16]}]},
+    cross:{collision:[N;{from:[I;6, 0, 6], to:[I;10, 16, 10]}, {from:[I;7, 0, 0], to:[I;9, 16, 16]},
+                      {from:[I;0, 0, 7], to:[I;16, 16, 9]}]}
+  }
+}

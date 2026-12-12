@@ -1,0 +1,25 @@
+block model: 1
+# A casement window filling its cell, facing north: a frame around the cell's edge, a cross of
+# glazing bars, and a pane through the middle of the wall
+slots: [frame, pane]
+parts:
+  - name: side
+    box: {from: [0, 0, 6], to: [2, 16, 10]}
+    slot: frame
+    mirror: [x]
+  - name: rail
+    box: {from: [2, 0, 6], to: [14, 2, 10]}
+    slot: frame
+  - name: head
+    box: {from: [2, 14, 6], to: [14, 16, 10]}
+    slot: frame
+  - name: mullion
+    box: {from: [7, 2, 7], to: [9, 14, 9]}
+    slot: frame
+  - name: transom
+    box: {from: [2, 7, 7], to: [7, 9, 9]}
+    slot: frame
+    mirror: [x]
+  - name: pane
+    plane: {axis: z, at: 8, from: [2, 2], to: [14, 14]}
+    slot: pane

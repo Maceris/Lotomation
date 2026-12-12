@@ -1,0 +1,89 @@
+texture graph: 1
+size: [16, 16]
+seed: 43
+data: '../../../plugins/Lotomation/data'
+maps: '..'
+texture: 'block/stone_bricks'
+model: 'block/cube_all'
+nodes:
+  f0_blend:
+    type: ops/blend
+    version: 1
+    at: [0, 0]
+  f0_gap:
+    type: input/color
+    version: 1
+    at: [240, 0]
+    set:
+      color: '#5c5a54'
+  f0_grad:
+    type: color/gradient_map
+    version: 1
+    at: [480, 0]
+    set:
+      stops: '0:#7c7972 0.5:#938f86 1:#aaa59a'
+  f0_height:
+    type: math/expression
+    version: 1
+    at: [720, 0]
+    set:
+      formula: 'a * 0.9 + c * (b - 0.5) * 0.1'
+  f0_pattern:
+    type: pattern/bricks
+    version: 1
+    at: [960, 0]
+    set:
+      width: '8'
+      height: '4'
+      gap: '1'
+      shift: '0.5'
+      bevel: '1'
+      seed: '473'
+  f0_rough:
+    type: input/constant
+    version: 1
+    at: [1200, 0]
+    set:
+      value: '0.85'
+  f0_tone:
+    type: math/expression
+    version: 1
+    at: [0, 240]
+    set:
+      formula: '0.3 + a * 0.35 + (b - 0.5) * 0.2 - (d > 0.9) * 0.25'
+  f0_white1:
+    type: noise/white
+    version: 1
+    at: [240, 240]
+    set:
+      size: '1'
+      seed: '302'
+  f0_white2:
+    type: noise/white
+    version: 1
+    at: [480, 240]
+    set:
+      size: '1'
+      seed: '303'
+  out1:
+    type: output/all
+    version: 1
+    at: [720, 240]
+    set:
+      strength: '1.2'
+links:
+  - f0_blend.color > out1.color
+  - f0_gap.color > f0_blend.base
+  - f0_grad.color > f0_blend.top
+  - f0_height.result > out1.height
+  - f0_pattern.height > f0_height.a
+  - f0_pattern.id > f0_tone.a
+  - f0_pattern.mask > f0_blend.mask
+  - f0_pattern.mask > f0_height.c
+  - f0_pattern.mask > f0_tone.c
+  - f0_rough.value > out1.roughness
+  - f0_tone.result > f0_grad.value
+  - f0_white1.value > f0_height.b
+  - f0_white1.value > f0_tone.b
+  - f0_white2.value > f0_height.d
+  - f0_white2.value > f0_tone.d

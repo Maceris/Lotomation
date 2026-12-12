@@ -1,0 +1,2 @@
+/* Overlapping terracotta tiles, the roof of town and city houses. */
+{tags:[T;"solid"], break:{hardness:0.9}}

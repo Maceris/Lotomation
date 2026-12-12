@@ -1,0 +1,5 @@
+# Wool cloth: fully rough with a soft sheen at grazing angles
+roughness: 1
+specular: 0.35
+sheen: 0.5
+sheenTint: 0.5

@@ -1,0 +1,61 @@
+texture graph: 1
+size: [16, 16]
+seed: 101
+data: '../../../plugins/Lotomation/data'
+maps: '..'
+texture: 'block/wool_blanket'
+model: 'block/cube_all'
+nodes:
+  f0_grad:
+    type: color/gradient_map
+    version: 1
+    at: [0, 0]
+    set:
+      stops: '0:#4a1414 0.5:#7a2420 1:#963226'
+  f0_height:
+    type: math/expression
+    version: 1
+    at: [240, 0]
+    set:
+      formula: '0.5 + ((px + py) % 2) * 0.2 + (b - 0.5) * 0.1'
+  f0_rough:
+    type: input/constant
+    version: 1
+    at: [480, 0]
+    set:
+      value: '1'
+  f0_tone:
+    type: math/expression
+    version: 1
+    at: [720, 0]
+    set:
+      formula: '0.5 + (b - 0.5) * 0.2 - ((px % 8 == 0) + (py % 8 == 0) > 0) * 0.3 + ((px + py) % 2) * 0.06'
+  f0_white1:
+    type: noise/white
+    version: 1
+    at: [960, 0]
+    set:
+      size: '1'
+      seed: '708'
+  f0_white2:
+    type: noise/white
+    version: 1
+    at: [1200, 0]
+    set:
+      size: '1'
+      seed: '709'
+  out1:
+    type: output/all
+    version: 1
+    at: [0, 240]
+    set:
+      strength: '0.6'
+links:
+  - f0_grad.color > out1.color
+  - f0_height.result > out1.height
+  - f0_rough.value > out1.roughness
+  - f0_tone.result > f0_grad.value
+  - f0_white1.value > f0_height.b
+  - f0_white1.value > f0_tone.b
+  - f0_white2.value > f0_height.d
+  - f0_white2.value > f0_tone.d

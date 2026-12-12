@@ -1,0 +1,2 @@
+/* The model is the bottom half; the block's state turns it over for a top slab. */
+{model:"lotomation:block/slab", slots:{body:{texture:"lotomation:block/thatch", material:"lotomation:block/thatch"}}}

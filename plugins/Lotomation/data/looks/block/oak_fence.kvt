@@ -1,0 +1,9 @@
+/* Each form's model has its arms from the north first; the block's state turns it. */
+{model:"lotomation:block/fence_post",
+ forms:{post:{model:"lotomation:block/fence_post"},
+        end:{model:"lotomation:block/fence_end"},
+        straight:{model:"lotomation:block/fence_straight"},
+        corner:{model:"lotomation:block/fence_corner"},
+        tee:{model:"lotomation:block/fence_tee"},
+        cross:{model:"lotomation:block/fence_cross"}},
+ slots:{wood:{texture:"lotomation:block/oak_planks", material:"lotomation:block/oak_planks"}}}

@@ -131,6 +131,16 @@ The lighting is physical, so a block looks right when its base color's average, 
 | Bronze | 0.80, 0.58, 0.36 | roughness 0.4, metallic 1 |
 | Steel | 0.56, 0.57, 0.58 | roughness 0.3, metallic 1 |
 | Glass | tint in the texture, see-through by alpha | roughness 0.02, translucent |
+| Cobblestone | 0.17, 0.16, 0.14 | roughness 0.9 |
+| Stone bricks | 0.21, 0.20, 0.18 | roughness 0.85 |
+| Bricks | 0.26, 0.14, 0.10 | roughness 0.9 |
+| Lime plaster, whitewashed | 0.63, 0.59, 0.50 | roughness 0.95 |
+| Thatch | 0.23, 0.16, 0.05 | roughness 1, specular 0.35, subsurface 0.2 |
+| Terracotta roof tiles | 0.20, 0.05, 0.02 | roughness 0.7 |
+| Gravel | 0.16, 0.15, 0.12 | roughness 0.95 |
+| Hay | 0.32, 0.24, 0.06 | roughness 1, specular 0.35, subsurface 0.2 |
+| Tilled soil | 0.07, 0.04, 0.02 | roughness 1, specular 0.35 |
+| Wool and linen | dyed in the texture | roughness 1, specular 0.35, sheen 0.3 to 0.5 |
 | Water | drawn by the water system | roughness 0.05, specular 0.25, translucent |
 
 - **Foliage is darker than it seems:** grass and leaves reflect most of their light in the infrared, and only about 10% of visible light.

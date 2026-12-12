@@ -85,7 +85,7 @@ People are optional, like combat. A world's settings decide:
 
 | Setting | Values | Default |
 | --- | --- | --- |
-| `settlements` | `none`, `sparse`, `normal`, `dense` ([Spacing](Settlements.md#spacing)) | Open: see below |
+| `settlements` | `none`, `sparse`, `normal`, `dense` ([Spacing](Settlements.md#spacing)) | `normal` |
 | `npc_hostility` | `peaceful`, `provoked`, `hostile` | `provoked` |
 | `settlement_protection` | `none`, `reactive`, `protected` | `reactive` |
 
@@ -149,12 +149,13 @@ Steps 1 and 2 cost roughly a third of the total and answer most of the question 
 - **Settlement spacing is set by travel on foot:** `none`, `sparse` (no cities, towns 15 to 30 km apart, villages 4 to 8 km), `normal` (villages 2 to 4 km, towns 5 to 10, cities 15 to 30, so a town is about 20 minutes' run and a city about an hour) and `dense` (villages and towns about twice as close, cities 10 to 20 km). Villages hold 100 to 500 people, towns 1,000 to 3,000 and cities 10,000 to 30,000, across up to 1.5, 2 and 6 km with their fields and outskirts. Rare underground and floating-island settlements stand apart from the road network. Settlements never grow on their own ([Spacing](Settlements.md#spacing)).
 - **People are saved per district** in a `people/` region store, with a summary record per settlement ([What Is Saved](Population.md#what-is-saved)).
 - **News between towns and cities travels by the post,** a network that is part of the world, not built by the player ([The Post](Knowledge%20and%20News.md#the-post)).
+- **`settlements` defaults to `normal`:** people are part of a normal world; `none` and `sparse` stay as options ([World Options](#world-options)).
+- **Settlements are entirely data:** settlement kinds, plans, buildings and their parts, which rooms hold what, furniture and the loot tables of containers are all worldgen data; code only registers the types they combine ([Cultures](Settlements.md#cultures)).
 - **Important people aren't protected:** their errands can be botched or turned in to someone else, and leaders are replaced ([Death](Factions%20and%20Hostility.md#death)).
 
 # Decisions Needed
 
 - **Is the planet inhabited?** ([Story](../Story.md#open-questions)). This plan assumes yes, as a world option.
-- **The default for `settlements`:** `none` keeps the premise of being alone, `sparse` keeps most of the isolation, `normal` makes the world the selling point.
 - **Day length:** a 60-minute cycle with 45 minutes of daylight is proposed ([Day Length](Settlements.md#day-length)); it is a decision for the whole game.
 - **Top speed:** how fast players, vehicles and falls can go, from how fast chunks stream ([Settlements](Settlements.md#open-questions)).
 - **Engine plugin or Factory-Core:** whether the people mechanisms are their own plugin.

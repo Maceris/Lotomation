@@ -1,0 +1,153 @@
+// A check of the settlement blocks: building materials, roofs, roads, slabs, stairs, furniture and
+// fittings. It sets rows of four blocks in front of the player with /setblock and saves a picture of
+// each row by day, then the lanterns at night, which a person compares with the comments; the checks
+// only make sure each row is there.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/settlement_blocks.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+
+game.check(game.newWorld("Settlement blocks check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+game.command("/time set noon");
+
+// A flat stone floor in front of the player, cleared above
+int x = (int) Math.floor(game.playerX());
+int y = (int) Math.floor(game.playerY() + 0.01);
+int z = (int) Math.floor(game.playerZ());
+for (int dz = 1; dz <= 6; dz = dz + 1) {
+    for (int dx = -5; dx <= 5; dx = dx + 1) {
+        game.command("/setblock " + (x + dx) + " " + (y - 1) + " " + (z - dz) + " lotomation:stone");
+        game.command("/setblock " + (x + dx) + " " + y + " " + (z - dz) + " air");
+        game.command("/setblock " + (x + dx) + " " + (y + 1) + " " + (z - dz) + " air");
+    }
+}
+game.look(0, -28);
+
+
+// Left to right: cobblestone, stone bricks, bricks, plaster
+game.command("/setblock " + (x + -3) + " " + y + " " + (z - 3) + " lotomation:cobblestone");
+game.command("/setblock " + (x + -1) + " " + y + " " + (z - 3) + " lotomation:stone_bricks");
+game.command("/setblock " + (x + 1) + " " + y + " " + (z - 3) + " lotomation:bricks");
+game.command("/setblock " + (x + 3) + " " + y + " " + (z - 3) + " lotomation:plaster");
+game.check(game.waitForBlock(x + 3, y, z - 3, "lotomation:plaster", 5), "set the row: masonry");
+game.sleep(2000);
+await(t.frames(10));
+await(t.saveWindow(folder + "/masonry.png"));
+
+// Left to right: thatch, roof tiles, gravel, a dirt path
+game.command("/setblock " + (x + -3) + " " + y + " " + (z - 3) + " lotomation:thatch");
+game.command("/setblock " + (x + -1) + " " + y + " " + (z - 3) + " lotomation:roof_tiles");
+game.command("/setblock " + (x + 1) + " " + y + " " + (z - 3) + " lotomation:gravel");
+game.command("/setblock " + (x + 3) + " " + y + " " + (z - 3) + " lotomation:dirt_path");
+game.check(game.waitForBlock(x + 3, y, z - 3, "lotomation:dirt_path", 5), "set the row: roofs_roads");
+game.sleep(2000);
+await(t.frames(10));
+await(t.saveWindow(folder + "/roofs_roads.png"));
+
+// Left to right: farmland, a hay bale along x, one standing, a crate
+game.command("/setblock " + (x + -3) + " " + y + " " + (z - 3) + " lotomation:farmland");
+game.command("/setblock " + (x + -1) + " " + y + " " + (z - 3) + " lotomation:hay_bale[axis=x]");
+game.command("/setblock " + (x + 1) + " " + y + " " + (z - 3) + " lotomation:hay_bale[axis=y]");
+game.command("/setblock " + (x + 3) + " " + y + " " + (z - 3) + " lotomation:crate");
+game.check(game.waitForBlock(x + 3, y, z - 3, "lotomation:crate", 5), "set the row: farm");
+game.sleep(2000);
+await(t.frames(10));
+await(t.saveWindow(folder + "/farm.png"));
+
+// Left to right: a bottom oak slab, a top cobblestone slab, bottom stone brick and thatch slabs
+game.command("/setblock " + (x + -3) + " " + y + " " + (z - 3) + " lotomation:oak_slab");
+game.command("/setblock " + (x + -1) + " " + y + " " + (z - 3) + " lotomation:cobblestone_slab[half=top]");
+game.command("/setblock " + (x + 1) + " " + y + " " + (z - 3) + " lotomation:stone_brick_slab");
+game.command("/setblock " + (x + 3) + " " + y + " " + (z - 3) + " lotomation:thatch_slab");
+game.check(game.waitForBlock(x + 3, y, z - 3, "lotomation:thatch_slab", 5), "set the row: slabs");
+game.sleep(2000);
+await(t.frames(10));
+await(t.saveWindow(folder + "/slabs.png"));
+
+// Left to right: thatch stairs facing north, roof tile stairs facing east, stone brick and brick stairs facing south
+game.command("/setblock " + (x + -3) + " " + y + " " + (z - 3) + " lotomation:thatch_stairs[facing=north]");
+game.command("/setblock " + (x + -1) + " " + y + " " + (z - 3) + " lotomation:roof_tile_stairs[facing=east]");
+game.command("/setblock " + (x + 1) + " " + y + " " + (z - 3) + " lotomation:stone_brick_stairs[facing=south]");
+game.command("/setblock " + (x + 3) + " " + y + " " + (z - 3) + " lotomation:brick_stairs[facing=south]");
+game.check(game.waitForBlock(x + 3, y, z - 3, "lotomation:brick_stairs", 5), "set the row: stairs");
+game.sleep(2000);
+await(t.frames(10));
+await(t.saveWindow(folder + "/stairs.png"));
+
+// Left to right: a table, a chair facing south (toward the camera), a bench facing south, a barrel
+game.command("/setblock " + (x + -3) + " " + y + " " + (z - 3) + " lotomation:table");
+game.command("/setblock " + (x + -1) + " " + y + " " + (z - 3) + " lotomation:chair[facing=south]");
+game.command("/setblock " + (x + 1) + " " + y + " " + (z - 3) + " lotomation:bench[facing=south]");
+game.command("/setblock " + (x + 3) + " " + y + " " + (z - 3) + " lotomation:barrel");
+game.check(game.waitForBlock(x + 3, y, z - 3, "lotomation:barrel", 5), "set the row: furniture");
+game.sleep(2000);
+await(t.frames(10));
+await(t.saveWindow(folder + "/furniture.png"));
+
+// Left to right: a window facing south, a lantern on the floor, wheat, a roof tile slab
+game.command("/setblock " + (x + -3) + " " + y + " " + (z - 3) + " lotomation:window[facing=south]");
+game.command("/setblock " + (x + -1) + " " + y + " " + (z - 3) + " lotomation:lantern[attach=floor]");
+game.command("/setblock " + (x + 1) + " " + y + " " + (z - 3) + " lotomation:wheat");
+game.command("/setblock " + (x + 3) + " " + y + " " + (z - 3) + " lotomation:roof_tile_slab");
+game.check(game.waitForBlock(x + 3, y, z - 3, "lotomation:roof_tile_slab", 5), "set the row: fittings");
+game.sleep(2000);
+await(t.frames(10));
+await(t.saveWindow(folder + "/fittings.png"));
+
+// Fences set unjoined, which join as each change reaches its neighbors: a run of three from the
+// left joined to each other and to a stone block at its west end, and a lone post at the right
+string lone = "east=false,north=false,south=false,west=false";
+game.command("/setblock " + (x + -4) + " " + y + " " + (z - 3) + " lotomation:stone");
+game.command("/setblock " + (x + -3) + " " + y + " " + (z - 3) + " lotomation:oak_fence[" + lone + "]");
+game.command("/setblock " + (x + -2) + " " + y + " " + (z - 3) + " lotomation:oak_fence[" + lone + "]");
+game.command("/setblock " + (x + -1) + " " + y + " " + (z - 3) + " lotomation:oak_fence[" + lone + "]");
+game.command("/setblock " + (x + 1) + " " + y + " " + (z - 3) + " air");
+game.command("/setblock " + (x + 3) + " " + y + " " + (z - 3) + " lotomation:oak_fence[" + lone + "]");
+game.check(game.waitForBlock(x + 3, y, z - 3, "lotomation:oak_fence", 5), "set the row: fences");
+game.sleep(1000);
+string state = game.blockState(x + -2, y, z - 3);
+game.check(state == "east=true,north=false,south=false,west=true", "the middle fence joins both sides, got " + state);
+state = game.blockState(x + -3, y, z - 3);
+game.check(state == "east=true,north=false,south=false,west=true", "the first fence joins the stone, got " + state);
+state = game.blockState(x + 3, y, z - 3);
+game.check(state == lone, "the lone fence joins nothing, got " + state);
+game.sleep(1000);
+await(t.frames(10));
+await(t.saveWindow(folder + "/fences.png"));
+
+// A bed whose head is to the north, away from the camera, and one whose head is to the east
+game.command("/setblock " + (x + -4) + " " + y + " " + (z - 3) + " air");
+game.command("/setblock " + (x + -3) + " " + y + " " + (z - 3) + " air");
+game.command("/setblock " + (x + -2) + " " + y + " " + (z - 3) + " air");
+game.command("/setblock " + (x + -1) + " " + y + " " + (z - 3) + " air");
+game.command("/setblock " + (x + 3) + " " + y + " " + (z - 3) + " air");
+game.command("/setblock " + (x + -2) + " " + y + " " + (z - 2) + " lotomation:bed[facing=north,part=foot]");
+game.command("/setblock " + (x + -2) + " " + y + " " + (z - 3) + " lotomation:bed[facing=north,part=head]");
+game.command("/setblock " + (x + 1) + " " + y + " " + (z - 3) + " lotomation:bed[facing=east,part=foot]");
+game.command("/setblock " + (x + 2) + " " + y + " " + (z - 3) + " lotomation:bed[facing=east,part=head]");
+game.check(game.waitForBlock(x + 2, y, z - 3, "lotomation:bed", 5), "set the row: beds");
+game.sleep(2000);
+await(t.frames(10));
+await(t.saveWindow(folder + "/beds.png"));
+game.command("/setblock " + (x + -2) + " " + y + " " + (z - 2) + " air");
+game.command("/setblock " + (x + 1) + " " + y + " " + (z - 3) + " air");
+game.check(game.waitForBlock(x + 2, y, z - 3, "factory:air", 5), "breaking a bed's foot takes its head");
+
+// At night: a lantern on the floor, and one hung on a stone wall, beside a torch for comparison
+game.command("/setblock " + (x + -3) + " " + y + " " + (z - 3) + " lotomation:lantern[attach=floor]");
+game.command("/setblock " + (x + -1) + " " + y + " " + (z - 3) + " air");
+game.command("/setblock " + (x + 1) + " " + y + " " + (z - 4) + " lotomation:stone");
+game.command("/setblock " + (x + 1) + " " + y + " " + (z - 3) + " lotomation:lantern[attach=wall,facing=north]");
+game.command("/setblock " + (x + 3) + " " + y + " " + (z - 3) + " lotomation:torch[attach=floor]");
+game.check(game.waitForBlock(x + 3, y, z - 3, "lotomation:torch", 5), "set the row: lanterns");
+game.command("/time set 00:00");
+game.sleep(3000);
+await(t.frames(10));
+await(t.saveWindow(folder + "/lanterns_night.png"));
+
