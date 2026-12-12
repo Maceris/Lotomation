@@ -79,10 +79,11 @@ A **structure set** places structures over a grid of cells, at most one in each;
 5. **Its layout** is the foundation, the template and the cleared ground, sorted by chunk and cached. It is stamped over whatever the terrain and block rules put there: a template cell of air clears the ground, and a space keeps it.
 
 - **Blocks turn with the template:** a quarter turn turns `facing`, the sides a fence joins and a horizontal `axis`, so stairs, beds, doors and logs face the right way.
+- **Buildings are put together, not drawn:** a structure of type `building` rolls its size, splits its storeys into rooms with `BoxSubdivision`, joins them with doorways and a ladder, and furnishes them from small templates, all from its own seed. Its size is rolled when the cell is placed, which is cheap; the blocks are put together only when a chunk it reaches is stamped. The furniture's anchors, such as where people sleep, become the building's ([Buildings](Generation%20Data%20Format.md#buildings)).
 - **Each rejected cell says why** (no roll, biome, ground too steep, under water, over budget), which the [command line tools](Generation%20Debug%20Tooling.md#2-cli-tools) print.
 - **Still to come:**
   - Terrain requirements that pick ground: a slope range or height span, so a mountainside village requires steep ground and a farmstead flat ground.
-  - Structures built from parts, whose pieces adapt one by one, so a village steps down a hill in terraces instead of sitting on one slab.
+  - Structures of several pieces that adapt one by one, so a village steps down a hill in terraces instead of sitting on one slab.
 - Placement over cells, loot and templates stay as in [Generation Data Format](Generation%20Data%20Format.md#structures).
 
 # Networks
@@ -109,7 +110,7 @@ Runs after every layer has stamped the chunk, so it knows the chunk's finished b
 # Order of Work
 
 1. **The final pass:** snow and ice with `sky_open`, once the fill channel exists.
-2. **Villages on the structure machinery:** buildings made of parts, then pieces that adapt one by one.
+2. **Villages on the structure machinery:** hamlets of a few buildings, then villages whose pieces adapt one by one.
 3. **Networks:** sites, roads and cities that expand in levels.
 4. **Worldgen Lab:** show instances, footprints and edits, with a switch for each layer and placed feature, as each step lands.
 

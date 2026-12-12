@@ -1,0 +1,7 @@
+/* A table with a chair at each end, for the middle of a room. People eat sitting in the chairs. */
+{palette:[N;
+  {key:"t", block:"lotomation:table"},
+  {key:"n", block:"lotomation:chair[facing=south]"},
+  {key:"s", block:"lotomation:chair[facing=north]"}],
+ layers:[N;{rows:[T;"n","t","s"]}],
+ anchors:[N;{name:"eat", at:[I;0,0,0]}, {name:"eat", at:[I;0,0,2]}]}

@@ -1,0 +1,6 @@
+/* Somewhere to sleep: a bed or two, a crate for belongings and a lantern. */
+{area:[I;6,48],
+ items:[N;
+  {template:"lotomation:furniture/bed", place:"wall", count:[I;1,2]},
+  {template:"lotomation:furniture/lantern", place:"corner"},
+  {template:"lotomation:furniture/crate", place:"corner", count:[I;0,1]}]}

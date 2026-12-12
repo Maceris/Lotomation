@@ -1,0 +1,6 @@
+/* A table against the wall and a chair facing it. Someone eats sitting in the chair. */
+{palette:[N;
+  {key:"t", block:"lotomation:table"},
+  {key:"c", block:"lotomation:chair[facing=north]"}],
+ layers:[N;{rows:[T;"t","c"]}],
+ anchors:[N;{name:"eat", at:[I;0,0,1]}]}

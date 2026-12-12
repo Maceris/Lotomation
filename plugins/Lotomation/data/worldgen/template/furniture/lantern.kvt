@@ -1,0 +1,3 @@
+/* A lantern standing on the floor, which lights the room. */
+{palette:[N;{key:"L", block:"lotomation:lantern[attach=floor,facing=north]"}],
+ layers:[N;{rows:[T;"L"]}]}

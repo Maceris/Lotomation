@@ -1,0 +1,9 @@
+/* Village timber frame: plaster between oak posts and beams on a cobblestone sill, plank floors
+   and inner walls, and a thatch roof. */
+{wall:"lotomation:plaster", frame:"lotomation:oak_log[axis=y]", sill:"lotomation:cobblestone",
+ floor:"lotomation:oak_planks", inner_wall:"lotomation:oak_planks", gable:"lotomation:oak_planks",
+ roof_stairs:"lotomation:thatch_stairs[facing=east,half=bottom,shape=straight]",
+ roof_slab:"lotomation:thatch_slab[half=bottom]",
+ window:"lotomation:window[facing=north]",
+ door:"lotomation:oak_door[facing=north,half=lower,hinge=left,open=false]",
+ ladder:"lotomation:oak_ladder[facing=north]"}

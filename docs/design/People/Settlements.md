@@ -140,9 +140,13 @@ The `lotomation:lone_places` structure set ([Structures](../World%20Generation/F
 - **What it holds:**
   - A woodcutter's cabin: plank walls between log corners, a thatch roof, one room with a bed, a table and chair, a barrel, a crate and a lantern.
   - A well with a tiled roof.
-- **Nobody lives there yet:** people and anchors come with [Population](Population.md). A hermit's cabin is then a cabin with someone in it.
+  - A cottage: one storey of plaster between oak posts under thatch, a hall the door opens into and a room or two (bedroom, kitchen or storeroom).
+  - A farmhouse: the same on two storeys, joined by a ladder, bedrooms upstairs as often as down.
+- **Buildings are put together from parts** ([Buildings](../World%20Generation/Generation%20Data%20Format.md#buildings)): a material set for the culture's look, room kinds with their furniture, and a plan of sizes and storeys. A town's `stone_house`, stone under a tiled roof, is written but not placed yet.
+- **Anchors are there; nobody lives there yet.** Beds, chairs and benches mark `sleep`, `eat` and `sit`, and each building marks its `door`. People come with [Population](Population.md); a hermit's cabin is then a cabin with someone in it.
+- **Upper and lower floors pick rooms alike.** A plan can't yet keep bedrooms upstairs and the kitchen down.
 - **The `settlements` option doesn't reach world generation yet,** so lone places appear in every overworld.
-- **Checked** in game by `plugins/Factory-Client/scripts/checks/structures.iks`, which visits a cabin and a well in the seed 1 world and pictures them by day and the cabin at night.
+- **Checked** in game by `plugins/Factory-Client/scripts/checks/structures.iks`, which visits a cabin, a cottage, a farmhouse and a well in the seed 1 world and pictures them, inside and out, by day and at night.
 
 # What a Settlement Plan Adds
 

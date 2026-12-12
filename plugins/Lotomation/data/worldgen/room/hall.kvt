@@ -1,0 +1,6 @@
+/* The room the door opens into: where a household eats and sits. */
+{items:[N;
+  {template:"lotomation:furniture/dining_table", place:"middle"},
+  {template:"lotomation:furniture/lantern", place:"corner"},
+  {template:"lotomation:furniture/bench", place:"wall", count:[I;0,1]},
+  {template:"lotomation:furniture/barrel", place:"corner", count:[I;1,2]}]}

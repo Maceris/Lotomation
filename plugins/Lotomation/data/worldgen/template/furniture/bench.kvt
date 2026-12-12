@@ -1,0 +1,4 @@
+/* A bench against the wall. Someone sits on it. */
+{palette:[N;{key:"b", block:"lotomation:bench[facing=south]"}],
+ layers:[N;{rows:[T;"b"]}],
+ anchors:[N;{name:"sit", at:[I;0,0,0]}]}

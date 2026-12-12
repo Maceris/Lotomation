@@ -1,0 +1,7 @@
+/* Where food is made and kept. */
+{area:[I;6,40],
+ items:[N;
+  {template:"lotomation:furniture/table_and_chair", place:"wall"},
+  {template:"lotomation:furniture/barrel", place:"corner", count:[I;1,3]},
+  {template:"lotomation:furniture/lantern", place:"corner"},
+  {template:"lotomation:furniture/crate", place:"wall", count:[I;0,1]}]}

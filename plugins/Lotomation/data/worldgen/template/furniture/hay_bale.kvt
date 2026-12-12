@@ -1,0 +1,2 @@
+/* A hay bale lying along the wall. */
+{palette:[N;{key:"h", block:"lotomation:hay_bale[axis=x]"}], layers:[N;{rows:[T;"h"]}]}

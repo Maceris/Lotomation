@@ -1,0 +1,6 @@
+/* A bed, its head against the wall. Someone sleeps at its head. */
+{palette:[N;
+  {key:"H", block:"lotomation:bed[facing=north,part=head]"},
+  {key:"F", block:"lotomation:bed[facing=north,part=foot]"}],
+ layers:[N;{rows:[T;"H","F"]}],
+ anchors:[N;{name:"sleep", at:[I;0,0,0]}]}

@@ -1,0 +1,6 @@
+/* Stores: crates, barrels and hay. Unlit. */
+{area:[I;2,30],
+ items:[N;
+  {template:"lotomation:furniture/stacked_crates", place:"corner", count:[I;1,2]},
+  {template:"lotomation:furniture/barrel", place:"wall", count:[I;1,2]},
+  {template:"lotomation:furniture/hay_bale", place:"wall", count:[I;0,2]}]}

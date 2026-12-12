@@ -1,0 +1,10 @@
+/* Town stone: stone brick walls on a cobblestone sill, plank floors and inner walls, and a tiled
+   roof. */
+{wall:"lotomation:stone_bricks", frame:"lotomation:stone_bricks", sill:"lotomation:cobblestone",
+ floor:"lotomation:oak_planks", inner_wall:"lotomation:oak_planks",
+ gable:"lotomation:stone_bricks",
+ roof_stairs:"lotomation:roof_tile_stairs[facing=east,half=bottom,shape=straight]",
+ roof_slab:"lotomation:roof_tile_slab[half=bottom]",
+ window:"lotomation:window[facing=north]",
+ door:"lotomation:oak_door[facing=north,half=lower,hinge=left,open=false]",
+ ladder:"lotomation:oak_ladder[facing=north]"}

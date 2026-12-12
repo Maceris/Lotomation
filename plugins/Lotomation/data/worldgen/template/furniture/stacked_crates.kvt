@@ -1,0 +1,2 @@
+/* Two crates, one on the other. */
+{palette:[N;{key:"c", block:"lotomation:crate"}], layers:[N;{rows:[T;"c"]}, {rows:[T;"c"]}]}

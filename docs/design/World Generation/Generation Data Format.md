@@ -40,11 +40,14 @@ Guiding rule: **the types are fixed in code, the configurations are data.** Ever
 | `worldgen/feature/`        | Placed things, any size           | `block`, `tree`, `column`, `blob`, `scatter`, `template`, ... |
 | `worldgen/placed_feature/` | Feature + where/how often         | placement modifiers                                          |
 | `worldgen/tree_species/`   | A kind of tree                    | shape types: `broadleaf`, `conifer`, `palm`, ...             |
-| `worldgen/structure/`      | Villages, ruins, buildings        | `template`; parts and `jigsaw` later                         |
+| `worldgen/structure/`      | Villages, ruins, buildings        | `template`, `building`; `jigsaw` later                       |
 | `worldgen/structure_set/`  | Structure grid placement          | one type                                                     |
 | `worldgen/network/`        | Settlement sites and their roads  | site, graph and route types                                  |
 | `worldgen/cover_rules/`    | The final pass: snow and ice      | rule and condition types, as block rules                     |
 | `worldgen/template/`       | Saved block arrangements          | none (raw data)                                              |
+| `worldgen/building/`       | Buildings put together from parts | one type                                                     |
+| `worldgen/material_set/`   | What a building is built of       | none (a block per role)                                      |
+| `worldgen/room/`           | Kinds of room and their furniture | one type                                                     |
 | `worldgen/loot/`           | Container contents                | pool / entry types                                           |
 | `worldgen/world_type/`     | Ties it all together              | one type                                                     |
 
@@ -444,9 +447,10 @@ How structures are placed and fitted to the ground is in [Features and Structure
   - `layers` go from the bottom up. Each layer's `rows` run north to south, and each row's characters west to east; every layer has the same rows and lengths.
   - `palette` maps one character to a block, which can name states (`mod:name[key=value,...]`) or be `air`. A space keeps whatever the ground has there, so a well can sink into the ground without digging a pit around it.
   - `ground` is how many layers go below the ground the structure stands on: 0 stands on it, 1 sinks a floor into it.
+  - `anchors` names points people aim at, `{name:"sleep", at:[I;x,y,z]}` with the cell counted from the template's north-west bottom corner. They turn with the template. A bed's head is `sleep`, a chair at a table `eat`, a bench `sit`; a building's door is `door`.
   - A container will reference a loot table instead of fixed contents ([Loot Tables](#loot-tables)).
 - **Structures:**
-  - `type` is `template`, built from one template. Structures built from parts, and `jigsaw`, come later.
+  - `type` is `template`, built from one `template`, or `building`, put together from a `building` ([Buildings](#buildings)). `jigsaw` comes later.
   - `rotation` is `random`, a quarter turn rolled per instance, or `none`.
   - **Anchor** (`anchor`): `min_air` (open blocks above the anchor, 4 by default) and `max_step` (how far any column's ground may be from the anchor's height, 3 by default). Terrain requirements that pick ground (`slope`, `height_span`) and anchor types other than the floor come later.
   - **Adaptation** (`adapt`):
@@ -459,6 +463,52 @@ How structures are placed and fitted to the ground is in [Features and Structure
   - `spacing` is the cells' size across, in blocks. A structure starts at least `separation` in from its cell's east and south edges, so neighbors never touch.
   - `chance` (1 by default) is how likely a cell is to try.
   - `y_range` bounds the anchor's height (-64 to 320 by default); the search for the ground starts at its top.
+
+## Buildings
+
+A building is put together from parts instead of drawn whole, so one file makes many different houses. Each instance rolls its size, splits its storeys into rooms and furnishes them from its own seed.
+
+```
+// material_set: lotomation:timber_thatch
+{wall:"lotomation:plaster", frame:"lotomation:oak_log[axis=y]", sill:"lotomation:cobblestone",
+ floor:"lotomation:oak_planks", inner_wall:"lotomation:oak_planks", gable:"lotomation:oak_planks",
+ roof_stairs:"lotomation:thatch_stairs[facing=east,half=bottom,shape=straight]",
+ roof_slab:"lotomation:thatch_slab[half=bottom]", window:"lotomation:window[facing=north]",
+ door:"lotomation:oak_door[facing=north,half=lower,hinge=left,open=false]",
+ ladder:"lotomation:oak_ladder[facing=north]"}
+
+// room: lotomation:bedroom
+{area:[I;6,48],
+ items:[N;
+  {template:"lotomation:furniture/bed", place:"wall", count:[I;1,2]},
+  {template:"lotomation:furniture/lantern", place:"corner"},
+  {template:"lotomation:furniture/crate", place:"corner", count:[I;0,1]}]}
+
+// building: lotomation:farmhouse
+{width:[I;9,11], depth:[I;11,15], storeys:[I;2,2], storey_height:4,
+ materials:"lotomation:timber_thatch", window_spacing:3,
+ rooms:{min_size:4, max_size:7, split_chance:0.7, first:"lotomation:hall",
+        kinds:[N;{id:"lotomation:bedroom", weight:3}, {id:"lotomation:kitchen"},
+              {id:"lotomation:storeroom"}]}}
+
+// structure: lotomation:lone/farmhouse
+{type:"building", building:"lotomation:farmhouse", rotation:"random", ...}
+```
+
+- **Material sets** give a block for each role. `wall` and `floor` are needed. `frame` (corner posts and the beams along upper floors), `sill`, `inner_wall`, `gable` and `roof_stairs` fall back to `wall`, and `roof_slab` to `roof_stairs`. Without `window`, `door` or `ladder` there are none: an open doorway instead of a door. A `frame` block with an `axis` state stands up at corners and lies along the walls as beams.
+  - Blocks are written for one direction and turned for the others. `roof_stairs` is the west slope, rising east. `window` is for the north and south walls. `door` is the lower half of a door in the south wall; its `half` becomes `upper` above. `ladder` is against a wall to its north.
+- **Buildings:**
+  - `width` (west to east, across the roof's slope) and `depth` (north to south, along the ridge) are ranges, outer walls included, from 4 to 64. `storeys` is a range from 1 to 8 (1 by default), and `storey_height` (4 by default, at least 3) counts a floor and the room above it.
+  - `rooms`: each storey splits into rooms with `subdivision`'s splitter, at least `min_size` and at most `max_size` across, a room's wall on one side included, and `split_chance` (0.6 by default). The door opens into a ground floor room of kind `first`; every other room picks from `kinds` by weight among those whose `area` fits, or stays empty.
+  - `window_spacing` (3 by default; 0 for none) spaces windows along the outer walls, centered, one block above the floor's first, where nothing inside meets the wall.
+  - A building of more than one storey needs a `ladder`.
+- **Rooms:** `area` is the floor a kind fits, least and most (any by default). `items` are templates written with their back to the north, placed in order: `wall` against a wall, `corner` in a corner, `middle` away from the walls in a random turn, each `count` times (a range, 1 by default). A piece goes only where people can still reach the door, the ladder, every doorway and every piece already placed; one that fits nowhere is left out. Its anchors become the building's.
+- **What gets built:**
+  - The roof pitches east and west from the tops of the walls to a ridge: stairs, with a slab along the ridge over an odd width and gables at the ends.
+  - Walls between rooms are one block thick, with a doorway two blocks tall through enough of them to reach every room from the door, or upstairs from the ladder.
+  - The ladder stands against an outer wall, through a hole in each upper floor, where every storey has room for it.
+  - The door is in the south wall. The template keeps a row of yard behind the building and three in front, stepping up a block a row, so ground above the floor is cut away in steps up from the door.
+
 
 # Networks
 

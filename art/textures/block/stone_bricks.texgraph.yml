@@ -39,6 +39,10 @@ nodes:
       shift: '0.5'
       bevel: '1'
       seed: '473'
+      min_length: '5'
+      max_length: '11'
+      double_rows: '0.2'
+      jitter: '0.3'
   f0_rough:
     type: input/constant
     version: 1
