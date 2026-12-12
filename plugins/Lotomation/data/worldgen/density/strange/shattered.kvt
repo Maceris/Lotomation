@@ -1,0 +1,2 @@
+/* Shattered land: the broken ground and the fragments floating over it */
+{type:"max", args:[N;{type:"ref", id:"lotomation:strange/shattered_ground"}, {type:"ref", id:"lotomation:strange/shattered_floaters"}]}

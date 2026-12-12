@@ -1,0 +1,3 @@
+/* The void realms: open sky down to a sea floor at y = -400, under the sea at y = -200.
+   Where a void realm meets a ground realm, the land falls away in huge cliffs */
+{type:"add", args:[N;{type:"constant", value:-400.0}, {type:"neg", arg:{type:"axis", axis:"y"}}]}

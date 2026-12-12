@@ -1,0 +1,3 @@
+/* Forest over huge caverns */
+{climate:{"style:lotomation:strange/caverns":[D;0.5,1.0], "lotomation:strange/enclosure":[D;-1000.0,60.0]}, block_rules:"lotomation:grassy",
+ tags:[T;"lotomation:grassy_biomes","lotomation:forest_biomes"]}

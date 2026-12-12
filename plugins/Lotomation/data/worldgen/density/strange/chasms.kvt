@@ -1,0 +1,14 @@
+/* Carver for very tall, narrow chasms: negative inside them. A chasm is a few blocks wide at its
+   floor near y = -230, in the sea, and opens to about 20 blocks at the surface. Its walls are
+   streaked up and down */
+{type:"mul", args:[N;
+  {type:"add", args:[N;
+    {type:"abs", arg:{type:"warp", amplitude:3.0,
+      by:[N;
+       {type:"noise", noise:"lotomation:strange/streaks", salt:"lotomation:strange/streaks_x"},
+       {type:"constant", value:0.0},
+       {type:"noise", noise:"lotomation:strange/streaks", salt:"lotomation:strange/streaks_z"}],
+      arg:{type:"noise", noise:"lotomation:strange/chasms"}}},
+    {type:"neg", arg:{type:"spline", arg:{type:"axis", axis:"y"},
+      points:[N;{x:-245.0, y:-0.01}, {x:-230.0, y:0.006}, {x:-100.0, y:0.012}, {x:20.0, y:0.022}, {x:70.0, y:0.05}, {x:120.0, y:0.08}]}}]},
+  {type:"constant", value:400.0}]}

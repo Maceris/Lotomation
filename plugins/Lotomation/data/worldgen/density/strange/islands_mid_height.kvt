@@ -1,0 +1,5 @@
+/* Height above the mid island layer, which rises and falls by up to 40 blocks */
+{type:"add", args:[N;
+  {type:"axis", axis:"y"},
+  {type:"constant", value:-150.0},
+  {type:"mul", args:[N;{type:"noise", noise:"lotomation:strange/island_lift", salt:"lotomation:strange/islands_b"}, {type:"constant", value:-40.0}]}]}

@@ -1,0 +1,5 @@
+/* Solid in the walls, floors and ceilings of the rooms, 2 blocks thick where rooms meet */
+{type:"max", args:[N;
+  {type:"step", threshold:0.5, below:1.0, above:-1.0, arg:{type:"noise", noise:"lotomation:strange/halls", channel:"wall"}},
+  {type:"step", threshold:0.5, below:1.0, above:-1.0, arg:{type:"noise", noise:"lotomation:strange/halls", channel:"floor"}},
+  {type:"step", threshold:0.5, below:1.0, above:-1.0, arg:{type:"noise", noise:"lotomation:strange/halls", channel:"ceiling"}}]}

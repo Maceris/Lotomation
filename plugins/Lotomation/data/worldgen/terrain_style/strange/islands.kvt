@@ -1,0 +1,5 @@
+/* Layers of floating islands */
+{kind:"overlay", op:"union", priority:20,
+ weight:{type:"ref", id:"lotomation:strange/islands_weight"},
+ density:"lotomation:strange/islands",
+ interpolation:[I;4,4,4]}

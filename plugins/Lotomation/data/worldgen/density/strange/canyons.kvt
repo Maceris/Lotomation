@@ -1,0 +1,7 @@
+/* Carver for terraced canyons, negative above the floor: the floor height is snapped to steps
+   14 blocks apart with short steep risers between them, so the walls come out as cliffs and
+   ledges */
+{type:"add", args:[N;
+  {type:"spline", arg:{type:"ref", id:"lotomation:strange/canyon_floor"},
+   points:[N;{x:-84.0, y:-84.0}, {x:-72.0, y:-84.0}, {x:-70.0, y:-70.0}, {x:-58.0, y:-70.0}, {x:-56.0, y:-56.0}, {x:-44.0, y:-56.0}, {x:-42.0, y:-42.0}, {x:-30.0, y:-42.0}, {x:-28.0, y:-28.0}, {x:-16.0, y:-28.0}, {x:-14.0, y:-14.0}, {x:-2.0, y:-14.0}, {x:0.0, y:0.0}, {x:12.0, y:0.0}, {x:14.0, y:14.0}, {x:26.0, y:14.0}, {x:28.0, y:28.0}, {x:40.0, y:28.0}, {x:42.0, y:42.0}, {x:54.0, y:42.0}, {x:56.0, y:56.0}, {x:68.0, y:56.0}, {x:70.0, y:70.0}, {x:82.0, y:70.0}, {x:84.0, y:84.0}, {x:96.0, y:84.0}, {x:98.0, y:98.0}, {x:110.0, y:98.0}, {x:112.0, y:112.0}, {x:124.0, y:112.0}, {x:200.0, y:200.0}]},
+  {type:"neg", arg:{type:"axis", axis:"y"}}]}

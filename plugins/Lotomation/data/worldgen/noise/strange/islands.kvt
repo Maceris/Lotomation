@@ -1,0 +1,2 @@
+/* Where floating islands are, and how thick: high values are island centers */
+{type:"simplex", dimensions:2, wavelength:160.0, fractal:{mode:"fbm", octaves:3}}

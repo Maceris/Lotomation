@@ -1,0 +1,5 @@
+/* Stone pillars rising out of the sea */
+{kind:"overlay", op:"union", priority:30,
+ weight:{type:"ref", id:"lotomation:strange/pillars_weight"},
+ density:"lotomation:strange/pillars",
+ interpolation:[I;2,8,2]}

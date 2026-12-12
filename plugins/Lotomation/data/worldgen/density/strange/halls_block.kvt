@@ -1,0 +1,2 @@
+/* The solid block the halls are cut into, with a flat roof at y = 100 */
+{type:"add", args:[N;{type:"constant", value:100.0}, {type:"neg", arg:{type:"axis", axis:"y"}}]}

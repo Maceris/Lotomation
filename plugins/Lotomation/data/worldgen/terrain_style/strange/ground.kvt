@@ -1,0 +1,2 @@
+/* Solid ground, for the chasm, canyon, cavern and sponge realms */
+{kind:"shape", weight:{type:"ref", id:"lotomation:strange/ground_weight"}, density:"lotomation:strange/ground"}

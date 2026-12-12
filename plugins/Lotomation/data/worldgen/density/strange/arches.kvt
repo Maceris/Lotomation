@@ -1,0 +1,2 @@
+/* Arches over canyons and chasms */
+{type:"max", args:[N;{type:"ref", id:"lotomation:strange/arches_canyons"}, {type:"ref", id:"lotomation:strange/arches_chasms"}]}

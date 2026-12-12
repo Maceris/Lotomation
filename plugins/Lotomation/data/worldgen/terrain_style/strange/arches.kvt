@@ -1,0 +1,5 @@
+/* Stone arches over the canyons and chasms */
+{kind:"overlay", op:"union", priority:110,
+ weight:{type:"ref", id:"lotomation:strange/arches_weight"},
+ density:"lotomation:strange/arches",
+ interpolation:[I;2,4,2]}

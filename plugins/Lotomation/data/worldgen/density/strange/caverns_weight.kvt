@@ -1,0 +1,2 @@
+/* How strongly the caverns realm applies */
+{type:"mul", args:[N;{type:"ref", id:"lotomation:strange/realm_a_high"}, {type:"ref", id:"lotomation:strange/realm_b_high"}]}

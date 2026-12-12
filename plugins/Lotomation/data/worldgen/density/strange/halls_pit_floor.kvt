@@ -1,0 +1,8 @@
+/* Negative in the floors of rooms whose room value is above 0.9: rooms with no floor, open to the
+   room below. The walls keep their footing */
+{type:"max", args:[N;
+  {type:"mul", args:[N;
+    {type:"add", args:[N;{type:"constant", value:0.9}, {type:"neg", arg:{type:"noise", noise:"lotomation:strange/halls", channel:"room"}}]},
+    {type:"constant", value:100.0}]},
+  {type:"step", threshold:0.5, below:-1.0, above:1.0, arg:{type:"noise", noise:"lotomation:strange/halls", channel:"floor"}},
+  {type:"step", threshold:0.5, below:1.0, above:-1.0, arg:{type:"noise", noise:"lotomation:strange/halls", channel:"wall"}}]}

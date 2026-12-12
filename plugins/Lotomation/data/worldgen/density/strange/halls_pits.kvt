@@ -1,0 +1,4 @@
+/* Negative where a floorless room's floor would be, and in the ceiling of whatever is under it */
+{type:"min", args:[N;
+  {type:"ref", id:"lotomation:strange/halls_pit_floor"},
+  {type:"translate", offset:[D;0.0,-1.0,0.0], arg:{type:"ref", id:"lotomation:strange/halls_pit_floor"}}]}

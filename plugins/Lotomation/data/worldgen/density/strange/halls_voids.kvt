@@ -1,0 +1,9 @@
+/* Negative in great dark voids, a few hundred blocks across, that cut through the halls: rooms end
+   at their edges, and doorways open onto a long drop */
+{type:"max", args:[N;
+  {type:"mul", args:[N;
+    {type:"add", args:[N;{type:"constant", value:0.93}, {type:"neg", arg:{type:"noise", noise:"lotomation:strange/hall_voids", channel:"room"}}]},
+    {type:"constant", value:100.0}]},
+  {type:"add", args:[N;{type:"constant", value:6.0}, {type:"neg", arg:{type:"noise", noise:"lotomation:strange/hall_voids", channel:"wall"}}]},
+  {type:"add", args:[N;{type:"constant", value:4.0}, {type:"neg", arg:{type:"noise", noise:"lotomation:strange/hall_voids", channel:"floor"}}]},
+  {type:"add", args:[N;{type:"constant", value:6.0}, {type:"neg", arg:{type:"noise", noise:"lotomation:strange/hall_voids", channel:"ceiling"}}]}]}

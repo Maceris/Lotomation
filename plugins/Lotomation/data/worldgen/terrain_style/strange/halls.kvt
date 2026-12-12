@@ -1,0 +1,5 @@
+/* Endless halls of rooms */
+{kind:"overlay", op:"carve", priority:100,
+ weight:{type:"ref", id:"lotomation:strange/halls_weight"},
+ density:"lotomation:strange/halls",
+ interpolation:[I;1,1,1]}

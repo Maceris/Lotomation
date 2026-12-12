@@ -1,0 +1,5 @@
+# A fluorescent panel's diffuser, glowing in its texture's colors. Like fire and torches, set for
+# night: a real one is a few thousand cd/m^2, which would clip to flat white under one exposure.
+# The light it casts comes from its look
+roughness: 0.35
+emissive: [40, 40, 40]

@@ -1,0 +1,2 @@
+/* Canyons wind along where this is near zero */
+{type:"simplex", dimensions:2, wavelength:1600.0, fractal:{mode:"fbm", octaves:2}}

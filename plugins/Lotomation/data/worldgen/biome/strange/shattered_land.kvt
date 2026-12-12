@@ -1,0 +1,3 @@
+/* Grassy land broken into drifting fragments */
+{climate:{"style:lotomation:strange/shattered":[D;0.5,1.0]}, block_rules:"lotomation:grassy",
+ tags:[T;"lotomation:grassy_biomes"]}

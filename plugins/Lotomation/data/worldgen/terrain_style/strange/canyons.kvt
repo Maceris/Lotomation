@@ -1,0 +1,5 @@
+/* Terraced canyons */
+{kind:"overlay", op:"carve", priority:100,
+ weight:{type:"ref", id:"lotomation:strange/canyons_weight"},
+ density:"lotomation:strange/canyons",
+ interpolation:[I;2,8,2]}

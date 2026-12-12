@@ -1,0 +1,2 @@
+/* The solid block the endless halls are cut into */
+{kind:"shape", weight:{type:"ref", id:"lotomation:strange/halls_weight"}, density:"lotomation:strange/halls_block"}

@@ -1,0 +1,10 @@
+/* Carver for the endless halls, negative in the open space: rooms and corridors from y = -192 up
+   to a roof at y = 96, joined by doorways, with pillar halls, floorless rooms and great voids */
+{type:"max", args:[N;
+  {type:"min", args:[N;
+    {type:"max", args:[N;{type:"ref", id:"lotomation:strange/halls_rooms"}, {type:"ref", id:"lotomation:strange/halls_pillars"}]},
+    {type:"ref", id:"lotomation:strange/halls_doors"},
+    {type:"ref", id:"lotomation:strange/halls_pits"},
+    {type:"ref", id:"lotomation:strange/halls_voids"}]},
+  {type:"step", threshold:96.0, below:-1.0, above:1.0, arg:{type:"axis", axis:"y"}},
+  {type:"step", threshold:-192.0, below:1.0, above:-1.0, arg:{type:"axis", axis:"y"}}]}

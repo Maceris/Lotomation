@@ -1,0 +1,21 @@
+/* Stone arches over the chasms: decks about 7 blocks wide and 7 thick that run along a winding
+   path, at y = 120 over the middle of the chasms and curving down to about y = 80 at their
+   edges, where they meet the walls. Kept to the chasms themselves */
+{type:"add", args:[N;
+  {type:"warp", amplitude:1.0,
+   by:[N;
+    {type:"constant", value:0.0},
+    {type:"mul", args:[N;{type:"square", arg:{type:"noise", noise:"lotomation:strange/chasms"}}, {type:"constant", value:16000.0}]},
+    {type:"constant", value:0.0}],
+   arg:{type:"min", args:[N;
+     {type:"mul", args:[N;
+       {type:"add", args:[N;{type:"constant", value:0.035}, {type:"neg", arg:{type:"abs", arg:{type:"noise", noise:"lotomation:strange/arches"}}}]},
+       {type:"constant", value:200.0}]},
+     {type:"add", args:[N;
+       {type:"constant", value:3.5},
+       {type:"neg", arg:{type:"abs", arg:{type:"add", args:[N;{type:"axis", axis:"y"}, {type:"constant", value:-120.0}]}}}]}]}},
+  {type:"mul", args:[N;
+    {type:"add", args:[N;
+      {type:"range_mask", min:-1.0, max:0.05, falloff:0.02, arg:{type:"abs", arg:{type:"noise", noise:"lotomation:strange/chasms"}}},
+      {type:"constant", value:-1.0}]},
+    {type:"constant", value:100.0}]}]}

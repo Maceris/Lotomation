@@ -1,0 +1,3 @@
+/* Grassy, wooded floating islands */
+{climate:{"style:lotomation:strange/islands":[D;0.5,1.0]}, block_rules:"lotomation:grassy",
+ tags:[T;"lotomation:grassy_biomes","lotomation:forest_biomes"]}

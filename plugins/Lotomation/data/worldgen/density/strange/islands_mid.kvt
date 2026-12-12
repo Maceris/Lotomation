@@ -1,0 +1,16 @@
+/* One layer of floating islands near y = 150: flat tops and long tapering undersides */
+{type:"add", args:[N;
+  {type:"min", args:[N;
+    /* top: up to 10 blocks above the layer */
+    {type:"add", args:[N;
+      {type:"mul", args:[N;{type:"ref", id:"lotomation:strange/islands_mid_strength"}, {type:"constant", value:10.0}]},
+      {type:"neg", arg:{type:"ref", id:"lotomation:strange/islands_mid_height"}}]},
+    /* underside: up to 72 blocks below it, pointed */
+    {type:"add", args:[N;
+      {type:"mul", args:[N;{type:"square", arg:{type:"ref", id:"lotomation:strange/islands_mid_strength"}}, {type:"constant", value:72.0}]},
+      {type:"ref", id:"lotomation:strange/islands_mid_height"}]}]},
+  /* rough edges, only on the islands themselves */
+  {type:"mul", args:[N;
+    {type:"ref", id:"lotomation:strange/islands_mid_strength"},
+    {type:"noise", noise:"lotomation:overhangs", salt:"lotomation:strange/islands_b"},
+    {type:"constant", value:6.0}]}]}

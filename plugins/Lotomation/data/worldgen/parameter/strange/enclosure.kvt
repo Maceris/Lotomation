@@ -1,0 +1,2 @@
+/* How deep under the ground realms' surface a place is, in blocks */
+{density:"lotomation:strange/enclosure", display_range:[D;-100.0,100.0]}

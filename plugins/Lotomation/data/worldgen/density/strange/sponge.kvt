@@ -1,0 +1,11 @@
+/* Carver for the sponge realm, negative in round holes of three sizes that riddle the rock */
+{type:"min", args:[N;
+  {type:"mul", args:[N;
+    {type:"add", args:[N;{type:"constant", value:0.3}, {type:"neg", arg:{type:"noise", noise:"lotomation:strange/sponge", wavelength:[D;72.0,72.0,72.0], salt:"lotomation:strange/sponge_big"}}]},
+    {type:"constant", value:40.0}]},
+  {type:"mul", args:[N;
+    {type:"add", args:[N;{type:"constant", value:0.4}, {type:"neg", arg:{type:"noise", noise:"lotomation:strange/sponge", wavelength:[D;28.0,28.0,28.0], salt:"lotomation:strange/sponge_mid"}}]},
+    {type:"constant", value:30.0}]},
+  {type:"mul", args:[N;
+    {type:"add", args:[N;{type:"constant", value:0.5}, {type:"neg", arg:{type:"noise", noise:"lotomation:strange/sponge", wavelength:[D;12.0,12.0,12.0], salt:"lotomation:strange/sponge_small"}}]},
+    {type:"constant", value:20.0}]}]}

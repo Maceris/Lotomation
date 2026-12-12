@@ -1,0 +1,2 @@
+/* How strongly a place is solid ground: the chasm, canyon, cavern and sponge realms */
+{type:"add", args:[N;{type:"ref", id:"lotomation:strange/realm_a_high"}, {type:"ref", id:"lotomation:strange/sponge_weight"}]}

@@ -1,0 +1,35 @@
+/* The halls' rooms, styled by each room's own room value:
+   below -0.55   pillar halls of bare stone, like a parking level
+   -0.55 to 0.4  plank rooms, the most common
+   0.4 to 0.45   glass rooms you can see the next rooms through
+   0.45 to 0.7   poolrooms: concrete, with water for a floor
+   0.7 to 0.9    plank rooms with no lights
+   above 0.9     plank rooms with no floor
+   Every lit room has a fluorescent panel in its ceiling every 6 blocks. Above the halls is a
+   grassy roof */
+{rules:[N;
+  {if:{type:"all", of:[N;
+     {type:"air_below", max:1},
+     {type:"density", density:{type:"axis", axis:"y"}, max:95.0},
+     {type:"density", density:{type:"noise", noise:"lotomation:strange/halls", channel:"ceiling"}, max:0.5},
+     {type:"density", density:{type:"repeat", period:[I;6,0,6],
+       arg:{type:"box", center:[D;3.0,0.0,3.0], half_size:[D;0.5,100000.0,0.5]}}, min:0.0},
+     {type:"any", of:[N;
+       {type:"density", density:{type:"noise", noise:"lotomation:strange/halls", channel:"room"}, max:0.7},
+       {type:"density", density:{type:"noise", noise:"lotomation:strange/halls", channel:"room"}, min:0.9}]}]},
+   then:{block:"lotomation:fluorescent_light"}},
+  {if:{type:"density", density:{type:"axis", axis:"y"}, min:95.0}, then:{block:"lotomation:grass"}},
+  {if:{type:"density", density:{type:"noise", noise:"lotomation:strange/halls", channel:"room"}, max:-0.55},
+   then:{block:"lotomation:stone"}},
+  {if:{type:"all", of:[N;
+     {type:"density", density:{type:"noise", noise:"lotomation:strange/halls", channel:"room"}, min:0.4, max:0.45}]},
+   then:{block:"lotomation:glass"}},
+  {if:{type:"all", of:[N;
+     {type:"density", density:{type:"noise", noise:"lotomation:strange/halls", channel:"room"}, min:0.45, max:0.7},
+     {type:"density", density:{type:"noise", noise:"lotomation:strange/halls", channel:"floor"}, max:0.5},
+     {type:"density", density:{type:"noise", noise:"lotomation:strange/halls", channel:"wall"}, min:0.5},
+     {type:"air_above", max:1}]},
+   then:{block:"lotomation:water"}},
+  {if:{type:"density", density:{type:"noise", noise:"lotomation:strange/halls", channel:"room"}, min:0.45, max:0.7},
+   then:{block:"lotomation:concrete"}},
+  {then:{block:"lotomation:oak_planks"}}]}

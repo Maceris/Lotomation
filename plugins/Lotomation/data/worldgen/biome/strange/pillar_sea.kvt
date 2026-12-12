@@ -1,0 +1,3 @@
+/* Pillars over the sea, with trees on their tops */
+{climate:{"style:lotomation:strange/pillars":[D;0.5,1.0]}, block_rules:"lotomation:grassy",
+ tags:[T;"lotomation:grassy_biomes","lotomation:forest_biomes"]}

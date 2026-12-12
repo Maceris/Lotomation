@@ -1,0 +1,2 @@
+/* Holes in the sponge realm, sampled at several sizes */
+{type:"simplex", dimensions:3, wavelength:[D;72.0,72.0,72.0], fractal:{mode:"fbm", octaves:1}}

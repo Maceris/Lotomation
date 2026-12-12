@@ -1,0 +1,5 @@
+/* Rock riddled with holes of every size */
+{kind:"overlay", op:"carve", priority:100,
+ weight:{type:"ref", id:"lotomation:strange/sponge_weight"},
+ density:"lotomation:strange/sponge",
+ interpolation:[I;2,2,2]}

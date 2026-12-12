@@ -1,0 +1,8 @@
+/* Carver for huge caverns, negative inside them: open between y = -190 and y = 50, largest
+   between y = -60 and y = 0. Near the top they sometimes break through as sinkholes */
+{type:"mul", args:[N;
+  {type:"add", args:[N;
+    {type:"spline", arg:{type:"axis", axis:"y"},
+     points:[N;{x:-200.0, y:1.0}, {x:-170.0, y:0.1}, {x:-60.0, y:-0.08}, {x:0.0, y:-0.02}, {x:40.0, y:0.3}, {x:60.0, y:1.0}]},
+    {type:"neg", arg:{type:"noise", noise:"lotomation:strange/caverns"}}]},
+  {type:"constant", value:120.0}]}

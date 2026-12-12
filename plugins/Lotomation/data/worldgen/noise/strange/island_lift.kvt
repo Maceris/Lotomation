@@ -1,0 +1,2 @@
+/* Lifts and lowers islands so each layer isn't flat */
+{type:"simplex", dimensions:2, wavelength:384.0, fractal:{mode:"fbm", octaves:2}}

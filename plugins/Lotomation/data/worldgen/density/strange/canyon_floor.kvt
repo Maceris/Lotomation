@@ -1,0 +1,4 @@
+/* The canyon floor height before terracing: 170 blocks down at the middle of a canyon, rising
+   to above the land about 80 blocks to either side */
+{type:"spline", interp:"cubic", arg:{type:"abs", arg:{type:"noise", noise:"lotomation:strange/canyons"}},
+ points:[N;{x:0.0, y:-74.0}, {x:0.03, y:-54.0}, {x:0.07, y:-4.0}, {x:0.12, y:46.0}, {x:0.17, y:81.0}, {x:0.22, y:160.0}]}

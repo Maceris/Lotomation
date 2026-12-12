@@ -1,0 +1,2 @@
+/* Endless plank halls lit by fluorescent panels, under a grassy roof */
+{climate:{"style:lotomation:strange/halls":[D;0.5,1.0]}, block_rules:"lotomation:strange/halls"}

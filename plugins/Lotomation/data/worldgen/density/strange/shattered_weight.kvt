@@ -1,0 +1,2 @@
+/* How strongly the shattered realm applies */
+{type:"mul", args:[N;{type:"ref", id:"lotomation:strange/realm_a_mid"}, {type:"ref", id:"lotomation:strange/realm_b_low"}]}

@@ -1,0 +1,2 @@
+/* How strongly a place is over the sea: the tendril, pillar, island and shattered realms */
+{type:"add", args:[N;{type:"ref", id:"lotomation:strange/realm_a_low"}, {type:"ref", id:"lotomation:strange/shattered_weight"}]}

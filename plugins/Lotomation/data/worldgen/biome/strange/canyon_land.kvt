@@ -1,0 +1,2 @@
+/* Sandy terraced canyons */
+{climate:{"style:lotomation:strange/canyons":[D;0.5,1.0], "lotomation:strange/enclosure":[D;-1000.0,60.0]}, block_rules:"lotomation:sandy"}

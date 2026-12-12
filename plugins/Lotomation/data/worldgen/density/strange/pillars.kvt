@@ -1,0 +1,14 @@
+/* Stone pillars rising from the sea floor, flared at the base, with flat tops between y = 20
+   and y = 230 */
+{type:"min", args:[N;
+  {type:"mul", args:[N;
+    {type:"add", args:[N;
+      {type:"noise", noise:"lotomation:strange/pillars"},
+      {type:"neg", arg:{type:"spline", arg:{type:"axis", axis:"y"},
+        points:[N;{x:-400.0, y:0.32}, {x:-200.0, y:0.45}, {x:100.0, y:0.52}]}}]},
+    {type:"constant", value:150.0}]},
+  {type:"add", args:[N;
+    {type:"constant", value:125.0},
+    {type:"mul", args:[N;{type:"noise", noise:"lotomation:strange/pillar_tops"}, {type:"constant", value:90.0}]},
+    {type:"mul", args:[N;{type:"noise", noise:"lotomation:strange/pillar_tops", wavelength:[D;48.0,48.0,48.0], salt:"lotomation:strange/pillar_steps"}, {type:"constant", value:20.0}]},
+    {type:"neg", arg:{type:"axis", axis:"y"}}]}]}

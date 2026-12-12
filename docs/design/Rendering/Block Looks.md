@@ -74,7 +74,7 @@ Emissive pixels only light themselves: nothing gathers their glow onto other sur
 | `light.intensity` | Candela; a block fire about 100, a torch a few tens. 0 gives no light | 0 |
 | `light.range` | How far it reaches in meters, so a flicker doesn't change its reach; 0 follows the intensity | 0 |
 | `light.flicker` | The most of its intensity a flicker takes away, 0 to 1; each block flickers out of step with the others | 0 |
-| `light.at`, `effects[].at` | Where in the cell, in sixteenths | `[8, 8, 8]` |
+| `light.at`, `effects[].at` | Where in the cell, in sixteenths. Values past 0 to 16 are allowed: a full block that lights a room, like a fluorescent ceiling panel, puts its light just outside its face (`[8, -2, 8]`) so its own faces don't shadow it | `[8, 8, 8]` |
 | `effects[].effect` | A particle effect, `effects/<name>.effect.yml` under the namespace's folder, in Graphics' effect format | required |
 
 - **Forms may have their own,** `forms:{wall:{model:..., light:{...}, effects:[N;...]}}`, where the flame sits elsewhere, as on a torch's wall sconce; forms that leave them out take the look's.

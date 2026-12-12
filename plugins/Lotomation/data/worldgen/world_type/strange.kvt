@@ -1,0 +1,16 @@
+/* A strange world: nine realms of extreme terrain, each a kilometer or more across.
+   Over a deep sea: tendrils of rock, stone pillars, floating islands and shattered land.
+   On solid ground: very tall chasms, terraced canyons spanned by arches, huge caverns, rock
+   riddled with holes, and endless halls of rooms. Where sea meets ground, the land ends in
+   sheer cliffs */
+{border:{min:[I;-30000000,-30000000,-30000000], max:[I;30000000,30000000,30000000], kill_distance:1024},
+ interpolation:[I;4,8,4],
+ default_block:"lotomation:stone",
+ parameters:[T;"lotomation:temperature","lotomation:precipitation","lotomation:strange/enclosure"],
+ biomes:[T;"lotomation:strange/tendrils","lotomation:strange/sky_islands","lotomation:strange/pillar_sea","lotomation:strange/shattered_land","lotomation:strange/chasm_land","lotomation:strange/canyon_land","lotomation:strange/hollow_land","lotomation:strange/sponge","lotomation:strange/halls","lotomation:strange/deep"],
+ fallback_biome:"lotomation:strange/chasm_land",
+ styles:[T;"lotomation:strange/ground","lotomation:strange/void","lotomation:strange/halls_block","lotomation:strange/tendrils","lotomation:strange/islands","lotomation:strange/pillars","lotomation:strange/shattered","lotomation:strange/caverns","lotomation:strange/chasms","lotomation:strange/canyons","lotomation:strange/sponge","lotomation:strange/halls","lotomation:strange/arches"],
+ fallback_style:"lotomation:strange/ground",
+ style_fade:64.0,
+ fluids:"lotomation:strange/sea",
+ spawn:{anchor:{type:"floor", min_air:3}, origin:[I;0,0,0], radius:4096, y_range:[I;-190,140]}}

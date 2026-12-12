@@ -1,0 +1,2 @@
+/* Rolling hills on the ground realms */
+{type:"simplex", dimensions:2, wavelength:192.0, fractal:{mode:"fbm", octaves:4}}

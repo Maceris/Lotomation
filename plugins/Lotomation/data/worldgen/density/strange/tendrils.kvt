@@ -1,0 +1,15 @@
+/* Snaking tendrils of rock hanging in the air: solid where two warped noise fields are both
+   near zero. They thin out below the sea and high in the sky */
+{type:"mul", args:[N;
+  {type:"warp", amplitude:28.0,
+   by:[N;
+    {type:"noise", noise:"lotomation:strange/warp", salt:"lotomation:strange/warp_x"},
+    {type:"noise", noise:"lotomation:strange/warp", salt:"lotomation:strange/warp_y"},
+    {type:"noise", noise:"lotomation:strange/warp", salt:"lotomation:strange/warp_z"}],
+   arg:{type:"add", args:[N;
+     {type:"spline", arg:{type:"axis", axis:"y"},
+      points:[N;{x:-320.0, y:-0.05}, {x:-200.0, y:0.085}, {x:300.0, y:0.085}, {x:520.0, y:-0.05}]},
+     {type:"neg", arg:{type:"max", args:[N;
+       {type:"abs", arg:{type:"noise", noise:"lotomation:strange/tendrils"}},
+       {type:"abs", arg:{type:"noise", noise:"lotomation:strange/tendrils", salt:"lotomation:strange/tendrils_b"}}]}}]}},
+  {type:"constant", value:60.0}]}

@@ -1,0 +1,21 @@
+/* Fragments torn off the land, hanging in the sky from about y = 100 to y = 330: fewer the
+   higher, and drifted further */
+{type:"warp", amplitude:1.0,
+ by:[N;
+      {type:"mul", args:[N;
+        {type:"quantize", step:[I;20,16,20], arg:{type:"noise", noise:"lotomation:strange/shatter", salt:"lotomation:strange/shatter_x"}},
+        {type:"ref", id:"lotomation:strange/shatter_drift"}]},
+      {type:"mul", args:[N;
+        {type:"quantize", step:[I;20,16,20], arg:{type:"noise", noise:"lotomation:strange/shatter", salt:"lotomation:strange/shatter_y"}},
+        {type:"ref", id:"lotomation:strange/shatter_drift"}]},
+      {type:"mul", args:[N;
+        {type:"quantize", step:[I;20,16,20], arg:{type:"noise", noise:"lotomation:strange/shatter", salt:"lotomation:strange/shatter_z"}},
+        {type:"ref", id:"lotomation:strange/shatter_drift"}]}],
+ arg:{type:"min", args:[N;
+   {type:"repeat", period:[I;20,16,20], arg:{type:"box", center:[D;10.0,8.0,10.0], half_size:[D;7.5,5.5,7.5]}},
+   {type:"mul", args:[N;
+     {type:"add", args:[N;
+       {type:"quantize", step:[I;20,16,20], arg:{type:"noise", noise:"lotomation:strange/shatter", salt:"lotomation:strange/shatter_pick"}},
+       {type:"neg", arg:{type:"quantize", step:[I;20,16,20], arg:{type:"spline", arg:{type:"axis", axis:"y"},
+         points:[N;{x:90.0, y:2.0}, {x:110.0, y:0.2}, {x:200.0, y:0.4}, {x:300.0, y:0.65}, {x:340.0, y:2.0}]}}}]},
+     {type:"constant", value:100.0}]}]}}

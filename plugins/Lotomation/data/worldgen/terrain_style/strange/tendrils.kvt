@@ -1,0 +1,5 @@
+/* Snaking tendrils of rock filling the sky */
+{kind:"overlay", op:"union", priority:10,
+ weight:{type:"ref", id:"lotomation:strange/tendrils_weight"},
+ density:"lotomation:strange/tendrils",
+ interpolation:[I;4,4,4]}

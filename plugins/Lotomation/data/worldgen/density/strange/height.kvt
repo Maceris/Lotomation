@@ -1,0 +1,4 @@
+/* The ground realms' surface height, in blocks */
+{type:"add", args:[N;
+  {type:"constant", value:72.0},
+  {type:"mul", args:[N;{type:"noise", noise:"lotomation:strange/hills"}, {type:"constant", value:24.0}]}]}

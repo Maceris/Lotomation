@@ -1,0 +1,17 @@
+/* Land broken into blocky fragments 17 blocks across with 3 block gaps. Deep down the fragments
+   sit in a neat lattice; near the surface each has drifted its own way */
+{type:"warp", amplitude:1.0,
+ by:[N;
+      {type:"mul", args:[N;
+        {type:"quantize", step:[I;20,16,20], arg:{type:"noise", noise:"lotomation:strange/shatter", salt:"lotomation:strange/shatter_x"}},
+        {type:"ref", id:"lotomation:strange/shatter_drift"}]},
+      {type:"mul", args:[N;
+        {type:"quantize", step:[I;20,16,20], arg:{type:"noise", noise:"lotomation:strange/shatter", salt:"lotomation:strange/shatter_y"}},
+        {type:"ref", id:"lotomation:strange/shatter_drift"}]},
+      {type:"mul", args:[N;
+        {type:"quantize", step:[I;20,16,20], arg:{type:"noise", noise:"lotomation:strange/shatter", salt:"lotomation:strange/shatter_z"}},
+        {type:"ref", id:"lotomation:strange/shatter_drift"}]}],
+ arg:{type:"min", args:[N;
+   {type:"repeat", period:[I;20,16,20], arg:{type:"box", center:[D;10.0,8.0,10.0], half_size:[D;8.5,6.5,8.5]}},
+   {type:"add", args:[N;{type:"ref", id:"lotomation:strange/height"}, {type:"neg", arg:{type:"axis", axis:"y"}}]},
+   {type:"add", args:[N;{type:"constant", value:150.0}, {type:"axis", axis:"y"}]}]}}

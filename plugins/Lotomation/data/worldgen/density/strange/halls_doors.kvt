@@ -1,0 +1,2 @@
+/* Negative in the doorways the rooms place through every wall */
+{type:"step", threshold:0.0, below:1.0, above:-1.0, arg:{type:"noise", noise:"lotomation:strange/halls", channel:"door"}}

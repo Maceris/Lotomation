@@ -1,0 +1,8 @@
+/* Positive in square pillars 2 blocks wide on a 6 block grid, in pillar halls (rooms whose room
+   value is below -0.55) and kept 3 blocks from their walls */
+{type:"min", args:[N;
+  {type:"repeat", period:[I;6,0,6], arg:{type:"box", center:[D;3.5,0.0,3.5], half_size:[D;1.0,100000.0,1.0]}},
+  {type:"mul", args:[N;
+    {type:"add", args:[N;{type:"constant", value:-0.55}, {type:"neg", arg:{type:"noise", noise:"lotomation:strange/halls", channel:"room"}}]},
+    {type:"constant", value:100.0}]},
+  {type:"add", args:[N;{type:"constant", value:-2.5}, {type:"noise", noise:"lotomation:strange/halls", channel:"wall"}]}]}

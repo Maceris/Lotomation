@@ -1,0 +1,2 @@
+/* Bare rock tendrils, a little dirt on the low ones */
+{climate:{"style:lotomation:strange/tendrils":[D;0.5,1.0]}, block_rules:"lotomation:rocky"}

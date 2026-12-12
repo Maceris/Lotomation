@@ -75,6 +75,7 @@ For huge cities and long roads or highways between them. Everything is coarse fi
 - **The road graph** follows a local rule, such as a relative neighborhood graph limited to a maximum road length: whether two sites connect depends only on the sites near them. A chunk finds every road that might cross it by listing the sites within that length.
 - **Routes:** each road gets a coarse path search along a corridor (about 32 m steps), costed by slope, water, and how much it must cut and fill. Routes are cached per road. Near a chunk, a route is refined into a spline with a smoothed gradient and its earthworks. Past a cut or fill threshold, it becomes a bridge or a tunnel.
 - **Cities expand in levels:** the city plan (outline, main roads, districts, the gates highways arrive at) is cached, and districts, plots and buildings expand only when a chunk reaches them.
+- **Blocks, plots and rooms share one splitter.** `BoxSubdivision` splits a box recursively from a seed, deciding each split from a hash of the box's own corners, so any part can be found from its root without expanding its neighbors. The `subdivision` noise (endless halls, libraries, building interiors) is built on it. Its doorways and corridors connect every room, which also suits streets between city blocks. City districts can split into blocks and blocks into plots the same way, with their own sizes and axis weights.
 - **Lower tiers** use the same machinery: village lanes join the nearest road, and paths run between villages.
 
 # Final Pass: Snow and Ice

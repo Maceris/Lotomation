@@ -1,0 +1,8 @@
+/* The rooms of the endless halls. Root boxes 384 across and two storeys of 6 tall split into
+   rooms 7 to 64 blocks across; most rooms are one storey, some span both. Every wall gets
+   doorways, one per 20 blocks and sometimes a wide opening, on each storey, and about a third of
+   splits leave a corridor 3 blocks wide between their halves, the longest a few hundred blocks */
+{type:"subdivision", root_size:[I;384,12,384], min_size:[I;7,6,7], max_size:[I;64,12,64],
+ split_chance:0.85, axis_weights:[D;1.0,0.35,1.0],
+ doors:{width:3, height:3, spacing:20, level:6, wide_chance:0.25},
+ corridors:{chance:0.3, width:5}}

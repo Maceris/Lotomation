@@ -1,0 +1,3 @@
+/* Which realm a place is in: this and a salted copy are each split into low, middle and high
+   bands, which pick one of nine realms */
+{type:"simplex", dimensions:2, wavelength:3072.0, fractal:{mode:"fbm", octaves:2}}

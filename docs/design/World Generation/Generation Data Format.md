@@ -50,7 +50,7 @@ Guiding rule: **the types are fixed in code, the configurations are data.** Ever
 
 # Noise Sources
 
-A noise file defines a deterministic field together with its fractal settings. Every noise outputs a value in **[-1, 1]**; ranges that are symmetric around 0 make thresholds natural. Cellular and subdivision noise output several *channels*.
+A noise file defines a deterministic field together with its fractal settings. Every noise outputs a value in **[-1, 1]**, so ranges that are symmetric around 0 make thresholds natural, except for channels that measure distance in blocks, like subdivision's `wall`, `floor` and `ceiling`. Each noise reports the range of each channel, so bounds stay exact. Cellular and subdivision noise output several *channels*.
 
 Common fields:
 
@@ -81,7 +81,7 @@ fractal:{mode:"fbm", octaves:6, lacunarity:2.0, gain:0.5}
 | ------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `simplex`     | Smooth blobs (OpenSimplex2S)                        | —                                                                                                                   | `value`                                                                                                                                                              |
 | `cellular`    | Voronoi cells                                       | `metric`: `euclidean` (round cells) / `manhattan` (diamonds) / `chebyshev` (cubes); `jitter` 0–1 (0 = perfect grid) | `f1` distance to nearest point, `f2` second nearest, `edge` = f2 − f1 (0 at cell walls), `cell` = random value per cell                                              |
-| `subdivision` | Recursive box splitting: rooms of varying sizes     | `root_size [I;x,y,z]`, `min_size [I;x,y,z]`, `split_chance`, `axis_weights [D;x,y,z]`                               | `wall` distance to the nearest room face (0 at the face), `floor` / `ceiling` distance below and above, `room` random value per room, `size` room volume, normalised |
+| `subdivision` | Recursive box splitting: rooms of varying sizes, joined by doorways and corridors | `root_size [I;x,y,z]`, `min_size [I;x,y,z]`, `max_size [I;x,y,z]` (larger boxes always split; default the root size), `split_chance` (default 0.75), `axis_weights [D;x,y,z]` (default 1 each; 0 never splits that axis), `doors {width, height, spacing, level, wide_chance}` (see below; default none), `corridors {chance, width}` (default none) | `wall` blocks to the nearest side face (x or z), `floor` / `ceiling` blocks above the room's bottom layer and below its top layer, all 0 in the room's outermost blocks; `room` random value per room; `size` room volume as a share of a root box, both in [-1, 1]; `door` 1 in a doorway, -1 elsewhere |
 | `wave`        | Periodic bands                                      | `shape`: `sine` / `triangle` / `saw` / `square`; `direction [D;x,y,z]`; `phase`                                     | `value`                                                                                                                                                              |
 | `white`       | An independent random value per cell (no smoothing) | `cell [I;x,y,z]`, default 1×1×1                                                                                     | `value`                                                                                                                                                              |
 
@@ -90,6 +90,11 @@ How the primitives serve the target cases:
 - **Tendrils and spaghetti caves:** two `simplex` fields, combined in density (see the recipes below).
 - **Cube-ish endless libraries:** `cellular` with `chebyshev` and `jitter:0`, or `subdivision` for rooms of mixed sizes. The `wall` and `floor` channels mark where shelves, floors and doorways go.
 - **Building interiors:** `subdivision`, where `room` picks each room's style and `size` separates halls from closets.
+
+Subdivision doorways and corridors:
+
+- **Doorways connect every room.** With `doors`, each wall a split makes across x or z gets doorways, and so does each face between root boxes. Each half of a split is connected inside itself, so every room can be reached from every other. A doorway is `width` blocks wide (default 3) and `height` tall (default 3), starting one block above the bottom of the box that was split. A wall gets one doorway per `spacing` blocks of its length (default 16), and always at least one. `level` repeats doorways every that many blocks up a box (0, the default, for only the bottom), for boxes several storeys tall. `wide_chance` is the chance a doorway becomes a wider opening, up to its share of the wall. The `door` channel is 1 in the room's outermost side blocks wherever a doorway passes, so a carver of `door` above 0 opens them. Splits across y get no doorways: storeys connect only through rooms tall enough to span them.
+- **Corridors are rooms too.** With `corridors`, a split across x or z leaves a corridor between its halves with chance `chance`: a room `width` blocks wide (default 5, its walls included) that runs the whole length of the box and never splits again. Its walls get doorways like any other.
 - **Waves, terraces, strata:** `wave`, or a `quantize` transform.
 - **Mountains:** `simplex` with `fractal:{mode:"ridged"}`.
 - **Speckle and scatter:** `white`.
@@ -205,12 +210,14 @@ Endless library: cube rooms 16×8×16 with walls and floors 1 block thick:
 
 ```
 {id:"lotomation:library/structure", type:"max", args:[N;
-  // walls: 1 block thick at each cell boundary
-  {type:"step", arg:{type:"noise", noise:"lotomation:library_cells", channel:"wall"}, threshold:1.0, below:1.0, above:-1.0},
-  // floors every 8 blocks
-  {type:"step", arg:{type:"noise", noise:"lotomation:library_cells", channel:"floor"}, threshold:1.0, below:1.0, above:-1.0}]}
+  // walls: each room's outermost blocks, so 2 blocks thick where rooms meet
+  {type:"step", arg:{type:"noise", noise:"lotomation:library_cells", channel:"wall"}, threshold:0.5, below:1.0, above:-1.0},
+  // floors: each room's bottom layer
+  {type:"step", arg:{type:"noise", noise:"lotomation:library_cells", channel:"floor"}, threshold:0.5, below:1.0, above:-1.0}]}
 // lotomation:library_cells = {type:"subdivision", root_size:[I;64,32,64], min_size:[I;8,8,8], ...}
-// doorways: min() with box carvers placed by a `white` noise per room
+// doorways: min() with a carver that is negative where the `door` channel is above 0, when
+// library_cells has `doors`. The Strange world type's endless halls (density/strange/halls*.kvt)
+// are built this way.
 // block rules then choose bookshelf vs planks with a density condition on the `wall` channel
 ```
 
@@ -518,6 +525,6 @@ Debug tooling, including a viewer that renders any density, noise or parameter a
 
 # Open Questions
 
-- Should `subdivision` support non-box room shapes later (L-shaped rooms, corridors)?
+- Should `subdivision` support non-box room shapes later (L-shaped rooms), or stairs between storeys?
 - Should mods be able to register new condition and placement types from data, or only from code?
 - Terrain styles: should `style_fade` be per overlay instead of per world type?

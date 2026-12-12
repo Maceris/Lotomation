@@ -1,0 +1,5 @@
+/* Land broken into drifting fragments */
+{kind:"overlay", op:"union", priority:40,
+ weight:{type:"ref", id:"lotomation:strange/shattered_weight"},
+ density:"lotomation:strange/shattered",
+ interpolation:[I;1,1,1]}

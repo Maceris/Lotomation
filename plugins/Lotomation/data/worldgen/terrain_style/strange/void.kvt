@@ -1,0 +1,2 @@
+/* Open sky over a deep sea, for the tendril, pillar, island and shattered realms */
+{kind:"shape", weight:{type:"ref", id:"lotomation:strange/void_weight"}, density:"lotomation:strange/void"}

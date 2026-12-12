@@ -1,0 +1,2 @@
+/* A fluorescent ceiling panel: steel and a glass diffuser around glowing tubes */
+{material:"glass", break:{hardness:0.3}}

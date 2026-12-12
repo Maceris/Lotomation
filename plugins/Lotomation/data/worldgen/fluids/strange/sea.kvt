@@ -1,0 +1,3 @@
+/* A deep sea: open space below y = -200 fills with water, under the void realms and at the
+   bottom of the chasms */
+{type:"level", level:-200.0, fluid:"lotomation:water"}

@@ -1,0 +1,5 @@
+/* Floating islands in three layers */
+{type:"max", args:[N;
+  {type:"ref", id:"lotomation:strange/islands_low"},
+  {type:"ref", id:"lotomation:strange/islands_mid"},
+  {type:"ref", id:"lotomation:strange/islands_high"}]}

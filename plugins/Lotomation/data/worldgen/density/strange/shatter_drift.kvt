@@ -1,0 +1,4 @@
+/* How far fragments drift, in blocks, by the height of their cell: not at all deep down, far
+   above the old surface */
+{type:"quantize", step:[I;20,16,20], arg:{type:"spline", arg:{type:"axis", axis:"y"},
+  points:[N;{x:-100.0, y:0.0}, {x:20.0, y:2.0}, {x:80.0, y:7.0}, {x:160.0, y:9.0}, {x:260.0, y:14.0}]}}

@@ -1,0 +1,4 @@
+/* Huge caverns under the ground */
+{kind:"overlay", op:"carve", priority:90,
+ weight:{type:"ref", id:"lotomation:strange/caverns_weight"},
+ density:"lotomation:strange/caverns"}

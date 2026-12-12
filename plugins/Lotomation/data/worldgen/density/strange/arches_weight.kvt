@@ -1,0 +1,2 @@
+/* Arches span the canyons and chasms */
+{type:"add", args:[N;{type:"ref", id:"lotomation:strange/canyons_weight"}, {type:"ref", id:"lotomation:strange/chasms_weight"}]}

@@ -1,0 +1,2 @@
+/* Huge boxes, a few of which the halls open into as great dark voids */
+{type:"subdivision", root_size:[I;384,96,384], min_size:[I;96,48,96], split_chance:0.6, axis_weights:[D;1.0,0.5,1.0]}

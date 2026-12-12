@@ -1,0 +1,5 @@
+/* Very tall chasms cut down to the sea */
+{kind:"overlay", op:"carve", priority:100,
+ weight:{type:"ref", id:"lotomation:strange/chasms_weight"},
+ density:"lotomation:strange/chasms",
+ interpolation:[I;2,8,2]}

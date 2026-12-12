@@ -1,0 +1,4 @@
+/* How far below the ground realms' surface a place is, in blocks; 0 elsewhere */
+{type:"mul", args:[N;
+  {type:"add", args:[N;{type:"ref", id:"lotomation:strange/height"}, {type:"neg", arg:{type:"axis", axis:"y"}}]},
+  {type:"ref", id:"lotomation:strange/ground_weight"}]}
