@@ -1,0 +1,6 @@
+/* A town's stall on its square, facing the middle */
+{type:"template", template:"lotomation:town/stall", rotation:"random",
+ anchor:{min_air:5, max_step:8},
+ adapt:{foundation:{block:"lotomation:cobblestone", max_depth:8}, carve:{max_height:8},
+        budget:{cut:300, fill:300}},
+ clearance:1, tags:[T;"lotomation:settlement"]}

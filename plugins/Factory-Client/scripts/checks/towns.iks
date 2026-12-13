@@ -1,0 +1,82 @@
+// A check of a town from the lotomation:towns structure set, in the seed 1 world: cell -1 -1, a
+// fountain in the middle of its flat paved square at -3632 16 -3235, with steps up or down to the
+// ground around the square's edges; its inn to the north-east with its door at -3610 17 -3251; its
+// chapel to the south, its door at -3645 17 -3215 and its altar inside; its smithy to the north,
+// open to the square at -3620 17 -3255; stalls and a notice board around the square; rows of stone
+// houses wall to wall along the cobbled streets near it, such as one with its door at
+// -3592 20 -3230; timber houses past them; and fields and barns at the streets' ends.
+// It saves a picture of each view, which a person compares with the comments; the checks make sure
+// their blocks are there. The places and anchors come from
+// "worldgen structures --world lotomation:overworld --seed 1 --area ...".
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/towns.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+
+game.check(game.newWorld("Towns check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+game.command("/time set noon");
+game.command("/gamemode spectator");
+
+// From the square's south side, looking north past the fountain at the smithy and the inn
+game.command("/tp -3629 20 -3212");
+game.check(game.waitForBlock(-3631, 17, -3234, "lotomation:water", 180), "the fountain's water");
+game.check(game.waitForBlock(-3629, 21, -3232, "lotomation:lantern", 60), "and its lantern");
+game.check(game.waitForBlock(-3610, 17, -3251, "lotomation:oak_door", 60), "and the inn's door");
+game.check(game.waitForBlock(-3645, 17, -3215, "lotomation:oak_door", 60), "and the chapel's door");
+game.check(game.waitForBlock(-3620, 16, -3255, "lotomation:cobblestone", 60), "and the smithy's floor");
+game.check(game.waitForBlock(-3592, 20, -3230, "lotomation:oak_door", 60), "and a stone house's door");
+game.sleep(4000);
+game.look(0, -10);
+await(t.frames(10));
+await(t.saveWindow(folder + "/town_square.png"));
+
+// From above, south of the square: the flat square with steps at its edges, the streets out from
+// it lined with stone houses and timber ones past them
+game.command("/tp -3629 55 -3170");
+game.sleep(10000);
+game.look(0, -35);
+await(t.frames(10));
+await(t.saveWindow(folder + "/town_above.png"));
+
+// Closer, south-east of the square: rows of two- and three-storey stone houses wall to wall along
+// the streets
+game.command("/tp -3590 45 -3170");
+game.sleep(6000);
+game.look(-20, -30);
+await(t.frames(10));
+await(t.saveWindow(folder + "/town_rows.png"));
+
+// Inside the inn's taproom, looking back at its door
+game.command("/tp -3602 18 -3251");
+game.sleep(3000);
+game.look(-90, -15);
+await(t.frames(10));
+await(t.saveWindow(folder + "/town_taproom.png"));
+
+// Inside the chapel, from its door: pews and the altar between its lanterns
+game.command("/tp -3645 18 -3213");
+game.sleep(3000);
+game.look(180, -10);
+await(t.frames(10));
+await(t.saveWindow(folder + "/town_chapel.png"));
+
+// Before the smithy's open front: the hearth's fire, the anvil and the smith's stock
+game.command("/tp -3620 19 -3249");
+game.sleep(3000);
+game.look(0, -15);
+await(t.frames(10));
+await(t.saveWindow(folder + "/town_smithy.png"));
+
+// The square at midnight, lit by the fountain's lantern and the buildings' around it
+game.command("/time set midnight");
+game.command("/tp -3629 20 -3212");
+game.sleep(3000);
+game.look(0, -10);
+await(t.frames(10));
+await(t.saveWindow(folder + "/town_night.png"));

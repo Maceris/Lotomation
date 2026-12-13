@@ -1,0 +1,17 @@
+/* A town square's fountain: a stone brick basin of water around a column with a lantern on top.
+   People meet beside it. */
+{ground:1,
+ palette:[N;
+  {key:".", block:"air"},
+  {key:"S", block:"lotomation:stone_bricks"},
+  {key:"~", block:"lotomation:water"},
+  {key:"s", block:"lotomation:stone_brick_slab[half=bottom]"},
+  {key:"L", block:"lotomation:lantern[attach=floor,facing=south]"}],
+ layers:[N;
+  {rows:[T;"SSSSSSS","SSSSSSS","SSSSSSS","SSSSSSS","SSSSSSS","SSSSSSS","SSSSSSS"]},
+  {rows:[T;"SSSSSSS","S~~~~~S","S~~~~~S","S~~S~~S","S~~~~~S","S~~~~~S","SSSSSSS"]},
+  {rows:[T;".......",".......",".......","...S...",".......",".......","......."]},
+  {rows:[T;".......",".......",".......","...S...",".......",".......","......."]},
+  {rows:[T;".......",".......",".......","...s...",".......",".......","......."]},
+  {rows:[T;".......",".......",".......","...L...",".......",".......","......."]}],
+ anchors:[N;{name:"meet", at:[I;3,2,6]}]}

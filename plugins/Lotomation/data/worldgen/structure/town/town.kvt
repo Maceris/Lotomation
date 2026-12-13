@@ -1,0 +1,22 @@
+/* A town: a paved square with a fountain in its middle and the inn, the chapel, the smithy, the
+   notice board and market stalls around it; cobbled main streets out from it with earthen side
+   lanes off them; stone houses near the square and timber cottages and farmhouses past them; and
+   fields and barns at the streets' ends. */
+{type:"village",
+ village:{center:"lotomation:town/fountain",
+          around:[T;"lotomation:town/inn", "lotomation:town/chapel", "lotomation:town/smithy",
+                  "lotomation:town/notice_board", "lotomation:town/stall",
+                  "lotomation:town/stall", "lotomation:town/stall", "lotomation:town/stall"],
+          green:26, square:"lotomation:stone_bricks",
+          square_steps:"lotomation:stone_brick_stairs[facing=north,half=bottom,shape=straight]",
+          houses:[N;{id:"lotomation:village/cottage", weight:3},
+                  {id:"lotomation:village/farmhouse"}],
+          count:[I;80,320],
+          core:[N;{id:"lotomation:town/stone_house"}], core_radius:150, core_gap:0,
+          outskirts:[N;{id:"lotomation:hamlet/field", weight:3}, {id:"lotomation:hamlet/barn"}],
+          outskirts_count:[I;14,28],
+          lanes:[I;5,7], length:[I;240,360], branches:[I;10,18], branch_length:[I;70,140],
+          lane:"lotomation:cobblestone", lane_width:5,
+          side_lane:"lotomation:dirt_path", side_lane_width:3,
+          path:"lotomation:dirt_path", path_width:1, gap:1, setback:1},
+ anchor:{max_step:28}, clearance:4, tags:[T;"lotomation:settlement", "lotomation:town"]}

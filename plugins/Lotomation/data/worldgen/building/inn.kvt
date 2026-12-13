@@ -1,0 +1,6 @@
+/* A town inn: three storeys of stone under a tiled roof, one big taproom below and dormitories
+   for travelers above, joined by ladders. */
+{width:[I;13,15], depth:[I;15,19], storeys:[I;3,3], storey_height:4,
+ materials:"lotomation:stone_tile", window_spacing:3, households:1,
+ rooms:{min_size:5, max_size:200, split_chance:0, first:"lotomation:taproom",
+        kinds:[N;{id:"lotomation:dormitory"}]}}

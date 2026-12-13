@@ -1,0 +1,25 @@
+/* A smithy: stone walls on three sides, open to the street at the front under a tiled roof, a
+   hearth with a fire and a chimney at the back, an anvil, a work table and the smith's stock. The
+   smith works at the hearth and the anvil. */
+{ground:1,
+ palette:[N;
+  {key:".", block:"air"},
+  {key:"c", block:"lotomation:cobblestone"},
+  {key:"W", block:"lotomation:stone_bricks"},
+  {key:"P", block:"lotomation:oak_log[axis=y]"},
+  {key:"F", block:"lotomation:fire"},
+  {key:"a", block:"lotomation:stone_brick_slab[half=top]"},
+  {key:"t", block:"lotomation:table"},
+  {key:"x", block:"lotomation:crate"},
+  {key:"b", block:"lotomation:barrel"},
+  {key:"L", block:"lotomation:lantern[attach=floor,facing=south]"},
+  {key:"R", block:"lotomation:roof_tiles"}],
+ layers:[N;
+  {rows:[T;"ccccccccc","ccccccccc","ccccccccc","ccccccccc","ccccccccc","ccccccccc","ccccccccc"]},
+  {rows:[T;"WWWWWWWWW","WWFW.txbW","W.......W","W...a..bW","WL......W","P.......P","P.......P"]},
+  {rows:[T;"WWWWWWWWW","WW.W....W","W.......W","W.......W","W.......W","P.......P","P.......P"]},
+  {rows:[T;"WWWWWWWWW","WW.W....W","W.......W","W.......W","W.......W","P.......P","P.......P"]},
+  {rows:[T;"RRWWWRRRR","RRW.WRRRR","RRRRRRRRR","RRRRRRRRR","RRRRRRRRR","RRRRRRRRR","RRRRRRRRR"]},
+  {rows:[T;"..WWW....","..W.W....",".........",".........",".........",".........","........."]}],
+ anchors:[N;{name:"work", at:[I;2,1,2]}, {name:"work", at:[I;4,1,4]},
+          {name:"door", at:[I;4,1,6]}]}

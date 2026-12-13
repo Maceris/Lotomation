@@ -1,0 +1,16 @@
+/* A town's notice board: a plank board between two posts under a little roof, where errands and
+   news are pinned. People read it standing in front. */
+{ground:1,
+ palette:[N;
+  {key:".", block:"air"},
+  {key:"c", block:"lotomation:cobblestone"},
+  {key:"P", block:"lotomation:oak_log[axis=y]"},
+  {key:"w", block:"lotomation:oak_planks"},
+  {key:"s", block:"lotomation:oak_slab[half=bottom]"}],
+ layers:[N;
+  {rows:[T;"ccccc","ccccc"]},
+  {rows:[T;"P...P","....."]},
+  {rows:[T;"PwwwP","....."]},
+  {rows:[T;"PwwwP","....."]},
+  {rows:[T;"sssss","....."]}],
+ anchors:[N;{name:"read", at:[I;2,1,1]}, {name:"door", at:[I;2,1,1]}]}

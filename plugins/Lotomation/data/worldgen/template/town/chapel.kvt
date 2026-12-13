@@ -1,0 +1,33 @@
+/* A town chapel: stone walls under a steep tiled roof, windows down both sides, pews facing an
+   altar between two lanterns at the far end, and lanterns on the walls. People pray before the
+   altar. */
+{ground:1,
+ palette:[N;
+  {key:".", block:"air"},
+  {key:"c", block:"lotomation:cobblestone"},
+  {key:"W", block:"lotomation:stone_bricks"},
+  {key:"A", block:"lotomation:stone_bricks"},
+  {key:"e", block:"lotomation:window[facing=east]"},
+  {key:"n", block:"lotomation:window[facing=north]"},
+  {key:"D", block:"lotomation:oak_door[facing=north,half=lower,hinge=left,open=false]"},
+  {key:"U", block:"lotomation:oak_door[facing=north,half=upper,hinge=left,open=false]"},
+  {key:"B", block:"lotomation:bench[facing=north]"},
+  {key:"L", block:"lotomation:lantern[attach=floor,facing=south]"},
+  {key:"H", block:"lotomation:lantern[attach=wall,facing=north]"},
+  {key:"h", block:"lotomation:lantern[attach=wall,facing=south]"},
+  {key:"E", block:"lotomation:roof_tile_stairs[facing=east,half=bottom,shape=straight]"},
+  {key:"w", block:"lotomation:roof_tile_stairs[facing=west,half=bottom,shape=straight]"},
+  {key:"s", block:"lotomation:roof_tile_slab[half=bottom]"}],
+ layers:[N;
+  {rows:[T;"ccccccccc","ccccccccc","ccccccccc","ccccccccc","ccccccccc","ccccccccc","ccccccccc","ccccccccc","ccccccccc","ccccccccc","ccccccccc","ccccccccc","ccccccccc"]},
+  {rows:[T;"WWWWWWWWW","W..LAL..W","W.......W","W.......W","WBBB.BBBW","W.......W","WBBB.BBBW","W.......W","WBBB.BBBW","W.......W","WBBB.BBBW","W.......W","WWWWDWWWW"]},
+  {rows:[T;"WWnWWWnWW","W.......W","W.......W","e.......e","W.......W","W.......W","e.......e","W.......W","W.......W","e.......e","W.......W","W.......W","WWWWUWWWW"]},
+  {rows:[T;"WWnWWWnWW","WH.....HW","W.......W","e.......e","W.......W","W.......W","e.......e","W.......W","W.......W","e.......e","W.......W","Wh.....hW","WWWWWWWWW"]},
+  {rows:[T;"WWWWWWWWW","W.......W","W.......W","W.......W","W.......W","W.......W","W.......W","W.......W","W.......W","W.......W","W.......W","W.......W","WWWWWWWWW"]},
+  {rows:[T;"WWWWWWWWW","W.......W","W.......W","W.......W","W.......W","W.......W","W.......W","W.......W","W.......W","W.......W","W.......W","W.......W","WWWWWWWWW"]},
+  {rows:[T;"EWWWWWWWw","E.......w","E.......w","E.......w","E.......w","E.......w","E.......w","E.......w","E.......w","E.......w","E.......w","E.......w","EWWWWWWWw"]},
+  {rows:[T;".EWWWWWw.",".E.....w.",".E.....w.",".E.....w.",".E.....w.",".E.....w.",".E.....w.",".E.....w.",".E.....w.",".E.....w.",".E.....w.",".E.....w.",".EWWWWWw."]},
+  {rows:[T;"..EWWWw..","..E...w..","..E...w..","..E...w..","..E...w..","..E...w..","..E...w..","..E...w..","..E...w..","..E...w..","..E...w..","..E...w..","..EWWWw.."]},
+  {rows:[T;"...EWw...","...E.w...","...E.w...","...E.w...","...E.w...","...E.w...","...E.w...","...E.w...","...E.w...","...E.w...","...E.w...","...E.w...","...EWw..."]},
+  {rows:[T;"....s....","....s....","....s....","....s....","....s....","....s....","....s....","....s....","....s....","....s....","....s....","....s....","....s...."]}],
+ anchors:[N;{name:"pray", at:[I;4,1,2]}, {name:"door", at:[I;4,1,12]}]}

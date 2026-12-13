@@ -1,6 +1,6 @@
-/* A town house: one to three storeys of stone under a tiled roof. */
-{width:[I;7,11], depth:[I;9,15], storeys:[I;1,3], storey_height:4,
- materials:"lotomation:stone_tile", window_spacing:2,
+/* A town house: two or three storeys of stone under a tiled roof, a household to each storey. */
+{width:[I;7,11], depth:[I;9,15], storeys:[I;2,3], storey_height:4,
+ materials:"lotomation:stone_tile", window_spacing:2, households_per_storey:1,
  rooms:{min_size:4, max_size:6, split_chance:0.7, first:"lotomation:hall",
         kinds:[N;{id:"lotomation:bedroom", weight:3}, {id:"lotomation:kitchen"},
               {id:"lotomation:storeroom"}]}}

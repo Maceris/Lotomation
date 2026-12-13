@@ -1,0 +1,17 @@
+/* A market stall: a counter at the front under a tiled awning on four posts, with crates and a
+   barrel of goods at the back. The seller stands behind the counter. */
+{ground:1,
+ palette:[N;
+  {key:".", block:"air"},
+  {key:"c", block:"lotomation:cobblestone"},
+  {key:"P", block:"lotomation:oak_log[axis=y]"},
+  {key:"t", block:"lotomation:table"},
+  {key:"x", block:"lotomation:crate"},
+  {key:"b", block:"lotomation:barrel"},
+  {key:"s", block:"lotomation:roof_tile_slab[half=bottom]"}],
+ layers:[N;
+  {rows:[T;"ccccc","ccccc","ccccc","ccccc"]},
+  {rows:[T;"PxbxP",".....",".....","PtttP"]},
+  {rows:[T;"P...P",".....",".....","P...P"]},
+  {rows:[T;"sssss","sssss","sssss","sssss"]}],
+ anchors:[N;{name:"work", at:[I;2,1,2]}, {name:"door", at:[I;2,1,3]}]}

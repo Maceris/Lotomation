@@ -1,0 +1,6 @@
+/* A town's inn, facing its square */
+{type:"building", building:"lotomation:inn", rotation:"random",
+ anchor:{min_air:16, max_step:8},
+ adapt:{foundation:{block:"lotomation:cobblestone", max_depth:8}, carve:{max_height:8},
+        budget:{cut:1500, fill:1500}},
+ clearance:3, tags:[T;"lotomation:settlement"]}

@@ -13,7 +13,7 @@ Where people live: cities, towns, villages, hamlets, and the lone places between
 | Kind | People | Across, with fields and outskirts | Placed by | Has |
 | --- | --- | --- | --- | --- |
 | **City** | 10,000 to 30,000 | 3 to 6 km, a dense core of 1 to 2 km | Networks site, its own tier | Districts, walls and gates, markets, guilds, a newspaper, a post, a garrison, temples |
-| **Town** | 1,000 to 3,000 | 1 to 2 km, a dense part of about 1 km | Networks site, its own tier | A main street, a market, an inn, a smithy, a notice board, a post, maybe a printer |
+| **Town** | 1,000 to 3,000 | 1 to 2 km, a dense part of about 1 km | Structure set now; a Networks site joined to roads later | A main street, a market, an inn, a smithy, a notice board, a post, maybe a printer |
 | **Village** | 100 to 500 | 0.5 to 1 km, at most 1.5 km | Structure set now; a Networks site joined to roads later | Farms, a well, a shrine, a tavern or a headman's house |
 | **Hamlet** | 10 to 60 | About 100 m | Structure set | A few houses, one trade |
 | **Road stop** | 5 to 100 | Up to a few hundred meters | Along major roads | Inns, waystations, forts, toll bridges |
@@ -142,7 +142,7 @@ The `lotomation:lone_places` structure set ([Structures](../World%20Generation/F
   - A well with a tiled roof.
   - A cottage: one storey of plaster between oak posts under thatch, a hall the door opens into and a room or two (bedroom, kitchen or storeroom).
   - A farmhouse: the same on two storeys, joined by a ladder, bedrooms upstairs as often as down.
-- **Buildings are put together from parts** ([Buildings](../World%20Generation/Generation%20Data%20Format.md#buildings)): a material set for the culture's look, room kinds with their furniture, and a plan of sizes and storeys. A town's `stone_house`, stone under a tiled roof, is written but not placed yet.
+- **Buildings are put together from parts** ([Buildings](../World%20Generation/Generation%20Data%20Format.md#buildings)): a material set for the culture's look, room kinds with their furniture, and a plan of sizes and storeys. Each building says how many households live in it, as a whole and per storey.
 - **Anchors are there; nobody lives there yet.** Beds, chairs and benches mark `sleep`, `eat` and `sit`, and each building marks its `door`. People come with [Population](Population.md); a hermit's cabin is then a cabin with someone in it.
 - **Upper and lower floors pick rooms alike.** A plan can't yet keep bedrooms upstairs and the kitchen down.
 - **The `settlements` option doesn't reach world generation yet,** so lone places appear in every overworld.
@@ -158,11 +158,11 @@ The `lotomation:hamlets` structure set places a hamlet ([Groups](../World%20Gene
 - **Each piece stands on its own ground,** up to 8 blocks above or below the well, so a hamlet climbs a slope piece by piece.
 - **Households and their trade come with Population.** A hamlet has beds for a few households and a barn to work in; who lives there and what the farmer sells come later.
 - **Checked** in game by `plugins/Factory-Client/scripts/checks/hamlets.iks`, which visits a hamlet in the seed 1 world and pictures it from above, from beside the well and inside its barn by day and at night.
-- **They give way to villages:** no hamlet stands inside a village's lands.
+- **They give way to villages and towns:** no hamlet stands inside a village's or a town's lands.
 
 # Villages
 
-The `lotomation:villages` structure set places a village ([Villages](../World%20Generation/Generation%20Data%20Format.md#villages)) in plains and forests: a cell every 3,000 m, of which 90% try, each trying a few sites in its cell. In the seed 1 world more than half the cells that try hold one, so villages come about 2 to 4 km apart, as [Spacing](#spacing) asks for `normal`. They are placed before hamlets and lone places, which keep out of them.
+The `lotomation:villages` structure set places a village ([Villages](../World%20Generation/Generation%20Data%20Format.md#villages)) in plains and forests: a cell every 3,000 m, of which 90% try, each trying a few sites in its cell. In the seed 1 world more than half the cells that try hold one, so villages come about 2 to 4 km apart, as [Spacing](#spacing) asks for `normal`. They are placed after towns, which they keep out of, and before hamlets and lone places, which keep out of them.
 
 - **What one holds:** a well on a green, with a tavern and a shrine facing it; three to five lanes of packed earth wandering out from the green with side lanes off them; 40 to 90 cottages and farmhouses along both sides of the lanes, each facing its lane with a path from its door; and fields and barns at the lanes' far ends. A village is about 200 to 350 m across, the built-up part of a village of 100 to 200 people ([Built-Up Parts](#built-up-parts)).
 - **The tavern** is one big taproom below, with a counter whose anchor is `work`, tables, benches and barrels, and a loft above where travelers sleep. **The shrine** is a stone floor under a tiled roof on four posts, with an altar between two lanterns and a `pray` anchor before it.
@@ -171,6 +171,16 @@ The `lotomation:villages` structure set places a village ([Villages](../World%20
 - **Woods stay between the houses:** trees keep off each house and lane, not the whole village.
 - **Not yet:** a headman's house, roads joining villages to each other and to towns, and who lives there, which comes with [Population](Population.md).
 - **Checked** in game by `plugins/Factory-Client/scripts/checks/villages.iks`, which visits a village in the seed 1 world and pictures its green, its lanes from above and along one, its taproom, its fields and barn, and its green at night.
+
+# Towns
+
+The `lotomation:towns` structure set places a town ([Towns](../World%20Generation/Generation%20Data%20Format.md#towns)) in plains and forests: a cell every 6,000 m, of which 90% try, each trying a few sites in its cell. In the seed 1 world about two thirds of the cells that try hold one, so towns come about 7 to 9 km apart, as [Spacing](#spacing) asks for `normal`. They are placed before every other set, so villages, hamlets and lone places keep out of them.
+
+- **What one holds:** a flat stone-paved square with stone steps up or down to the ground at its edges, a fountain in its middle and around it the inn, the chapel, the smithy, a notice board and market stalls, each facing the fountain; five to seven cobbled streets out from the square with earthen side lanes off them; rows of two- and three-storey stone houses wall to wall along the streets within about 150 m of the square, timber cottages and farmhouses past them, each with a path from its door; and fields and barns at the streets' ends.
+- **Its buildings:** the inn is three storeys of stone, a taproom below and dormitories above; the chapel has pews facing an altar between lanterns, with a `pray` anchor; the smithy is open to the square, with a hearth's fire, an anvil and `work` anchors at both; stalls have a counter with a `work` anchor behind it; the notice board has a `read` anchor in front.
+- **How many live there:** a stone house has a household to each storey, a cottage or farmhouse one, the inn the innkeeper's. Towns in the seed 1 world hold about 160 to 340 households, 350 to 750 adults, in a built-up part about 450 to 500 m across: the size of a town of 1,000 ([Built-Up Parts](#built-up-parts)), with the smaller ones nearer a big village.
+- **Not yet:** back lanes with a second row of houses behind the streets, which would bring towns to the 450 to 1,400 households the plan asks for; a post and a printer; and roads joining towns to villages and cities.
+- **Checked** in game by `plugins/Factory-Client/scripts/checks/towns.iks`, which visits a town in the seed 1 world and pictures its square, the town from above, rows of stone houses, the inn's taproom, the chapel, the smithy and the square at night.
 
 # What a Settlement Plan Adds
 

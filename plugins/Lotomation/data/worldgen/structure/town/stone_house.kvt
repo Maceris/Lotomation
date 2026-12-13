@@ -1,0 +1,7 @@
+/* A stone house near a town's square, on a deep foundation so streets up hillsides are lined with
+   houses */
+{type:"building", building:"lotomation:stone_house", rotation:"random",
+ anchor:{min_air:14, max_step:6},
+ adapt:{foundation:{block:"lotomation:cobblestone", max_depth:8}, carve:{max_height:8},
+        budget:{cut:500, fill:500}},
+ clearance:2, tags:[T;"lotomation:settlement"]}

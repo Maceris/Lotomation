@@ -516,6 +516,31 @@ A village is laid out along lanes. A middle piece stands on a green with public 
 - **Footprints by parts:** trees and plants keep `clearance` away from each piece and each stretch of lane, not the whole village, so woods can stand between its houses. Later sets' structures keep out of the whole village's box.
 - A village's pieces can't be groups or villages.
 
+### Towns
+
+A town is a village with three more things, all optional, so the same type lays out both:
+
+```
+// structure: lotomation:town/town
+{type:"village",
+ village:{center:"lotomation:town/fountain",
+          around:[T;"lotomation:town/inn", "lotomation:town/chapel", "lotomation:town/smithy",
+                  "lotomation:town/notice_board", "lotomation:town/stall", ...],
+          green:26, square:"lotomation:stone_bricks",
+          square_steps:"lotomation:stone_brick_stairs[facing=north,half=bottom,shape=straight]",
+          houses:[N;{id:"lotomation:village/cottage", weight:3}, {id:"lotomation:village/farmhouse"}],
+          count:[I;80,320],
+          core:[N;{id:"lotomation:town/stone_house"}], core_radius:150, core_gap:0,
+          lanes:[I;5,7], length:[I;240,360], branches:[I;10,18], branch_length:[I;70,140],
+          lane:"lotomation:cobblestone", lane_width:5,
+          side_lane:"lotomation:dirt_path", side_lane_width:3, ...},
+ anchor:{max_step:28}, clearance:4}
+```
+
+- **A square:** `square` paves the green, a square `green` blocks each way from the middle, flat at one height: the middle of the heights of the ground under it, so it cuts about as much as it fills, by at most 8 blocks a column. The middle and the public places on it stand at its height. Where the ground around it is higher or lower, rings of `square_steps` (stairs written rising to the north; the square's block when not given) step up or down to the ground a block at a time, up to 8 rings out. Lanes cross the square at its height and leave it by the steps; they and paths aren't laid over it or its steps, and houses keep 2 blocks off it.
+- **Streets and side lanes:** `side_lane` and `side_lane_width` make side lanes of another block and width than the main lanes from the green (the lanes' by default), such as cobbled streets with earthen lanes off them.
+- **A core:** houses whose place along a lane is nearer the middle than `core_radius` come from `core` (weighted) instead of `houses`, such as stone town houses near the square and timber ones past them. `core_gap` (the `gap` by default) is how far core houses keep from other pieces; at 0 they stand wall to wall in rows. In the core there is a place beside the lanes every block instead of every few, so rows close up.
+
 ## Buildings
 
 A building is put together from parts instead of drawn whole, so one file makes many different houses. Each instance rolls its size, splits its storeys into rooms and furnishes them from its own seed.
@@ -553,6 +578,7 @@ A building is put together from parts instead of drawn whole, so one file makes 
   - `width` (west to east, across the roof's slope) and `depth` (north to south, along the ridge) are ranges, outer walls included, from 4 to 64. `storeys` is a range from 1 to 8 (1 by default), and `storey_height` (4 by default, at least 3) counts a floor and the room above it.
   - `rooms`: each storey splits into rooms with `subdivision`'s splitter, at least `min_size` and at most `max_size` across, a room's wall on one side included, and `split_chance` (0.6 by default). The door opens into a ground floor room of kind `first`; every other room picks from `kinds` by weight among those whose `area` fits, or stays empty.
   - `window_spacing` (3 by default; 0 for none) spaces windows along the outer walls, centered, one block above the floor's first, where nothing inside meets the wall.
+  - `households` (0 by default) is how many households live in the whole building, and `households_per_storey` (0 by default) how many more live on each storey it was rolled: a cottage has one, a town house of three storeys one to each floor, a barn or a chapel none. [Population](../People/Population.md#households) puts a household in each. `worldgen structures` adds them up for each village and town.
   - A building of more than one storey needs a `ladder`.
 - **Rooms:** `area` is the floor a kind fits, least and most (any by default). `items` are templates written with their back to the north, placed in order: `wall` against a wall, `corner` in a corner, `middle` away from the walls in a random turn, each `count` times (a range, 1 by default). A piece goes only where people can still reach the door, the ladder, every doorway and every piece already placed; one that fits nowhere is left out. Its anchors become the building's.
 - **What gets built:**

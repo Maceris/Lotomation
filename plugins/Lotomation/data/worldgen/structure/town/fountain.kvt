@@ -1,0 +1,6 @@
+/* The fountain in the middle of a town's square */
+{type:"template", template:"lotomation:town/fountain", rotation:"none",
+ anchor:{min_air:6, max_step:8},
+ adapt:{foundation:{block:"lotomation:stone_bricks", max_depth:8}, carve:{max_height:8},
+        budget:{cut:400, fill:400}},
+ clearance:2, tags:[T;"lotomation:settlement"]}

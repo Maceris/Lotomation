@@ -1,6 +1,6 @@
 /* A village cottage: one storey of timber and thatch, a hall and a room or two. */
 {width:[I;7,9], depth:[I;9,13], storeys:[I;1,1], storey_height:4,
- materials:"lotomation:timber_thatch", window_spacing:3,
+ materials:"lotomation:timber_thatch", window_spacing:3, households:1,
  rooms:{min_size:4, max_size:7, split_chance:0.6, first:"lotomation:hall",
         kinds:[N;{id:"lotomation:bedroom", weight:3}, {id:"lotomation:kitchen"},
               {id:"lotomation:storeroom"}]}}
