@@ -80,10 +80,12 @@ A **structure set** places structures over a grid of cells, at most one in each;
 
 - **Blocks turn with the template:** a quarter turn turns `facing`, the sides a fence joins and a horizontal `axis`, so stairs, beds, doors and logs face the right way.
 - **Buildings are put together, not drawn:** a structure of type `building` rolls its size, splits its storeys into rooms with `BoxSubdivision`, joins them with doorways and a ladder, and furnishes them from small templates, all from its own seed. Its size is rolled when the cell is placed, which is cheap; the blocks are put together only when a chunk it reaches is stamped. The furniture's anchors, such as where people sleep, become the building's ([Buildings](Generation%20Data%20Format.md#buildings)).
-- **Each rejected cell says why** (no roll, biome, ground too steep, under water, over budget), which the [command line tools](Generation%20Debug%20Tooling.md#2-cli-tools) print.
+- **Groups place several structures together:** a middle piece, and others in a ring around it, each turned to face the middle and fitted to its own ground within a step of the middle's height, with paths laid from their doors to it. A hamlet is a group ([Groups](Generation%20Data%20Format.md#groups)).
+- **Earlier sets keep their places:** sets are placed in ID order, and a structure that would overlap one an earlier set placed gives way. Its cell reads the earlier set's cells, which never read a later set's, so the order of chunks still doesn't matter.
+- **Each rejected cell says why** (no roll, biome, ground too steep, under water, over budget, too near an earlier set's structure, too few pieces of a group fit), which the [command line tools](Generation%20Debug%20Tooling.md#2-cli-tools) print.
 - **Still to come:**
   - Terrain requirements that pick ground: a slope range or height span, so a mountainside village requires steep ground and a farmstead flat ground.
-  - Structures of several pieces that adapt one by one, so a village steps down a hill in terraces instead of sitting on one slab.
+  - Paths that follow the ground's steps with stairs or slabs, and bend around what is in their way instead of stopping at it.
 - Placement over cells, loot and templates stay as in [Generation Data Format](Generation%20Data%20Format.md#structures).
 
 # Networks
@@ -110,7 +112,7 @@ Runs after every layer has stamped the chunk, so it knows the chunk's finished b
 # Order of Work
 
 1. **The final pass:** snow and ice with `sky_open`, once the fill channel exists.
-2. **Villages on the structure machinery:** hamlets of a few buildings, then villages whose pieces adapt one by one.
+2. **Villages on the structure machinery:** village sites, laid out as groups of houses along lanes, with a village's public places.
 3. **Networks:** sites, roads and cities that expand in levels.
 4. **Worldgen Lab:** show instances, footprints and edits, with a switch for each layer and placed feature, as each step lands.
 

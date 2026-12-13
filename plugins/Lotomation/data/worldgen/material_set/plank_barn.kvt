@@ -1,0 +1,8 @@
+/* A farm building: oak plank walls between log posts on a cobblestone sill, a plank threshing floor
+   and a thatch roof. Small windows let a little light in. */
+{wall:"lotomation:oak_planks", frame:"lotomation:oak_log[axis=y]", sill:"lotomation:cobblestone",
+ floor:"lotomation:oak_planks", gable:"lotomation:oak_planks",
+ roof_stairs:"lotomation:thatch_stairs[facing=east,half=bottom,shape=straight]",
+ roof_slab:"lotomation:thatch_slab[half=bottom]",
+ window:"lotomation:window[facing=north]",
+ door:"lotomation:oak_door[facing=north,half=lower,hinge=left,open=false]"}

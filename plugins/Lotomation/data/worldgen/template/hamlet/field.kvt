@@ -1,0 +1,15 @@
+/* A fenced wheat field with a ditch of water down the middle and a gap in the fence at the front
+   (south), where its door anchor starts the path. Spaces keep the ground under the fence. */
+{ground:1,
+ palette:[N;
+  {key:".", block:"air"},
+  {key:"d", block:"lotomation:farmland"},
+  {key:"~", block:"lotomation:water"},
+  {key:"w", block:"lotomation:wheat"},
+  {key:"f", block:"lotomation:oak_fence"}],
+ layers:[N;
+  {rows:[T;"         "," ddddddd "," ddddddd "," ddddddd "," ~~~~~~~ "," ddddddd "," ddddddd ",
+          " ddddddd ","         "]},
+  {rows:[T;"fffffffff","fwwwwwwwf","fwwwwwwwf","fwwwwwwwf","f.......f","fwwwwwwwf","fwwwwwwwf",
+          "fwwwwwwwf","ffff.ffff"]}],
+ anchors:[N;{name:"door", at:[I;4,1,8]}]}

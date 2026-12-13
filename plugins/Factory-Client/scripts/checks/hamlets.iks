@@ -1,0 +1,56 @@
+// A check of a hamlet from the lotomation:hamlets structure set, in the seed 1 world: cell 0 0, a
+// well in the middle at 200 24 70; a barn to the south-west with its door at 182 25 90; a
+// farmhouse up the slope to the west with its door at 178 33 67; cottages to the north, east and
+// north-west with their doors at 203 22 50, 211 24 65 and 192 26 78; and a wheat field to the
+// south-west. Each faces the well, with a dirt path from its door or gate to it.
+// It saves a picture of each view, which a person compares with the comments; the checks make sure
+// their blocks are there. The places and anchors come from
+// "worldgen structures --world lotomation:overworld --seed 1 --area ...".
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/hamlets.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+
+game.check(game.newWorld("Hamlets check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+game.command("/time set noon");
+game.command("/gamemode spectator");
+
+// From high in the south: the well in the middle, the cottages beyond it, the farmhouse up to the
+// left, the barn and the field in front, and paths from each door to the well
+game.command("/tp 198 75 135");
+game.check(game.waitForBlock(202, 25, 72, "lotomation:water", 90), "the well's water is there");
+game.check(game.waitForBlock(182, 25, 90, "lotomation:oak_door", 30), "and the barn's door");
+game.check(game.waitForBlock(178, 33, 67, "lotomation:oak_door", 30), "and the farmhouse's door");
+game.check(game.waitForBlock(203, 22, 50, "lotomation:oak_door", 30), "and a cottage's door");
+game.check(game.waitForBlock(195, 27, 86, "lotomation:wheat", 30), "and the field's wheat");
+game.sleep(5000);
+game.look(0, -36);
+await(t.frames(10));
+await(t.saveWindow(folder + "/hamlet_above.png"));
+
+// Beside the well, looking north down the slope to a cottage's door and the path to it
+game.command("/tp 202 28 79");
+game.sleep(3000);
+game.look(0, -8);
+await(t.frames(10));
+await(t.saveWindow(folder + "/hamlet_ground.png"));
+
+// Inside the barn, its door at the back, looking south: hay, crates, the workbench and the lanterns
+// on the walls
+game.command("/tp 182 26 92");
+game.sleep(3000);
+game.look(180, -20);
+await(t.frames(10));
+await(t.saveWindow(folder + "/hamlet_barn.png"));
+
+// The same at midnight, lit only by its lanterns
+game.command("/time set midnight");
+game.sleep(2000);
+await(t.frames(10));
+await(t.saveWindow(folder + "/hamlet_barn_night.png"));

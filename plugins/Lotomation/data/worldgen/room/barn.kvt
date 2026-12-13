@@ -1,0 +1,8 @@
+/* A barn's floor: hay, stores and a workbench. Lanterns hang on the walls, their flames shut in
+   glass and kept up off the hay. */
+{items:[N;
+  {template:"lotomation:furniture/workbench", place:"wall"},
+  {template:"lotomation:furniture/wall_lantern", place:"wall", count:[I;3,4]},
+  {template:"lotomation:furniture/hay_bale", place:"wall", count:[I;2,5]},
+  {template:"lotomation:furniture/stacked_crates", place:"corner", count:[I;1,2]},
+  {template:"lotomation:furniture/barrel", place:"corner", count:[I;0,2]}]}

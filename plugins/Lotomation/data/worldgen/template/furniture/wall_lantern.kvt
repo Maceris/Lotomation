@@ -1,0 +1,4 @@
+/* A lantern hung on the wall at head height, out of reach of anything that burns. The floor
+   under it stays free to stand on. */
+{palette:[N;{key:"L", block:"lotomation:lantern[attach=wall,facing=north]"}],
+ layers:[N;{rows:[T;" "]}, {rows:[T;" "]}, {rows:[T;"L"]}]}

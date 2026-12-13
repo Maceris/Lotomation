@@ -1,0 +1,7 @@
+/* A work table with a crate of tools beside it, against the wall. Someone works standing at the
+   table. */
+{palette:[N;
+  {key:"t", block:"lotomation:table"},
+  {key:"c", block:"lotomation:crate"}],
+ layers:[N;{rows:[T;"tc"]}],
+ anchors:[N;{name:"work", at:[I;0,0,0]}]}

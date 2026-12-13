@@ -1,0 +1,5 @@
+/* A barn: one tall open floor of plank and thatch, where a hamlet's farmer works. */
+{width:[I;9,11], depth:[I;11,15], storeys:[I;1,1], storey_height:5,
+ materials:"lotomation:plank_barn", window_spacing:4,
+ rooms:{min_size:4, max_size:64, split_chance:0, first:"lotomation:barn",
+        kinds:[N;{id:"lotomation:barn"}]}}

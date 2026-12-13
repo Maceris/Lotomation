@@ -147,6 +147,17 @@ The `lotomation:lone_places` structure set ([Structures](../World%20Generation/F
 - **Upper and lower floors pick rooms alike.** A plan can't yet keep bedrooms upstairs and the kitchen down.
 - **The `settlements` option doesn't reach world generation yet,** so lone places appear in every overworld.
 - **Checked** in game by `plugins/Factory-Client/scripts/checks/structures.iks`, which visits a cabin, a cottage, a farmhouse and a well in the seed 1 world and pictures them, inside and out, by day and at night.
+- **They give way to hamlets:** a lone place that would stand inside a hamlet isn't placed.
+
+# Hamlets
+
+The `lotomation:hamlets` structure set places a hamlet ([Groups](../World%20Generation/Generation%20Data%20Format.md#groups)) in plains and forests: a cell every 1,000 m, of which 80% try, so about one every 4 to 5 square kilometers once water, mountains, rough ground and too few pieces fitting turn most down. That is a few per village spacing.
+
+- **What one holds:** a well in the middle; a barn, the hamlet's one trade, with hay, stores, lanterns hung high on its walls and a workbench whose anchor is `work`; and three to six more of cottages, farmhouses and fenced wheat fields, about 15 to 35 m from the well. A hamlet is about 100 m across.
+- **Everything faces the well:** each building's door and each field's gate is on the side toward it, and a dirt path two blocks wide runs from each to the well.
+- **Each piece stands on its own ground,** up to 8 blocks above or below the well, so a hamlet climbs a slope piece by piece.
+- **Households and their trade come with Population.** A hamlet has beds for a few households and a barn to work in; who lives there and what the farmer sells come later.
+- **Checked** in game by `plugins/Factory-Client/scripts/checks/hamlets.iks`, which visits a hamlet in the seed 1 world and pictures it from above, from beside the well and inside its barn by day and at night.
 
 # What a Settlement Plan Adds
 

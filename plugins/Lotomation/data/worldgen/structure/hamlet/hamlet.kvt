@@ -1,0 +1,7 @@
+/* A hamlet: a few houses, a barn and fields around a well, with paths from every door to it */
+{type:"group",
+ group:{center:"lotomation:lone/well", always:[T;"lotomation:hamlet/barn"],
+        pieces:[N;{id:"lotomation:lone/cottage", weight:4}, {id:"lotomation:lone/farmhouse"},
+                {id:"lotomation:hamlet/field", weight:2}],
+        count:[I;4,7], radius:[I;14,34], gap:3, path:"lotomation:dirt_path", path_width:2},
+ anchor:{max_step:8}, clearance:4}

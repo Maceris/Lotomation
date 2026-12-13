@@ -40,7 +40,7 @@ Guiding rule: **the types are fixed in code, the configurations are data.** Ever
 | `worldgen/feature/`        | Placed things, any size           | `block`, `tree`, `column`, `blob`, `scatter`, `template`, ... |
 | `worldgen/placed_feature/` | Feature + where/how often         | placement modifiers                                          |
 | `worldgen/tree_species/`   | A kind of tree                    | shape types: `broadleaf`, `conifer`, `palm`, ...             |
-| `worldgen/structure/`      | Villages, ruins, buildings        | `template`, `building`; `jigsaw` later                       |
+| `worldgen/structure/`      | Villages, ruins, buildings        | `template`, `building`, `group`; `jigsaw` later              |
 | `worldgen/structure_set/`  | Structure grid placement          | one type                                                     |
 | `worldgen/network/`        | Settlement sites and their roads  | site, graph and route types                                  |
 | `worldgen/cover_rules/`    | The final pass: snow and ice      | rule and condition types, as block rules                     |
@@ -450,7 +450,7 @@ How structures are placed and fitted to the ground is in [Features and Structure
   - `anchors` names points people aim at, `{name:"sleep", at:[I;x,y,z]}` with the cell counted from the template's north-west bottom corner. They turn with the template. A bed's head is `sleep`, a chair at a table `eat`, a bench `sit`; a building's door is `door`.
   - A container will reference a loot table instead of fixed contents ([Loot Tables](#loot-tables)).
 - **Structures:**
-  - `type` is `template`, built from one `template`, or `building`, put together from a `building` ([Buildings](#buildings)). `jigsaw` comes later.
+  - `type` is `template`, built from one `template`; `building`, put together from a `building` ([Buildings](#buildings)); or `group`, several structures placed together ([Groups](#groups)). `jigsaw` comes later.
   - `rotation` is `random`, a quarter turn rolled per instance, or `none`.
   - **Anchor** (`anchor`): `min_air` (open blocks above the anchor, 4 by default) and `max_step` (how far any column's ground may be from the anchor's height, 3 by default). Terrain requirements that pick ground (`slope`, `height_span`) and anchor types other than the floor come later.
   - **Adaptation** (`adapt`):
@@ -463,6 +463,28 @@ How structures are placed and fitted to the ground is in [Features and Structure
   - `spacing` is the cells' size across, in blocks. A structure starts at least `separation` in from its cell's east and south edges, so neighbors never touch.
   - `chance` (1 by default) is how likely a cell is to try.
   - `y_range` bounds the anchor's height (-64 to 320 by default); the search for the ground starts at its top.
+  - Sets are placed in ID order, and a structure whose footprint would overlap one an earlier set placed gives way, so a lone place never stands inside a hamlet.
+
+## Groups
+
+A group places several structures together, such as a hamlet's houses, barn and fields around its well. Its middle piece is placed like any structure; the others stand in a ring around it, each turned so its front (the south side as written) faces the middle, and each fitted to its own ground, so a hamlet follows a slope instead of sitting on one slab.
+
+```
+// structure: lotomation:hamlet/hamlet
+{type:"group",
+ group:{center:"lotomation:lone/well", always:[T;"lotomation:hamlet/barn"],
+        pieces:[N;{id:"lotomation:lone/cottage", weight:4}, {id:"lotomation:lone/farmhouse"},
+                {id:"lotomation:hamlet/field", weight:2}],
+        count:[I;4,7], radius:[I;14,34], gap:3, path:"lotomation:dirt_path", path_width:2},
+ anchor:{max_step:8}, clearance:4}
+```
+
+- `center` is the structure in the middle (optional). Without one, the middle needs only ground in one of the set's biomes.
+- `always` are placed once each, first, such as a hamlet's one trade; `pieces` (weighted, as in a structure set) fill the rest. `count` is how many stand around the middle, fewest and most (3 to 6 by default), counting the ones always placed; if fewer than the fewest fit, the cell holds nothing.
+- `radius` is how far each piece's middle is from the group's, nearest and farthest (10 to 30 by default). Each piece tries a dozen places in the ring and keeps `gap` blocks (3 by default) from every piece already placed; one that fits nowhere is left out.
+- Pieces keep their own `anchor` and `adapt`; the group's `anchor` `max_step` is how far a piece's anchor may be above or below the middle's. Its `clearance` keeps trees and plants out of the whole group, paths included, so a hamlet stands in a clearing.
+- `path` (optional) is the block laid on top of the ground from each piece's `door` anchor, or its middle if it has none, straight to the middle piece, `path_width` wide (2 by default, at most 4). Paths go around the pieces and stop at water or ground too far up or down.
+- A group's pieces can't be groups.
 
 ## Buildings
 
