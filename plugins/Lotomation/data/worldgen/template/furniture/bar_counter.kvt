@@ -1,0 +1,7 @@
+/* A tavern's counter: barrels against the wall, a row of tables in front of them and room to stand
+   between, with a gap at one end to get behind. The keeper works standing behind the counter. */
+{palette:[N;
+  {key:"b", block:"lotomation:barrel"},
+  {key:"t", block:"lotomation:table"}],
+ layers:[N;{rows:[T;"bbbb","    ","ttt "]}],
+ anchors:[N;{name:"work", at:[I;1,0,1]}]}

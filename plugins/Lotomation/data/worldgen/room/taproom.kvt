@@ -1,0 +1,11 @@
+/* A tavern's taproom, which the door opens into: a counter, tables to eat and drink at, benches
+   along the walls and lanterns. */
+{area:[I;20,120],
+ items:[N;
+  {template:"lotomation:furniture/bar_counter", place:"wall"},
+  {template:"lotomation:furniture/dining_table", place:"middle", count:[I;2,4]},
+  {template:"lotomation:furniture/bench", place:"wall", count:[I;2,4]},
+  {template:"lotomation:furniture/table_and_chair", place:"wall", count:[I;0,2]},
+  {template:"lotomation:furniture/lantern", place:"corner", count:[I;1,2]},
+  {template:"lotomation:furniture/wall_lantern", place:"wall", count:[I;1,2]},
+  {template:"lotomation:furniture/barrel", place:"corner", count:[I;1,2]}]}

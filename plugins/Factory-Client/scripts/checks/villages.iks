@@ -1,0 +1,70 @@
+// A check of a village from the lotomation:villages structure set, in the seed 1 world: cell 0 0, a
+// well in the middle of its green at 760 12 549; its tavern to the south-west with its door at
+// 747 13 563, facing the well; its shrine beside the tavern, which people pray in at 734 11 572;
+// lanes wandering out from the green lined with cottages and farmhouses; and fields and barns at
+// the lanes' far ends, such as a barn with its door at 558 20 639.
+// It saves a picture of each view, which a person compares with the comments; the checks make sure
+// their blocks are there. The places and anchors come from
+// "worldgen structures --world lotomation:overworld --seed 1 --area ...".
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/villages.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+
+game.check(game.newWorld("Villages check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+game.command("/time set noon");
+game.command("/gamemode spectator");
+
+// From the well, looking south-west at the tavern's front and the shrine beside it
+game.command("/tp 752 17 550");
+game.check(game.waitForBlock(762, 13, 551, "lotomation:water", 120), "the well's water is there");
+game.check(game.waitForBlock(747, 13, 563, "lotomation:oak_door", 60), "and the tavern's door");
+game.check(game.waitForBlock(734, 10, 572, "lotomation:cobblestone", 60), "and the shrine's floor");
+game.sleep(4000);
+game.look(180, -12);
+await(t.frames(10));
+await(t.saveWindow(folder + "/village_green.png"));
+
+// From above, south of the green: the well, the tavern and shrine beside it, and lanes of houses
+// running out from it
+game.command("/tp 760 70 620");
+game.sleep(8000);
+game.look(0, -40);
+await(t.frames(10));
+await(t.saveWindow(folder + "/village_above.png"));
+
+// Along a lane from the green, looking east between the houses
+game.command("/tp 772 18 545");
+game.sleep(4000);
+game.look(90, -10);
+await(t.frames(10));
+await(t.saveWindow(folder + "/village_lane.png"));
+
+// Inside the tavern's taproom, just in from its door: tables, benches, barrels and the counter
+game.command("/tp 747 14 568");
+game.sleep(3000);
+game.look(180, -20);
+await(t.frames(10));
+await(t.saveWindow(folder + "/village_taproom.png"));
+
+// Out at the western end of a lane: fields and a barn past the last houses
+game.command("/tp 600 40 660");
+game.check(game.waitForBlock(558, 20, 639, "lotomation:oak_door", 60), "and a barn's door");
+game.sleep(4000);
+game.look(-60, -20);
+await(t.frames(10));
+await(t.saveWindow(folder + "/village_fields.png"));
+
+// The green at midnight, lit by the tavern's and the shrine's lanterns
+game.command("/time set midnight");
+game.command("/tp 752 17 550");
+game.sleep(3000);
+game.look(180, -12);
+await(t.frames(10));
+await(t.saveWindow(folder + "/village_night.png"));

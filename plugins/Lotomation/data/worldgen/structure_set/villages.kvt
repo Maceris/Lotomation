@@ -1,0 +1,6 @@
+/* Villages: a few hundred people along lanes, two to four kilometers apart. Placed before every
+   other set, so hamlets and lone places keep out of them. */
+{structures:[N;{id:"lotomation:village/village"}],
+ spacing:3000, separation:700, chance:0.9, priority:-10,
+ biomes:[T;"lotomation:plains","lotomation:forest"],
+ y_range:[I;-8,240]}

@@ -40,7 +40,7 @@ Guiding rule: **the types are fixed in code, the configurations are data.** Ever
 | `worldgen/feature/`        | Placed things, any size           | `block`, `tree`, `column`, `blob`, `scatter`, `template`, ... |
 | `worldgen/placed_feature/` | Feature + where/how often         | placement modifiers                                          |
 | `worldgen/tree_species/`   | A kind of tree                    | shape types: `broadleaf`, `conifer`, `palm`, ...             |
-| `worldgen/structure/`      | Villages, ruins, buildings        | `template`, `building`, `group`; `jigsaw` later              |
+| `worldgen/structure/`      | Villages, ruins, buildings        | `template`, `building`, `group`, `village`; `jigsaw` later   |
 | `worldgen/structure_set/`  | Structure grid placement          | one type                                                     |
 | `worldgen/network/`        | Settlement sites and their roads  | site, graph and route types                                  |
 | `worldgen/cover_rules/`    | The final pass: snow and ice      | rule and condition types, as block rules                     |
@@ -450,7 +450,7 @@ How structures are placed and fitted to the ground is in [Features and Structure
   - `anchors` names points people aim at, `{name:"sleep", at:[I;x,y,z]}` with the cell counted from the template's north-west bottom corner. They turn with the template. A bed's head is `sleep`, a chair at a table `eat`, a bench `sit`; a building's door is `door`.
   - A container will reference a loot table instead of fixed contents ([Loot Tables](#loot-tables)).
 - **Structures:**
-  - `type` is `template`, built from one `template`; `building`, put together from a `building` ([Buildings](#buildings)); or `group`, several structures placed together ([Groups](#groups)). `jigsaw` comes later.
+  - `type` is `template`, built from one `template`; `building`, put together from a `building` ([Buildings](#buildings)); `group`, several structures placed together ([Groups](#groups)); or `village`, houses along lanes ([Villages](#villages)). `jigsaw` comes later.
   - `rotation` is `random`, a quarter turn rolled per instance, or `none`.
   - **Anchor** (`anchor`): `min_air` (open blocks above the anchor, 4 by default) and `max_step` (how far any column's ground may be from the anchor's height, 3 by default). Terrain requirements that pick ground (`slope`, `height_span`) and anchor types other than the floor come later.
   - **Adaptation** (`adapt`):
@@ -464,7 +464,7 @@ How structures are placed and fitted to the ground is in [Features and Structure
   - `spacing` is the cells' size across, in blocks. A structure starts at least `separation` in from its cell's east and south edges, so neighbors never touch.
   - `chance` (1 by default) is how likely a cell is to try.
   - `y_range` bounds the anchor's height (-64 to 320 by default); the search for the ground starts at its top.
-  - Sets are placed in ID order, and a structure whose footprint would overlap one an earlier set placed gives way, so a lone place never stands inside a hamlet.
+  - `priority` (0 by default) orders the sets, low first, ties by ID. A structure whose footprint would overlap one an earlier set placed gives way, so villages, at priority -10, keep hamlets and lone places out, and a lone place never stands inside a hamlet.
 
 ## Groups
 
@@ -485,7 +485,36 @@ A group places several structures together, such as a hamlet's houses, barn and 
 - `radius` is how far each piece's middle is from the group's, nearest and farthest (10 to 30 by default). Each piece tries a dozen places in the ring and keeps `gap` blocks (3 by default) from every piece already placed; one that fits nowhere is left out.
 - Pieces keep their own `anchor` and `adapt`; the group's `anchor` `max_step` is how far a piece's anchor may be above or below the middle's. Its `clearance` keeps trees and plants out of the whole group, paths included, so a hamlet stands in a clearing.
 - `path` (optional) is the block laid on top of the ground from each piece's `door` anchor, or its middle if it has none, straight to the middle piece, `path_width` wide (2 by default, at most 4). Paths go around the pieces and stop at water or ground too far up or down.
-- A group's pieces can't be groups.
+- A group's pieces can't be groups or villages.
+
+## Villages
+
+A village is laid out along lanes. A middle piece stands on a green with public places around it facing it; lanes wander out from the middle over the ground, with side lanes off them; houses line both sides of every lane facing it, nearest the green first; and outskirts such as fields take the lanes' far ends.
+
+```
+// structure: lotomation:village/village
+{type:"village",
+ village:{center:"lotomation:lone/well",
+          around:[T;"lotomation:village/tavern", "lotomation:village/shrine"], green:18,
+          houses:[N;{id:"lotomation:village/cottage", weight:3},
+                  {id:"lotomation:village/farmhouse", weight:2}],
+          count:[I;40,90],
+          outskirts:[N;{id:"lotomation:hamlet/field", weight:3}, {id:"lotomation:hamlet/barn"}],
+          outskirts_count:[I;8,16],
+          lanes:[I;3,5], length:[I;150,260], branches:[I;4,9], branch_length:[I;60,120],
+          lane:"lotomation:dirt_path", lane_width:3, path:"lotomation:dirt_path", path_width:1,
+          gap:2, setback:2},
+ anchor:{max_step:24}, clearance:4}
+```
+
+- **Where it stands:** a village tries six sites in its cell, keeping the first where its `center` fits in one of the set's biomes and at least the fewest houses fit; otherwise the cell gives the reason from the site where most houses fit.
+- **The green:** `around` (optional) are public places, each placed once around the middle within about `green` blocks (16 by default) and facing it, before any lane. Houses keep out of the green.
+- **Lanes:** `lanes` run out from the middle, evenly spread with a little jitter, each `length` blocks long (80 to 160 by default); `branches` side lanes (2 to 6 by default) leave them past the green at right angles, `branch_length` long (30 to 80 by default). A lane walks out a point every 4 blocks, turning a little at each. Where water, ground more than 2 blocks up or down, a public place or another lane is in its way, it turns up to about 45 degrees to get around; if it still can't go on it ends there. It also ends where it strays more than the village's `anchor` `max_step` above or below the middle. `lane` is the block laid on top of the ground, `lane_width` wide (3 by default, at most 5).
+- **Houses:** `houses` (weighted) stand beside the lanes, `setback` blocks (1 by default) back from a lane's edge and `gap` blocks (3 by default) from every other piece, each turned so its front faces its lane and fitted to its own ground within its own `max_step` (plus 4) of the lane's height there. `count` is how many, fewest and most (40 to 80 by default); with fewer than the fewest, the site fails.
+- **Outskirts:** `outskirts` (weighted, optional) take the places farthest along the lanes first, before any house, `outskirts_count` of them (none by default).
+- `path` (optional) runs from each piece's `door` anchor to its lane, or to the middle for public places, `path_width` wide (1 by default).
+- **Footprints by parts:** trees and plants keep `clearance` away from each piece and each stretch of lane, not the whole village, so woods can stand between its houses. Later sets' structures keep out of the whole village's box.
+- A village's pieces can't be groups or villages.
 
 ## Buildings
 

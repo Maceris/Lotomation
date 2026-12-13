@@ -1,0 +1,6 @@
+/* A farmhouse along a village lane, on a deeper foundation than a lone one */
+{type:"building", building:"lotomation:farmhouse", rotation:"random",
+ anchor:{min_air:12, max_step:6},
+ adapt:{foundation:{block:"lotomation:cobblestone", max_depth:8}, carve:{max_height:10},
+        budget:{cut:600, fill:600}},
+ clearance:2, tags:[T;"lotomation:settlement"]}

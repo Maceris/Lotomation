@@ -44,7 +44,7 @@ A layer never reads another layer's blocks, but it can ask about the instances o
 - **A structure's footprint is a box:** every block it changes, foundation and carving included, widened by its `clearance` across and above, and one block below.
 - **Trees keep out:** a tree candidate whose crown could reach a footprint is dropped, so no oak grows through a house, and no tree block is written inside one.
 - **Small features skip footprints,** so no tuft grows on a cabin's floor or on the foundation it added.
-- **Later, footprints get parts:** a village's footprint will be its pieces' boxes, and a part can say it keeps the ground clear (roads, floors, the ground under a trunk).
+- **A village's footprint is its parts:** each piece's box and each stretch of lane, so trees grow between its houses. Later, a part can say it keeps the ground clear (roads, floors, the ground under a trunk).
 
 ## Terrain Edits
 
@@ -81,8 +81,9 @@ A **structure set** places structures over a grid of cells, at most one in each;
 - **Blocks turn with the template:** a quarter turn turns `facing`, the sides a fence joins and a horizontal `axis`, so stairs, beds, doors and logs face the right way.
 - **Buildings are put together, not drawn:** a structure of type `building` rolls its size, splits its storeys into rooms with `BoxSubdivision`, joins them with doorways and a ladder, and furnishes them from small templates, all from its own seed. Its size is rolled when the cell is placed, which is cheap; the blocks are put together only when a chunk it reaches is stamped. The furniture's anchors, such as where people sleep, become the building's ([Buildings](Generation%20Data%20Format.md#buildings)).
 - **Groups place several structures together:** a middle piece, and others in a ring around it, each turned to face the middle and fitted to its own ground within a step of the middle's height, with paths laid from their doors to it. A hamlet is a group ([Groups](Generation%20Data%20Format.md#groups)).
-- **Earlier sets keep their places:** sets are placed in ID order, and a structure that would overlap one an earlier set placed gives way. Its cell reads the earlier set's cells, which never read a later set's, so the order of chunks still doesn't matter.
-- **Each rejected cell says why** (no roll, biome, ground too steep, under water, over budget, too near an earlier set's structure, too few pieces of a group fit), which the [command line tools](Generation%20Debug%20Tooling.md#2-cli-tools) print.
+- **Villages are laid out along lanes:** a middle piece on a green with public places around it, lanes walked out over the ground from it with side lanes off them, going around water, steep rises and each other, and houses lining both sides of every lane facing it, each fitted to its own ground, with fields and barns at the lanes' far ends. A village tries a few sites in its cell and keeps the first that fits ([Villages](Generation%20Data%20Format.md#villages)).
+- **Earlier sets keep their places:** sets are placed by `priority`, low first, then by ID, and a structure that would overlap one an earlier set placed gives way. Its cell reads the earlier set's cells, which never read a later set's, so the order of chunks still doesn't matter.
+- **Each rejected cell says why** (no roll, biome, ground too steep, under water, over budget, too near an earlier set's structure, too few pieces of a group fit, too few houses or no lane in a village), which the [command line tools](Generation%20Debug%20Tooling.md#2-cli-tools) print.
 - **Still to come:**
   - Terrain requirements that pick ground: a slope range or height span, so a mountainside village requires steep ground and a farmstead flat ground.
   - Paths that follow the ground's steps with stairs or slabs, and bend around what is in their way instead of stopping at it.
@@ -95,6 +96,13 @@ For huge cities and long roads or highways between them. Everything is coarse fi
 - **Sites:** settlement candidates on very coarse grids, one per kind (city, town, village), each with cells about its spacing ([Spacing](../People/Settlements.md#spacing)), scored from coarse samples of the terrain and parameters and thinned by spacing like forests, larger kinds first. A site's score decides whether it is used.
 - **The road graph** follows a local rule, such as a relative neighborhood graph limited to a maximum road length: whether two sites connect depends only on the sites near them. A chunk finds every road that might cross it by listing the sites within that length.
 - **Routes:** each road gets a coarse path search along a corridor (about 32 m steps), costed by slope, water, and how much it must cut and fill. Routes are cached per road. Near a chunk, a route is refined into a spline with a smoothed gradient and its earthworks. Past a cut or fill threshold, it becomes a bridge or a tunnel.
+- **Roads must be usable on foot, by cart and by vehicle,** so a route never climbs or falls faster than its kind's greatest grade (a highway's gentler than a lane's), whatever the ground does:
+  - **Up and over:** on a slope steeper than that, the route zigzags in switchbacks across the face, each leg at the greatest grade, with turns wide enough for a cart.
+  - **Through:** a ridge that would take too many switchbacks is cut through, a cutting while the cut is shallow and a tunnel past that, lined and lit.
+  - **Around:** a hill or lake that costs less to skirt than to cross is skirted, the search weighing the extra length against climbing and earthworks.
+  - **Across:** a valley is crossed on an embankment where the fill is shallow and on a bridge past that; a river or lake on a bridge high enough to pass under, or at a ford where the water is shallow and the road minor.
+  - **Its earthworks are edits** ([Terrain Edits](#terrain-edits)): the road's bed is level across, cuttings slope back and embankments slope down at the ground's angle of repose, and later layers grow on those new slopes.
+  - **Village lanes** today stop or turn aside at water and steep ground; once roads have earthworks, lanes use the same steps, slabs and bridges at a lane's scale.
 - **Cities expand in levels:** the city plan (outline, main roads, districts, the gates highways arrive at) is cached, and districts, plots and buildings expand only when a chunk reaches them.
 - **Blocks, plots and rooms share one splitter.** `BoxSubdivision` splits a box recursively from a seed, deciding each split from a hash of the box's own corners, so any part can be found from its root without expanding its neighbors. The `subdivision` noise (endless halls, libraries, building interiors) is built on it. Its doorways and corridors connect every room, which also suits streets between city blocks. City districts can split into blocks and blocks into plots the same way, with their own sizes and axis weights.
 - **Lower tiers** use the same machinery: village lanes join the nearest road, and paths run between villages.
@@ -112,9 +120,8 @@ Runs after every layer has stamped the chunk, so it knows the chunk's finished b
 # Order of Work
 
 1. **The final pass:** snow and ice with `sky_open`, once the fill channel exists.
-2. **Villages on the structure machinery:** village sites, laid out as groups of houses along lanes, with a village's public places.
-3. **Networks:** sites, roads and cities that expand in levels.
-4. **Worldgen Lab:** show instances, footprints and edits, with a switch for each layer and placed feature, as each step lands.
+2. **Networks:** sites, roads and cities that expand in levels.
+3. **Worldgen Lab:** show instances, footprints and edits, with a switch for each layer and placed feature, as each step lands.
 
 # Open Questions
 

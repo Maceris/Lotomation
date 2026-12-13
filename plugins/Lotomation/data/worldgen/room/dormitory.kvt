@@ -1,0 +1,8 @@
+/* A tavern's loft, where travelers sleep side by side: beds along the walls, crates for their
+   belongings and lanterns. */
+{area:[I;20,200],
+ items:[N;
+  {template:"lotomation:furniture/bed", place:"wall", count:[I;3,6]},
+  {template:"lotomation:furniture/crate", place:"corner", count:[I;1,3]},
+  {template:"lotomation:furniture/lantern", place:"corner", count:[I;1,2]},
+  {template:"lotomation:furniture/wall_lantern", place:"wall", count:[I;1,2]}]}

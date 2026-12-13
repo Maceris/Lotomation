@@ -1,0 +1,15 @@
+/* A village: a well on a green with a tavern and a shrine facing it, lanes wandering out from it
+   with side lanes off them, cottages and farmhouses along both sides of every lane, and fields and
+   barns past the houses */
+{type:"village",
+ village:{center:"lotomation:lone/well",
+          around:[T;"lotomation:village/tavern", "lotomation:village/shrine"], green:18,
+          houses:[N;{id:"lotomation:village/cottage", weight:3},
+                  {id:"lotomation:village/farmhouse", weight:2}],
+          count:[I;40,90],
+          outskirts:[N;{id:"lotomation:hamlet/field", weight:3}, {id:"lotomation:hamlet/barn"}],
+          outskirts_count:[I;8,16],
+          lanes:[I;3,5], length:[I;150,260], branches:[I;4,9], branch_length:[I;60,120],
+          lane:"lotomation:dirt_path", lane_width:3, path:"lotomation:dirt_path", path_width:1,
+          gap:2, setback:2},
+ anchor:{max_step:24}, clearance:4, tags:[T;"lotomation:settlement"]}

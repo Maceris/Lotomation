@@ -14,7 +14,7 @@ Where people live: cities, towns, villages, hamlets, and the lone places between
 | --- | --- | --- | --- | --- |
 | **City** | 10,000 to 30,000 | 3 to 6 km, a dense core of 1 to 2 km | Networks site, its own tier | Districts, walls and gates, markets, guilds, a newspaper, a post, a garrison, temples |
 | **Town** | 1,000 to 3,000 | 1 to 2 km, a dense part of about 1 km | Networks site, its own tier | A main street, a market, an inn, a smithy, a notice board, a post, maybe a printer |
-| **Village** | 100 to 500 | 0.5 to 1 km, at most 1.5 km | Networks site, its own tier, joined to roads | Farms, a well, a shrine, a tavern or a headman's house |
+| **Village** | 100 to 500 | 0.5 to 1 km, at most 1.5 km | Structure set now; a Networks site joined to roads later | Farms, a well, a shrine, a tavern or a headman's house |
 | **Hamlet** | 10 to 60 | About 100 m | Structure set | A few houses, one trade |
 | **Road stop** | 5 to 100 | Up to a few hundred meters | Along major roads | Inns, waystations, forts, toll bridges |
 | **Lone place** | 1 to 6 | One building and its yard | Structure set, away from roads | Hunting cabins, hermitages, mills, lighthouses, shrines, mines |
@@ -158,6 +158,19 @@ The `lotomation:hamlets` structure set places a hamlet ([Groups](../World%20Gene
 - **Each piece stands on its own ground,** up to 8 blocks above or below the well, so a hamlet climbs a slope piece by piece.
 - **Households and their trade come with Population.** A hamlet has beds for a few households and a barn to work in; who lives there and what the farmer sells come later.
 - **Checked** in game by `plugins/Factory-Client/scripts/checks/hamlets.iks`, which visits a hamlet in the seed 1 world and pictures it from above, from beside the well and inside its barn by day and at night.
+- **They give way to villages:** no hamlet stands inside a village's lands.
+
+# Villages
+
+The `lotomation:villages` structure set places a village ([Villages](../World%20Generation/Generation%20Data%20Format.md#villages)) in plains and forests: a cell every 3,000 m, of which 90% try, each trying a few sites in its cell. In the seed 1 world more than half the cells that try hold one, so villages come about 2 to 4 km apart, as [Spacing](#spacing) asks for `normal`. They are placed before hamlets and lone places, which keep out of them.
+
+- **What one holds:** a well on a green, with a tavern and a shrine facing it; three to five lanes of packed earth wandering out from the green with side lanes off them; 40 to 90 cottages and farmhouses along both sides of the lanes, each facing its lane with a path from its door; and fields and barns at the lanes' far ends. A village is about 200 to 350 m across, the built-up part of a village of 100 to 200 people ([Built-Up Parts](#built-up-parts)).
+- **The tavern** is one big taproom below, with a counter whose anchor is `work`, tables, benches and barrels, and a loft above where travelers sleep. **The shrine** is a stone floor under a tiled roof on four posts, with an altar between two lanterns and a `pray` anchor before it.
+- **Village houses stand on deeper foundations** than lone ones, up to 8 blocks, so lanes up hillsides are lined with houses stepping down the slope.
+- **Lanes go around** water, steep rises, the public places and each other, and end where they can't; they don't yet cut, step or bridge ([Networks](../World%20Generation/Features%20and%20Structures.md#networks)).
+- **Woods stay between the houses:** trees keep off each house and lane, not the whole village.
+- **Not yet:** a headman's house, roads joining villages to each other and to towns, and who lives there, which comes with [Population](Population.md).
+- **Checked** in game by `plugins/Factory-Client/scripts/checks/villages.iks`, which visits a village in the seed 1 world and pictures its green, its lanes from above and along one, its taproom, its fields and barn, and its green at night.
 
 # What a Settlement Plan Adds
 

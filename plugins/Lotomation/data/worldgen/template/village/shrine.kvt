@@ -1,0 +1,20 @@
+/* A wayside shrine on a village green: a stone floor open on all sides, stone brick posts at the
+   corners under a tiled roof, and an altar at the back between two lanterns. People pray standing
+   before the altar. Spaces keep the ground around it. */
+{ground:1,
+ palette:[N;
+  {key:".", block:"air"},
+  {key:"c", block:"lotomation:cobblestone"},
+  {key:"P", block:"lotomation:stone_bricks"},
+  {key:"A", block:"lotomation:stone_bricks"},
+  {key:"L", block:"lotomation:lantern[attach=floor,facing=south]"},
+  {key:"R", block:"lotomation:roof_tiles"},
+  {key:"s", block:"lotomation:roof_tile_slab[half=bottom]"}],
+ layers:[N;
+  {rows:[T;"ccccccc","ccccccc","ccccccc","ccccccc","ccccccc","ccccccc","ccccccc"]},
+  {rows:[T;"P.....P","..LAL..",".......",".......",".......",".......","P.....P"]},
+  {rows:[T;"P.....P",".......",".......",".......",".......",".......","P.....P"]},
+  {rows:[T;"P.....P",".......",".......",".......",".......",".......","P.....P"]},
+  {rows:[T;"RRRRRRR","RRRRRRR","RRRRRRR","RRRRRRR","RRRRRRR","RRRRRRR","RRRRRRR"]},
+  {rows:[T;"       "," sssss "," sssss "," sssss "," sssss "," sssss ","       "]}],
+ anchors:[N;{name:"pray", at:[I;3,1,3]}, {name:"door", at:[I;3,1,6]}]}

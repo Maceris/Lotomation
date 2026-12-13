@@ -1,0 +1,7 @@
+/* A cottage along a village lane, on a deeper foundation than a lone one so lanes up hillsides can
+   be lined with houses */
+{type:"building", building:"lotomation:cottage", rotation:"random",
+ anchor:{min_air:8, max_step:6},
+ adapt:{foundation:{block:"lotomation:cobblestone", max_depth:8}, carve:{max_height:8},
+        budget:{cut:500, fill:500}},
+ clearance:2, tags:[T;"lotomation:settlement"]}
