@@ -3,4 +3,4 @@
  anchor:{min_air:8, max_step:3},
  adapt:{foundation:{block:"lotomation:cobblestone", max_depth:5}, carve:{max_height:6},
         budget:{cut:200, fill:220}},
- clearance:3}
+ clearance:3, tags:[T;"lotomation:settlement"]}

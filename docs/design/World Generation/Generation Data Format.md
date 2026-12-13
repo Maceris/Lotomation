@@ -458,6 +458,7 @@ How structures are placed and fitted to the ground is in [Features and Structure
     - `carve`: `max_height` clears the ground above the template, at most that high (4 by default).
     - `budget`: how many blocks it may `cut` and `fill`; a candidate over budget is rejected.
   - `clearance` (2 by default) is how far across and above it trees and plants keep away.
+  - `tags` lists its tags, which `/locate structure #tag` finds it by.
 - **Structure sets:**
   - `structures` (weighted), and `biomes` as IDs or `#tags`. A world type takes every set naming any of its biomes, as it does placed features, so a mod adds structures without editing the world type.
   - `spacing` is the cells' size across, in blocks. A structure starts at least `separation` in from its cell's east and south edges, so neighbors never touch.

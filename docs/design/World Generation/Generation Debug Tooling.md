@@ -39,6 +39,7 @@ Cheap to build, useful from day one, and they run in CI.
 - **`worldgen check <data dirs>`** checks a data pack for errors (unknown types, missing references, cycles, out-of-range values). Modders run it before publishing.
 - **`worldgen render`** writes a PNG of any target / plane / area / colormap, for docs, bug reports and quick looks.
 - **`worldgen structures`** lists what each structure set's cells over an area hold: the structure, where it stands and how it is turned, or why the cell has none, and then each anchor in it and where it is. A group lists each of its pieces, the middle first, with its anchors.
+- **`worldgen locate --biome|--structure <id|#tag> --at x,y,z`** runs the same search as `/locate` and prints how long it took.
 - **Determinism tests:**
   - Generate a fixed set of chunks, each a hash of its block and biome data, for a few seeds. Store a golden hash file per game version. Any change fails the test until the file is deliberately updated.
   - Run the same set single-threaded, multi-threaded and in shuffled order. All hashes must match.
@@ -97,7 +98,7 @@ For checking things in context, inside the real world.
 
 - `/worldgen sample <target>`: value and trace at the player's feet
 - `/worldgen biome`: parameters and ranked candidates where the player is standing
-- `/worldgen locate biome|structure <id>`: deterministic search out from the player, within the world border
+- `/locate biome|structure <id|#tag> [x y z]` (its own command, not under `/worldgen`): deterministic search out from the player, a place given, or the spawn for the console, within the world border. See [Game Interface](../Rendering/Game%20Interface.md#chat) for what it costs.
 - `/worldgen reload`: reload data, then regenerate unmodified chunks (dev worlds only)
 - `/worldgen regen <radius>`: dev worlds only
 
