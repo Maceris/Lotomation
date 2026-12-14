@@ -119,9 +119,18 @@ A proposal for a world-wide change, made here because people's schedules are wha
 - **Nights are short,** so dark nights stay a mood rather than a third of play.
 - **Anything counted per day changes with it:** newspapers, settlement days, solar panels' daily output, crops. The tick rate need not change; a day would be 72,000 ticks.
 
+## Where Settlements Stand
+
+The world has hills to about 500 m, great ranges to 2000 m with passes at 700 to 1100 m, and floating islands from 600 to 1000 m ([Landforms and Biomes](../World%20Generation/Landforms%20and%20Biomes.md)). Settlements follow the ground, not a fixed height band:
+
+- **Any height up to about 3000 m,** as real towns stand in high valleys and passes. Every kind's structure set has that ceiling. The ground is found from the terrain functions first ([Roads](../World%20Generation/Roads.md#the-coarse-route) use the same probe), and chunks are only looked at near it, so a high ceiling costs no more than a low one.
+- **Slope decides where in a cell:** each cell tries its first spot, and if that fails, the flattest of a dozen other spots in the cell, measured from the terrain functions. Settlements end up on valley floors, plateaus, saddles and wide shelves, and a hillside cell still gets its hamlet on the flattest ground it has.
+- **Biomes mostly pick the style, not whether to settle:** every land biome is settled except the extreme ones, the sea, deep caverns and sky groves. A village on the plains, a town high in icy mountains and a desert town come from the same plans but look different ([Cultures](#cultures)).
+- **Cities,** when they come, take the same ceiling and leave out only biomes too extreme for one, such as snowy peaks and salt flats.
+
 ## Settlements Across Height
 
-- **Rare odd places:** now and then an underground city in a huge cavern region, or a town on a floating island. They are their own rare layers, placed only where the terrain has room (a cavern, an island big enough), with their own cultures.
+- **Rare odd places:** now and then an underground city in a huge cavern region, or a wizards' settlement on floating islands: towers, walled gardens and bridges between islands, standing only in sky groves. They are their own rare layers, placed only where the terrain has room (a cavern, an island big enough), with their own cultures.
 - **Isolated by where they are:** no roads join them to the surface network. A few people above know of them as rumors or by a tie or two; inside, they have ties mostly to each other. Reaching one is an expedition, or a route the player builds.
 
 ## No Growth
@@ -151,7 +160,7 @@ The `lotomation:lone_places` structure set ([Structures](../World%20Generation/F
 
 # Hamlets
 
-The `lotomation:hamlets` structure set places a hamlet ([Groups](../World%20Generation/Generation%20Data%20Format.md#groups)) in plains and forests: a cell every 1,000 m, of which 80% try, so about one every 4 to 5 square kilometers once water, mountains, rough ground and too few pieces fitting turn most down. That is a few per village spacing.
+The `lotomation:hamlets` structure set places a hamlet ([Groups](../World%20Generation/Generation%20Data%20Format.md#groups)) in the settled biomes: a cell every 1,000 m, of which 80% try, so about one every 4 to 5 square kilometers once water, mountains, rough ground and too few pieces fitting turn most down. That is a few per village spacing.
 
 - **What one holds:** a well in the middle; a barn, the hamlet's one trade, with hay, stores, lanterns hung high on its walls and a workbench whose anchor is `work`; and three to six more of cottages, farmhouses and fenced wheat fields, about 15 to 35 m from the well. A hamlet is about 100 m across.
 - **Everything faces the well:** each building's door and each field's gate is on the side toward it, and a dirt path two blocks wide runs from each to the well.
@@ -162,7 +171,7 @@ The `lotomation:hamlets` structure set places a hamlet ([Groups](../World%20Gene
 
 # Villages
 
-The `lotomation:villages` structure set places a village ([Villages](../World%20Generation/Generation%20Data%20Format.md#villages)) in plains and forests: a cell every 3,000 m, of which 90% try, each trying a few sites in its cell. In the seed 1 world more than half the cells that try hold one, so villages come about 2 to 4 km apart, as [Spacing](#spacing) asks for `normal`. They are placed after towns, which they keep out of, and before hamlets and lone places, which keep out of them.
+The `lotomation:villages` structure set places a village ([Villages](../World%20Generation/Generation%20Data%20Format.md#villages)) in the settled biomes: a cell every 3,000 m, of which 90% try, each trying a few sites in its cell, the flattest first after its own. In the seed 1 world more than half the cells that try hold one, so villages come about 2 to 4 km apart, as [Spacing](#spacing) asks for `normal`. They are placed after towns, which they keep out of, and before hamlets and lone places, which keep out of them.
 
 - **What one holds:** a well on a green, with a tavern and a shrine facing it; three to five lanes of packed earth wandering out from the green with side lanes off them; 40 to 90 cottages and farmhouses along both sides of the lanes, each facing its lane with a path from its door; and fields and barns at the lanes' far ends. A village is about 200 to 350 m across, the built-up part of a village of 100 to 200 people ([Built-Up Parts](#built-up-parts)).
 - **The tavern** is one big taproom below, with a counter whose anchor is `work`, tables, benches and barrels, and a loft above where travelers sleep. **The shrine** is a stone floor under a tiled roof on four posts, with an altar between two lanterns and a `pray` anchor before it.
@@ -174,7 +183,7 @@ The `lotomation:villages` structure set places a village ([Villages](../World%20
 
 # Towns
 
-The `lotomation:towns` structure set places a town ([Towns](../World%20Generation/Generation%20Data%20Format.md#towns)) in plains and forests: a cell every 6,000 m, of which 90% try, each trying a few sites in its cell. In the seed 1 world about two thirds of the cells that try hold one, so towns come about 7 to 9 km apart, as [Spacing](#spacing) asks for `normal`. They are placed before every other set, so villages, hamlets and lone places keep out of them.
+The `lotomation:towns` structure set places a town ([Towns](../World%20Generation/Generation%20Data%20Format.md#towns)) in the settled biomes: a cell every 6,000 m, of which 90% try, each trying a few sites in its cell, the flattest first after its own. In the seed 1 world about two thirds of the cells that try hold one, so towns come about 7 to 9 km apart, as [Spacing](#spacing) asks for `normal`. They are placed before every other set, so villages, hamlets and lone places keep out of them.
 
 - **What one holds:** a flat stone-paved square with stone steps up or down to the ground at its edges, a fountain in its middle and around it the inn, the chapel, the smithy, a notice board and market stalls, each facing the fountain; five to seven cobbled streets out from the square with earthen side lanes off them; rows of two- and three-storey stone houses wall to wall along the streets within about 150 m of the square, timber cottages and farmhouses past them, each with a path from its door; and fields and barns at the streets' ends.
 - **Its buildings:** the inn is three storeys of stone, a taproom below and dormitories above; the chapel has pews facing an altar between lanterns, with a `pray` anchor; the smithy is open to the square, with a hearth's fire, an anvil and `work` anchors at both; stalls have a counter with a `work` anchor behind it; the notice board has a `read` anchor in front.
@@ -248,6 +257,7 @@ A culture is data: name lists, building part pools, clothing for generated desig
 
 - **The base culture is medieval to renaissance fantasy,** in the spirit of Tolkien and the Forgotten Realms. **Cities are stone and masonry:** cut stone, brick, tiled roofs, paved streets and walls. **Smaller places lean on timber:** villages are timber frame and plaster with thatch or shingles, and shacks and lone cabins are bare planks and logs. Towns sit between, a stone center inside timber streets.
 - **What a settlement builds with is data per culture and kind,** so the same building plan comes out as a stone townhouse in a city and a timber cottage in a village.
+- **The biome picks the style within a culture:** a material set and roof style per group of biomes, chosen where the settlement stands. Plains and forest villages are timber and thatch; desert towns are sandstone with flat roofs and shaded courtyards; mountain and snowy towns are stone with steep roofs and deep eaves; jungle villages are raised on posts. The plans, roles and people stay the same.
 
 # Costs
 
