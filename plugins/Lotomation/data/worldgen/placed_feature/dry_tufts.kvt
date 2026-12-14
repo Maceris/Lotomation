@@ -1,0 +1,8 @@
+/* Tufts of grass on dry grassland */
+{feature:"lotomation:grass_tuft",
+ biomes:[T;"lotomation:steppe","lotomation:savanna","lotomation:scrubland"],
+ layer:"small",
+ placement:[N;
+  {type:"each_floor", chance:0.3},
+  {type:"condition", if:{type:"below", blocks:[T;"lotomation:dry_grass"]}},
+  {type:"condition", if:{type:"density", density:{type:"noise", noise:"lotomation:meadows"}, min:0.0}}]}

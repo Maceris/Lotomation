@@ -38,6 +38,9 @@ Cheap to build, useful from day one, and they run in CI.
 
 - **`worldgen check <data dirs>`** checks a data pack for errors (unknown types, missing references, cycles, out-of-range values). Modders run it before publishing.
 - **`worldgen render`** writes a PNG of any target / plane / area / colormap, for docs, bug reports and quick looks.
+  - `--target surface` draws the ground from above: each column colored by its biome (`--palette` reads `color id` lines, the legend `render` prints), shaded by slope, with contours every 250 m and water darker the deeper it is.
+  - `--target blocks` on the `xy` or `zy` plane is a cross section, its rows going down from the origin's y.
+- **`worldgen batch <file>`** runs a file of commands, one per line, in one run, so a set of pictures pays the start-up cost once; double quotes keep arguments with spaces together. Lotomation's `bin/worldgenPictures` uses it to draw each landform and forest of the seed 1 world.
 - **`worldgen structures`** lists what each structure set's cells over an area hold: the structure, where it stands and how it is turned, or why the cell has none, and then each anchor in it and where it is. A group or village lists each of its pieces, the middle first, with its anchors.
 - **`worldgen locate --biome|--structure <id|#tag> --at x,y,z`** runs the same search as `/locate` and prints how long it took.
 - **Determinism tests:**

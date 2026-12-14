@@ -1,0 +1,4 @@
+/* A white crust of salt over sand */
+{rules:[N;
+  {if:{type:"air_above", max:1}, then:{block:"lotomation:salt_crust"}},
+  {if:{type:"air_above", max:6}, then:{block:"lotomation:sand"}}]}

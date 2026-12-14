@@ -1,2 +1,2 @@
-/* Sharp ridgelines */
-{type:"simplex", dimensions:2, wavelength:256.0, fractal:{mode:"ridged", octaves:5}}
+/* Sharp ridgelines of ordinary mountains */
+{type:"simplex", dimensions:2, wavelength:1400.0, fractal:{mode:"ridged", octaves:6}}

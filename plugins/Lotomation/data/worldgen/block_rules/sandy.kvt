@@ -1,2 +1,4 @@
+/* Sand down to below the water */
 {rules:[N;
-  {if:{type:"any", of:[N;{type:"air_above", max:5}, {type:"fluid"}]}, then:{block:"lotomation:sand"}}]}
+  {if:{type:"any", of:[N;{type:"air_above", max:5}, {type:"fluid"}]}, then:{block:"lotomation:sand"}},
+  {if:{type:"air_above", max:12}, then:{block:"lotomation:sandstone"}}]}

@@ -1,0 +1,11 @@
+/* Vines hanging against the block to their north; a body inside climbs them */
+{
+  tags:[T;"organic", "flammable", "climbable", "no_spawn", "replaceable"],
+  break:{action:"chop", hardness:0.1},
+  states:{facing:[T;"north", "east", "south", "west"]},
+  orient:"facing",
+  place:"facing_face",
+  collision:"none",
+  outline:[N;{from:[I;0, 0, 0], to:[I;16, 16, 1]}],
+  climb:"front"
+}

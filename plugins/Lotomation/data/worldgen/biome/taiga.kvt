@@ -1,0 +1,2 @@
+/* Pine forest of the cold north, snowy in the coldest parts */
+{climate:{temperature:[D;-5.0,-0.3], precipitation:[D;-0.2,5.0], elevation:[D;0.005,0.35], landform:[D;-0.5,0.5], enclosure:[D;-1000.0,60.0]}, block_rules:"lotomation:needle_floor", tags:[T;"lotomation:forest_biomes","lotomation:settled_biomes"]}

@@ -1,0 +1,5 @@
+/* Sand dunes over sandstone */
+{rules:[N;
+  {if:{type:"density", density:{type:"ref", id:"lotomation:overworld/slope"}, min:1.4}, then:{block:"lotomation:sandstone"}},
+  {if:{type:"any", of:[N;{type:"air_above", max:5}, {type:"fluid"}]}, then:{block:"lotomation:sand"}},
+  {if:{type:"air_above", max:16}, then:{block:"lotomation:sandstone"}}]}

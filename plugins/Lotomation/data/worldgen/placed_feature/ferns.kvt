@@ -1,0 +1,8 @@
+/* Ferns on shady forest floors, in patches */
+{feature:"lotomation:fern",
+ biomes:[T;"lotomation:maple_forest","lotomation:forest","lotomation:taiga","lotomation:teak_forest","lotomation:mahogany_forest","lotomation:jungle","lotomation:bamboo_forest","lotomation:walnut_woods"],
+ layer:"small",
+ placement:[N;
+  {type:"each_floor", chance:0.35},
+  {type:"condition", if:{type:"below", blocks:[T;"lotomation:grass","lotomation:leaf_litter","lotomation:needle_litter","lotomation:moss"]}},
+  {type:"condition", if:{type:"density", density:{type:"noise", noise:"lotomation:meadows"}, min:0.15}}]}

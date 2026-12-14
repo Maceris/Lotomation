@@ -1,0 +1,2 @@
+/* Flat-topped hills of banded sandstone cut by canyons */
+{climate:{elevation:[D;-0.004,5.0], landform:[D;0.5,1.5], enclosure:[D;-1000.0,60.0]}, block_rules:"lotomation:mesa", tags:[T;"lotomation:settled_biomes"]}

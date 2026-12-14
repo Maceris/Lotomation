@@ -1,0 +1,3 @@
+/* Walnuts: a trunk forking low into a broad, open crown */
+{type:"broadleaf", trunk:"lotomation:walnut_log", leaves:"lotomation:walnut_leaves",
+ height:[D;12.0,20.0], crown_start:[D;0.35,0.5], crown_radius:[D;4.0,7.0], leaf_radius:[D;1.5,2.3], forks:[D;2.0,3.0]}

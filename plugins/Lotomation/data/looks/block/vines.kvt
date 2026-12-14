@@ -1,0 +1,2 @@
+/* The model faces north, against the block on its north side; the block's state turns it. */
+{model:"lotomation:block/vine", slots:{leaves:{texture:"lotomation:block/vines", material:"lotomation:block/vines"}}}

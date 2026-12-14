@@ -1,0 +1,2 @@
+/* Snow and rock above the snowline */
+{climate:{temperature:[D;-5.0,-0.55], elevation:[D;0.35,5.0], landform:[D;-0.5,0.5], enclosure:[D;-1000.0,60.0]}, block_rules:"lotomation:snowy", tags:[T;"lotomation:settled_biomes"]}

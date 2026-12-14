@@ -1,0 +1,2 @@
+/* Moss and gravel on cold, dry plains */
+{climate:{temperature:[D;-5.0,-0.3], precipitation:[D;-5.0,-0.2], elevation:[D;0.005,0.35], landform:[D;-0.5,0.5], enclosure:[D;-1000.0,60.0]}, block_rules:"lotomation:tundra", tags:[T;"lotomation:settled_biomes"]}

@@ -1,0 +1,8 @@
+/* Teak forest: trees 5 to 9 blocks apart */
+{feature:{type:"tree", species:"lotomation:teak"},
+ biomes:[T;"lotomation:teak_forest"],
+ layer:"large",
+ placement:[N;
+  {type:"cells", size:[I;8,32,8], candidates:2, spacing:{min:5.0, max:9.0, by:{type:"noise", noise:"lotomation:forest_density"}}},
+  {type:"attach", to:"floor"},
+  {type:"condition", if:{type:"below", blocks:[T;"lotomation:grass","lotomation:dirt","lotomation:leaf_litter","lotomation:needle_litter","lotomation:moss","lotomation:dry_grass","lotomation:ash_soil"]}}]}

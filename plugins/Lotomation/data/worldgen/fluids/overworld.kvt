@@ -1,0 +1,2 @@
+/* The sea: open space below y = 0 fills with water, and crater lakes fill to their own level */
+{type:"level", level:{type:"max", args:[N;{type:"constant", value:0.0}, {type:"ref", id:"lotomation:overworld/calderas/lake"}]}, fluid:"lotomation:water"}

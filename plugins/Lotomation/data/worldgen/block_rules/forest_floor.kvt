@@ -1,0 +1,8 @@
+/* Grass over dirt, with patches of fallen leaves under the trees */
+{rules:[N;
+  {if:{type:"fluid", adjacent:true}, then:{block:"lotomation:sand"}},
+  {if:{type:"density", density:{type:"ref", id:"lotomation:overworld/slope"}, min:1.2}, then:{block:"lotomation:stone"}},
+  {if:{type:"all", of:[N;{type:"air_above", max:2}, {type:"density", density:{type:"parameter", id:"lotomation:temperature"}, max:-0.55}]}, then:{block:"lotomation:snow"}},
+  {if:{type:"all", of:[N;{type:"air_above", max:1}, {type:"density", density:{type:"noise", noise:"lotomation:forest_density"}, min:0.25}]}, then:{block:"lotomation:leaf_litter"}},
+  {if:{type:"air_above", max:1}, then:{block:"lotomation:grass"}},
+  {if:{type:"air_above", max:4}, then:{block:"lotomation:dirt"}}]}

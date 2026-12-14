@@ -1,1 +1,2 @@
-{climate:{erosion:[D;-1.0,-0.4], continentalness:[D;0.1,1.0], enclosure:[D;-1000.0,60.0]}, block_rules:"lotomation:rocky"}
+/* Bare rock and scree on dry mountainsides */
+{climate:{temperature:[D;-0.3,5.0], precipitation:[D;-5.0,-0.2], elevation:[D;0.35,5.0], landform:[D;-0.5,0.5], enclosure:[D;-1000.0,60.0]}, block_rules:"lotomation:rocky", tags:[T;"lotomation:settled_biomes"]}

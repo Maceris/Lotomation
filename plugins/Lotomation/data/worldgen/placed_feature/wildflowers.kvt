@@ -1,0 +1,8 @@
+/* Wildflowers in meadows and groves */
+{feature:"lotomation:flowers",
+ biomes:[T;"lotomation:plains","lotomation:cherry_grove","lotomation:alpine_meadow","lotomation:birch_forest","lotomation:sky_grove"],
+ layer:"small",
+ placement:[N;
+  {type:"each_floor", chance:0.25},
+  {type:"condition", if:{type:"below", blocks:[T;"lotomation:grass"]}},
+  {type:"condition", if:{type:"density", density:{type:"noise", noise:"lotomation:meadows"}, min:0.45}}]}

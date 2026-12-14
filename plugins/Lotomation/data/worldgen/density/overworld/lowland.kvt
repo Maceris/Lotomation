@@ -1,0 +1,2 @@
+/* The ground before special landforms: continents, hills, mountains and great ranges */
+{type:"add", args:[N;{type:"ref", id:"lotomation:overworld/continents"}, {type:"ref", id:"lotomation:overworld/hills"}, {type:"ref", id:"lotomation:overworld/mountains"}, {type:"ref", id:"lotomation:overworld/ranges/height"}]}

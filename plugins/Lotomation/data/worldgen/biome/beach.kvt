@@ -1,0 +1,2 @@
+/* Sand where the sea meets gentle land */
+{climate:{erosion:[D;-0.25,5.0], elevation:[D;-0.004,0.005], landform:[D;-0.5,0.5], enclosure:[D;-1000.0,60.0]}, block_rules:"lotomation:sandy", tags:[T;"lotomation:settled_biomes"]}

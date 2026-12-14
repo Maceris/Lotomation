@@ -1,0 +1,2 @@
+/* The tables and buttes of mesa country, cut into steps */
+{type:"simplex", dimensions:2, wavelength:1400.0, fractal:{mode:"fbm", octaves:3}}

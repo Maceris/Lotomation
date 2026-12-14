@@ -1,0 +1,2 @@
+/* The ground's height in kilometers, before overhangs and caves: below 0 is sea floor */
+{density:{type:"mul", args:[N;{type:"ref", id:"lotomation:overworld/height"}, {type:"constant", value:0.001}]}, display_range:[D;-1.2,2.1]}

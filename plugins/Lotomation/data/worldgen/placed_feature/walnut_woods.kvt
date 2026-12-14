@@ -1,0 +1,8 @@
+/* Walnut woods: broad trees 8 to 16 blocks apart */
+{feature:{type:"tree", species:"lotomation:walnut"},
+ biomes:[T;"lotomation:walnut_woods"],
+ layer:"large",
+ placement:[N;
+  {type:"cells", size:[I;16,32,16], candidates:1, spacing:{min:8.0, max:16.0, by:{type:"noise", noise:"lotomation:forest_density"}}},
+  {type:"attach", to:"floor"},
+  {type:"condition", if:{type:"below", blocks:[T;"lotomation:grass","lotomation:dirt","lotomation:leaf_litter","lotomation:needle_litter","lotomation:moss","lotomation:dry_grass","lotomation:ash_soil"]}}]}

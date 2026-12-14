@@ -1,0 +1,4 @@
+/* Clay on the deep sea floor, with patches of gravel */
+{rules:[N;
+  {if:{type:"all", of:[N;{type:"air_above", max:2}, {type:"density", density:{type:"noise", noise:"lotomation:meadows"}, min:0.4}]}, then:{block:"lotomation:gravel"}},
+  {if:{type:"air_above", max:4}, then:{block:"lotomation:clay"}}]}

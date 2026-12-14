@@ -1,0 +1,8 @@
+/* Dry shrubs scattered over dry lands */
+{feature:"lotomation:dry_shrub",
+ biomes:[T;"lotomation:steppe","lotomation:savanna","lotomation:scrubland","lotomation:desert","lotomation:mesa"],
+ layer:"small",
+ placement:[N;
+  {type:"each_floor", chance:0.04},
+  {type:"condition", if:{type:"below", blocks:[T;"lotomation:dry_grass","lotomation:sand","lotomation:red_sand","lotomation:dirt"]}},
+  {type:"condition", if:{type:"density", density:{type:"noise", noise:"lotomation:meadows"}, min:-1.0}}]}

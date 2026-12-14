@@ -1,0 +1,3 @@
+/* Calderas over the land: inside the rim the cone replaces the ground; outside it the cone only
+   raises it, fading out down the flanks */
+{type:"lerp", t:{type:"mul", args:[N;{type:"ref", id:"lotomation:overworld/calderas/mask"}, {type:"spline", interp:"linear", arg:{type:"ref", id:"lotomation:overworld/calderas/radius"}, points:[N;{x:0.0, y:1.0}, {x:1500.0, y:1.0}, {x:3200.0, y:0.6}, {x:4200.0, y:0.0}]}]}, a:{type:"ref", id:"lotomation:overworld/with_mesas"}, b:{type:"max", args:[N;{type:"ref", id:"lotomation:overworld/calderas/cone"}, {type:"lerp", t:{type:"range_mask", arg:{type:"ref", id:"lotomation:overworld/calderas/radius"}, min:-1.0, max:1150.0, falloff:30.0}, a:{type:"ref", id:"lotomation:overworld/with_mesas"}, b:{type:"constant", value:-10000.0}}]}}

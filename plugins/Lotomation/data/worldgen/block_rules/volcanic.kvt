@@ -1,0 +1,9 @@
+/* Ash soil and grass over tuff, on basalt; obsidian where lava met the lake */
+{rules:[N;
+  {if:{type:"all", of:[N;{type:"fluid", adjacent:true}, {type:"density", density:{type:"noise", noise:"lotomation:meadows"}, min:0.3}]}, then:{block:"lotomation:obsidian"}},
+  {if:{type:"fluid", adjacent:true}, then:{block:"lotomation:basalt"}},
+  {if:{type:"density", density:{type:"ref", id:"lotomation:overworld/slope"}, min:1.2}, then:{block:"lotomation:basalt"}},
+  {if:{type:"all", of:[N;{type:"air_above", max:1}, {type:"density", density:{type:"noise", noise:"lotomation:meadows"}, min:0.15}]}, then:{block:"lotomation:grass"}},
+  {if:{type:"air_above", max:1}, then:{block:"lotomation:ash_soil"}},
+  {if:{type:"air_above", max:8}, then:{block:"lotomation:tuff"}},
+  {then:{block:"lotomation:basalt"}}]}

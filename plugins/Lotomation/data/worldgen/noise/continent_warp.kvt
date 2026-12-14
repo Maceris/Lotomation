@@ -1,0 +1,2 @@
+/* Bends coastlines and mountain belts so they wind instead of following the noise's grain */
+{type:"simplex", dimensions:2, wavelength:6000.0, fractal:{mode:"fbm", octaves:3}}

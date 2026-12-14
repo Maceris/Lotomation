@@ -1,0 +1,2 @@
+/* Bands of rock: a value per band, the bands tilted gently up and down across a region */
+{type:"warp", arg:{type:"noise", noise:"lotomation:strata/thin"}, by:[N;{type:"constant", value:0.0}, {type:"noise", noise:"lotomation:strata/tilt"}, {type:"constant", value:0.0}], amplitude:14.0}

@@ -1,0 +1,2 @@
+/* Whether a caldera stands here: in a few cells, on land, away from great ranges */
+{type:"mul", args:[N;{type:"range_mask", arg:{type:"noise", noise:"lotomation:calderas/cells", channel:"cell"}, min:0.78, max:2.0, falloff:0.01}, {type:"range_mask", arg:{type:"parameter", id:"lotomation:continentalness"}, min:0.08, max:2.0, falloff:0.04}, {type:"add", args:[N;{type:"constant", value:1.0}, {type:"neg", arg:{type:"ref", id:"lotomation:overworld/ranges/strength"}}]}]}

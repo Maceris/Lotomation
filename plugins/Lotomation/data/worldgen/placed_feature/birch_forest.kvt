@@ -1,0 +1,8 @@
+/* Birch woods: trees 4 to 8 blocks apart */
+{feature:{type:"tree", species:"lotomation:birch"},
+ biomes:[T;"lotomation:birch_forest","lotomation:sky_grove"],
+ layer:"large",
+ placement:[N;
+  {type:"cells", size:[I;8,32,8], candidates:2, spacing:{min:4.0, max:8.0, by:{type:"noise", noise:"lotomation:forest_density"}}},
+  {type:"attach", to:"floor"},
+  {type:"condition", if:{type:"below", blocks:[T;"lotomation:grass","lotomation:dirt","lotomation:leaf_litter","lotomation:needle_litter","lotomation:moss","lotomation:dry_grass","lotomation:ash_soil"]}}]}

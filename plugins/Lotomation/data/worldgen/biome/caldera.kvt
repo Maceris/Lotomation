@@ -1,0 +1,2 @@
+/* The crater of an old volcano: ash soil, tuff and basalt around a lake */
+{climate:{landform:[D;1.5,2.5], enclosure:[D;-1000.0,60.0]}, block_rules:"lotomation:volcanic", tags:[T;"lotomation:settled_biomes"]}

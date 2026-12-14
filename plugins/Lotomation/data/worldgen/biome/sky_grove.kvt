@@ -1,0 +1,2 @@
+/* Floating islands of grass and trees */
+{climate:{landform:[D;2.5,3.5], enclosure:[D;-1000.0,60.0]}, block_rules:"lotomation:grassy", tags:[T;"lotomation:grassy_biomes"]}

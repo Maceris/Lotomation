@@ -1,0 +1,2 @@
+/* Rolling hills, on land only */
+{type:"mul", args:[N;{type:"noise", noise:"lotomation:hills"}, {type:"constant", value:18.0}, {type:"ref", id:"lotomation:overworld/land"}]}

@@ -1,0 +1,7 @@
+/* Sun-dried grass over dirt, with bare patches */
+{rules:[N;
+  {if:{type:"fluid", adjacent:true}, then:{block:"lotomation:sand"}},
+  {if:{type:"density", density:{type:"ref", id:"lotomation:overworld/slope"}, min:1.2}, then:{block:"lotomation:stone"}},
+  {if:{type:"all", of:[N;{type:"air_above", max:1}, {type:"density", density:{type:"noise", noise:"lotomation:meadows"}, min:0.45}]}, then:{block:"lotomation:dirt"}},
+  {if:{type:"air_above", max:1}, then:{block:"lotomation:dry_grass"}},
+  {if:{type:"air_above", max:3}, then:{block:"lotomation:dirt"}}]}

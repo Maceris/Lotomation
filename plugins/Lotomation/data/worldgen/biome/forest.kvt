@@ -1,1 +1,2 @@
-{climate:{temperature:[D;-0.4,0.6], precipitation:[D;0.1,1.0], continentalness:[D;-0.2,1.0], enclosure:[D;-1000.0,60.0]}, block_rules:"lotomation:grassy", tags:[T;"lotomation:grassy_biomes","lotomation:forest_biomes"]}
+/* Oak forest */
+{climate:{temperature:[D;-0.08,0.15], precipitation:[D;0.15,5.0], weirdness:[D;-5.0,0.35], elevation:[D;0.005,3.0], landform:[D;-0.5,0.5], enclosure:[D;-1000.0,60.0]}, block_rules:"lotomation:forest_floor", tags:[T;"lotomation:grassy_biomes","lotomation:forest_biomes","lotomation:settled_biomes"]}

@@ -1,0 +1,7 @@
+block model: 1
+# A thin upright stalk in the middle of the cell, like bamboo or a reed
+slots: [stalk]
+parts:
+  - name: stalk
+    box: {from: [6, 0, 6], to: [10, 16, 10]}
+    slot: stalk

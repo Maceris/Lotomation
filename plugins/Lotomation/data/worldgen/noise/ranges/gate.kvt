@@ -1,0 +1,2 @@
+/* Which stretches of the belts hold a range, so great ranges are occasional */
+{type:"simplex", dimensions:2, wavelength:70000.0, fractal:{mode:"fbm", octaves:2}}

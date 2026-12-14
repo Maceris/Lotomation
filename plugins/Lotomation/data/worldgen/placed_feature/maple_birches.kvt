@@ -1,0 +1,8 @@
+/* A birch here and there among the maples */
+{feature:{type:"tree", species:"lotomation:birch"},
+ biomes:[T;"lotomation:maple_forest"],
+ layer:"large",
+ placement:[N;
+  {type:"cells", size:[I;16,32,16], candidates:1, spacing:{min:16.0, max:16.0}},
+  {type:"attach", to:"floor"},
+  {type:"condition", if:{type:"below", blocks:[T;"lotomation:grass","lotomation:dirt","lotomation:leaf_litter","lotomation:needle_litter","lotomation:moss","lotomation:dry_grass","lotomation:ash_soil"]}}]}

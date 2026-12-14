@@ -1,0 +1,6 @@
+/* Deep snow over rock and granite */
+{rules:[N;
+  {if:{type:"all", of:[N;{type:"density", density:{type:"ref", id:"lotomation:overworld/slope"}, min:1.6}, {type:"density", density:{type:"noise", noise:"lotomation:granite"}, min:0.15}]}, then:{block:"lotomation:granite"}},
+  {if:{type:"density", density:{type:"ref", id:"lotomation:overworld/slope"}, min:1.6}, then:{block:"lotomation:stone"}},
+  {if:{type:"air_above", max:3}, then:{block:"lotomation:snow"}},
+  {if:{type:"density", density:{type:"noise", noise:"lotomation:granite"}, min:0.15}, then:{block:"lotomation:granite"}}]}

@@ -1,0 +1,2 @@
+/* Sun-dried grass over dirt */
+{tags:[T;"solid"], break:{action:"dig", hardness:0.18}}

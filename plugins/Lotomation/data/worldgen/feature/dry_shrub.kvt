@@ -1,0 +1,2 @@
+/* A single dry shrub */
+{type:"block", blocks:[N;{block:"lotomation:dry_shrub", weight:1}]}

@@ -1,0 +1,8 @@
+/* Giant kapoks above the jungle, 16 to 26 blocks apart */
+{feature:{type:"tree", species:"lotomation:kapok"},
+ biomes:[T;"lotomation:jungle","lotomation:mahogany_forest"],
+ layer:"large",
+ placement:[N;
+  {type:"cells", size:[I;48,32,48], candidates:1, spacing:{min:16.0, max:26.0, by:{type:"noise", noise:"lotomation:forest_density"}}},
+  {type:"attach", to:"floor"},
+  {type:"condition", if:{type:"below", blocks:[T;"lotomation:grass","lotomation:dirt","lotomation:leaf_litter","lotomation:needle_litter","lotomation:moss","lotomation:dry_grass","lotomation:ash_soil"]}}]}

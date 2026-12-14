@@ -2,5 +2,5 @@
    before every other set, so villages, hamlets and lone places keep out of them. */
 {structures:[N;{id:"lotomation:town/town"}],
  spacing:6000, separation:1500, chance:0.9, priority:-20,
- biomes:[T;"lotomation:plains","lotomation:forest"],
- y_range:[I;-8,240]}
+ biomes:"#lotomation:settled_biomes",
+ y_range:[I;-8,3000]}

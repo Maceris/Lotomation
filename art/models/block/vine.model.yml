@@ -1,0 +1,7 @@
+block model: 1
+# A thin mat of vines against the block to its north
+slots: [leaves]
+parts:
+  - name: vines
+    box: {from: [0, 0, 0], to: [16, 16, 1]}
+    slot: leaves

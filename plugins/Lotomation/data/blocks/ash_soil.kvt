@@ -1,0 +1,2 @@
+/* Dark soil of volcanic ash */
+{tags:[T;"solid"], break:{action:"dig", hardness:0.15}}

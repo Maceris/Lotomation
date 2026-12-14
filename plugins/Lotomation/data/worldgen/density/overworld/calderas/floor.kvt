@@ -1,0 +1,2 @@
+/* The crater's flat floor, its height from its cell */
+{type:"spline", interp:"linear", arg:{type:"noise", noise:"lotomation:calderas/cells", channel:"cell"}, points:[N;{x:0.78, y:120.0}, {x:1.0, y:230.0}]}

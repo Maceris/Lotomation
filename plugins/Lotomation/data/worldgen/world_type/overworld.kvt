@@ -2,7 +2,7 @@
  density:"lotomation:overworld/terrain",
  interpolation:[I;4,8,4],
  default_block:"lotomation:stone",
- parameters:[T;"lotomation:temperature","lotomation:precipitation","lotomation:continentalness","lotomation:erosion","lotomation:weirdness","lotomation:enclosure"],
- biomes:[T;"lotomation:ocean","lotomation:plains","lotomation:forest","lotomation:desert","lotomation:mountains","lotomation:deep_cavern"],
+ parameters:[T;"lotomation:temperature","lotomation:precipitation","lotomation:continentalness","lotomation:erosion","lotomation:weirdness","lotomation:enclosure","lotomation:elevation","lotomation:landform"],
+ biomes:[T;"lotomation:deep_ocean","lotomation:ocean","lotomation:beach","lotomation:stony_shore","lotomation:snowy_peaks","lotomation:alpine_meadow","lotomation:mountains","lotomation:tundra","lotomation:taiga","lotomation:steppe","lotomation:birch_forest","lotomation:maple_forest","lotomation:plains","lotomation:walnut_woods","lotomation:forest","lotomation:cherry_grove","lotomation:desert","lotomation:salt_flat","lotomation:scrubland","lotomation:cedar_woods","lotomation:bamboo_forest","lotomation:savanna","lotomation:teak_forest","lotomation:mahogany_forest","lotomation:jungle","lotomation:mesa","lotomation:caldera","lotomation:sky_grove","lotomation:deep_cavern"],
  fallback_biome:"lotomation:plains",
- fluids:"lotomation:water"}
+ fluids:"lotomation:overworld"}

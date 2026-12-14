@@ -1,0 +1,8 @@
+/* A lone cedar in the scrub */
+{feature:{type:"tree", species:"lotomation:cedar"},
+ biomes:[T;"lotomation:scrubland"],
+ layer:"large",
+ placement:[N;
+  {type:"cells", size:[I;48,32,48], candidates:1, spacing:{min:32.0, max:32.0}},
+  {type:"attach", to:"floor"},
+  {type:"condition", if:{type:"below", blocks:[T;"lotomation:grass","lotomation:dirt","lotomation:leaf_litter","lotomation:needle_litter","lotomation:moss","lotomation:dry_grass","lotomation:ash_soil"]}}]}

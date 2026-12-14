@@ -1,0 +1,2 @@
+/* Canyons cut along its ridgelines */
+{type:"simplex", dimensions:2, wavelength:2600.0, fractal:{mode:"ridged", octaves:4}}

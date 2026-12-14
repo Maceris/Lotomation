@@ -1,0 +1,2 @@
+/* Fallen needles over dirt, under pines and cedars */
+{tags:[T;"solid"], break:{action:"dig", hardness:0.18}}

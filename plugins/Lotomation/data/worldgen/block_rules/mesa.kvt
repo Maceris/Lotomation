@@ -1,0 +1,9 @@
+/* Red sand on the flat tops; bands of sandstone and mudstone in every cliff */
+{rules:[N;
+  {if:{type:"all", of:[N;{type:"air_above", max:1}, {type:"density", density:{type:"ref", id:"lotomation:overworld/slope"}, max:0.6}]}, then:{block:"lotomation:red_sand"}},
+  {if:{type:"density", density:{type:"axis", axis:"y"}, max:-24.0}, then:{block:"lotomation:stone"}},
+  {if:{type:"density", density:{type:"ref", id:"lotomation:overworld/strata"}, max:-0.6}, then:{block:"lotomation:pale_sandstone"}},
+  {if:{type:"density", density:{type:"ref", id:"lotomation:overworld/strata"}, max:-0.3}, then:{block:"lotomation:mudstone"}},
+  {if:{type:"density", density:{type:"ref", id:"lotomation:overworld/strata"}, max:0.55}, then:{block:"lotomation:red_sandstone"}},
+  {if:{type:"density", density:{type:"ref", id:"lotomation:overworld/strata"}, max:0.8}, then:{block:"lotomation:sandstone"}},
+  {then:{block:"lotomation:red_sandstone"}}]}

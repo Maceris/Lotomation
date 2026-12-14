@@ -1,0 +1,2 @@
+/* The rare regions with islands floating in the sky, away from great ranges and calderas */
+{type:"mul", args:[N;{type:"range_mask", arg:{type:"noise", noise:"lotomation:sky/region"}, min:0.62, max:2.0, falloff:0.05}, {type:"add", args:[N;{type:"constant", value:1.0}, {type:"neg", arg:{type:"ref", id:"lotomation:overworld/ranges/strength"}}]}, {type:"add", args:[N;{type:"constant", value:1.0}, {type:"neg", arg:{type:"ref", id:"lotomation:overworld/calderas/mask"}}]}]}

@@ -1,1 +1,1 @@
-{type:"simplex", dimensions:2, wavelength:1536.0, fractal:{mode:"fbm", octaves:3}}
+{type:"simplex", dimensions:2, wavelength:14000.0, fractal:{mode:"fbm", octaves:5}}

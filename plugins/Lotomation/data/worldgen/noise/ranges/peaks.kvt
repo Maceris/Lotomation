@@ -1,0 +1,2 @@
+/* The ridges and peaks of a great range */
+{type:"simplex", dimensions:2, wavelength:3600.0, fractal:{mode:"ridged", octaves:7}}

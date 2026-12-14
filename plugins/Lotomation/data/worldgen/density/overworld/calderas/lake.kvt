@@ -1,0 +1,3 @@
+/* The crater lake's level: 70 blocks over the crater floor inside it, far below anything
+   elsewhere */
+{type:"lerp", t:{type:"mul", args:[N;{type:"ref", id:"lotomation:overworld/calderas/mask"}, {type:"range_mask", arg:{type:"ref", id:"lotomation:overworld/calderas/radius"}, min:-1.0, max:920.0, falloff:5.0}]}, a:{type:"constant", value:-10000.0}, b:{type:"add", args:[N;{type:"ref", id:"lotomation:overworld/calderas/floor"}, {type:"constant", value:70.0}]}}

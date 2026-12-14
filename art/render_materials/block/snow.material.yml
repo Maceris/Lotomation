@@ -1,0 +1,4 @@
+# Fine grains scatter light deep into the pack
+roughness: 0.8
+specular: 0.35
+subsurface: 0.4

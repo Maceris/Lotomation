@@ -1,0 +1,2 @@
+/* Mesa country in place of the hills where it applies */
+{type:"lerp", t:{type:"ref", id:"lotomation:overworld/mesas/mask"}, a:{type:"ref", id:"lotomation:overworld/lowland"}, b:{type:"ref", id:"lotomation:overworld/mesas/height"}}

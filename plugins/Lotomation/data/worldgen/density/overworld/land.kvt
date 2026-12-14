@@ -1,0 +1,2 @@
+/* How much a place is land rather than sea: 0 at sea, 1 inland */
+{type:"range_mask", arg:{type:"parameter", id:"lotomation:continentalness"}, min:0.03, max:2.0, falloff:0.08}

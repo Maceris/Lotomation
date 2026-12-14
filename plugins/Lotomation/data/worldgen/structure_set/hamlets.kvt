@@ -1,5 +1,5 @@
 /* Hamlets: a few households around a well, scattered between villages */
 {structures:[N;{id:"lotomation:hamlet/hamlet"}],
  spacing:1000, separation:160, chance:0.8,
- biomes:[T;"lotomation:plains","lotomation:forest"],
- y_range:[I;-8,240]}
+ biomes:"#lotomation:settled_biomes",
+ y_range:[I;-8,3000]}

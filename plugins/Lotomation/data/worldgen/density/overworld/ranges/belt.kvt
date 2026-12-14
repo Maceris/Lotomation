@@ -1,0 +1,2 @@
+/* How close to a great range's spine a place is: 1 on it, 0 past its foothills */
+{type:"spline", interp:"linear", arg:{type:"abs", arg:{type:"warp", arg:{type:"noise", noise:"lotomation:ranges/belt"}, by:[N;{type:"noise", noise:"lotomation:continent_warp"}, {type:"constant", value:0.0}, {type:"noise", noise:"lotomation:continent_warp", salt:"lotomation:continent_warp_z"}], amplitude:4000.0}}, points:[N;{x:0.0, y:1.0}, {x:0.03, y:0.95}, {x:0.07, y:0.6}, {x:0.11, y:0.25}, {x:0.16, y:0.0}]}

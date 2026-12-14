@@ -1,1 +1,2 @@
-{density:{type:"noise", noise:"lotomation:continentalness"}, display_range:[D;-1.0,1.0]}
+/* Land vs sea, its coasts bent by a warp */
+{density:{type:"warp", arg:{type:"noise", noise:"lotomation:continentalness"}, by:[N;{type:"noise", noise:"lotomation:continent_warp"}, {type:"constant", value:0.0}, {type:"noise", noise:"lotomation:continent_warp", salt:"lotomation:continent_warp_z"}], amplitude:4000.0}, display_range:[D;-1.0,1.0]}

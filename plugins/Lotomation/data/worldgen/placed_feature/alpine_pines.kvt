@@ -1,0 +1,8 @@
+/* A few pines below the snow */
+{feature:{type:"tree", species:"lotomation:pine"},
+ biomes:[T;"lotomation:alpine_meadow","lotomation:caldera"],
+ layer:"large",
+ placement:[N;
+  {type:"cells", size:[I;48,32,48], candidates:1, spacing:{min:14.0, max:24.0, by:{type:"noise", noise:"lotomation:forest_density"}}},
+  {type:"attach", to:"floor"},
+  {type:"condition", if:{type:"below", blocks:[T;"lotomation:grass","lotomation:dirt","lotomation:leaf_litter","lotomation:needle_litter","lotomation:moss","lotomation:dry_grass","lotomation:ash_soil"]}}]}

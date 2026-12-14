@@ -1,0 +1,2 @@
+/* Fine grey clay of the deep sea floor */
+{tags:[T;"solid"], break:{action:"dig", hardness:0.2}}

@@ -1,3 +1,6 @@
-/* Bare rock on the peaks, a little dirt in the low hollows */
+/* Bare rock and granite on the peaks, scree and a little dirt lower down */
 {rules:[N;
-  {if:{type:"all", of:[N;{type:"air_above", max:2}, {type:"density", density:{type:"axis", axis:"y"}, max:40.0}]}, then:{block:"lotomation:dirt"}}]}
+  {if:{type:"all", of:[N;{type:"air_above", max:2}, {type:"density", density:{type:"parameter", id:"lotomation:temperature"}, max:-0.55}]}, then:{block:"lotomation:snow"}},
+  {if:{type:"density", density:{type:"noise", noise:"lotomation:granite"}, min:0.15}, then:{block:"lotomation:granite"}},
+  {if:{type:"all", of:[N;{type:"air_above", max:2}, {type:"density", density:{type:"axis", axis:"y"}, max:40.0}]}, then:{block:"lotomation:dirt"}},
+  {if:{type:"all", of:[N;{type:"air_above", max:1}, {type:"density", density:{type:"noise", noise:"lotomation:meadows"}, min:0.3}]}, then:{block:"lotomation:gravel"}}]}

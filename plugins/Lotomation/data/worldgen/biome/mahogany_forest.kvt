@@ -1,0 +1,2 @@
+/* Rainforest of buttressed mahogany */
+{climate:{temperature:[D;0.28,5.0], precipitation:[D;0.2,5.0], weirdness:[D;-5.0,0.0], elevation:[D;0.005,3.0], landform:[D;-0.5,0.5], enclosure:[D;-1000.0,60.0]}, block_rules:"lotomation:jungle_floor", tags:[T;"lotomation:grassy_biomes","lotomation:forest_biomes","lotomation:settled_biomes"]}

@@ -1,0 +1,2 @@
+/* Lows along a range every 10 to 30 kilometers, where it can be crossed */
+{type:"simplex", dimensions:2, wavelength:11000.0, fractal:{mode:"fbm", octaves:2}}

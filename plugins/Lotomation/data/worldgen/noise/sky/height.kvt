@@ -1,0 +1,2 @@
+/* How high each floating island floats */
+{type:"simplex", dimensions:2, wavelength:1500.0, fractal:{mode:"fbm", octaves:2}}

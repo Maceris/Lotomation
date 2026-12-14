@@ -1,1 +1,2 @@
-{climate:{continentalness:[D;-1.0,-0.2], enclosure:[D;-1000.0,60.0]}, block_rules:"lotomation:seabed"}
+/* Shallow seas over the continents' shelves, and lakes */
+{climate:{elevation:[D;-0.25,-0.004], landform:[D;-0.5,0.5], enclosure:[D;-1000.0,60.0]}, block_rules:"lotomation:seabed", tags:[T;"lotomation:water_biomes"]}

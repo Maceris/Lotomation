@@ -39,7 +39,7 @@ Guiding rule: **the types are fixed in code, the configurations are data.** Ever
 | `worldgen/fluids/`         | Fluid filling                     | `none`, `level`, `aquifer`                                   |
 | `worldgen/feature/`        | Placed things, any size           | `block`, `tree`, `column`, `blob`, `scatter`, `template`, ... |
 | `worldgen/placed_feature/` | Feature + where/how often         | placement modifiers                                          |
-| `worldgen/tree_species/`   | A kind of tree                    | shape types: `broadleaf`, `conifer`, `palm`, ...             |
+| `worldgen/tree_species/`   | A kind of tree                    | shape types: `broadleaf`, `conifer`, `stalks`                |
 | `worldgen/structure/`      | Villages, ruins, buildings        | `template`, `building`, `group`, `village`; `jigsaw` later   |
 | `worldgen/structure_set/`  | Structure grid placement          | one type                                                     |
 | `worldgen/road/`           | Kinds of road between settlements | links: `neighbors`, `nearest`                                |
@@ -405,7 +405,10 @@ Placement modifiers:
 - Conditions on an `each_floor` position test the open position itself: `air_above` and `air_below` are 0 there, and `below` is the block under it. `below` takes block IDs; block tags come later.
 - Biome lists in placed features take IDs and `#tags`; a biome's tags are its `tags` list.
 - A feature's maximum extent is derived (for trees, from the species' largest height, crown and leaves); the layer uses it to decide how far around a chunk to look.
-- Tree species: `broadleaf` grows by space colonization, with `height` (blocks), `crown_start` (share of the height where the crown begins), `crown_radius` and `leaf_radius` (blocks), each a range every tree draws its own value from.
+- Tree species: every shape takes `height` (blocks), `crown_start` (share of the height where the crown begins), `crown_radius` and `leaf_radius` (blocks), each a range every tree draws its own value from.
+  - `broadleaf` grows by space colonization. Optional: `crown` (`round`, `flat` or `vase`), `trunk_width` (1 or 2), `forks` (how many stems the trunk splits into, a range), `roots` (how far buttress roots reach, a range) and `hang` (`{block, chance, length}`: a block such as vines hanging from the crown's underside). A species that gives none of them grows as a plain broadleaf.
+  - `conifer` is a straight trunk with whorls of branches every `tiers` blocks (a range), shortening toward the top; `flat_tiers:true` makes wide, flat plates, like a cedar's. `roots`, `hang` and `trunk_width` work here too.
+  - `stalks` is a clump of `stalks` (a range) thin stalks within `crown_radius` of the middle, with tufts of leaves every other block from `crown_start` up, like bamboo. The trunk block is the stalk.
 - The large layer goes in before the small one; tree blocks only fill air, and logs also replace leaves. Small features only fill air that is left.
 
 # Structures

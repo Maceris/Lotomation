@@ -1,1 +1,3 @@
-{density:{type:"noise", noise:"lotomation:temperature"}, display_range:[D;-1.0,1.0]}
+/* The climate's temperature, falling with height above sea level: 1 for every 2000 blocks, so
+   mountains have snow on their peaks */
+{density:{type:"add", args:[N;{type:"noise", noise:"lotomation:temperature"}, {type:"mul", args:[N;{type:"max", args:[N;{type:"axis", axis:"y"}, {type:"constant", value:0.0}]}, {type:"constant", value:-0.0005}]}]}, display_range:[D;-1.0,1.0]}

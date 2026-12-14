@@ -1,0 +1,2 @@
+/* The distance from the caldera's middle, scaled by its size, in blocks */
+{type:"mul", args:[N;{type:"noise", noise:"lotomation:calderas/cells", channel:"f1"}, {type:"spline", interp:"linear", arg:{type:"noise", noise:"lotomation:calderas/cells", channel:"cell"}, points:[N;{x:0.78, y:1.4}, {x:1.0, y:0.75}]}]}

@@ -1,0 +1,2 @@
+/* Bends rock bands gently up and down */
+{type:"simplex", dimensions:2, wavelength:3000.0, fractal:{mode:"fbm", octaves:2}}

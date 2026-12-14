@@ -1,0 +1,2 @@
+/* One place for an old volcano in each cell; a few cells hold one */
+{type:"cellular", dimensions:2, wavelength:14000.0, jitter:0.7}

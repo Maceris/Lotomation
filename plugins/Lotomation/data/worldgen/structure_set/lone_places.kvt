@@ -5,5 +5,5 @@
   {id:"lotomation:lone/cottage", weight:3},
   {id:"lotomation:lone/farmhouse", weight:2}],
  spacing:640, separation:96, chance:0.6,
- biomes:[T;"lotomation:plains","lotomation:forest"],
- y_range:[I;-8,240]}
+ biomes:"#lotomation:settled_biomes",
+ y_range:[I;-8,3000]}

@@ -1,0 +1,2 @@
+/* How much island a column holds: 0 past its edge, 1 in its middle */
+{type:"clamp", arg:{type:"remap", arg:{type:"noise", noise:"lotomation:sky/islands"}, from:[D;0.15,0.55], to:[D;0.0,1.0]}, min:0.0, max:1.0}

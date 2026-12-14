@@ -1,0 +1,8 @@
+/* Short grass over thin dirt high up; rock or granite on cliffs, snow where it is cold */
+{rules:[N;
+  {if:{type:"all", of:[N;{type:"density", density:{type:"ref", id:"lotomation:overworld/slope"}, min:1.2}, {type:"density", density:{type:"noise", noise:"lotomation:granite"}, min:0.15}]}, then:{block:"lotomation:granite"}},
+  {if:{type:"density", density:{type:"ref", id:"lotomation:overworld/slope"}, min:1.2}, then:{block:"lotomation:stone"}},
+  {if:{type:"all", of:[N;{type:"air_above", max:2}, {type:"density", density:{type:"parameter", id:"lotomation:temperature"}, max:-0.55}]}, then:{block:"lotomation:snow"}},
+  {if:{type:"air_above", max:1}, then:{block:"lotomation:grass"}},
+  {if:{type:"air_above", max:2}, then:{block:"lotomation:dirt"}},
+  {if:{type:"density", density:{type:"noise", noise:"lotomation:granite"}, min:0.15}, then:{block:"lotomation:granite"}}]}

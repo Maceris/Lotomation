@@ -1,0 +1,8 @@
+/* Moss and gravel over thin dirt; snow where it is coldest */
+{rules:[N;
+  {if:{type:"fluid", adjacent:true}, then:{block:"lotomation:sand"}},
+  {if:{type:"density", density:{type:"ref", id:"lotomation:overworld/slope"}, min:1.2}, then:{block:"lotomation:stone"}},
+  {if:{type:"all", of:[N;{type:"air_above", max:2}, {type:"density", density:{type:"parameter", id:"lotomation:temperature"}, max:-0.55}]}, then:{block:"lotomation:snow"}},
+  {if:{type:"all", of:[N;{type:"air_above", max:1}, {type:"density", density:{type:"noise", noise:"lotomation:meadows"}, min:0.2}]}, then:{block:"lotomation:gravel"}},
+  {if:{type:"air_above", max:1}, then:{block:"lotomation:moss"}},
+  {if:{type:"air_above", max:2}, then:{block:"lotomation:dirt"}}]}

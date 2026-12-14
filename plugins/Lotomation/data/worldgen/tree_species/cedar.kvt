@@ -1,0 +1,3 @@
+/* Cedars: wide, flat tiers of dark needles */
+{type:"conifer", trunk:"lotomation:cedar_log", leaves:"lotomation:cedar_leaves",
+ height:[D;14.0,22.0], crown_start:[D;0.25,0.4], crown_radius:[D;5.0,8.0], leaf_radius:[D;1.2,1.6], tiers:[D;3.0,4.0], flat_tiers:true}

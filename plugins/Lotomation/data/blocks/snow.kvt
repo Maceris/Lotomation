@@ -1,0 +1,2 @@
+/* Packed snow */
+{tags:[T;"solid", "cold"], break:{action:"dig", hardness:0.1}}

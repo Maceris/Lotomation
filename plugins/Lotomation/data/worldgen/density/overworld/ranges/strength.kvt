@@ -1,0 +1,2 @@
+/* How strongly a great range stands here: its belt, where the gate lets one be, on land */
+{type:"mul", args:[N;{type:"ref", id:"lotomation:overworld/ranges/belt"}, {type:"range_mask", arg:{type:"noise", noise:"lotomation:ranges/gate"}, min:0.15, max:2.0, falloff:0.2}, {type:"range_mask", arg:{type:"parameter", id:"lotomation:continentalness"}, min:-0.12, max:2.0, falloff:0.1}]}

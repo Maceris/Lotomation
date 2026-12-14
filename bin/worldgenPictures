@@ -1,0 +1,125 @@
+#!/bin/sh
+
+# Pictures of the overworld's landforms and forests in the seed 1 world, to check world
+# generation by eye: bin/worldgenPictures [output folder] [name...]
+#
+# For each place listed below it writes <name>.png, the ground seen from above, and
+# <name>_section.png, a cross section of blocks through the place's middle, west to east, where
+# trees, undergrowth and the rock beneath show. Names after the folder draw only those places.
+# The output folder defaults to build/worldgen-pictures. Every picture is drawn in one run of the
+# world generation tools, through Gradle, from this folder's data.
+#
+# The places were found in a biome map of seed 1 near spawn; when world generation changes, a
+# place may no longer hold what it is named for, and its coordinates need finding again.
+
+cd "$(dirname "$0")/.." || exit 1
+
+OUT=${1:-build/worldgen-pictures}
+if [ $# -gt 0 ]; then
+	shift
+fi
+mkdir -p "$OUT" || exit 1
+
+# The tools are Java: give them Windows paths on Windows, and quote them in the batch file
+winpath() {
+	if command -v cygpath >/dev/null 2>&1; then
+		cygpath -m "$1"
+	else
+		echo "$1"
+	fi
+}
+DATA=$(winpath "$(pwd)/plugins/Lotomation/data")
+DEST=$(winpath "$(cd "$OUT" && pwd)")
+BATCH=$(mktemp) || exit 1
+PALETTE=$(mktemp) || exit 1
+trap 'rm -f "$BATCH" "$PALETTE"' EXIT
+
+# Each biome's color in the pictures from above: water blue, forests green, dry lands tan
+cat > "$PALETTE" <<'EOF'
+1a3a6e lotomation:deep_ocean
+2e62a8 lotomation:ocean
+e8d9a0 lotomation:beach
+8f8a80 lotomation:stony_shore
+f4f8fc lotomation:snowy_peaks
+a6c48a lotomation:alpine_meadow
+8a8378 lotomation:mountains
+9aa38c lotomation:tundra
+2f5a44 lotomation:taiga
+c2b878 lotomation:steppe
+b8d47a lotomation:birch_forest
+c0602a lotomation:maple_forest
+8fbf5a lotomation:plains
+5e7a34 lotomation:walnut_woods
+3f7a2e lotomation:forest
+e8a0c0 lotomation:cherry_grove
+e6c98a lotomation:desert
+ffffff lotomation:salt_flat
+b0a060 lotomation:scrubland
+4a6a50 lotomation:cedar_woods
+9ac040 lotomation:bamboo_forest
+d0b050 lotomation:savanna
+6a8a30 lotomation:teak_forest
+2a5a20 lotomation:mahogany_forest
+1a7a3a lotomation:jungle
+a03018 lotomation:mesa
+5a4a4a lotomation:caldera
+c080ff lotomation:sky_grove
+303030 lotomation:deep_cavern
+EOF
+
+# name, x, z, the height to draw its section from (the ground, or a floating island), and how
+# many blocks across the picture from above is
+PLACES='
+great_range 3712 -640 1075 8192
+alpine_meadow 3456 -3712 754 4096
+caldera 4224 18816 339 8192
+mesa 14272 -15296 32 4096
+island 2944 -7360 60 4096
+atoll 27360 -4896 2 4096
+sky_grove -8832 3200 800 4096
+deep_ocean -320 -4032 -671 8192
+oak_forest -3136 1600 39 4096
+birch_forest -576 2752 12 4096
+maple_forest 704 2880 23 4096
+walnut_woods 1344 1600 32 4096
+cherry_grove -7488 -3520 41 4096
+taiga 448 4416 43 4096
+cedar_woods -4928 -5568 39 4096
+teak_forest -3136 -4416 43 4096
+mahogany_forest 6336 11584 21 4096
+jungle -9664 -2880 35 4096
+bamboo_forest -9664 -3904 27 4096
+savanna -11200 -320 43 4096
+plains -4160 4416 42 4096
+steppe 6464 3136 74 4096
+tundra 5184 2368 59 4096
+scrubland 1216 25792 29 4096
+desert 29504 -8640 67 4096
+'
+
+SIZE=512
+SECTION_WIDTH=320
+SECTION_HEIGHT=140
+WORLD="--world lotomation:overworld --seed 1"
+
+echo "$PLACES" | while read -r NAME X Z GROUND ACROSS; do
+	[ -n "$NAME" ] || continue
+	if [ $# -gt 0 ]; then
+		case " $* " in
+		*" $NAME "*) ;;
+		*) continue ;;
+		esac
+	fi
+	SCALE=$((ACROSS / SIZE))
+	echo "render --data \"$DATA\" $WORLD --target surface --palette \"$(winpath "$PALETTE")\" --origin $((X - ACROSS / 2)),2200,$((Z - ACROSS / 2)) --size $SIZE,$SIZE --scale $SCALE --out \"$DEST/$NAME.png\""
+	# Starting 100 blocks over the ground: the sea floor, under water, or a floating island
+	TOP=$((GROUND + 100))
+	echo "render --data \"$DATA\" $WORLD --target blocks --plane xy --origin $((X - SECTION_WIDTH / 2)),$TOP,$Z --size $SECTION_WIDTH,$SECTION_HEIGHT --scale 1 --out \"$DEST/${NAME}_section.png\""
+done > "$BATCH"
+
+if [ ! -s "$BATCH" ]; then
+	echo "No place is named $*" >&2
+	exit 1
+fi
+./gradlew -q :Factory-Core:worldgen --args="batch $(winpath "$BATCH")" || exit 1
+echo "Wrote pictures to $OUT"
