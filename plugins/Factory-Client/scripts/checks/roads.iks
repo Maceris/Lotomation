@@ -1,0 +1,54 @@
+// A check of the roads in the seed 1 world, around the town in lotomation:towns cell -1 -1: the
+// graveled road east to the next town, leaving the town's lanes at -3496 21 -3253 with cobbled
+// edges; the road south, crossing water on a stone bridge from -3327 7 -1948; the earthen track
+// north-east to the village in cell -1 -2, out past -3423 16 -3569; and a cutting on
+// the road from the town in cell -2 -2, near -5393 23 -6687.
+// It saves a picture of each view, which a person compares with the comments; the checks make sure
+// their blocks are there. The places come from
+// "worldgen roads --world lotomation:overworld --seed 1 --area -4000,-4000,-3000,-3000 --every 8".
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/roads.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+
+game.check(game.newWorld("Roads check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+game.command("/time set noon");
+game.command("/gamemode spectator");
+
+// Looking east along the road as it leaves the town: gravel between cobbled edges
+game.command("/tp -3505 27 -3256");
+game.check(game.waitForBlock(-3449, 19, -3255, "lotomation:gravel", 180), "the road's gravel");
+game.sleep(4000);
+game.look(90, -12);
+await(t.frames(10));
+await(t.saveWindow(folder + "/road_east.png"));
+
+// From above the water south of the town: the road crossing it on a stone bridge on piers
+game.command("/tp -3300 30 -1980");
+game.check(game.waitForBlock(-3327, 6, -1948, "lotomation:stone_bricks", 180), "the bridge's deck");
+game.sleep(6000);
+game.look(220, -35);
+await(t.frames(10));
+await(t.saveWindow(folder + "/road_bridge.png"));
+
+// On the track to the village to the north-east, looking back along it to the town
+game.command("/tp -3423 20 -3569");
+game.check(game.waitForBlock(-3423, 15, -3569, "lotomation:dirt_path", 180), "the track's path");
+game.sleep(6000);
+game.look(231, -15);
+await(t.frames(10));
+await(t.saveWindow(folder + "/road_track.png"));
+
+// A cutting through a rise on the road from the town to the south-west
+game.command("/tp -5393 90 -6740");
+game.check(game.waitForBlock(-5393, 22, -6687, "lotomation:gravel", 300), "the road in the cutting");
+game.sleep(8000);
+game.look(180, -45);
+await(t.frames(10));
+await(t.saveWindow(folder + "/road_cutting.png"));

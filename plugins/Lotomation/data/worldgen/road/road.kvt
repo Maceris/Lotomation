@@ -1,0 +1,6 @@
+/* Roads between neighboring towns: wide and graveled, with cobbled edges, at most 1 in 12 */
+{sites:[T;"lotomation:towns"], link:"neighbors", max_length:12000, width:5,
+ surface:"lotomation:gravel", edge:"lotomation:cobblestone", fill:"lotomation:dirt",
+ max_grade:0.083,
+ bridge:{deck:"lotomation:stone_bricks", pier:"lotomation:stone_bricks", railing:"lotomation:stone_brick_slab[half=bottom]", max_span:96},
+ priority:0}

@@ -42,7 +42,7 @@ Guiding rule: **the types are fixed in code, the configurations are data.** Ever
 | `worldgen/tree_species/`   | A kind of tree                    | shape types: `broadleaf`, `conifer`, `palm`, ...             |
 | `worldgen/structure/`      | Villages, ruins, buildings        | `template`, `building`, `group`, `village`; `jigsaw` later   |
 | `worldgen/structure_set/`  | Structure grid placement          | one type                                                     |
-| `worldgen/network/`        | Settlement sites and their roads  | site, graph and route types                                  |
+| `worldgen/road/`           | Kinds of road between settlements | links: `neighbors`, `nearest`                                |
 | `worldgen/cover_rules/`    | The final pass: snow and ice      | rule and condition types, as block rules                     |
 | `worldgen/template/`       | Saved block arrangements          | none (raw data)                                              |
 | `worldgen/building/`       | Buildings put together from parts | one type                                                     |
@@ -588,25 +588,40 @@ A building is put together from parts instead of drawn whole, so one file makes 
   - The door is in the south wall. The template keeps a row of yard behind the building and three in front, stepping up a block a row, so ground above the floor is cut away in steps up from the door.
 
 
-# Networks
+# Roads
 
-Settlement sites and the roads between them; see [Networks](Features%20and%20Structures.md#networks).
+Kinds of road between settlements; see [Roads](Roads.md). Each file is one kind.
 
 ```
-// network: lotomation:overworld/settlements
-{sites:{cell:[I;3072,0,3072], kinds:[N;
-   {structure:"lotomation:city", min_score:0.8},
-   {structure:"lotomation:town", min_score:0.5}],
-  score:"lotomation:settlement/score", spacing:1500.0},
- roads:{graph:"relative_neighborhood", max_length:12000.0,
-  route:{step:32, slope_cost:4.0, water_cost:20.0, cut_cost:1.0, fill_cost:1.0},
-  bridge:{min_fill:12}, tunnel:{min_cut:16},
-  surface:"lotomation:highway"}}
+// road: lotomation:road
+{sites:[T;"lotomation:towns"], link:"neighbors", max_length:12000, width:5,
+ surface:"lotomation:gravel", edge:"lotomation:cobblestone", fill:"lotomation:dirt",
+ max_grade:0.083,
+ bridge:{deck:"lotomation:stone_bricks", pier:"lotomation:stone_bricks",
+         railing:"lotomation:stone_brick_slab[half=bottom]", max_span:96},
+ priority:0}
+
+// road: lotomation:path
+{sites:[T;"lotomation:hamlets"], link:"nearest", to:[T;"lotomation:villages", "lotomation:towns"],
+ max_length:2500, width:2, surface:"lotomation:dirt_path", fill:"lotomation:dirt",
+ max_grade:0.167, priority:20}
 ```
 
-- A site's score is a density, sampled coarsely; the best kind it qualifies for is placed there, or none.
-- `graph` is a local rule (`relative_neighborhood` first), so whether two sites connect depends only on sites near them.
-- `surface` names a road profile: width, layers, edges, lights.
+- **`sites`:** the structure sets whose placements it joins. A cell that holds no settlement is no site, so roads only run to settlements that fit.
+- **`link`:**
+  - `neighbors` (the default) joins every pair of sites no farther apart than `max_length`, with no third site closer to both than they are to each other.
+  - `nearest` joins each site to the nearest site of the `to` sets within `max_length`.
+- **`priority`:** kinds are joined low first, ties by ID. A pair an earlier kind joined isn't joined again, so a track between villages and towns doesn't double the road between two towns.
+- **`width`:** how wide the bed is, in blocks. Roads 3 wide or narrower ford water a block deep rather than bridging it.
+- **`surface`:** the bed's top block. **`edge`:** the top block of the outer column on each side; without it, the surface goes all the way across.
+- **`fill`:** fills under the bed and its embankments.
+- **`max_grade`:** rise over run. The bed never climbs faster over any stretch. Steeper ground is crossed by switchbacks, cuttings and embankments.
+- **`bridge`:** how it crosses water and deep valleys. Without it, the road goes around water.
+  - `deck`, `pier` and `railing` blocks;
+  - `max_span`, the widest water it crosses.
+  - A deck stands at least 3 blocks above the water, with a pier every 10 blocks down to the ground.
+- **A world type takes every kind whose sets it places.**
+- **The route** is found over the terrain functions on a grid 16 blocks apart (32 for roads longer than 3 km), inside a corridor a quarter of the road's length wide (at least 384 blocks) around the straight line. Its costs are in code for now.
 
 # Cover Rules
 

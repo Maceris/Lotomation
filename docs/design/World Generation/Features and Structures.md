@@ -92,7 +92,7 @@ A **structure set** places structures over a grid of cells, at most one in each;
 
 # Networks
 
-For huge cities and long roads or highways between them. Everything is coarse first and refined only near the chunks that need it.
+For huge cities and long roads or highways between them. Everything is coarse first and refined only near the chunks that need it. The roads between settlements are planned in detail in [Roads](Roads.md).
 
 - **Sites:** settlement candidates on very coarse grids, one per kind (city, town, village), each with cells about its spacing ([Spacing](../People/Settlements.md#spacing)), scored from coarse samples of the terrain and parameters and thinned by spacing like forests, larger kinds first. A site's score decides whether it is used.
 - **The road graph** follows a local rule, such as a relative neighborhood graph limited to a maximum road length: whether two sites connect depends only on the sites near them. A chunk finds every road that might cross it by listing the sites within that length.

@@ -1,0 +1,4 @@
+/* Footpaths from each hamlet to the nearest village or town, at most 1 in 6 */
+{sites:[T;"lotomation:hamlets"], link:"nearest", to:[T;"lotomation:villages", "lotomation:towns"],
+ max_length:2500, width:2, surface:"lotomation:dirt_path", fill:"lotomation:dirt",
+ max_grade:0.167, priority:20}

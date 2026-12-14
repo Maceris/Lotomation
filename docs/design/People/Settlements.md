@@ -13,8 +13,8 @@ Where people live: cities, towns, villages, hamlets, and the lone places between
 | Kind | People | Across, with fields and outskirts | Placed by | Has |
 | --- | --- | --- | --- | --- |
 | **City** | 10,000 to 30,000 | 3 to 6 km, a dense core of 1 to 2 km | Networks site, its own tier | Districts, walls and gates, markets, guilds, a newspaper, a post, a garrison, temples |
-| **Town** | 1,000 to 3,000 | 1 to 2 km, a dense part of about 1 km | Structure set now; a Networks site joined to roads later | A main street, a market, an inn, a smithy, a notice board, a post, maybe a printer |
-| **Village** | 100 to 500 | 0.5 to 1 km, at most 1.5 km | Structure set now; a Networks site joined to roads later | Farms, a well, a shrine, a tavern or a headman's house |
+| **Town** | 1,000 to 3,000 | 1 to 2 km, a dense part of about 1 km | Structure set, joined to its neighbors by roads ([Roads](../World%20Generation/Roads.md)) | A main street, a market, an inn, a smithy, a notice board, a post, maybe a printer |
+| **Village** | 100 to 500 | 0.5 to 1 km, at most 1.5 km | Structure set, joined to its neighbors by roads ([Roads](../World%20Generation/Roads.md)) | Farms, a well, a shrine, a tavern or a headman's house |
 | **Hamlet** | 10 to 60 | About 100 m | Structure set | A few houses, one trade |
 | **Road stop** | 5 to 100 | Up to a few hundred meters | Along major roads | Inns, waystations, forts, toll bridges |
 | **Lone place** | 1 to 6 | One building and its yard | Structure set, away from roads | Hunting cabins, hermitages, mills, lighthouses, shrines, mines |
@@ -169,7 +169,7 @@ The `lotomation:villages` structure set places a village ([Villages](../World%20
 - **Village houses stand on deeper foundations** than lone ones, up to 8 blocks, so lanes up hillsides are lined with houses stepping down the slope.
 - **Lanes go around** water, steep rises, the public places and each other, and end where they can't; they don't yet cut, step or bridge ([Networks](../World%20Generation/Features%20and%20Structures.md#networks)).
 - **Woods stay between the houses:** trees keep off each house and lane, not the whole village.
-- **Not yet:** a headman's house, roads joining villages to each other and to towns, and who lives there, which comes with [Population](Population.md).
+- **Not yet:** a headman's house and who lives there, which comes with [Population](Population.md).
 - **Checked** in game by `plugins/Factory-Client/scripts/checks/villages.iks`, which visits a village in the seed 1 world and pictures its green, its lanes from above and along one, its taproom, its fields and barn, and its green at night.
 
 # Towns
@@ -179,7 +179,7 @@ The `lotomation:towns` structure set places a town ([Towns](../World%20Generatio
 - **What one holds:** a flat stone-paved square with stone steps up or down to the ground at its edges, a fountain in its middle and around it the inn, the chapel, the smithy, a notice board and market stalls, each facing the fountain; five to seven cobbled streets out from the square with earthen side lanes off them; rows of two- and three-storey stone houses wall to wall along the streets within about 150 m of the square, timber cottages and farmhouses past them, each with a path from its door; and fields and barns at the streets' ends.
 - **Its buildings:** the inn is three storeys of stone, a taproom below and dormitories above; the chapel has pews facing an altar between lanterns, with a `pray` anchor; the smithy is open to the square, with a hearth's fire, an anvil and `work` anchors at both; stalls have a counter with a `work` anchor behind it; the notice board has a `read` anchor in front.
 - **How many live there:** a stone house has a household to each storey, a cottage or farmhouse one, the inn the innkeeper's. Towns in the seed 1 world hold about 160 to 340 households, 350 to 750 adults, in a built-up part about 450 to 500 m across: the size of a town of 1,000 ([Built-Up Parts](#built-up-parts)), with the smaller ones nearer a big village.
-- **Not yet:** back lanes with a second row of houses behind the streets, which would bring towns to the 450 to 1,400 households the plan asks for; a post and a printer; and roads joining towns to villages and cities.
+- **Not yet:** back lanes with a second row of houses behind the streets, which would bring towns to the 450 to 1,400 households the plan asks for; a post and a printer; and highways to cities, which come with cities.
 - **Checked** in game by `plugins/Factory-Client/scripts/checks/towns.iks`, which visits a town in the seed 1 world and pictures its square, the town from above, rows of stone houses, the inn's taproom, the chapel, the smithy and the square at night.
 
 # What a Settlement Plan Adds
@@ -219,7 +219,7 @@ People must walk through a world players can dig up and build over.
 - **Streets are roads:** worldgen lays streets with road blocks, and people prefer road blocks when it isn't much longer ([Navigation](../Simulation/Navigation.md#blocks-for-navigation)). There is no separate street graph: players dig streets up and lay new ones, and paths follow the blocks.
 - **Block-level paths cover the simulated area:** an active person paths over blocks anywhere in the loaded chunks ([Navigation](../Simulation/Navigation.md)). Scheduled and abstract people never path over blocks; the schedule places them.
 - **A broken route is a story, not a stuck NPC.** If a player walls off a door or digs out a street, people take another route, and if there isn't one they don't reach their anchor: they complain, sleep somewhere else, or ask the player about it. They never teleport while anyone can see them.
-- **Between settlements, people travel along roads.** Travelers between settlements follow the road routes from Networks.
+- **Between settlements, people travel along roads.** Travelers between settlements follow the road routes ([Roads](../World%20Generation/Roads.md)): roads between neighboring towns, tracks between villages and towns, and paths from each hamlet to the nearest village or town.
 
 # When Players Change a Settlement
 
