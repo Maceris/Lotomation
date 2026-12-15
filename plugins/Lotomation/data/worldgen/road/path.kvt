@@ -1,4 +1,6 @@
-/* Footpaths from each hamlet to the nearest village or town, at most 1 in 6 */
+/* Footpaths from each hamlet to the nearest village or town, at most 1 in 6; their tunnels are bare
+   rock lit by torches */
 {sites:[T;"lotomation:hamlets"], link:"nearest", to:[T;"lotomation:villages", "lotomation:towns"],
  max_length:2500, width:2, surface:"lotomation:dirt_path", fill:"lotomation:dirt",
- max_grade:0.167, priority:20}
+ max_grade:0.167, tunnel:{light:"lotomation:torch[attach=wall,facing=north]"},
+ priority:20}

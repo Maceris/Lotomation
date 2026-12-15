@@ -1,6 +1,7 @@
 /* Tracks between neighboring villages and towns, earthen, at most 1 in 8; towns already joined by
-   a road aren't joined again */
+   a road aren't joined again; their tunnels are lined with planks and lit by torches */
 {sites:[T;"lotomation:villages", "lotomation:towns"], link:"neighbors", max_length:5000, width:3,
  surface:"lotomation:dirt_path", fill:"lotomation:dirt", max_grade:0.125,
  bridge:{deck:"lotomation:oak_planks", pier:"lotomation:oak_log", railing:"lotomation:oak_fence", max_span:48},
+ tunnel:{lining:"lotomation:oak_planks", light:"lotomation:torch[attach=wall,facing=north]"},
  priority:10}

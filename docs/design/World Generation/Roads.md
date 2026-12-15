@@ -68,8 +68,11 @@ A road whose ends the search can't join within its corridor isn't built. The net
 
 Once per road, the coarse route is refined into the bed:
 
-1. **Switchbacks:** where a stretch of the smoothed route is steeper than the grade allows, it is replaced by legs across the slope at the greatest grade, joined by turns wide enough for a cart.
-2. **A smooth line.** A spline through the points, sampled every block.
+1. **Switchbacks:** where a stretch of the smoothed route is steeper than the grade allows, it is replaced by legs back and forth across the slope, joined by turns wide enough for a cart.
+   - The legs together are a tenth longer than the climb needs at the greatest grade, so the bed can follow the ground and still meet the streets at each end.
+   - Each leg climbs an equal share of the stretch's height, so legs crowd together where the mountainside is steepest rather than being spread evenly along it. Spread evenly, a road down a slope that steepens toward the top couldn't keep up with the ground and stood on a bridge for kilometers.
+   - Each turn swings out from the route along the slope, level with where it leaves the route, so legs run along the mountainside rather than down it. Where the slope's level way is more than 60° from straight across the route, the route already runs along the slope there, and the turn swings straight across instead of folding the road back on itself.
+2. **A smooth line.** A spline through the points, sampled every block along the curve itself, which bulges past the straight line at tight turns.
 3. **The ground under it,** from the same probe. Over water the ground is taken as a few blocks above the surface, so a bridge deck clears it.
 4. **The bed's height:** the ground, smoothed along the road and blended into the streets' heights at each end, then held to the greatest grade by a pass forward and a pass back, averaged so cuts and fills balance. Where the ground falls away the bed rides above it, and where it rises the bed cuts in.
 
@@ -81,7 +84,7 @@ The bed is level across. Under and beside it:
 
 - **Fill** under the bed down to the ground, with the kind's fill block, and the sides sloping down one block out for every block down, topped like the ground around them.
 - **Cuttings** above the bed are cleared to air for the road's headroom, with the sides sloping back the same way.
-- **Past a fill of 12 blocks,** the road becomes a bridge, if its kind has one. **Cuts** go as deep as 24 blocks; past that the planned tunnels take over.
+- **Past a fill of 12 blocks,** the road becomes a bridge, if its kind has one. **Cuts** go as deep as 24 blocks; past that the road goes through a [tunnel](#tunnels).
 - **Structure pieces win:** a column inside any piece's bounds is left to the piece, and roads are laid before structures.
 
 The road's footprint is its bed, split into boxes along it. Trees and tufts keep off the bed but grow on the slopes, since the slopes are ground like any other.
@@ -94,7 +97,20 @@ The road's footprint is its bed, split into boxes along it. Trees and tufts keep
 
 ## Tunnels
 
-Planned. A lined passage through a ridge, cut by the search where climbing over costs more than going through: the bed's width, 4 blocks high, with stone walls and lanterns every 16 blocks. Its portals are cuttings.
+Where the bed runs more than 24 blocks under the ground, deeper than a cutting goes, the road passes through a tunnel instead.
+
+- **Where:** points whose bed is more than 24 blocks below the probe's ground, not on a bridge. Runs of tunnel points with fewer than 16 other points between them join into one tunnel, so a dip in a ridge doesn't open a skylight; a run of fewer than 8 points stays a cutting.
+- **The bore:** the bed's width, with 4 blocks of air over the bed, like the headroom anywhere on the road. The floor is the road's surface.
+- **The lining,** if the kind names one: walls one block thick beside the bore from the block under the bed to the ceiling, and a ceiling over it. Through a cave the lining stands in the open, a built gallery. With no lining the bore is cut in the rock as it is.
+- **Lights,** if the kind names one: hung on alternate walls every 16 blocks along the road, 2 blocks above the bed, turned to face the wall they hang on. Without a lining a light goes only where the rock beside it is solid.
+- **Portals:** where the tunnel ends, the road goes on in a cutting about 24 blocks deep, which ends at the rock face the bore opens in.
+- **Everything else** keeps out of a tunnel as it does out of any bed: its footprint is the bore. Trees grow on the ground above.
+
+Every road tunnels where it must; the kind's `tunnel` only says what lines it and lights it. In Lotomation roads are lined with stone bricks and lit by lanterns, tracks are lined with planks and lit by torches, and paths are bare rock lit by torches.
+
+**The search** tries a tunnel wherever the way ahead climbs faster than the road may. It goes straight on to the first point past the ridge that the road reaches within its grade, at most 512 blocks away, and only if the ground somewhere between stands more than 24 blocks over the way. A tunnel costs 4 times its length, against 1 for flat ground, up to 2.5 for climbing at the grade, and more again for switchbacks and earthworks. So a road climbs over a low ridge, goes around one with a pass in its corridor, and tunnels through a steep one. In seed 1, 1 of the 96 roads within 6 km of the origin tunnels.
+
+**Switchbacks under the ground** are left out: where a folded climb's legs or turns would run in a tunnel, the bed is laid again with that climb straight, so a tunnel never doubles back on itself.
 
 # Mountains, Canyons and the Sea
 
@@ -108,10 +124,10 @@ The [Landforms and Biomes](Landforms%20and%20Biomes.md#roads-and-settlements) pl
 # Cost
 
 - **Sites:** the placements of the site cells in a road's corridor, cached like any placement.
-- **Coarse routes:** one A* inside the corridor, each point probed once. Cached per road. With the current terrain an 8 km road takes 20 to 30 s, a 3 km track 5 to 10 s and most paths under 5 s, counting the settlements fitted at its ends. A road over 10 km whose ends no way joins takes about a minute, since the search looks at the whole corridor it can reach.
+- **Coarse routes:** one A* inside the corridor, each point probed once. Cached per road. In the seed 1 world an 8 to 10 km track down a mountain takes 2 to 3 s and most roads under 1 s, counting the settlements fitted at their ends; a 6 km town road about 3 s. A 12 km town road whose ends no way joins takes about 14 s, since the search looks at the whole corridor it can reach. Most of the time is the probe, and most of that the terrain's noise: references to functions that don't change with height give their value as their bounds over a column, worked out once per column, so the probe's many questions down one column don't evaluate the same noise again.
 - **Which roads reach a square:** pairs of cells whose roads could reach it are found from the cells' bounds first, so settlements far from the square are only fitted when a road from them might pass it.
 - **Beds and earthworks:** worked out per stretch of a few chunks when a chunk reaches it, as village lanes are.
-- **Measure** with `worldgen roads` from the command line: every road in an area, its kind, length, steepest grade, bridges and tunnels, or why it wasn't built.
+- **Measure** with `worldgen roads` from the command line: every road in an area, its kind, length, steepest grade over 64 blocks, bridges and tunnels, or why it wasn't built; with `--every N`, every Nth point with its bed, the ground under it and whether it is on a bridge.
 
 # Chunks Before Their Roads
 
