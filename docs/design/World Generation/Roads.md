@@ -12,6 +12,7 @@ Roads between settlements: where they run, how they meet the ground, and how the
 - **Usable by carts.** A road never climbs faster than its kind's greatest grade. Steep ground is crossed by switchbacks, cuttings or tunnels, valleys by embankments or bridges, and rivers by bridges or fords.
 - **It looks built.** The bed is level across and smooth along. Cuttings and embankments slope like earth does, bridges stand on piers, and trees and grass grow on the new slopes.
 - **Pure and lazy.** Which roads exist, where they run and what they build depend only on the seed and the data. Each road is worked out the first time a chunk near it needs it, and kept.
+- **No chunk waits for a road.** Routing a long road takes seconds to a minute, so the server sends a chunk without its roads and lays them once they are routed ([Chunks Before Their Roads](#chunks-before-their-roads)).
 - **Data driven.** The kinds of road, what they join, their blocks, widths and grades, and their bridges are data. Code only knows how to route and lay a road.
 
 # What Joins What
@@ -46,7 +47,9 @@ A pair already joined by an earlier kind isn't joined again: a track never doubl
 
 Each road is found once, by an A* search over a grid of 16 m steps, or 32 m for roads longer than 3 km. The search is limited to a corridor around the box of its ends, widened by a quarter of the road's length and at least 384 m. The search leans toward the goal (a weighted A*), which finds the same routes in this terrain while looking at far fewer points.
 
-**Heights come from the terrain functions, not chunks.** For each grid point, a probe finds the top of the ground by evaluating the terrain density down the column. It uses the density's bounds to skip slabs that are certainly air or solid, steps down the rest 8 blocks at a time, the terrain lattice's own spacing, then bisects to the block, and asks the fluids whether the top is under water. This is the coarse answer: close to the generated ground, at a tiny fraction of the cost of generating chunks.
+**Heights come from the terrain functions, not chunks.** For each grid point, a probe finds the top of the ground by evaluating the terrain density down the column. It asks the density's bounds whether a stretch of the column is certainly air, starting with 1024 blocks and halving down to 32, so the open sky over a 3000 m ceiling costs a handful of questions. Noise that varies only across x and z has one value down a column, and a warp moves a column by its push rather than widening it, so bounds over a column are tight. The probe steps down what is left 8 blocks at a time, the terrain lattice's own spacing, then bisects to the block, and asks the fluids whether the top is under water. Its answer is what looking at every lattice position from the top would give: the bounds only skip work. This is the coarse answer: close to the generated ground, at a tiny fraction of the cost of generating chunks.
+
+**Settlements are fitted per column.** Fitting a settlement at a road's end looks at the ground under each house, which the structures layer works out a block at a time from the terrain lattice, the overlays and the fluids, bit for bit what a chunk there would hold, instead of generating whole chunks.
 
 **The cost of each step:**
 - **Length:** the step's length.
@@ -58,6 +61,8 @@ Each road is found once, by an A* search over a grid of 16 m steps, or 32 m for 
 A road ends at the end of its settlement's widest street nearest the other end, or at the settlement's middle if it has no streets.
 
 A road whose ends the search can't join within its corridor isn't built. The network records why, for the command line tools.
+
+**A goal cut off nearby is found first.** Before the search, the router looks backward from the goal over the same steps the search takes forward, for up to 512 points. If every way to the goal runs out within them, as for a goal on a small island or in a pit, the road isn't built, without the search running out of corridor first, which can take a minute. A barrier farther from both ends, such as a long ridge with no pass, is still only found by the search.
 
 ## The bed
 
@@ -103,14 +108,26 @@ The [Landforms and Biomes](Landforms%20and%20Biomes.md#roads-and-settlements) pl
 # Cost
 
 - **Sites:** the placements of the site cells in a road's corridor, cached like any placement.
-- **Coarse routes:** one A* inside the corridor, each point probed once. Cached per road. In the seed 1 world a road of 11 km takes about 3 s, and most roads under 1 s; most of that is the probe.
+- **Coarse routes:** one A* inside the corridor, each point probed once. Cached per road. With the current terrain an 8 km road takes 20 to 30 s, a 3 km track 5 to 10 s and most paths under 5 s, counting the settlements fitted at its ends. A road over 10 km whose ends no way joins takes about a minute, since the search looks at the whole corridor it can reach.
 - **Which roads reach a square:** pairs of cells whose roads could reach it are found from the cells' bounds first, so settlements far from the square are only fitted when a road from them might pass it.
 - **Beds and earthworks:** worked out per stretch of a few chunks when a chunk reaches it, as village lanes are.
 - **Measure** with `worldgen roads` from the command line: every road in an area, its kind, length, steepest grade, bridges and tunnels, or why it wasn't built.
 
+# Chunks Before Their Roads
+
+Generating a chunk with its roads waits for every road that could reach it, and for trees, every road near enough that a tree growing into the chunk keeps out of its footprint. So the server never makes a chunk wait:
+
+- **Roads ready:** if the roads that can reach the chunk are routed already, it is generated with them, as always.
+- **Roads not ready:** the chunk is generated without its roads, and without their footprints, so trees may stand where a road will go, and sent at once. Its roads are routed in the background on low-priority threads, each road square once however many chunks ask.
+- **Laying them:** once routed, the chunk is generated again with its roads, and every block that differs is changed, where the loaded chunk still holds what it had without them. What a player built or broke first stays. A chunk nobody changed then matches the seed exactly, so it still isn't saved.
+- **Saved before its roads:** a changed chunk saved while waiting is listed in the world's file (`roadsPending`, see [Save File Format](../User%20Data/Save%20File%20Format.md#worldkvt)), and gets its roads the same way when it is next loaded.
+- **Tools and tests** generate chunks with their roads, waiting as long as routing takes.
+
 # Checking
 
-- **Tests** with fixture data (`TestRoads`): neighbors are joined and only they; paths go to the nearest site; beds keep their grade; the road's blocks are laid under the bed; the same seed gives the same roads in any chunk order and on any threads.
+- **Tests** with fixture data (`TestRoads`): neighbors are joined and only they; paths go to the nearest site; beds keep their grade; the road's blocks are laid under the bed; the same seed gives the same roads in any chunk order and on any threads; a chunk generated without its roads routes nothing, and once they are prepared comes out the same; a goal walled in close is given up quickly.
+- **The probe** (`TestStructureHeights`) finds the same ground as looking at every lattice position, and bounds over a column hold every value down it (`TestDensity`).
+- **The server** (`TestServerWorld`, `TestWorldSaving`): a chunk comes without its roads and gets them, keeping a block changed first; a chunk saved before its roads gets them when loaded again.
 - **Still to test:** a lake bridged and a puddle forded, a too-steep ridge getting switchbacks, and the sea leaving two sites unjoined, each with a fixture terrain built for it.
 - **`worldgen roads`** in the seed 1 world for lengths, grades and failures.
 - **The check script** `checks/roads.iks` with pictures: a road leaving a town, a bridge, a track and a cutting. Embankments and switchbacks still want pictures.
