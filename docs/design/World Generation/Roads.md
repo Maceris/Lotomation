@@ -39,7 +39,10 @@ A pair already joined by an earlier kind isn't joined again: a track never doubl
 
 **Where a road ends at a settlement:** the end of its lanes nearest the other site. Inside a settlement, its lanes and streets are the way through. A road that passes through a settlement on the way follows its lanes where they go the same way.
 
-**Settlement sets come first.** Roads read settlement placements, so a set that is a network's site can't keep out of anything placed later, and every set that isn't a site keeps out of roads, the way later sets keep out of earlier ones today. The compiler refuses a world type whose site sets don't all come before the rest.
+**Roads keep out of structures,** not the other way round. Every structure's pieces, its own two settlements' houses among them, stand where they would without roads, and a road goes around them. A structure that gave way to roads would hang on routing: a chunk sent before its roads would show a cabin that vanishes once they arrive. So placements never depend on roads, and sets can come in any order.
+- **The search** keeps each move's straight line out of every piece widened by 3 blocks and half the road's width, except within 32 blocks of its ends, where it leaves its settlement between the houses. Pieces are found a 64-block tile at a time as the search reaches them, so only the cells near where it looks are fitted.
+- **Switchbacks' turns** swing out less where their leg would run into a piece.
+- **The bed** can still drift into a piece where the corners are smoothed. Each piece it runs into is kept 8 blocks further off and the road routed again, up to 4 times. Wherever it still meets one, the road isn't laid inside the piece.
 
 # Routes
 
@@ -112,6 +115,18 @@ Every road tunnels where it must; the kind's `tunnel` only says what lines it an
 
 **Switchbacks under the ground** are left out: where a folded climb's legs or turns would run in a tunnel, the bed is laid again with that climb straight, so a tunnel never doubles back on itself.
 
+## Stops
+
+A kind's `stops` stand beside its roads along the way: in Lotomation, inns and waystations on the roads between towns.
+
+- **How many:** as few as keep every gap along the road, the settlements at its ends counting as stops, within the most spacing, so long as the gaps stay at least the least. In Lotomation, 2.5 to 5 km: a road between towns, 6 to 9 km long, gets one, about halfway.
+- **Where:** evenly along the road, each moved up to half the slack between the gap and the least spacing either way, from the road's own hash. What it is, and which side it tries first, come from the same hash. So every chunk along the road agrees, whichever asks first.
+- **Fitting:** it stands just clear of the road, its front facing it, fitted to the ground like any structure, with a 2-block path of the road's surface from its door to the road's edge. Where it doesn't fit, it tries the other side, then spots 32 blocks further along and back in turn, up to 512 blocks each way, passing over spots the probe finds more than 12 blocks above or below the road or under water. It never stands within 8 blocks of a bridge or tunnel, on any road's bed, or on any structure's pieces. One that fits nowhere is left out.
+- **Laid with the road:** a stop's blocks go into a chunk with its road's, so a chunk sent before its roads gets its stops when they come. Its path goes in first, then the road over the path's end, then the stop's building. Its footprint joins the road's, so later layers keep out of it.
+- **Other roads don't go around a stop,** since a stop hangs on its own road's route; instead a stop keeps off every other road's bed.
+
+**Still to come:** what a stop is from where it falls (an inn where roads cross, a fort near a border or bandit country, a waystation elsewhere), and the people who keep them ([People](../People/People.md)).
+
 # Mountains, Canyons and the Sea
 
 The [Landforms and Biomes](Landforms%20and%20Biomes.md#roads-and-settlements) plan adds terrain that roads must respect:
@@ -141,16 +156,16 @@ Generating a chunk with its roads waits for every road that could reach it, and 
 
 # Checking
 
-- **Tests** with fixture data (`TestRoads`): neighbors are joined and only they; paths go to the nearest site; beds keep their grade; the road's blocks are laid under the bed; the same seed gives the same roads in any chunk order and on any threads; a chunk generated without its roads routes nothing, and once they are prepared comes out the same; a goal walled in close is given up quickly.
+- **Tests** with fixture data (`TestRoads`): neighbors are joined and only they; paths go to the nearest site; beds keep their grade; the road's blocks are laid under the bed; the same seed gives the same roads in any chunk order and on any threads; a chunk generated without its roads routes nothing, and once they are prepared comes out the same; a goal walled in close is given up quickly; tunnels are found and laid through a ridge; roads go around huts standing every 48 blocks; stops stand beside the road, off its bed, in the world, and come out the same in any order.
 - **The probe** (`TestStructureHeights`) finds the same ground as looking at every lattice position, and bounds over a column hold every value down it (`TestDensity`).
 - **The server** (`TestServerWorld`, `TestWorldSaving`): a chunk comes without its roads and gets them, keeping a block changed first; a chunk saved before its roads gets them when loaded again.
 - **Still to test:** a lake bridged and a puddle forded, a too-steep ridge getting switchbacks, and the sea leaving two sites unjoined, each with a fixture terrain built for it.
 - **`worldgen roads`** in the seed 1 world for lengths, grades and failures.
-- **The check script** `checks/roads.iks` with pictures: a road leaving a town, a bridge, a track and a cutting. Embankments and switchbacks still want pictures.
+- **The check script** `checks/roads.iks` with pictures: a road leaving a town, a bridge, a track, a cutting, a tunnel and a waystation. Embankments and switchbacks still want pictures.
 
 # Order of Work
 
-Steps 1 to 5 are built.
+Steps 1 to 8 are built, but for the towns' back lanes.
 
 1. **The network:** road kind data, sites from placements, the links, and `worldgen roads`.
 2. **Coarse routes:** the height probe and the A* with length, climbing and water costs.
@@ -158,7 +173,7 @@ Steps 1 to 5 are built.
 4. **Grades and earthworks:** the bed held to the grade, switchbacks, cuttings and embankments with sloped sides.
 5. **Water:** fords and bridges.
 6. **Tunnels,** for the cuttings deeper than 24 blocks that roads through hills still make.
-7. **Other structures keep out of roads,** and the order rule for site sets.
+7. **Roads keep out of other structures.**
 8. **Road stops:** inns and waystations along roads ([Spacing](../People/Settlements.md#spacing)). The towns' back lanes, which join the roads, are planned with the towns.
 
 # Open Questions

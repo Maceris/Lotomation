@@ -1,8 +1,11 @@
 /* Roads between neighboring towns: wide and graveled, with cobbled edges, at most 1 in 12; their
-   tunnels are lined with stone bricks and lit by lanterns */
+   tunnels are lined with stone bricks and lit by lanterns, and inns and waystations stand along
+   them every 2.5 to 5 km */
 {sites:[T;"lotomation:towns"], link:"neighbors", max_length:12000, width:5,
  surface:"lotomation:gravel", edge:"lotomation:cobblestone", fill:"lotomation:dirt",
  max_grade:0.083,
  bridge:{deck:"lotomation:stone_bricks", pier:"lotomation:stone_bricks", railing:"lotomation:stone_brick_slab[half=bottom]", max_span:96},
  tunnel:{lining:"lotomation:stone_bricks", light:"lotomation:lantern[attach=wall,facing=north]"},
+ stops:{structures:[N;{id:"lotomation:road/inn", weight:2}, {id:"lotomation:road/waystation"}],
+        spacing:[I;2500,5000]},
  priority:0}

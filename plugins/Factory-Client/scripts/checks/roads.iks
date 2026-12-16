@@ -1,9 +1,9 @@
 // A check of the roads in the seed 1 world, around the town in lotomation:towns cell 0 -1, high
 // on a hillside near 3935 354 -4765: the graveled road east to the next town, zigzagging down from
-// the town past 4080 336 -4752; the same road in a cutting near 4069 245 -4068, crossing a gully on
-// a stone bridge near 4208 226 -3920 and through a ridge in a tunnel from 6226 82 -4293 to
-// 6271 82 -4338; and the earthen track to the village in cell 1 -2, on switchbacks down the
-// hillside past 4386 170 -4646.
+// the town past 4106 330 -4782; the same road in a cutting near 4148 228 -4333, turning on a stone
+// bridge over a gully near 4220 195 -4154 and through a ridge in a tunnel from 6226 82 -4293 to
+// 6271 82 -4338, with a waystation beside it near 4998 131 -3949; and the earthen track to the
+// village in cell 1 -2, on switchbacks down the hillside past 4386 170 -4646.
 // It saves a picture of each view, which a person compares with the comments; the checks make sure
 // their blocks are there. The places come from
 // "worldgen roads --world lotomation:overworld --seed 1 --area 3800,-4900,4100,-4600 --every 4".
@@ -26,27 +26,27 @@ game.command("/gamemode spectator");
 // between cobbled edges
 game.command("/tp 4110 350 -4860");
 game.command("/time set noon");
-game.check(game.waitForBlock(4080, 335, -4752, "lotomation:gravel", 180), "the road's gravel");
+game.check(game.waitForBlock(4106, 329, -4782, "lotomation:gravel", 180), "the road's gravel");
 game.sleep(6000);
 game.look(180, -25);
 await(t.frames(10));
 await(t.saveWindow(folder + "/road_leaving.png"));
 
-// Over a cutting the road makes through a spur, 26 blocks deep, looking down into it
-game.command("/tp 4069 275 -4095");
+// Over a cutting the road makes through a spur, 19 blocks deep, looking down into it
+game.command("/tp 4148 262 -4360");
 game.command("/time set noon");
-game.check(game.waitForBlock(4069, 244, -4068, "lotomation:gravel", 300), "the road in the cutting");
+game.check(game.waitForBlock(4148, 227, -4333, "lotomation:gravel", 300), "the road in the cutting");
 game.sleep(6000);
-game.look(180, -45);
+game.look(180, -50);
 await(t.frames(10));
 await(t.saveWindow(folder + "/road_cutting.png"));
 
-// Beside a gully the road crosses on a stone bridge on piers, turning on it
-game.command("/tp 4232 234 -3942");
+// Beside a gully the road crosses on a stone bridge on piers, making a switchback's turn on it
+game.command("/tp 4246 198 -4176");
 game.command("/time set noon");
-game.check(game.waitForBlock(4208, 225, -3920, "lotomation:stone_bricks", 300), "the bridge's deck");
+game.check(game.waitForBlock(4220, 194, -4154, "lotomation:stone_bricks", 300), "the bridge's deck");
 game.sleep(6000);
-game.look(227, -15);
+game.look(225, -12);
 await(t.frames(10));
 await(t.saveWindow(folder + "/road_bridge.png"));
 
@@ -78,3 +78,14 @@ game.sleep(4000);
 game.look(45, -5);
 await(t.frames(10));
 await(t.saveWindow(folder + "/road_tunnel.png"));
+
+// Over the trees across the road from a waystation that stands beside it, looking down south over
+// the gravel at the barn, its door facing the road and a short path joining them
+game.command("/tp 5006 158 -3990");
+game.command("/time set noon");
+game.check(game.waitForBlock(4997, 126, -3971, "lotomation:gravel", 300), "the road by the stop");
+game.check(game.waitForBlock(4998, 131, -3949, "lotomation:oak_planks", 300), "the waystation's floor");
+game.sleep(6000);
+game.look(185, -40);
+await(t.frames(10));
+await(t.saveWindow(folder + "/road_stop.png"));

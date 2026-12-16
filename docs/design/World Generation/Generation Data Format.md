@@ -603,6 +603,8 @@ Kinds of road between settlements; see [Roads](Roads.md). Each file is one kind.
  bridge:{deck:"lotomation:stone_bricks", pier:"lotomation:stone_bricks",
          railing:"lotomation:stone_brick_slab[half=bottom]", max_span:96},
  tunnel:{lining:"lotomation:stone_bricks", light:"lotomation:lantern[attach=wall,facing=north]"},
+ stops:{structures:[N;{id:"lotomation:road/inn", weight:2}, {id:"lotomation:road/waystation"}],
+        spacing:[I;2500,5000]},
  priority:0}
 
 // road: lotomation:path
@@ -628,6 +630,9 @@ Kinds of road between settlements; see [Roads](Roads.md). Each file is one kind.
   - `lining`: the walls and ceiling; none for bare rock.
   - `light`: hung on alternate walls, maybe with states; its `facing` is turned to face the wall it hangs on, so write it as hung on a north wall. None for no lights.
   - `light_spacing`: how far apart along the road lights are, in blocks; 16 if left out.
+- **`stops`:** what stands beside the road along the way, such as inns ([Stops](Roads.md#stops)). None for nothing.
+  - `structures`: what a stop can be, by `id` and `weight` as in a structure set. Each is a single structure, not a group or village; its front faces the road.
+  - `spacing`: how far apart along the road stops are, least and most, in blocks, counting the settlements at its ends as stops. A road shorter than twice the least has none.
 - **A world type takes every kind whose sets it places.**
 - **The route** is found over the terrain functions on a grid 16 blocks apart (32 for roads longer than 3 km), inside a corridor a quarter of the road's length wide (at least 384 blocks) around the straight line. Its costs are in code for now.
 
