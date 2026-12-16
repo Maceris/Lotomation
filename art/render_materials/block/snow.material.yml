@@ -1,6 +1,8 @@
 # Fine grains scatter light deep into the pack; each grain is a tiny mirror, so the sun's highlight
 # breaks into glints. Pressed snow is packed: darker, a little blue (light travels farther through
-# the denser pack before it comes back) and smoother.
+# the denser pack before it comes back) and smoother. Light under the surface spreads a few
+# centimeters before it comes back out, blue farthest as ice absorbs red; Ultra draws that spread
+# near the camera.
 roughness: 0.6
 specular: 0.35
 subsurface: 0.4
@@ -9,3 +11,4 @@ pressedSmoothing: 0.4
 pressedDepth: 0.05
 glint: 0.8
 glintDensity: 1000000
+scatterDistance: [0.005, 0.01, 0.02]
