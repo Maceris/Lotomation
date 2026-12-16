@@ -72,9 +72,9 @@ Anything whose name is no longer registered, for example after a mod is removed,
 
 ## world.kvt
 
-- Seed and world type. Keys: `version`, `worldType`, `seed`, `time` (the clock in ticks, see [Starting a Game](../Simulation/Starting%20a%20Game.md#time)), `spawn` (`[I;x,y,z]`, the block a new player's feet are in) with `spawnPlatform`, and `roadsPending` (`[I;x,y,z,...]`, chunks saved with changes before their roads were laid, which get them when next loaded; see [Roads](../World%20Generation/Roads.md#chunks-before-their-roads)). A seed typed as a whole number is used as is, other text is hashed (64-bit FNV-1a), and a blank seed is random.
+- Seed and world type. Keys: `version`, `worldType`, `seed`, `time` (the clock in ticks, see [Starting a Game](../Simulation/Starting%20a%20Game.md#time)), `spawn` (`[I;x,y,z]`, the block a new player's feet are in) with `spawnPlatform`, `weather` (`{forced:{storminess:<Double>, from:<Long>, until:<Long>}}`, with `forced`, weather held by the `/weather` command, left out when none; see [Weather](../Simulation/Weather.md#forcing-it)), and `roadsPending` (`[I;x,y,z,...]`, chunks saved with changes before their roads were laid, which get them when next loaded; see [Roads](../World%20Generation/Roads.md#chunks-before-their-roads)). A seed typed as a whole number is used as is, other text is hashed (64-bit FNV-1a), and a blank seed is random.
 - Spawn position.
-- Game time in ticks, and weather.
+- Game time in ticks, and forced weather.
 - A hash of the loaded worldgen data (mod list plus files). A mismatch on load is a warning, not a refusal ([Cubic Chunk Generation](../World%20Generation/Cubic%20Chunk%20Generation.md#determinism)).
 - A hash of the block opacity rules the region headers' opacity masks were built with (see [Header](#header)).
 
@@ -162,7 +162,7 @@ A chunk in `regions/` is one KVT node:
 | `version` | Integer | The chunk format version. |
 | `palette` | Node Array | The distinct blocks in the chunk, each `{name:"lotomation:stairs", state:{facing:"north"}}`. `state` is left out when empty. |
 | `blocks` | Long Array | Palette indices, packed (see below). Left out when the palette has one entry, so open air or solid stone costs one palette entry. |
-| `fills` | Node | `{palette:[N;...], cells:[L;...]}`: what fills each position besides its block, such as a snow layer, packed like `blocks`. Each palette entry is `{name:"lotomation:snow", level:8}`; an empty fill is `{}`. Left out when nothing in the chunk has a fill (see [Fills](#fills)). |
+| `fills` | Node | What fills each position besides its block (see [Fills](#fills)). `snow` is a Long Array of every position's snow level, 0 to 16, packed like `blocks` with 5 bits each; it is left out when no position has snow. An empty `fills` node means the chunk's snow was worked out and there is none; `fills` left out means it never was, so the server settles it when it next sweeps the chunk (see [Snow](../Simulation/Snow.md#state)). |
 | `biomes` | Node | `{palette:[T;...], cells:[L;...]}`: one biome per 4x4x4 cell, 64 per chunk, packed the same way. `cells` is left out when there is one biome. |
 | `blockEntities` | Node Array | `{pos:<Short>, id:"<name>", data:{...}}` per block that has its own data. |
 | `ticks` | Node Array | Scheduled updates, `{pos:<Short>, kind:"<name>", due:<Long game tick>}`. |
@@ -188,7 +188,7 @@ Fluids in the world, such as oceans and lakes, are blocks, as in Minecraft. Flui
 A position holds a block and, optionally, a **fill**: something that shares the position with the block, around it, such as snow lying around a fence post or a grass tuft. So a position is a fluid block, or another block with an optional fill.
 
 - **A fill has a level** in 1/16 m steps, up to 16 (a full position). Snow is the first fill; see [Snow](../Simulation/Snow.md).
-- **Which blocks take a fill** is a property of the block, set by a tag or derived from how much of the position its model fills. A full cube takes none.
+- **Which positions take a fill** comes from the block's collision shape: snow lies only in a position whose block has no collision (air, a grass tuft), on a block whose top face is solid.
 - **Water as a fill** (waterlogging, and water levels for Minecraft-like flow) is planned for the same channel but not decided: water may stay blocks with a level state.
 - A fill's level is game state: the server owns it and syncs it. How it is drawn is the client's (see [Snow](../Simulation/Snow.md#drawing)).
 

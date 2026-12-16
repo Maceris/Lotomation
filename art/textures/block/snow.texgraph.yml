@@ -11,7 +11,7 @@ nodes:
     version: 1
     at: [960, 0]
     set:
-      strength: '1.2'
+      strength: '0.4'
   blend1:
     type: ops/blend
     version: 1

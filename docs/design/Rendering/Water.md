@@ -36,12 +36,19 @@ The two halves are chosen differently:
 
 `fetch` is in meters; leaving it out means the open sea.
 
-- **Sea state is regional,** not per tile or per biome: wind speed, direction and fetch (and swell, once it exists) are set over large regions and change slowly, with few distinct regions in view. The renderer draws at most four distinct winds at once and shows tiles in any further wind as still, and different winds on neighboring tiles leave a step at their shared edge until it blends them. Rivers and ponds get calm water by their short fetch, not by a wind of their own. Until weather exists, there is one wind per world, 8 m/s blowing 0.6 rad from +x toward +z, and each look gives its fetch.
+- **Sea state is regional,** not per tile or per biome: wind speed, direction and fetch, and swell, are set over large regions and change slowly, with few distinct regions in view. The renderer draws at most four distinct winds at once and shows tiles in any further wind as still, and different winds on neighboring tiles leave a step at their shared edge until it blends them. Rivers and ponds get calm water by their short fetch, not by a wind of their own.
+
+## Sea State
+
+The [weather](../Simulation/Weather.md) sets the sea state, one for the whole world:
+
+- **Wind:** every body takes the weather's wind speed and direction and keeps its look's fetch. A clear day's breeze of a few meters a second leaves the sea gentle; a storm's 20 m/s whips up whitecaps and spray.
+- **Swell:** a storm raises a swell on the open sea (bodies with an endless fetch) of up to 4 m, with a period of 9 s rising to 14 s, traveling with the wind and spread about 0.3 rad around it. Lakes and rivers are sheltered from it.
+- **Updates:** the client re-bodies every water tile it has when the sea state changes by enough to see: 0.5 m/s of wind, about 3 degrees of direction, or 0.25 m of swell. Each update makes the renderer work out the waves again, so small changes wait until they add up. New tiles are built in the sea state of the moment.
 
 # Open Questions
 
 - **Water beyond the loaded chunks:** the sea ends where the loaded chunks do, and past it the ground under the sky shows. Far LOD will have to carry the sea to the horizon, perhaps as coarse tiles at sea level where the generator says there is ocean.
-- **Rough seas need renderer work** (recorded in the Ikala-Graphics design doc, "Gaps for world-scale water", not scheduled). Whitecaps, foam and crest spray exist, and waves can reach about 2 m, but the wave profile holds waves only up to 80 m long, while a rough sea's main waves are 125 to 200 m. A stronger wind alone therefore gives short, steep chop, not a rolling sea. It needs a longer profile for the longest waves (about 640 m) and swell on the body (height, period, direction, spread).
 - **Blending between tiles:** optics, and waves where two winds meet, until then show a line or a step at tile edges.
 - **Parameters instead of biomes:** driving sediment or wind from worldgen parameters (for example a river density) would vary more smoothly, but the client doesn't run the generator, so the server would have to send samples with chunks.
 - **Fetch for lakes:** whether the client works out a lake's width from its water, or data gives fetch per biome.

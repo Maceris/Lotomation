@@ -1,0 +1,165 @@
+// A check of the weather in a running game: /weather reports and forces it, a storm brings
+// clouds and rain, and in a taiga snow falls, lies on the ground and takes footprints.
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=1920x1080 -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/weather.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+
+game.check(game.newWorld("Weather check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(3000);
+game.command("/gamemode creative");
+game.command("/time set noon");
+
+// Clear, then a storm over the land at spawn
+game.command("/weather clear");
+game.sleep(31000);
+game.check(game.precipitation() == 0, "nothing falls in clear weather, got " + game.precipitation());
+game.look(30, 12);
+await(t.frames(10));
+await(t.saveWindow(folder + "/clear.png"));
+
+game.command("/weather storm 2h");
+game.sleep(31000);
+game.check(game.precipitation() > 0.99, "a storm falls at full strength, got " + game.precipitation());
+game.command("/weather");
+boolean reported = game.waitForChatStart("Storm", 5);
+game.check(reported, "/weather reports the storm: " + game.heardLine("Storm"));
+await(t.frames(10));
+await(t.saveWindow(folder + "/storm.png"));
+game.look(30, -10);
+await(t.frames(10));
+await(t.saveWindow(folder + "/storm_rain.png"));
+
+// Cold ground: biomes are chosen in three dimensions and get colder higher up, so the nearest
+// cell of a cold biome can be in the air over a warm one. Each try searches from near the ground
+// and keeps the first landing whose ground is cold.
+int startX = (int) Math.floor(game.playerX());
+int startY = (int) Math.floor(game.playerY());
+int startZ = (int) Math.floor(game.playerZ());
+int x = 0;
+int y = 0;
+int z = 0;
+boolean cold = false;
+int attempt = 0;
+while (!cold && attempt < 4) {
+    string biome = "lotomation:tundra";
+    if (attempt == 1) {
+        biome = "lotomation:taiga";
+    }
+    if (attempt == 2) {
+        biome = "lotomation:alpine_meadow";
+    }
+    if (attempt == 3) {
+        biome = "lotomation:snowy_peaks";
+    }
+    attempt = attempt + 1;
+    game.command("/locate biome " + biome + " " + startX + " " + startY + " " + startZ);
+    boolean found = game.waitForChatStart("Nearest", 60);
+    if (!found) {
+        game.log("No " + biome + " found");
+    }
+    int tx = (int) game.heardNumber("Nearest", 0);
+    int ty = (int) game.heardNumber("Nearest", 1);
+    int tz = (int) game.heardNumber("Nearest", 2);
+    game.log(biome + " at " + tx + " " + ty + " " + tz);
+    int dropFrom = ty + 30;
+    if (found) {
+        game.command("/tp " + tx + " " + dropFrom + " " + tz);
+    }
+    int waited = 0;
+    double lastY = game.playerY();
+    int still = 0;
+    while (still < 10 && waited < 900) {
+        game.sleep(100);
+        waited = waited + 1;
+        double nowY = game.playerY();
+        if (Math.abs(nowY - lastY) < 0.001 && nowY < dropFrom - 0.1) {
+            still = still + 1;
+        } else {
+            still = 0;
+        }
+        lastY = nowY;
+    }
+    x = (int) Math.floor(game.playerX());
+    y = (int) Math.floor(game.playerY() + 0.01);
+    z = (int) Math.floor(game.playerZ());
+    string landed = game.biomeAt(x, y, z);
+    cold = landed == "lotomation:tundra" || landed == "lotomation:taiga" || landed == "lotomation:alpine_meadow" || landed == "lotomation:snowy_peaks";
+    game.log("Landed at " + x + " " + y + " " + z + " in " + landed);
+}
+game.check(cold, "landed on cold ground");
+game.log("Biome at the feet: " + game.biomeAt(x, y, z) + ", standing on " + game.blockAt(x, y - 1, z));
+
+// Snow settles where the server first sweeps; give the sweeps time to reach the landing place
+int snow = 0;
+int waited = 0;
+while (snow == 0 && waited < 300) {
+    game.sleep(100);
+    waited = waited + 1;
+    snow = game.snowAt(x, y, z);
+}
+game.check(snow > 0, "snow lies at the feet, level " + snow + " after " + waited + " waits");
+game.sleep(3000);
+game.look(0, 15);
+await(t.frames(10));
+await(t.saveWindow(folder + "/taiga_storm.png"));
+
+// Clear skies over the snow
+game.command("/weather clear");
+game.sleep(31000);
+game.look(180, -25);
+await(t.frames(10));
+await(t.saveWindow(folder + "/taiga_clear.png"));
+
+// A low sun, so prints cast shadows
+game.command("/time set 16:30");
+game.sleep(1500);
+// Walk a few steps, trying each way until one isn't blocked, and look back at the footprints
+int printsBefore = game.footprints();
+int heading = 0;
+int turns = 0;
+while (game.footprints() < printsBefore + 3 && turns < 4) {
+    heading = turns * 90;
+    game.look(heading, 0);
+    t.holdKey("w");
+    game.sleep(2500);
+    t.releaseKey("w");
+    game.sleep(500);
+    turns = turns + 1;
+}
+game.check(game.footprints() >= printsBefore + 3, "walking pressed footprints, " + (game.footprints() - printsBefore));
+// From a little above, looking back down the trail, before falling back to the ground
+game.look(heading + 180, -50);
+game.command("/tp ~ ~3 ~");
+game.sleep(150);
+await(t.frames(3));
+await(t.saveWindow(folder + "/footprints.png"));
+game.sleep(2000);
+
+// A low sun ahead, for the glints off the grains, two frames apart to see them hold still
+game.look(270, -15);
+await(t.frames(10));
+await(t.saveWindow(folder + "/glints.png"));
+await(t.frames(2));
+await(t.saveWindow(folder + "/glints_2.png"));
+
+// Mining a block clears its snow
+int sx = (int) Math.floor(game.playerX()) + 2;
+int sz = (int) Math.floor(game.playerZ());
+int top = (int) Math.floor(game.playerY()) + 10;
+while (top > 0 && game.blockAt(sx, top, sz) == "factory:air") {
+    top = top - 1;
+}
+int before = game.snowAt(sx, top + 1, sz);
+game.command("/setblock " + sx + " " + (top + 1) + " " + sz + " lotomation:stone");
+game.check(game.waitForBlock(sx, top + 1, sz, "lotomation:stone", 5), "/setblock put stone in the snow");
+game.sleep(500);
+game.check(game.snowAt(sx, top + 1, sz) == 0, "a block set in snow clears it, was " + before);
+
+game.command("/weather natural");
+game.sleep(500);

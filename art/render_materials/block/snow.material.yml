@@ -1,4 +1,11 @@
-# Fine grains scatter light deep into the pack
-roughness: 0.8
+# Fine grains scatter light deep into the pack; each grain is a tiny mirror, so the sun's highlight
+# breaks into glints. Pressed snow is packed: darker, a little blue (light travels farther through
+# the denser pack before it comes back) and smoother.
+roughness: 0.6
 specular: 0.35
 subsurface: 0.4
+pressedTint: [0.72, 0.78, 0.88]
+pressedSmoothing: 0.4
+pressedDepth: 0.05
+glint: 0.8
+glintDensity: 1000000
