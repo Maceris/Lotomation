@@ -1,0 +1,6 @@
+/* A fort where a major road tops a climb: a stone watchtower over the pass */
+{type:"template", template:"lotomation:road/watchtower", rotation:"random",
+ anchor:{min_air:12, max_step:3},
+ adapt:{foundation:{block:"lotomation:cobblestone", max_depth:8}, carve:{max_height:12},
+        budget:{cut:300, fill:300}},
+ clearance:2, tags:[T;"lotomation:settlement"]}

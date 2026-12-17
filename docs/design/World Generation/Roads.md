@@ -117,15 +117,23 @@ Every road tunnels where it must; the kind's `tunnel` only says what lines it an
 
 ## Stops
 
-A kind's `stops` stand beside its roads along the way: in Lotomation, inns and waystations on the roads between towns.
+A kind's `stops` stand beside its roads along the way: in Lotomation, inns, toll houses, forts and waystations on the roads between towns.
 
 - **How many:** as few as keep every gap along the road, the settlements at its ends counting as stops, within the most spacing, so long as the gaps stay at least the least. In Lotomation, 2.5 to 5 km: a road between towns, 6 to 9 km long, gets one, about halfway.
-- **Where:** evenly along the road, each moved up to half the slack between the gap and the least spacing either way, from the road's own hash. What it is, and which side it tries first, come from the same hash. So every chunk along the road agrees, whichever asks first.
+- **Where:** evenly along the road, each moved up to half the slack between the gap and the least spacing either way, from the road's own hash. Which side it tries first comes from the same hash. So every chunk along the road agrees, whichever asks first.
+- **What, from where it falls:** each of the kind's stop structures stands `at` a kind of place, `anywhere` if not given. A stop first looks either way from where it falls, as far as the slack or 512 blocks, whichever is more, for the nearest place of each kind the road has a stop for, and stands there if one fits within 64 blocks of it:
+  - **`crossing`:** where another road, of any kind, comes within 8 blocks.
+  - **`bridge`:** a little way off the end of a bridge, the end nearer where the stop falls.
+  - **`pass`:** the top of a climb: the highest point looked at, well inside the stretch looked at and at least 48 blocks above both its ends.
+  - Otherwise, or where none fits, it is an `anywhere` stop, fitted where it falls. Among the stops for one kind of place, the hash picks by their weights.
+
+  In Lotomation an inn stands at a crossing, a toll house at a bridge and a fort (a stone watchtower) at a pass; elsewhere an inn or a waystation, inns twice as often.
 - **Fitting:** it stands just clear of the road, its front facing it, fitted to the ground like any structure, with a 2-block path of the road's surface from its door to the road's edge. Where it doesn't fit, it tries the other side, then spots 32 blocks further along and back in turn, up to 512 blocks each way, passing over spots the probe finds more than 12 blocks above or below the road or under water. It never stands within 8 blocks of a bridge or tunnel, on any road's bed, or on any structure's pieces. One that fits nowhere is left out.
 - **Laid with the road:** a stop's blocks go into a chunk with its road's, so a chunk sent before its roads gets its stops when they come. Its path goes in first, then the road over the path's end, then the stop's building. Its footprint joins the road's, so later layers keep out of it.
 - **Other roads don't go around a stop,** since a stop hangs on its own road's route; instead a stop keeps off every other road's bed.
+- **Worked out only where needed:** the stretch each stop can stand beside, from where it looks for a place to as far as it shifts from there, gives an area it can't leave. A chunk outside every such area of a road doesn't work out the road's stops, and a stop looks for crossings only among the roads of the squares along its own stretch.
 
-**Still to come:** what a stop is from where it falls (an inn where roads cross, a fort near a border or bandit country, a waystation elsewhere), and the people who keep them ([People](../People/People.md)).
+**Still to come:** forts near borders and bandit country, once factions say where those are, and the people who keep the stops ([People](../People/People.md)).
 
 # Mountains, Canyons and the Sea
 
@@ -139,7 +147,8 @@ The [Landforms and Biomes](Landforms%20and%20Biomes.md#roads-and-settlements) pl
 # Cost
 
 - **Sites:** the placements of the site cells in a road's corridor, cached like any placement.
-- **Coarse routes:** one A* inside the corridor, each point probed once. Cached per road. In the seed 1 world an 8 to 10 km track down a mountain takes 2 to 3 s and most roads under 1 s, counting the settlements fitted at their ends; a 6 km town road about 3 s. A 12 km town road whose ends no way joins takes about 14 s, since the search looks at the whole corridor it can reach. Most of the time is the probe, and most of that the terrain's noise: references to functions that don't change with height give their value as their bounds over a column, worked out once per column, so the probe's many questions down one column don't evaluate the same noise again.
+- **Coarse routes:** one A* inside the corridor, each point probed once. Cached per road. In the seed 1 world an 8 to 10 km track down a mountain takes 2 to 3 s and most roads under 1 s, counting the settlements fitted at their ends; a 6 km town road about 3 s. Most of the time is the probe, and most of that the terrain's noise: references to functions that don't change with height give their value as their bounds over a column, worked out once per column, so the probe's many questions down one column don't evaluate the same noise again. The probe also looks first just above the ground found beside a column, if the terrain's bounds show everything higher is open; the answer is the same as looking from the top.
+- **Roads no way joins:** alongside the search, the points the goal can be reached from are found by looking backward from it over the same steps, one for every two points the search looks at. Once all are found without the start, and no tunnel the search could dig comes into them, the goal is cut off and the search stops. So a failing road costs about three times the smaller side, not the whole corridor the start can reach: a 12 km town road whose ends no way joins takes about 2.5 s.
 - **Which roads reach a square:** pairs of cells whose roads could reach it are found from the cells' bounds first, so settlements far from the square are only fitted when a road from them might pass it.
 - **Beds and earthworks:** worked out per stretch of a few chunks when a chunk reaches it, as village lanes are.
 - **Measure** with `worldgen roads` from the command line: every road in an area, its kind, length, steepest grade over 64 blocks, bridges and tunnels, or why it wasn't built; with `--every N`, every Nth point with its bed, the ground under it and whether it is on a bridge.
@@ -149,15 +158,18 @@ The [Landforms and Biomes](Landforms%20and%20Biomes.md#roads-and-settlements) pl
 Generating a chunk with its roads waits for every road that could reach it, and for trees, every road near enough that a tree growing into the chunk keeps out of its footprint. So the server never makes a chunk wait:
 
 - **Roads ready:** if the roads that can reach the chunk are routed already, it is generated with them, as always.
-- **Roads not ready:** the chunk is generated without its roads, and without their footprints, so trees may stand where a road will go, and sent at once. Its roads are routed in the background on low-priority threads, each road square once however many chunks ask.
-- **Laying them:** once routed, the chunk is generated again with its roads, and every block that differs is changed, where the loaded chunk still holds what it had without them. What a player built or broke first stays. A chunk nobody changed then matches the seed exactly, so it still isn't saved.
+- **Roads not ready:** the chunk is generated without its roads, and without their footprints, so trees may stand where a road will go, and sent at once. Its roads are routed in the background on low-priority threads, each road square once however many chunks ask. The squares it waits for reach as far as any tree whose standing hangs on the roads could be, counting the rivals a tree is thinned against, so generating it with its roads later never routes on a generation thread.
+- **Working out a square:** spread over the routing threads, in stages: the sites its roads could join, each settlement fitted on its own; then every road that could reach it, each routed on its own; then the stops that could stand in it, once the roads in their squares are routed. Work for a square asked for earlier goes first, so the squares by a player aren't held up behind those asked for since.
+- **Laying them:** once routed, the chunk is generated again with its roads, and every block that differs is changed, where the loaded chunk still holds what it had without them. What a player built or broke first stays. A chunk nobody changed then matches the seed exactly, so it still isn't saved. A few chunks are laid at a time, four each time the server runs its posted work, so a square's roads arriving at once don't reach players in one burst.
+- **How long:** in the seed 1 world, arriving at a town first, the ground shows in about 8 s and the road in about 40 s: the town's long roads are routed while generation and level of detail threads load everything else. Travelling on along the road, the road mostly comes with the ground.
 - **Saved before its roads:** a changed chunk saved while waiting is listed in the world's file (`roadsPending`, see [Save File Format](../User%20Data/Save%20File%20Format.md#worldkvt)), and gets its roads the same way when it is next loaded.
 - **Tools and tests** generate chunks with their roads, waiting as long as routing takes.
 
 # Checking
 
-- **Tests** with fixture data (`TestRoads`): neighbors are joined and only they; paths go to the nearest site; beds keep their grade; the road's blocks are laid under the bed; the same seed gives the same roads in any chunk order and on any threads; a chunk generated without its roads routes nothing, and once they are prepared comes out the same; a goal walled in close is given up quickly; tunnels are found and laid through a ridge; roads go around huts standing every 48 blocks; stops stand beside the road, off its bed, in the world, and come out the same in any order.
-- **The probe** (`TestStructureHeights`) finds the same ground as looking at every lattice position, and bounds over a column hold every value down it (`TestDensity`).
+- **Tests** with fixture data (`TestRoads`): neighbors are joined and only they; paths go to the nearest site; beds keep their grade; the road's blocks are laid under the bed; the same seed gives the same roads in any chunk order and on any threads; a chunk generated without its roads routes nothing, and once they are prepared comes out the same; a goal walled in close is given up quickly; tunnels are found and laid through a ridge; roads go around huts standing every 48 blocks; stops stand beside the road, off its bed, in the world, and come out the same in any order; toll houses stand by bridges.
+- **The search** over made terrain (`TestRoadRouter`): a goal on an island too big for the first look backward is given up once the island is looked at, long before the plain around it. Work for squares runs best first (`TestOrderedExecutor`).
+- **The probe** (`TestStructureHeights`) finds the same ground as looking at every lattice position, also when it starts just above the ground beside a column, and bounds over a column hold every value down it (`TestDensity`).
 - **The server** (`TestServerWorld`, `TestWorldSaving`): a chunk comes without its roads and gets them, keeping a block changed first; a chunk saved before its roads gets them when loaded again.
 - **Still to test:** a lake bridged and a puddle forded, a too-steep ridge getting switchbacks, and the sea leaving two sites unjoined, each with a fixture terrain built for it.
 - **`worldgen roads`** in the seed 1 world for lengths, grades and failures.
@@ -165,7 +177,7 @@ Generating a chunk with its roads waits for every road that could reach it, and 
 
 # Order of Work
 
-Steps 1 to 8 are built, but for the towns' back lanes.
+Steps 1 to 8 are built.
 
 1. **The network:** road kind data, sites from placements, the links, and `worldgen roads`.
 2. **Coarse routes:** the height probe and the A* with length, climbing and water costs.
@@ -174,7 +186,7 @@ Steps 1 to 8 are built, but for the towns' back lanes.
 5. **Water:** fords and bridges.
 6. **Tunnels,** for the cuttings deeper than 24 blocks that roads through hills still make.
 7. **Roads keep out of other structures.**
-8. **Road stops:** inns and waystations along roads ([Spacing](../People/Settlements.md#spacing)). The towns' back lanes, which join the roads, are planned with the towns.
+8. **Road stops:** inns, toll houses, forts and waystations along roads, each from where it falls ([Spacing](../People/Settlements.md#spacing)).
 
 # Open Questions
 

@@ -2,7 +2,7 @@
 // on a hillside near 3935 354 -4765: the graveled road east to the next town, zigzagging down from
 // the town past 4106 330 -4782; the same road in a cutting near 4148 228 -4333, turning on a stone
 // bridge over a gully near 4220 195 -4154 and through a ridge in a tunnel from 6226 82 -4293 to
-// 6271 82 -4338, with a waystation beside it near 4998 131 -3949; and the earthen track to the
+// 6271 82 -4338, with a waystation beside it near 5011 130 -3958; and the earthen track to the
 // village in cell 1 -2, on switchbacks down the hillside past 4386 170 -4646.
 // It saves a picture of each view, which a person compares with the comments; the checks make sure
 // their blocks are there. The places come from
@@ -26,7 +26,7 @@ game.command("/gamemode spectator");
 // between cobbled edges
 game.command("/tp 4110 350 -4860");
 game.command("/time set noon");
-game.check(game.waitForBlock(4106, 329, -4782, "lotomation:gravel", 180), "the road's gravel");
+game.check(game.waitForBlock(4144, 314, -4782, "lotomation:gravel", 180), "the road's gravel");
 game.sleep(6000);
 game.look(180, -25);
 await(t.frames(10));
@@ -54,7 +54,7 @@ await(t.saveWindow(folder + "/road_bridge.png"));
 // along the slope on the left, joined by turns, partly hidden by the trees
 game.command("/tp 4470 205 -4700");
 game.command("/time set noon");
-game.check(game.waitForBlock(4386, 169, -4646, "lotomation:dirt_path", 300), "the track's path");
+game.check(game.waitForBlock(4388, 170, -4644, "lotomation:dirt_path", 300), "the track's path");
 game.sleep(8000);
 game.look(280, -20);
 await(t.frames(10));
@@ -81,10 +81,10 @@ await(t.saveWindow(folder + "/road_tunnel.png"));
 
 // Over the trees across the road from a waystation that stands beside it, looking down south over
 // the gravel at the barn, its door facing the road and a short path joining them
-game.command("/tp 5006 158 -3990");
+game.command("/tp 5019 157 -3999");
 game.command("/time set noon");
 game.check(game.waitForBlock(4997, 126, -3971, "lotomation:gravel", 300), "the road by the stop");
-game.check(game.waitForBlock(4998, 131, -3949, "lotomation:oak_planks", 300), "the waystation's floor");
+game.check(game.waitForBlock(5011, 130, -3958, "lotomation:oak_planks", 300), "the waystation's floor");
 game.sleep(6000);
 game.look(185, -40);
 await(t.frames(10));

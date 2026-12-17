@@ -1,0 +1,27 @@
+/* A watchtower over a pass: a hollow stone tower with a door in the south wall, a ladder up the
+   inside of the north wall through a hatch in the roof, and a lantern on the battlements.
+   Rows run north to south, characters west to east. */
+{ground:1,
+ palette:[N;
+  {key:".", block:"air"},
+  {key:"c", block:"lotomation:cobblestone"},
+  {key:"s", block:"lotomation:stone_bricks"},
+  {key:"l", block:"lotomation:oak_ladder[facing=north]"},
+  {key:"L", block:"lotomation:lantern[attach=floor,facing=north]"},
+  {key:"D", block:"lotomation:oak_door[facing=north,half=lower,hinge=left,open=false]"},
+  {key:"U", block:"lotomation:oak_door[facing=north,half=upper,hinge=left,open=false]"}],
+ anchors:[N;{name:"door", at:[I;3,1,6]}, {name:"watch", at:[I;3,9,3]}],
+ layers:[N;
+  /* The floor, sunk into the ground */
+  {rows:[T;"ccccccc","ccccccc","ccccccc","ccccccc","ccccccc","ccccccc","ccccccc"]},
+  {rows:[T;"sssssss","s..l..s","s.....s","s.....s","s.....s","sL....s","sssDsss"]},
+  {rows:[T;"sssssss","s..l..s","s.....s","s.....s","s.....s","s.....s","sssUsss"]},
+  {rows:[T;"sssssss","s..l..s","s.....s","s.....s","s.....s","s.....s","sssssss"]},
+  {rows:[T;"sssssss","s..l..s","s.....s","s.....s","s.....s","s.....s","sssssss"]},
+  {rows:[T;"sssssss","s..l..s","s.....s","s.....s","s.....s","s.....s","sssssss"]},
+  {rows:[T;"sssssss","s..l..s","s.....s","s.....s","s.....s","s.....s","sssssss"]},
+  {rows:[T;"sssssss","s..l..s","s.....s","s.....s","s.....s","s.....s","sssssss"]},
+  /* The roof, with the hatch the ladder climbs through */
+  {rows:[T;"sssssss","ssslsss","sssssss","sssssss","sssssss","sssssss","sssssss"]},
+  /* The battlements */
+  {rows:[T;"s.s.s.s",".......","s.....s","...L...","s.....s",".......","s.s.s.s"]}]}

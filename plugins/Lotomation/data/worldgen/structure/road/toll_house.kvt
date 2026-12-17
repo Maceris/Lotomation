@@ -1,0 +1,6 @@
+/* A toll house at the end of a major road's bridge: a stone house where the toll keeper lives */
+{type:"building", building:"lotomation:stone_house", rotation:"random",
+ anchor:{min_air:14, max_step:4},
+ adapt:{foundation:{block:"lotomation:cobblestone", max_depth:8}, carve:{max_height:8},
+        budget:{cut:500, fill:500}},
+ clearance:2, tags:[T;"lotomation:settlement"]}

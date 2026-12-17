@@ -536,12 +536,13 @@ A town is a village with three more things, all optional, so the same type lays 
           core:[N;{id:"lotomation:town/stone_house"}], core_radius:150, core_gap:0,
           lanes:[I;5,7], length:[I;240,360], branches:[I;10,18], branch_length:[I;70,140],
           lane:"lotomation:cobblestone", lane_width:5,
-          side_lane:"lotomation:dirt_path", side_lane_width:3, ...},
+          side_lane:"lotomation:dirt_path", side_lane_width:3, back_lanes:true, ...},
  anchor:{max_step:28}, clearance:4}
 ```
 
 - **A square:** `square` paves the green, a square `green` blocks each way from the middle, flat at one height: the middle of the heights of the ground under it, so it cuts about as much as it fills, by at most 8 blocks a column. The middle and the public places on it stand at its height. Where the ground around it is higher or lower, rings of `square_steps` (stairs written rising to the north; the square's block when not given) step up or down to the ground a block at a time, up to 8 rings out. Lanes cross the square at its height and leave it by the steps; they and paths aren't laid over it or its steps, and houses keep 2 blocks off it.
 - **Streets and side lanes:** `side_lane` and `side_lane_width` make side lanes of another block and width than the main lanes from the green (the lanes' by default), such as cobbled streets with earthen lanes off them.
+- **Back lanes:** `back_lanes:true` (false by default) runs a side lane behind each row of houses along every lane, beyond the houses' depth, joined to the lane it backs at both ends by short side lanes, with a second row of houses along it. Only stretches at least 4 points long that keep to the ground and clear of other pieces and lanes are laid, so a town on rough ground gets fewer.
 - **A core:** houses whose place along a lane is nearer the middle than `core_radius` come from `core` (weighted) instead of `houses`, such as stone town houses near the square and timber ones past them. `core_gap` (the `gap` by default) is how far core houses keep from other pieces; at 0 they stand wall to wall in rows. In the core there is a place beside the lanes every block instead of every few, so rows close up.
 
 ## Buildings
@@ -603,7 +604,10 @@ Kinds of road between settlements; see [Roads](Roads.md). Each file is one kind.
  bridge:{deck:"lotomation:stone_bricks", pier:"lotomation:stone_bricks",
          railing:"lotomation:stone_brick_slab[half=bottom]", max_span:96},
  tunnel:{lining:"lotomation:stone_bricks", light:"lotomation:lantern[attach=wall,facing=north]"},
- stops:{structures:[N;{id:"lotomation:road/inn", weight:2}, {id:"lotomation:road/waystation"}],
+ stops:{structures:[N;{id:"lotomation:road/inn", at:"crossing"},
+                      {id:"lotomation:road/toll_house", at:"bridge"},
+                      {id:"lotomation:road/fort", at:"pass"},
+                      {id:"lotomation:road/inn", weight:2}, {id:"lotomation:road/waystation"}],
         spacing:[I;2500,5000]},
  priority:0}
 
@@ -632,6 +636,7 @@ Kinds of road between settlements; see [Roads](Roads.md). Each file is one kind.
   - `light_spacing`: how far apart along the road lights are, in blocks; 16 if left out.
 - **`stops`:** what stands beside the road along the way, such as inns ([Stops](Roads.md#stops)). None for nothing.
   - `structures`: what a stop can be, by `id` and `weight` as in a structure set. Each is a single structure, not a group or village; its front faces the road.
+  - `at` on a structure: the kind of place it stands at: `crossing` (where another road comes close), `bridge` (off a bridge's end), `pass` (the top of a climb) or `anywhere`, the default. A stop near such a place is one of the structures for it; elsewhere, one of those for `anywhere`. A road with none for `anywhere` has stops only at such places.
   - `spacing`: how far apart along the road stops are, least and most, in blocks, counting the settlements at its ends as stops. A road shorter than twice the least has none.
 - **A world type takes every kind whose sets it places.**
 - **The route** is found over the terrain functions on a grid 16 blocks apart (32 for roads longer than 3 km), inside a corridor a quarter of the road's length wide (at least 384 blocks) around the straight line. Its costs are in code for now.
