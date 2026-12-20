@@ -509,7 +509,7 @@ Essences themselves (44 fluids) are listed in [Magic Branch](../Gameplay/Magic%2
 | **Amber** | Old wood, Sediment band | M2 | Preserving; Order and Wood essence |
 | **Obsidian**, **volcanic glass** | Volcanic areas | M2 | Dark essence, mirrors, ritual blades |
 | **Fossils**, **relics** | Lucky finds ([Mechanics](../Gameplay/Mechanics.md#lucky-finds-in-the-world)) | Any | Lore, rare essence sources, collection book |
-| **Swarm fragments** | Derelicts, Abyss band | Any to C1 | Studied for the Sieve (Exploration's requirement); always contained |
+| **Reference samples** | Every biome and depth band | Any to C1 | The Sieve's reference library (Exploration's requirement); a page of the collection book |
 
 ## Made
 
@@ -554,7 +554,7 @@ A small set, each with one job, so they don't turn into a second metal ladder:
 | **Superconductors** (niobium-titanium, then a ceramic) | T11 | Field coils, cheap power transport |
 | **Plasma** | T11 | Fusion; contained |
 | **Metamaterials** | T10 to C1 | Relay constellation antennas |
-| **Exotic matter** | C1 | Contained; "wrong" matter for the Sieve and Null reactor |
+| **Exotic matter** | C1 | Contained; forgeries of living patterns that test the Sieve, and the Null reactor |
 | **Antimatter** | C1 | Power storage |
 | **Degenerate matter** (working name) | C1 to C2 | Densest possible material, from Abyss and Gravity |
 | **Matter patterns** | C2 | Data: the recipe of every element the replicator can make |

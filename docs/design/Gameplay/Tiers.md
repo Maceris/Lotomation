@@ -111,7 +111,7 @@ The combined tiers need both tracks finished, and each needs tech and magic toge
 - **Containment** as a mechanic: exotic matter must stay in powered containment while it moves. Losing power means losing the matter in transit (but never the machines).
 - Antimatter as the ultimate power storage.
 - The first combined tier: the Exotic Age and Eldritch magic together ([Magic Branch](Magic%20Branch.md)). Exotic matter and Null compounds can both be "wrong" in a fun way.
-- Both capstones turn against the swarm. The Sieve's final stage unmakes nanomachines down to the atom, using what Exploration learns from derelict fragments. The **Veil's edge** destroys any swarm probe that touches the Veil. Neither is ever aimed by the player, so neither needs combat to exist.
+- Both capstones turn against the swarm. The Sieve's final stage takes apart anything not on its known-clean list down to the atom, using the reference library Exploration gathers ([Story](../Story.md#what-are-they-building)); nothing of the swarm is ever on this world to study. The **Veil's edge** destroys any swarm probe that touches the Veil. Neither is ever aimed by the player, so neither needs combat to exist.
 
 ### C2. Magnum Opus: Transmutation Age and the Great Work
 
@@ -149,7 +149,7 @@ Each branch is described in detail in [Side Branches](Side%20Branches.md). In sh
 | [Electronics](Side%20Branches.md#electronics)   | Galvanic (T4, M4)             | Oracle (T9, M9)   | Processors for the advanced assembler, and Glimmersteel boards for Spell Engines            |
 | [Logistics](Side%20Branches.md#logistics)       | Clockwork (T3, M3)            | Zenith (T10, M10) | Launch logistics: rates for the relay constellation, and essence flow for sky rituals (Motion) |
 | [Power](Side%20Branches.md#power)               | Clockwork (T3), Galvanic (M4) | Sunforge (T11)    | Startup power for a fusion reactor; magic's Steam and Lightning generators can supply it  |
-| [Exploration](Side%20Branches.md#exploration)   | Arrival                       | Paradox (C1)      | Derelict nanomachine fragments, studied so the Sieve's final stage knows what to unmake   |
+| [Exploration](Side%20Branches.md#exploration)   | Arrival                       | Paradox (C1)      | The reference library: clean samples of this world's life and matter, so the Sieve's final stage knows what belongs |
 | [Computation](Side%20Branches.md#computation)   | Oracle (T9, M9)               | Magnum Opus (C2)  | Matter patterns: transmutation needs the data recipe of every element it makes            |
 | [Biology](Side%20Branches.md#biology)           | Crucible (T2), Alembic (M5)   | Exodus (C3)       | Arrival systems: food, shelter and medicine for everyone who crosses, grown parts (Vitality) |
 | [Casino](Side%20Branches.md#casino)             | Arrival                       | never             | Optional                                                                                  |
@@ -182,12 +182,12 @@ The site is marked in the Stone Age (the survey beacon) and the complex grows th
 | T4 | Power trunk | The feed that will one day open the ring | The site lights up at night; the trunk can lend spare power to the base |
 | T5 | Ring segments | The ring itself, cast and assembled in bulk | The ring stands, dark and empty |
 | T6 | Field coils | Line the ring; they take the heat of opening | The ring hums when powered |
-| T7 | The Sieve, first stage | A cleanroom filter that catches the swarm in organic matter | Tested on derelict swarm fragments found in the world |
+| T7 | The Sieve, first stage | A cleanroom filter that lets organic matter through and nothing else | Passes test samples spiked with the player's own marker particles, every one clean |
 | T8 | Gate reactor | Steady power at the scale the ring needs | The ring can stay charged |
 | T9 | Pattern buffer | Holds a pattern safely while the Sieve works on it | The buffer and the Sieve run end to end on recorded patterns of local life |
 | T10 | Relay constellation | Satellites that aim the link across the sky | The constellation locks onto home's marker; a line of light in the night sky |
 | T11 | Ignition core | Fusion-fed; ignites a Threshold in the ring for the first time | The ring opens on home for a moment, with nothing crossing |
-| C1 | The Sieve, final stage | Unmakes nanomachines down to the atom | Proven on the worst swarm fragments the world holds |
+| C1 | The Sieve, final stage | Takes apart anything not on its known-clean list, down to the atom | Tells real life from exotic-matter forgeries that imitate it, built in containment |
 | C2 | Reconstruction chamber | Rebuilds inorganic matter from a pattern | People will arrive with their belongings, not just their bodies |
 | C3 | First crossing | Everything online at once | Everyone crosses |
 
@@ -376,7 +376,7 @@ flowchart TB
     Logistics["Logistics<br>(from Clockwork)"] ==>|launch logistics| T10
     Logistics ==>|essence flow| M10
     Power["Power<br>(from Clockwork, Galvanic)"] ==>|fusion startup| T11
-    Exploration["Exploration<br>(from Arrival)"] ==>|nanomachine fragments| C1
+    Exploration["Exploration<br>(from Arrival)"] ==>|reference library| C1
     Computation["Computation<br>(from Oracle)"] ==>|matter patterns| C2
     Biology["Biology<br>(from Crucible, Alembic)"] ==>|arrival systems| C3
 ```

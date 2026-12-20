@@ -87,7 +87,7 @@ Caves of Qud makes knowledge a thing the player collects and trades: places, his
 - **The player learns facts** from conversations, newspapers, notice boards, books and ruins, and by being there. Each one goes in a **Journal** in the quest book ([In the Quest Book](Trade%20and%20Quests.md#in-the-quest-book)), sorted by kind: places, people, history, news and rumors, and the player's own deeds.
 - **Factions care about some facts:** each has a list of what it talks about and what it wants to hear (a town wants news of its rival and of itself most; a guild wants to know about new ore finds). Telling a person a fact their faction wants, that it doesn't know yet, raises standing once per fact per faction. That makes exploring and listening useful in itself.
 - **The same lists filter spread:** a fact moves faster through settlements whose factions care about it ([Spread](#spread)).
-- **People sell what they know:** `@rumor` with a price, or a guide marking a ruin for coin. Since facts can be found other ways (being there, the papers), buying one is convenience, as with goods.
+- **People sell what they know:** `@rumor` with a price, or a guide marking a ruin for gold. Since facts can be found other ways (being there, the papers), buying one is convenience, as with goods.
 - **The player's deeds** each get a plain line for the journal and a formal one for the world: headlines, a town's mural or a song about the player. Qud does this with murals; here newspapers are the first use.
 - **Per player:** each player has their own journal and what they have told whom. Whether a team shares one is open; standing is per player with a share for teammates ([Factions](Factions%20and%20Hostility.md#factions)), which suggests each keeps their own.
 

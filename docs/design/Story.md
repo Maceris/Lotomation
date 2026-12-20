@@ -31,10 +31,12 @@ Two things, one per track.
 - the power to open it, and the cooling to survive opening it,
 - the **relay constellation** in orbit that aims the link across the sky,
 - the **pattern buffer** that holds a person while they are in transit,
-- the **Sieve**, which strips every nanomachine out of whatever crosses,
+- the **Sieve**, which lets through only what it knows is clean, so nothing of the swarm crosses,
 - the **reconstruction chamber**, which rebuilds them on this side, eventually with their belongings, not just their bodies.
 
 The Meridian Gate can open both ends of the link from this side. At home, people only need to gather around a marker, and home can **grow** one, since a living thing is something the swarm can't see. The link pulls in everything at the far end, swarm included, which is why the Sieve has to be perfect before a single person crosses.
+
+**The swarm has never touched this world**, and it must never. If it had, the planet would already be lost. So nothing here is built from the swarm: there are no samples to study, and the Sieve doesn't need any. It works from a **known-clean list**. It keeps only what matches a pattern it knows belongs (this world's life and matter, and the engineers' own bodies) and takes apart everything else. A filter that only catches what it recognizes fails on the first variant it hasn't seen; one that only keeps what it knows can't be fooled that way. The engineers know the swarm from home, which is why they build it like this.
 
 **The Veil** (magic): a planetary ward. Opening a link between worlds is loud, and the swarm will notice and try to follow it. The Veil hides the base, then the region, then the whole planet and its sky, and in the end it destroys anything of the swarm's that touches it. It starts as a charm over a campfire and ends as an aurora that covers the world.
 
@@ -78,7 +80,7 @@ Against:
 
 Middle grounds:
 
-- **Gone, but recently.** The natives left or were lost not long ago. Their ruins, ritual sites and writings teach magic and give exploration a purpose, with no living NPCs to build. This fits the derelicts in [Mechanics](Gameplay/Mechanics.md).
+- **Gone, but recently.** The natives left or were lost not long ago. Their ruins, ritual sites and writings teach magic and give exploration a purpose, with no living NPCs to build. This fits the ruins and relics in [Mechanics](Gameplay/Mechanics.md#lucky-finds-in-the-world).
 - **Few and far.** A handful of hermits, a traveling trader, a shrine keeper: characters, not towns.
 - **Met late.** The player is alone for the early eras. The natives appear around Warding or Geomancy, when the Veil grows past the base and reaches them.
 

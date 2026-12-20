@@ -88,8 +88,8 @@ Casino and Combat are the exceptions: they stay optional for the whole game.
 # Exploration
 
 - **Exposed from**: Arrival
-- **Required by**: Paradox (C1). Derelict nanomachine fragments, studied so the Sieve's final stage knows what to unmake.
-- **Covers**: Surveying, maps, derelicts, relics, the planet's history ([Mechanics](Mechanics.md)).
+- **Required by**: Paradox (C1). The **reference library**: clean samples of this world's life and matter from every biome and depth band, so the Sieve's final stage knows what belongs ([Story](../Story.md#what-are-they-building)). The swarm has never been here, so there is nothing of it to study.
+- **Covers**: Surveying, maps, ruins, relics, reference samples, the planet's history ([Mechanics](Mechanics.md)).
 - **Feeds the tracks with**: Alternate recipes found in the world (like Satisfactory hard drives), shortcuts.
 - **Magic side**: Ley lines and relics feed magic; high-aura places are found by exploring.
 
@@ -97,7 +97,7 @@ Casino and Combat are the exceptions: they stay optional for the whole game.
 
 - **Exposed from**: Arrival
 - **Required by**: never. Optional.
-- **Covers**: The whole [Mechanics](Mechanics.md) gacha layer: slots, pachinko, auto-pullers, gems. Fake currency only.
+- **Covers**: The whole [Mechanics](Mechanics.md) gacha layer: slots, pachinko, auto-pullers, gems, and the mint for its tokens ([Tokens](Mechanics.md#tokens)), the casino's only currency.
 - **Feeds the tracks with**: Small bonuses from gems and relics, cosmetics, and parody.
 - **Magic side**: Chaos and Distortion, for luck.
 - **Never required**: it parodies predatory design, so it must never gate progress.
@@ -106,7 +106,7 @@ Casino and Combat are the exceptions: they stay optional for the whole game.
 
 - **Exposed from**: Arrival
 - **Required by**: never. Optional.
-- **Covers**: Weapons, armor, turrets, the Nanomachine Incursions from [Mechanics](Mechanics.md).
+- **Covers**: Weapons, armor, turrets; hostile creatures and outlaws ([Factions and Hostility](../People/Factions%20and%20Hostility.md)). Never the swarm, which never reaches this world.
 - **Feeds the tracks with**: Nothing required. Combat only gates combat things.
 - **Magic side**: Wrath essence, which also has peaceful uses: demolition, shredding, cutting tools.
 - The Veil's edge (C1) destroys swarm probes on its own; the player never aims it, so it needs no combat.

@@ -74,7 +74,7 @@ The rule throughout: **generate everything that can be generated, save only what
 | Factions and standing | Settlements, polities, guilds, families, outlaws | [Factions and Hostility](Factions%20and%20Hostility.md#factions) |
 | Hostility rule | Peaceful, provoked (default), hostile | [Factions and Hostility](Factions%20and%20Hostility.md#hostility) |
 | Crime | Only through witnesses | [Factions and Hostility](Factions%20and%20Hostility.md#crime) |
-| Trade | Barter, prices from need and reaction, stock by the day, saturation, the settlements' own coin | [Trade and Quests](Trade%20and%20Quests.md#trade) |
+| Trade | Barter, prices from need and reaction, stock by the day, saturation, the settlements' gold | [Trade and Quests](Trade%20and%20Quests.md#trade) |
 | Settlements as customers | Orders, delivery depots, building for towns | [Trade and Quests](Trade%20and%20Quests.md#the-factory-as-a-supplier) |
 | Errands | Arcanum's quest states; templates filled from people, ties and facts | [Trade and Quests](Trade%20and%20Quests.md#quests) |
 | Followers | Hire or recruit; keep close, spread out, wait, leave | [Daily Life](Daily%20Life.md#ai) |
@@ -138,7 +138,7 @@ Steps 1 and 2 cost roughly a third of the total and answer most of the question 
 - **The player picks short intents,** in nested menus (Ask about… → a topic, with Never mind), and the person's answer carries the voice ([What the Player Says](Conversation.md#what-the-player-says)).
 - **No female-variant lines:** each language picks its forms by rules from speaker, listener, register and grammar ([Forms and Agreement](Conversation.md#forms-and-agreement)).
 - **Errands are shared by a party** of teammates: shared progress, and a reward for each member ([States](Trade%20and%20Quests.md#states)).
-- **Settlements use their own coin,** earned only from people and never exchanged with the factory's Credits, so automation can't make trade pointless ([Coin](Trade%20and%20Quests.md#coin)).
+- **Settlements use gold (gp),** earned only from people; the factory has no money and nothing converts to gold, so automation can't make trade pointless ([Gold](Trade%20and%20Quests.md#gold)).
 - **Standing is per player,** and teammates' standing moves by a discounted share of each change ([Factions](Factions%20and%20Hostility.md#factions)).
 - **Industry isn't a crime:** individuals may mind a works near them, factions don't ([Industry](Factions%20and%20Hostility.md#industry)).
 - **No prisons:** the punishment is hostility, fear and refusal to talk or trade; fines raise standing back to where it recovers on its own ([Crime](Factions%20and%20Hostility.md#crime)).

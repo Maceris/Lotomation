@@ -14,11 +14,11 @@ What people sell and buy, what they ask of the player, and how settlements becom
 
 People sell convenience, never exclusives. A world with `settlements: none` ([World Options](People.md#world-options)) must be able to get everything a world with people can.
 
-- **Every item a person sells or pays with exists somewhere else in the world:** rare seeds grow wild in a distant biome, magical reagents come from a deposit, a creature or a ruin's loot, an old machine part from a derelict. Buying it saves the trip, so it costs accordingly: the farther and harder the other source, the higher the price.
+- **Every item a person sells or pays with exists somewhere else in the world:** rare seeds grow wild in a distant biome, magical reagents come from a deposit, a creature or a ruin's loot, an old tool from a ruin. Buying it saves the trip, so it costs accordingly: the farther and harder the other source, the higher the price.
 - **Intangible rewards** (an alternate recipe, a technique, a piece of lore, a blessing) are allowed only if the same thing can also be had another way: a shop or workstation the player builds, the same [Quest Reward Pools](../Gameplay/Mechanics.md#quest-reward-pools) that progression quests draw from, research, or something found in ruins.
 - **A content check** can enforce it: every item in a merchant stock table, order reward or errand reward must also appear in a worldgen source, a loot table, a recipe or a reward pool, or loading reports it.
 - **Settlements make things easier, not possible.** That keeps people a choice a world can turn off without losing anything it needs.
-- **Barter with money on the side:** the trade screen has both inventories and a balance, as in Arcanum, Neverwinter Nights and Baldur's Gate 3. Either side can add coin to even it out.
+- **Barter with money on the side:** the trade screen has both inventories and a balance, as in Arcanum, Neverwinter Nights and Baldur's Gate 3. Either side can add gold to even it out.
 - **Prices:** an item's base value, times the settlement's need or surplus for it, times the merchant's reaction to the player ([Reaction](Conversation.md#reaction)), moved a little by charisma (a persuasion check can open a better price, not set it every time). Baldur's Gate 3 does much the same with attitude and persuasion.
 - **Stock comes from the settlement:** what it makes (from its trades, biome and nearby resources) and what caravans bring from tied settlements. It is generated per day from `hash(merchant, day)`, so it refreshes without being simulated; only what the player bought or sold is saved, and that fades back over days.
 - **Prices are clamped both ways:** buying always costs more than selling pays, whatever the player's charisma and standing, so buying and selling back never makes money. Caves of Qud's prices can be pushed nearly to free.
@@ -26,17 +26,17 @@ People sell convenience, never exclusives. A world with `settlements: none` ([Wo
 - **Demand saturates:** selling a thousand iron ingots to one village drops the price to nothing for weeks, so dumping surplus needs many customers.
 - **Services:** repair, healing, identifying, training ([Generators](Conversation.md#generators)), lodging, guiding, ferrying, hiring a follower.
 
-## Coin
+## Gold
 
-**People use their own money, separate from the factory's.** Automation grows without limit; if the factory's Credits ([Mechanics](../Gameplay/Mechanics.md#credits-soft-currency)) could buy from people, a late factory would buy every town out and trade, charisma and errands would stop mattering.
+**People use gold, counted in gold pieces (gp), and the factory has no money of its own.** Automation grows without limit; if anything the factory makes could buy from people, a late factory would buy every town out and trade, charisma and errands would stop mattering ([Currencies](../Gameplay/Mechanics.md#currencies)).
 
-- **Coin is earned only from people:** selling to merchants, filling settlement orders, errand rewards, services the player does for them (guiding, escorting, building).
-- **No exchange either way.** Credits never buy coin and coin never buys Credits, and nothing in the factory makes coin. A world can't turn throughput into coin except by selling to people, which the next point bounds.
-- **What bounds it is the settlements, not the factory:** each settlement has a weekly budget and its demand saturates ([Trade](#trade)), so the coin a player earns grows with how many places they trade with and how well they get on with them, not with how big their factory is. A rail line to ten towns earns more than one town; a factory ten times bigger doesn't.
-- **What coin buys** is what people offer: goods (convenience, under the rule above), services, lodging, training, hiring followers, fines, bribes and gifts. It buys nothing from the factory side's shops.
-- **A per-player currency,** like the others ([Players and Teams](../User%20Data/Save%20File%20Format.md#players-and-teams)), not an item, so it can't be stored by the chestful or piped. Players can hand coin to each other in the trade screen.
-- **One coin per world** keeps it simple; cultures name it their own way ("crowns", "shells") in text. Separate coins per region with money changers are possible for a mod.
-- **Without people** coin doesn't appear.
+- **Gold is earned only from people:** selling to merchants, filling settlement orders, errand rewards, services the player does for them (guiding, escorting, building).
+- **No exchange.** Gold never converts to or from another currency (the casino's tokens included), and nothing in the factory makes it: gp are money, not the metal. A world can't turn throughput into gold except by selling to people, which the next point bounds.
+- **What bounds it is the settlements, not the factory:** each settlement has a weekly budget and its demand saturates ([Trade](#trade)), so the gold a player earns grows with how many places they trade with and how well they get on with them, not with how big their factory is. A rail line to ten towns earns more than one town; a factory ten times bigger doesn't.
+- **What gold buys** is what people offer: goods (convenience, under the rule above), services, lodging, training, hiring followers, fines, bribes and gifts. It buys nothing in the casino.
+- **Held by each player** ([Players and Teams](../User%20Data/Save%20File%20Format.md#players-and-teams)), not an item, so it can't be stored by the chestful or piped. Players can hand gold to each other in the trade screen.
+- **One money per world** keeps it simple; the interface always says gold, and cultures name it their own way ("crowns", "shells") in text. Separate currencies per region with money changers are possible for a mod.
+- **Without people** gold doesn't appear.
 
 
 ## The Factory as a Supplier
@@ -44,7 +44,7 @@ People sell convenience, never exclusives. A world with `settlements: none` ([Wo
 The hook that ties people to the rest of the game:
 
 - **Settlements want things,** from their kind, culture and problems: a village wants nails, glass and a pump; a city wants rails, lamps, steel by the ton; a town after a flood wants stone and timber. The list changes with the settlement day.
-- **Orders:** a settlement's merchant or council posts standing orders on its notice board ("500 bricks a week to Highbridge"), paid in coin, standing, and things that are far or slow to get otherwise (rare dyes, exotic seeds, magic reagents), by the rule above ([Factions](Factions%20and%20Hostility.md#factions)). This is the [Contract Board](../Gameplay/Mechanics.md#contract-board) idea given a customer with a face.
+- **Orders:** a settlement's merchant or council posts standing orders on its notice board ("500 bricks a week to Highbridge"), paid in gold, standing, and things that are far or slow to get otherwise (rare dyes, exotic seeds, magic reagents), by the rule above ([Factions](Factions%20and%20Hostility.md#factions)). Orders are the factory's repeatable production goals, with a customer who has a face ([Errands and Orders](../Gameplay/Mechanics.md#errands-and-orders)).
 - **Delivery is logistics,** which is what the game is about ([Design Pillars](../Design%20Pillars.md)): carry it at first, then carts, rails, boats and drones to a depot at the settlement's edge. A town connected by rail to the base is a satisfying thing to build.
 - **Building for them:** some orders are construction: a bridge over the river, a mill, street lamps, a water tower. The player builds it in place, which shows in the town for good and becomes news ([Facts](Knowledge%20and%20News.md#facts)).
 - **Settlements change visibly** with what the player builds and supplies for them: lit streets, a pump in the square, a rail station. They never grow by themselves ([No Growth](Settlements.md#no-growth)), so the player's work is the change.
@@ -73,10 +73,10 @@ Arcanum's quest states fit errands well:
 - **Errands are shared by a party,** as a tabletop party takes on a job together:
   - **The party** is the teammates who were there when the errand was accepted (in the conversation or close by), plus any teammate the taker shares it with later. A member can leave an errand; a teammate can be invited at any time.
   - **Progress is shared:** any member can do a step, carry the parcel or turn it in.
-  - **Rewards go to each member,** as with progression quests, where each player claims their own ([Players and Teams](../User%20Data/Save%20File%20Format.md#players-and-teams)): coin, standing and reward-pool picks for everyone. A unique thing (the giver's heirloom, a named item) goes to one member, chosen by the party at turn-in.
+  - **Rewards go to each member,** as with progression quests, where each player claims their own ([Players and Teams](../User%20Data/Save%20File%20Format.md#players-and-teams)): gold, standing and reward-pool picks for everyone. A unique thing (the giver's heirloom, a named item) goes to one member, chosen by the party at turn-in.
   - **Standing and memory are per player:** the giver remembers each member who helped, and each member's standing rises ([Factions](Factions%20and%20Hostility.md#factions)).
   - **Players outside the party,** in other teams, see "done by another" if the party finishes first.
-- **Rewards** come from coin, standing, the giver's own goods, and the same reward pools as progression quests, under [Nothing Only From People](#nothing-only-from-people). Caves of Qud offers a choice of one of three rewards scaled to the place's tier, which matches the existing `Choice` reward ([Quests](../Gameplay/Quests.md)).
+- **Rewards** come from gold, standing, the giver's own goods, and the same reward pools as progression quests, under [Nothing Only From People](#nothing-only-from-people). Caves of Qud offers a choice of one of three rewards scaled to the place's tier, which matches the existing `Choice` reward ([Quests](../Gameplay/Quests.md)).
 
 ## Generated Quests
 
