@@ -58,7 +58,7 @@ Here is a list of some components that a player might look for in a game.
 | ----------------------- | -------------------------------------------------------------------------- |
 | Destruction             | We need some kind of explosives and large digging tools                    |
 | Excitement              | ??                                                                         |
-| Competition             | ??                                                                         |
+| Competition             | PvP and friendly-fire rules, formal duels, pet dueling                     |
 | Community               | Multiplayer                                                                |
 | Challenge               | We need the option for good combat, possibly PvP                           |
 | Strategy                | Designing complex factories, optimizing ratios, long term factory planning |
@@ -68,8 +68,8 @@ Here is a list of some components that a player might look for in a game.
 | Story                   | We need a backstory and plot                                               |
 | Design                  | Designing factories, decorating, customizing the player                    |
 | Discovery               | Exploration, figuring out how to use tech and magic                        |
-| Sensory Enjoyment       | ?? Decent art                                                              |
-| Aesthetic enjoyment     | ?? Decoration? Decent art?                                                 |
+| Sensory Enjoyment       | Ultra mode, pipes                                                          |
+| Aesthetic enjoyment     | Decoration, decent art, biome and block variety                            |
 | Playfulness             | The sandbox style, world interaction                                       |
 | Relaxation              | Not being forced to deal with combat, exploration                          |
-| Utilitarian motivations | ?? Streaming?                                                              |
+| Utilitarian motivations | Mods and content creation, streaming, playing with friends                 |
