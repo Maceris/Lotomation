@@ -24,6 +24,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "average"
     ],
     "pair": "lotomation:part/bare/average/foot.r"
@@ -51,6 +52,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "average"
     ],
     "pair": "lotomation:part/bare/average/foot.l"
@@ -78,6 +80,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "average"
     ],
     "pair": "lotomation:part/bare/average/hand.r"
@@ -105,6 +108,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "average"
     ],
     "pair": "lotomation:part/bare/average/hand.l"
@@ -139,6 +143,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "average"
     ]
   },
@@ -165,6 +170,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "average"
     ],
     "pair": "lotomation:part/bare/average/lowerarm.r"
@@ -192,6 +198,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "average"
     ],
     "pair": "lotomation:part/bare/average/lowerarm.l"
@@ -219,6 +226,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "average"
     ],
     "pair": "lotomation:part/bare/average/lowerleg.r"
@@ -246,6 +254,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "average"
     ],
     "pair": "lotomation:part/bare/average/lowerleg.l"
@@ -273,6 +282,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "average"
     ]
   },
@@ -299,6 +309,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "average"
     ]
   },
@@ -325,6 +336,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "average"
     ],
     "pair": "lotomation:part/bare/average/upperarm.r"
@@ -352,6 +364,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "average"
     ],
     "pair": "lotomation:part/bare/average/upperarm.l"
@@ -379,6 +392,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "average"
     ],
     "pair": "lotomation:part/bare/average/upperleg.r"
@@ -406,6 +420,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "average"
     ],
     "pair": "lotomation:part/bare/average/upperleg.l"
@@ -433,6 +448,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "slim"
     ],
     "form": "padded",
@@ -472,6 +488,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "slim"
     ],
     "form": "padded",
@@ -511,6 +528,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "slim"
     ],
     "form": "padded",
@@ -550,6 +568,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "slim"
     ],
     "form": "padded",
@@ -596,6 +615,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "slim"
     ],
     "form": "padded",
@@ -634,6 +654,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "slim"
     ],
     "form": "padded",
@@ -673,6 +694,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "slim"
     ],
     "form": "padded",
@@ -712,6 +734,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "slim"
     ],
     "form": "padded",
@@ -751,6 +774,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "slim"
     ],
     "form": "padded",
@@ -790,6 +814,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "slim"
     ],
     "form": "padded",
@@ -828,6 +853,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "slim"
     ],
     "form": "padded",
@@ -866,6 +892,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "slim"
     ],
     "form": "padded",
@@ -905,6 +932,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "slim"
     ],
     "form": "padded",
@@ -944,6 +972,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "slim"
     ],
     "form": "padded",
@@ -983,6 +1012,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "slim"
     ],
     "form": "padded",
@@ -1022,6 +1052,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "muscular"
     ],
     "form": "padded",
@@ -1061,6 +1092,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "muscular"
     ],
     "form": "padded",
@@ -1100,6 +1132,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "muscular"
     ],
     "form": "padded",
@@ -1139,6 +1172,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "muscular"
     ],
     "form": "padded",
@@ -1185,6 +1219,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "muscular"
     ],
     "form": "padded",
@@ -1223,6 +1258,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "muscular"
     ],
     "form": "armored",
@@ -1262,6 +1298,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "muscular"
     ],
     "form": "armored",
@@ -1301,6 +1338,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "muscular"
     ],
     "form": "armored",
@@ -1340,6 +1378,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "muscular"
     ],
     "form": "armored",
@@ -1379,6 +1418,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "muscular"
     ],
     "form": "padded",
@@ -1417,6 +1457,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "muscular"
     ],
     "form": "padded",
@@ -1455,6 +1496,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "muscular"
     ],
     "form": "armored",
@@ -1494,6 +1536,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "muscular"
     ],
     "form": "armored",
@@ -1533,6 +1576,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "muscular"
     ],
     "form": "armored",
@@ -1572,6 +1616,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "muscular"
     ],
     "form": "armored",
@@ -1611,6 +1656,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "heavy"
     ],
     "form": "padded",
@@ -1650,6 +1696,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "heavy"
     ],
     "form": "padded",
@@ -1689,6 +1736,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "heavy"
     ],
     "form": "padded",
@@ -1728,6 +1776,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "heavy"
     ],
     "form": "padded",
@@ -1774,6 +1823,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "heavy"
     ],
     "form": "padded",
@@ -1812,6 +1862,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "heavy"
     ],
     "form": "armored",
@@ -1851,6 +1902,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "heavy"
     ],
     "form": "armored",
@@ -1890,6 +1942,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "heavy"
     ],
     "form": "armored",
@@ -1929,6 +1982,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "heavy"
     ],
     "form": "armored",
@@ -1968,6 +2022,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "heavy"
     ],
     "form": "armored",
@@ -2006,6 +2061,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "heavy"
     ],
     "form": "armored",
@@ -2044,6 +2100,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "heavy"
     ],
     "form": "armored",
@@ -2083,6 +2140,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "heavy"
     ],
     "form": "armored",
@@ -2122,6 +2180,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "heavy"
     ],
     "form": "armored",
@@ -2161,6 +2220,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "heavy"
     ],
     "form": "armored",
@@ -2200,6 +2260,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "older"
     ],
     "form": "armored",
@@ -2239,6 +2300,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "older"
     ],
     "form": "armored",
@@ -2278,6 +2340,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "older"
     ],
     "form": "armored",
@@ -2317,6 +2380,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "older"
     ],
     "form": "armored",
@@ -2363,6 +2427,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "older"
     ],
     "form": "padded",
@@ -2401,6 +2466,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "older"
     ],
     "form": "padded",
@@ -2440,6 +2506,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "older"
     ],
     "form": "padded",
@@ -2479,6 +2546,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "older"
     ],
     "form": "padded",
@@ -2518,6 +2586,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "older"
     ],
     "form": "padded",
@@ -2557,6 +2626,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "older"
     ],
     "form": "padded",
@@ -2595,6 +2665,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "older"
     ],
     "form": "armored",
@@ -2633,6 +2704,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "older"
     ],
     "form": "padded",
@@ -2672,6 +2744,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "older"
     ],
     "form": "padded",
@@ -2711,6 +2784,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "older"
     ],
     "form": "padded",
@@ -2750,6 +2824,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "older"
     ],
     "form": "padded",
@@ -2796,6 +2871,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "face_a"
     ],
     "form": "armored",
@@ -2841,6 +2917,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "face_b"
     ],
     "form": "armored",
@@ -2886,6 +2963,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "face_c"
     ],
     "form": "armored",
@@ -2931,6 +3009,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "face_d"
     ],
     "form": "armored",
@@ -2976,6 +3055,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "face_e"
     ],
     "form": "bulky",
@@ -3021,6 +3101,7 @@
     ],
     "tags": [
       "bare",
+      "human",
       "face_f"
     ],
     "form": "armored",
