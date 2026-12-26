@@ -33,7 +33,7 @@ The level is a rule: the server owns it, saves it, syncs it, and gameplay can us
 
 # Drawing
 
-The renderer's deformable surfaces draw snow layers; the Graphics side is in the Ikala-Graphics design doc, "Deformable surfaces". Lotomation's part:
+The renderer's deformable surfaces draw snow layers; the Graphics side is in Ikala-Graphics' `docs/design`, Deformable Surfaces. Lotomation's part:
 
 - **Surfaces:** each section's mesh build adds a surface layer: for each column of positions, the highest block in the section with snow lying on it gives the column's top (the block's top plus the level, in 1/16 m steps) and depth (the level). A block at the section's top uses the snow in the chunk above. The ring of columns around the section comes from the neighbors, so side faces meet. The renderer eases the drawn top toward a new level over the material's blend time (30 seconds), so snow rises smoothly as it falls.
 - **Material:** the `lotomation:snow` block look's material, repeated across the surface. Its texture is close to flat white (average linear albedo about 0.86, a little blue), and its material gives pressed snow a darker, bluer, smoother look and breaks the sun's highlight into glints off the grains. Its scatter distance (0.5, 1 and 2 cm for red, green and blue) spreads sunlight under the surface, so at Ultra quality light glows blue into the shadow side of edges and into prints.
