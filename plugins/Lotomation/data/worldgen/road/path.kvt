@@ -1,6 +1,8 @@
 /* Footpaths from each hamlet to the nearest village or town, at most 1 in 6; their tunnels are bare
-   rock lit by torches */
+   rock lit by torches; a signpost stands at each end */
 {sites:[T;"lotomation:hamlets"], link:"nearest", to:[T;"lotomation:villages", "lotomation:towns"],
  max_length:2500, width:2, surface:"lotomation:dirt_path", fill:"lotomation:dirt",
  max_grade:0.167, tunnel:{light:"lotomation:torch[attach=wall,facing=north]"},
- priority:20}
+ stops:{structures:[N;{id:"lotomation:road/signpost", at:"end"}]},
+ priority:20,
+ settlements:{sparse:{max_length:4500}, dense:{max_length:1700}}}

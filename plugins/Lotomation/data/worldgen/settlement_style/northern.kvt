@@ -1,0 +1,8 @@
+/* Northern woods: pine under steep thatch, with stone towns */
+{biomes:[T;"lotomation:taiga"],
+ materials:[N;{from:"lotomation:timber_thatch", to:"lotomation:pine_log"},
+               {from:"lotomation:plank_barn", to:"lotomation:pine_log"},
+               {from:"lotomation:stone_tile", to:"lotomation:mountain_brick"}],
+ blocks:[N;{from:"lotomation:oak_planks", to:"lotomation:pine_planks"},
+            {from:"lotomation:oak_log", to:"lotomation:pine_log"}],
+ roof:"steep"}

@@ -1,0 +1,18 @@
+/* Canyon country: red sandstone under flat roofs, with courtyards shaded by beams */
+{biomes:[T;"lotomation:mesa"],
+ materials:[N;{from:"lotomation:timber_thatch", to:"lotomation:red_sandstone"},
+               {from:"lotomation:plank_barn", to:"lotomation:red_sandstone"},
+               {from:"lotomation:stone_tile", to:"lotomation:red_sandstone"}],
+ blocks:[N;{from:"lotomation:cobblestone", to:"lotomation:red_sandstone"},
+            {from:"lotomation:cobblestone_stairs", to:"lotomation:red_sandstone_stairs"},
+            {from:"lotomation:stone_bricks", to:"lotomation:sandstone"},
+            {from:"lotomation:stone_brick_stairs", to:"lotomation:red_sandstone_stairs"},
+            {from:"lotomation:stone_brick_slab", to:"lotomation:red_sandstone_slab"},
+            {from:"lotomation:roof_tiles", to:"lotomation:sandstone"},
+            {from:"lotomation:roof_tile_stairs", to:"lotomation:red_sandstone_stairs"},
+            {from:"lotomation:roof_tile_slab", to:"lotomation:red_sandstone_slab"},
+            {from:"lotomation:thatch_stairs", to:"lotomation:red_sandstone_stairs"},
+            {from:"lotomation:thatch_slab", to:"lotomation:red_sandstone_slab"},
+            {from:"lotomation:oak_planks", to:"lotomation:acacia_planks"},
+            {from:"lotomation:oak_log", to:"lotomation:acacia_log"}],
+ roof:"flat", rooms:[N;{id:"lotomation:courtyard", weight:1.5}]}

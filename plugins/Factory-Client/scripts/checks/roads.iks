@@ -1,12 +1,13 @@
-// A check of the roads in the seed 1 world, around the town in lotomation:towns cell 0 -1, high
-// on a hillside near 3935 354 -4765: the graveled road east to the next town, zigzagging down from
-// the town past 4106 330 -4782; the same road in a cutting near 4148 228 -4333, turning on a stone
-// bridge over a gully near 4220 195 -4154 and through a ridge in a tunnel from 6226 82 -4293 to
-// 6271 82 -4338, with a waystation beside it near 5011 130 -3958; and the earthen track to the
-// village in cell 1 -2, on switchbacks down the hillside past 4386 170 -4646.
+// A check of the roads in the seed 1 world, around the town in lotomation:towns cell 0 -1, high on
+// a hillside near 3845 343 -4751: the graveled road east to the next town, zigzagging down from the
+// town past 4130 312 -4688 and turning on a stone bridge near 4234 270 -4655, with an inn beside it
+// near 5390 5 -4491; the road south-east to a town in the mountains, on tall piers past 3995 387
+// -3902 and through a ridge in a tunnel from 6386 663 -3136; the earthen track to the village in
+// cell 1 -2, on a plank bridge near 4168 303 -4670; and a signpost where they leave the town at
+// 4128 315 -4697.
 // It saves a picture of each view, which a person compares with the comments; the checks make sure
-// their blocks are there. The places come from
-// "worldgen roads --world lotomation:overworld --seed 1 --area 3800,-4900,4100,-4600 --every 4".
+// their blocks are there. The places and anchors come from
+// "worldgen roads --world lotomation:overworld --seed 1 --area 3700,-4900,4000,-4600 --every 4".
 // Run it from the install folder with
 //   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
 //       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/roads.iks
@@ -22,70 +23,77 @@ game.sleep(2000);
 game.command("/time set noon");
 game.command("/gamemode spectator");
 
-// From above the town's edge, looking south down the road as it zigzags down the hill: gravel
-// between cobbled edges
-game.command("/tp 4110 350 -4860");
+// From above the town's edge, looking south over the road as it zigzags down the hill: gravel
+// between cobbled edges, and the track beside it
+game.command("/tp 4118 345 -4735");
 game.command("/time set noon");
-game.check(game.waitForBlock(4144, 314, -4782, "lotomation:gravel", 180), "the road's gravel");
+game.check(game.waitForBlock(4130, 311, -4688, "lotomation:gravel", 180), "the road's gravel");
+game.check(game.waitForBlock(4128, 315, -4697, "lotomation:oak_signpost", 60), "and the signpost");
 game.sleep(6000);
-game.look(180, -25);
+game.look(180, -30);
 await(t.frames(10));
 await(t.saveWindow(folder + "/road_leaving.png"));
 
-// Over a cutting the road makes through a spur, 19 blocks deep, looking down into it
-game.command("/tp 4148 262 -4360");
+// The signpost beside the road
+game.command("/tp 4128 316 -4701");
 game.command("/time set noon");
-game.check(game.waitForBlock(4148, 227, -4333, "lotomation:gravel", 300), "the road in the cutting");
-game.sleep(6000);
-game.look(180, -50);
+game.sleep(8000);
+game.look(180, -15);
 await(t.frames(10));
-await(t.saveWindow(folder + "/road_cutting.png"));
+await(t.saveWindow(folder + "/road_signpost.png"));
 
 // Beside a gully the road crosses on a stone bridge on piers, making a switchback's turn on it
-game.command("/tp 4246 198 -4176");
+game.command("/tp 4256 280 -4640");
 game.command("/time set noon");
-game.check(game.waitForBlock(4220, 194, -4154, "lotomation:stone_bricks", 300), "the bridge's deck");
+game.check(game.waitForBlock(4234, 269, -4655, "lotomation:stone_bricks", 180), "the bridge's deck");
 game.sleep(6000);
-game.look(225, -12);
+game.look(-50, -20);
 await(t.frames(10));
 await(t.saveWindow(folder + "/road_bridge.png"));
 
-// Near the foot of the hillside, looking back west up the track's switchbacks: legs of path
-// along the slope on the left, joined by turns, partly hidden by the trees
-game.command("/tp 4470 205 -4700");
+// Beside a gully the track crosses on a plank bridge with fences for rails
+game.command("/tp 4184 308 -4670");
 game.command("/time set noon");
-game.check(game.waitForBlock(4388, 170, -4644, "lotomation:dirt_path", 300), "the track's path");
-game.sleep(8000);
-game.look(280, -20);
-await(t.frames(10));
-await(t.saveWindow(folder + "/track_switchbacks.png"));
-
-// In the cutting before the tunnel, looking south-east along the road into its portal: the bore
-// lined with stone bricks under the rock face
-game.command("/tp 6200 84 -4266");
-game.command("/time set noon");
-game.check(game.waitForBlock(6240, 86, -4307, "lotomation:stone_bricks", 300), "the tunnel's ceiling");
+game.check(game.waitForBlock(4168, 302, -4670, "lotomation:oak_planks", 180), "the plank bridge's deck");
 game.sleep(6000);
-game.look(45, -5);
+game.look(-90, -20);
+await(t.frames(10));
+await(t.saveWindow(folder + "/track_bridge.png"));
+
+// Where the road to the mountains holds its slope over lower ground: a long stone bridge on tall
+// piers
+game.command("/tp 4060 400 -3860");
+game.command("/time set noon");
+game.check(game.waitForBlock(3995, 386, -3902, "lotomation:stone_bricks", 180), "the viaduct's deck");
+game.sleep(8000);
+game.look(-60, -15);
+await(t.frames(10));
+await(t.saveWindow(folder + "/road_viaduct.png"));
+
+// Before the tunnel, looking east along the road into its portal: the bore lined with stone bricks
+// under the rock face
+game.command("/tp 6370 666 -3136");
+game.command("/time set noon");
+game.check(game.waitForBlock(6400, 664, -3136, "lotomation:gravel", 180), "the road in the tunnel");
+game.sleep(6000);
+game.look(90, -5);
 await(t.frames(10));
 await(t.saveWindow(folder + "/road_portal.png"));
 
 // Inside the tunnel, looking along it: lined walls and ceiling, lanterns hung on the walls
-game.command("/tp 6234 84 -4302");
+game.command("/tp 6420 668 -3136");
 game.command("/time set noon");
-game.check(game.waitForBlock(6256, 81, -4324, "lotomation:gravel", 300), "the road in the tunnel");
 game.sleep(4000);
-game.look(45, -5);
+game.look(90, -5);
 await(t.frames(10));
 await(t.saveWindow(folder + "/road_tunnel.png"));
 
-// Over the trees across the road from a waystation that stands beside it, looking down south over
-// the gravel at the barn, its door facing the road and a short path joining them
-game.command("/tp 5019 157 -3999");
+// Over the road from an inn that stands beside it, looking down south over the gravel at it, its
+// door facing the road and a short path joining them
+game.command("/tp 5394 40 -4530");
 game.command("/time set noon");
-game.check(game.waitForBlock(4997, 126, -3971, "lotomation:gravel", 300), "the road by the stop");
-game.check(game.waitForBlock(5011, 130, -3958, "lotomation:oak_planks", 300), "the waystation's floor");
+game.check(game.waitForBlock(5390, 5, -4491, "lotomation:oak_planks", 180), "the inn's floor");
 game.sleep(6000);
-game.look(185, -40);
+game.look(180, -35);
 await(t.frames(10));
 await(t.saveWindow(folder + "/road_stop.png"));

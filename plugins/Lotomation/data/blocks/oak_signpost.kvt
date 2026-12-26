@@ -1,0 +1,10 @@
+/* The top of a signpost: two boards pointing each way along a road, to go on a fence post. Its
+   front is toward whoever placed it. */
+{
+  material:"wood",
+  break:{action:"chop", hardness:0.5},
+  states:{facing:[T;"north", "east", "south", "west"]},
+  orient:"facing",
+  place:"facing_player",
+  collision:[N;{from:[I;6, 0, 6], to:[I;10, 16, 10]}]
+}

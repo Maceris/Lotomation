@@ -1,10 +1,11 @@
-// A check of a town from the lotomation:towns structure set, in the seed 1 world: cell -1 -1, a
-// fountain in the middle of its flat paved square at -3432 69 -5100, with steps up or down to the
-// ground around the square's edges; its inn to the north-east with its door at -3410 70 -5116; its
-// chapel to the south, its door at -3445 70 -5080 and its altar inside; its smithy to the north,
-// open to the square at -3420 70 -5120; stalls and a notice board around the square; rows of stone
-// houses wall to wall along the cobbled streets near it, such as one with its door at
-// -3390 72 -5098; timber houses past them; and fields and barns at the streets' ends.
+// A check of a town from the lotomation:towns structure set, in the seed 1 world: cell -1 0, a
+// fountain in the middle of its flat paved square at -5252 13 3820, with steps up or down to the
+// ground around the square's edges; its inn to the south-east with its door at -5236 13 3832; its
+// post to the south with its door at -5257 13 3844; its chapel to the north-east with its door at
+// -5234 13 3806; its smithy to the north-west, open to the square at -5275 13 3796; its print shop
+// down the slope to the west with its door at -5282 4 3823; stalls and a notice board around the
+// square; rows of stone houses wall to wall along the cobbled streets near it, such as one with its
+// door at -5243 14 3785; timber houses past them; and fields and barns at the streets' ends.
 // It saves a picture of each view, which a person compares with the comments; the checks make sure
 // their blocks are there. The places and anchors come from
 // "worldgen structures --world lotomation:overworld --seed 1 --area ...".
@@ -23,59 +24,82 @@ game.sleep(2000);
 game.command("/time set noon");
 game.command("/gamemode spectator");
 
-// From the square's south side, looking north past the fountain at the smithy and the inn
-game.command("/tp -3429 73 -5077");
-game.check(game.waitForBlock(-3431, 70, -5099, "lotomation:water", 180), "the fountain's water");
-game.check(game.waitForBlock(-3429, 74, -5097, "lotomation:lantern", 60), "and its lantern");
-game.check(game.waitForBlock(-3410, 70, -5116, "lotomation:oak_door", 60), "and the inn's door");
-game.check(game.waitForBlock(-3445, 70, -5080, "lotomation:oak_door", 60), "and the chapel's door");
-game.check(game.waitForBlock(-3420, 69, -5120, "lotomation:cobblestone", 60), "and the smithy's floor");
-game.check(game.waitForBlock(-3390, 72, -5098, "lotomation:oak_door", 60), "and a stone house's door");
-game.sleep(4000);
+// From the square's south side, looking north past the fountain
+game.command("/tp -5252 17 3837");
+game.command("/time set noon");
+game.check(game.waitForBlock(-5254, 13, 3818, "lotomation:water", 180), "the fountain's water");
+game.check(game.waitForBlock(-5252, 17, 3820, "lotomation:lantern", 60), "and its lantern");
+game.check(game.waitForBlock(-5236, 13, 3832, "lotomation:oak_door", 60), "and the inn's door");
+game.check(game.waitForBlock(-5257, 13, 3844, "lotomation:oak_door", 60), "and the post's door");
+game.check(game.waitForBlock(-5234, 13, 3806, "lotomation:oak_door", 60), "and the chapel's door");
+game.check(game.waitForBlock(-5282, 4, 3823, "lotomation:oak_door", 60), "and the print shop's door");
+game.check(game.waitForBlock(-5243, 14, 3785, "lotomation:oak_door", 60), "and a stone house's door");
+game.sleep(5000);
 game.look(0, -10);
 await(t.frames(10));
 await(t.saveWindow(folder + "/town_square.png"));
 
-// From above, south of the square: the flat square with steps at its edges, the streets out from
-// it lined with stone houses and timber ones past them
-game.command("/tp -3429 108 -5035");
-game.sleep(10000);
+// From above, south of the square: the flat square with steps at its edges, the streets out from it
+// lined with stone houses and timber ones past them
+game.command("/tp -5252 60 3890");
+game.command("/time set noon");
+game.sleep(45000);
 game.look(0, -35);
 await(t.frames(10));
 await(t.saveWindow(folder + "/town_above.png"));
 
-// Closer, south-east of the square: rows of two- and three-storey stone houses wall to wall along
+// Closer, south-east of the square: rows of two- and three-story stone houses wall to wall along
 // the streets
-game.command("/tp -3390 98 -5035");
+game.command("/tp -5190 60 3870");
+game.command("/time set noon");
 game.sleep(6000);
-game.look(-20, -30);
+game.look(-45, -30);
 await(t.frames(10));
-await(t.saveWindow(folder + "/town_rows.png"));
+await(t.saveWindow(folder + "/town_streets.png"));
 
 // Inside the inn's taproom, looking back at its door
-game.command("/tp -3402 71 -5116");
+game.command("/tp -5236 14 3840");
+game.command("/time set noon");
 game.sleep(3000);
-game.look(-90, -15);
+game.look(0, -15);
 await(t.frames(10));
 await(t.saveWindow(folder + "/town_taproom.png"));
 
 // Inside the chapel, from its door: pews and the altar between its lanterns
-game.command("/tp -3445 71 -5078");
+game.command("/tp -5232 14 3806");
+game.command("/time set noon");
 game.sleep(3000);
-game.look(180, -10);
+game.look(90, -10);
 await(t.frames(10));
 await(t.saveWindow(folder + "/town_chapel.png"));
 
 // Before the smithy's open front: the hearth's fire, the anvil and the smith's stock
-game.command("/tp -3420 72 -5114");
+game.command("/tp -5268 15 3796");
+game.command("/time set noon");
 game.sleep(3000);
-game.look(0, -15);
+game.look(-90, -15);
 await(t.frames(10));
 await(t.saveWindow(folder + "/town_smithy.png"));
 
+// Inside the post, just in from its door
+game.command("/tp -5257 14 3846");
+game.command("/time set noon");
+game.sleep(3000);
+game.look(180, -15);
+await(t.frames(10));
+await(t.saveWindow(folder + "/town_post.png"));
+
+// Inside the print shop, just in from its door
+game.command("/tp -5284 5 3823");
+game.command("/time set noon");
+game.sleep(3000);
+game.look(-90, -15);
+await(t.frames(10));
+await(t.saveWindow(folder + "/town_print_shop.png"));
+
 // The square at midnight, lit by the fountain's lantern and the buildings' around it
+game.command("/tp -5252 17 3837");
 game.command("/time set midnight");
-game.command("/tp -3429 73 -5077");
 game.sleep(3000);
 game.look(0, -10);
 await(t.frames(10));

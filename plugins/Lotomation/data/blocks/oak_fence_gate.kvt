@@ -1,0 +1,15 @@
+/* A gate in a fence, a door one cell tall: the place button opens and closes it. It lies across the
+   way whoever placed it was looking, and fences join its two ends. Open, its leaves stand on the
+   side it faces. */
+{
+  material:"wood",
+  tags:[T;"door"],
+  break:{action:"chop", hardness:0.5},
+  states:{facing:[T;"north", "east", "south", "west"], open:[T;"false", "true"]},
+  orient:"gate",
+  place:"facing_player",
+  forms:{
+    closed:{collision:[N;{from:[I;0, 0, 6], to:[I;16, 16, 10]}]},
+    opened:{collision:[N;{from:[I;0, 0, 0], to:[I;1, 16, 10]}, {from:[I;15, 0, 0], to:[I;16, 16, 10]}]}
+  }
+}

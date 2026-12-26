@@ -1,0 +1,6 @@
+/* Where a headman keeps the village's accounts: a table, a chair and crates of papers. */
+{area:[I;6,48],
+ items:[N;
+  {template:"lotomation:furniture/table_and_chair", place:"wall"},
+  {template:"lotomation:furniture/stacked_crates", place:"corner", count:[I;1,2]},
+  {template:"lotomation:furniture/lantern", place:"corner"}]}

@@ -2,4 +2,5 @@
 {structures:[N;{id:"lotomation:hamlet/hamlet"}],
  spacing:1000, separation:160, chance:0.8,
  biomes:"#lotomation:settled_biomes",
- y_range:[I;-8,3000]}
+ y_range:[I;-8,3000],
+ settlements:{sparse:{spacing:1700, separation:270}, dense:{spacing:700, separation:160}}}

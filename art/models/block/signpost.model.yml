@@ -1,0 +1,20 @@
+block model: 1
+# The top of a signpost, on a fence post: two boards pointing opposite ways along its front, east
+# and west, one over the other, each with a stepped point. Its front is north
+slots: [post, boards]
+parts:
+  - name: post
+    box: {from: [6, 0, 6], to: [10, 16, 10]}
+    slot: post
+  - name: board_east
+    box: {from: [2, 9, 4], to: [14, 14, 6]}
+    slot: boards
+  - name: point_east
+    box: {from: [14, 10, 4], to: [16, 13, 6]}
+    slot: boards
+  - name: board_west
+    box: {from: [2, 2, 4], to: [14, 7, 6]}
+    slot: boards
+  - name: point_west
+    box: {from: [0, 3, 4], to: [2, 6, 6]}
+    slot: boards

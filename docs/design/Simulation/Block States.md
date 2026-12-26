@@ -51,6 +51,7 @@ A block file lists its state keys and their values, the first value being the de
 | `slab` | `half`: `bottom`, `top` | `top` is the bottom form turned half a turn | slabs |
 | `door` | `facing`, `half`: `lower`, `upper`, `hinge`: `left`, `right`, `open` | `facing` as above; an open door is the other hinge's form turned a quarter turn toward its hinge side | doors ([Doors](#doors)) |
 | `fence` | `north`, `east`, `south`, `west`: `false`, `true` | the joined sides pick one of six forms and turn it | fences ([Fences](#fences)) |
+| `gate` | `facing`, `open` | `facing` as above; `open` picks the form, `closed` or `opened` | fence gates ([Fence gates](#fences)) |
 | `bed` | `facing`, `part`: `foot`, `head` | `facing` as above; `part` is the form | beds ([Beds](#beds)) |
 
 **Facing means the way you face to use it.** You face north to walk up north-facing stairs, and to climb a north-facing ladder, which hangs on the north face of its cell. Stairs already work this way (`BlockShapes`). Minecraft's ladders face the other way (away from their wall); this keeps one rule for both.
@@ -282,8 +283,10 @@ A torch is one block with two forms: standing on a floor, or upright in an iron 
 # Fences
 
 - **Four sides, six forms:** a fence's state is whether it joins each side (`north`, `east`, `south`, `west`). Those pick a form (`post` for none, `end`, `straight`, `corner`, `tee`, `cross`) and a quarter turn (`OrientKind.fenceTurn`). Each form is written with its arms from the north going clockwise: `end` north, `straight` north and south, `corner` north and east, `tee` north, east and south.
-- **What it joins:** another fence, or a block whose face toward it is solid, like a wall; not a torch, a slab's side or glass's edge. Placing works the sides out, and so does every change beside it, as stair corners are ([Neighbor Updates](#neighbor-updates)); a side whose block isn't known keeps what it had, so nothing changes at the edge of what is loaded.
+- **What it joins:** another fence, the end of a gate, or a block whose face toward it is solid, like a wall; not a torch, a slab's side or glass's edge. Placing works the sides out, and so does every change beside it, as stair corners are ([Neighbor Updates](#neighbor-updates)); a side whose block isn't known keeps what it had, so nothing changes at the edge of what is loaded.
 - **Collision** is each form's post and arms a full cell tall; a jump of 1.3 m still clears it.
+- **Fence gates** are doors one cell tall, of the `gate` kind: tagged `door` and opened with the place button, by creatures that open doors and by anything else that works a door (`Doors`), with no upper half, hinge or pair. A gate lies across the way it faces, and its leaves open to that side. Placing it is `facing_player`; its looks are `fence_gate.model.yml`, a variant per form.
+- **World generation doesn't join fences,** so a template or a road's railing writes its fences' sides itself.
 - **Looks:** one recipe, `fence.model.yml`, with a variant per form (`fence_post` to `fence_cross`), slot `wood`.
 - **Checked** by `TestFencePlacing` in Factory-Core, and in game by `settlement_blocks.iks`, which sets fences unjoined and checks they join each other and a stone block.
 
@@ -305,6 +308,7 @@ Built from the model and texture graphs in `art/`, via `buildModels` and `buildT
 | `oak_ladder` | `ladder` (slots `rung`, `rail`) | `oak`, `oak_upright` | as above |
 | `oak_door` | `door` (meshes `door_left`, `door_right`; slots `panel`, `fittings`) | `oak_planks`, `steel` | [Doors](#doors) |
 | `oak_fence` | `fence` recipe, a variant per form | `oak_planks` | [Fences](#fences) |
+| `oak_fence_gate` | `fence_gate` recipe, a variant per form | `oak_planks` | [Fences](#fences) |
 | `bed` | `bed_foot`, `bed_head` (slots `frame`, `blanket`, `linen`) | `oak_planks`, `wool_blanket`, `linen` | [Beds](#beds) |
 
 The settlement blocks are listed in [Settlements](../People/Settlements.md#blocks).

@@ -1,0 +1,9 @@
+/* A post's room, which the door opens into: a counter to hand letters over, parcels stacked in the
+   corners, a table to sort them at and a bench to wait on. */
+{items:[N;
+  {template:"lotomation:furniture/bar_counter", place:"wall"},
+  {template:"lotomation:furniture/workbench", place:"wall", count:[I;1,2]},
+  {template:"lotomation:furniture/stacked_crates", place:"corner", count:[I;2,3]},
+  {template:"lotomation:furniture/bench", place:"wall", count:[I;1,2]},
+  {template:"lotomation:furniture/lantern", place:"corner"},
+  {template:"lotomation:furniture/wall_lantern", place:"wall", count:[I;1,2]}]}

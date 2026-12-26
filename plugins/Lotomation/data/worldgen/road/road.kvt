@@ -1,7 +1,7 @@
 /* Roads between neighboring towns: wide and graveled, with cobbled edges, at most 1 in 12; their
    tunnels are lined with stone bricks and lit by lanterns, and stops stand along them every 2.5
    to 5 km: an inn where roads cross, a toll house at a bridge, a fort atop a pass, and otherwise an
-   inn or a waystation */
+   inn or a waystation; a signpost stands at each end */
 {sites:[T;"lotomation:towns"], link:"neighbors", max_length:12000, width:5,
  surface:"lotomation:gravel", edge:"lotomation:cobblestone", fill:"lotomation:dirt",
  max_grade:0.083,
@@ -10,6 +10,9 @@
  stops:{structures:[N;{id:"lotomation:road/inn", at:"crossing"},
                       {id:"lotomation:road/toll_house", at:"bridge"},
                       {id:"lotomation:road/fort", at:"pass"},
-                      {id:"lotomation:road/inn", weight:2}, {id:"lotomation:road/waystation"}],
+                      {id:"lotomation:road/inn", weight:2}, {id:"lotomation:road/waystation"},
+                      {id:"lotomation:road/signpost", at:"end"}],
         spacing:[I;2500,5000]},
- priority:0}
+ priority:0,
+ settlements:{sparse:{max_length:26000, stop_spacing:[I;8000,15000]},
+              dense:{max_length:7000, stop_spacing:[I;1500,3000]}}}

@@ -20,7 +20,7 @@ A save is an instance: the whole state of one hosted game, server identity and a
   players/<account-id>.kvt what belongs to one player
   teams/<team-id>.kvt      what belongs to a team
   worlds/<world>/          one folder per world, such as earth
-    world.kvt              seed, world type, spawn, time, weather
+    world.kvt              seed, world type, settlements, spawn, time, weather
     regions/               blocks: r.x.y.z.reg
     entities/              entities: r.x.y.z.reg
     factory/               the factory network: r.x.y.z.reg
@@ -72,7 +72,7 @@ Anything whose name is no longer registered, for example after a mod is removed,
 
 ## world.kvt
 
-- Seed and world type. Keys: `version`, `worldType`, `seed`, `time` (the clock in ticks, see [Starting a Game](../Simulation/Starting%20a%20Game.md#time)), `spawn` (`[I;x,y,z]`, the block a new player's feet are in) with `spawnPlatform`, `weather` (`{forced:{storminess:<Double>, from:<Long>, until:<Long>}}`, with `forced`, weather held by the `/weather` command, left out when none; see [Weather](../Simulation/Weather.md#forcing-it)), and `roadsPending` (`[I;x,y,z,...]`, chunks saved with changes before their roads were laid, which get them when next loaded; see [Roads](../World%20Generation/Roads.md#chunks-before-their-roads)). A seed typed as a whole number is used as is, other text is hashed (64-bit FNV-1a), and a blank seed is random.
+- Seed and world type. Keys: `version`, `worldType`, `seed`, `settlements` (`none`, `sparse`, `normal` or `dense`, `normal` when missing; [Spacing](../People/Settlements.md#spacing)), `time` (the clock in ticks, see [Starting a Game](../Simulation/Starting%20a%20Game.md#time)), `spawn` (`[I;x,y,z]`, the block a new player's feet are in) with `spawnPlatform`, `weather` (`{forced:{storminess:<Double>, from:<Long>, until:<Long>}}`, with `forced`, weather held by the `/weather` command, left out when none; see [Weather](../Simulation/Weather.md#forcing-it)), and `roadsPending` (`[I;x,y,z,...]`, chunks saved with changes before their roads were laid, which get them when next loaded; see [Roads](../World%20Generation/Roads.md#chunks-before-their-roads)). A seed typed as a whole number is used as is, other text is hashed (64-bit FNV-1a), and a blank seed is random.
 - Spawn position.
 - Game time in ticks, and forced weather.
 - A hash of the loaded worldgen data (mod list plus files). A mismatch on load is a warning, not a refusal ([Cubic Chunk Generation](../World%20Generation/Cubic%20Chunk%20Generation.md#determinism)).

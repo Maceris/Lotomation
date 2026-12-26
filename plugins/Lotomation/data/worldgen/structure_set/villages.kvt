@@ -3,4 +3,5 @@
 {structures:[N;{id:"lotomation:village/village"}],
  spacing:3000, separation:700, chance:0.9, priority:-10,
  biomes:"#lotomation:settled_biomes",
- y_range:[I;-8,3000]}
+ y_range:[I;-8,3000],
+ settlements:{sparse:{spacing:5500, separation:1300}, dense:{spacing:2000, separation:600}}}

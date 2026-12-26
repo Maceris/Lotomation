@@ -1,0 +1,6 @@
+/* A courtyard inside a desert house, open to the sky but for beams across it: benches in the shade
+   and a barrel of water. */
+{area:[I;6,60], open:true,
+ items:[N;
+  {template:"lotomation:furniture/bench", place:"wall", count:[I;1,2]},
+  {template:"lotomation:furniture/barrel", place:"corner", count:[I;1,1]}]}

@@ -6,4 +6,5 @@
   {id:"lotomation:lone/farmhouse", weight:2}],
  spacing:640, separation:96, chance:0.6,
  biomes:"#lotomation:settled_biomes",
- y_range:[I;-8,3000]}
+ y_range:[I;-8,3000],
+ settlements:{sparse:{}, dense:{spacing:450, separation:96}}}

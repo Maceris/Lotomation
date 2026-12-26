@@ -1,0 +1,9 @@
+/* A printer's shop, which the door opens into: a counter, work tables to set and print at and
+   stacks of paper. */
+{items:[N;
+  {template:"lotomation:furniture/bar_counter", place:"wall"},
+  {template:"lotomation:furniture/workbench", place:"wall", count:[I;2,4]},
+  {template:"lotomation:furniture/stacked_crates", place:"corner", count:[I;1,3]},
+  {template:"lotomation:furniture/table_and_chair", place:"wall", count:[I;0,1]},
+  {template:"lotomation:furniture/lantern", place:"corner"},
+  {template:"lotomation:furniture/wall_lantern", place:"wall", count:[I;1,2]}]}

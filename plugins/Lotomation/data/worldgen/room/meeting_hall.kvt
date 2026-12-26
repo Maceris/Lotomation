@@ -1,0 +1,8 @@
+/* The room a headman's door opens into, where a village's business is talked over: a table in the
+   middle and benches along the walls. */
+{items:[N;
+  {template:"lotomation:furniture/dining_table", place:"middle", count:[I;1,2]},
+  {template:"lotomation:furniture/bench", place:"wall", count:[I;2,4]},
+  {template:"lotomation:furniture/lantern", place:"corner", count:[I;1,2]},
+  {template:"lotomation:furniture/wall_lantern", place:"wall", count:[I;1,2]},
+  {template:"lotomation:furniture/barrel", place:"corner", count:[I;0,1]}]}

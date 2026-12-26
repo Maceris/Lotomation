@@ -1,0 +1,10 @@
+/* Jungle walls: teak planks between kapok posts, a teak floor on posts above the damp and
+   a thatch roof. */
+{wall:"lotomation:teak_planks", frame:"lotomation:kapok_log[axis=y]", sill:"lotomation:cobblestone",
+ floor:"lotomation:teak_planks", inner_wall:"lotomation:bamboo_planks", gable:"lotomation:bamboo_planks",
+ roof_stairs:"lotomation:thatch_stairs[facing=east,half=bottom,shape=straight]",
+ roof_slab:"lotomation:thatch_slab[half=bottom]", roof:"lotomation:thatch",
+ steps:"lotomation:oak_stairs[facing=north,half=bottom,shape=straight]",
+ window:"lotomation:window[facing=north]",
+ door:"lotomation:oak_door[facing=north,half=lower,hinge=left,open=false]",
+ ladder:"lotomation:oak_ladder[facing=north]"}

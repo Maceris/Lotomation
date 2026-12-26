@@ -125,9 +125,10 @@ A kind's `stops` stand beside its roads along the way: in Lotomation, inns, toll
   - **`crossing`:** where another road, of any kind, comes within 8 blocks.
   - **`bridge`:** a little way off the end of a bridge, the end nearer where the stop falls.
   - **`pass`:** the top of a climb: the highest point looked at, well inside the stretch looked at and at least 48 blocks above both its ends.
+  - **`end`:** beside each of the road's ends, just outside the settlements it joins. These are apart from the rest: every road gets them, however short, and they don't count in the spacing.
   - Otherwise, or where none fits, it is an `anywhere` stop, fitted where it falls. Among the stops for one kind of place, the hash picks by their weights.
 
-  In Lotomation an inn stands at a crossing, a toll house at a bridge and a fort (a stone watchtower) at a pass; elsewhere an inn or a waystation, inns twice as often.
+  In Lotomation an inn stands at a crossing, a toll house at a bridge and a fort (a stone watchtower) at a pass; elsewhere an inn or a waystation, inns twice as often. A signpost stands at each end of every road, track and path; it names nothing until settlements have names.
 - **Fitting:** it stands just clear of the road, its front facing it, fitted to the ground like any structure, with a 2-block path of the road's surface from its door to the road's edge. Where it doesn't fit, it tries the other side, then spots 32 blocks further along and back in turn, up to 512 blocks each way, passing over spots the probe finds more than 12 blocks above or below the road or under water. It never stands within 8 blocks of a bridge or tunnel, on any road's bed, or on any structure's pieces. One that fits nowhere is left out.
 - **Laid with the road:** a stop's blocks go into a chunk with its road's, so a chunk sent before its roads gets its stops when they come. Its path goes in first, then the road over the path's end, then the stop's building. Its footprint joins the road's, so later layers keep out of it.
 - **Other roads don't go around a stop,** since a stop hangs on its own road's route; instead a stop keeps off every other road's bed.
@@ -167,11 +168,10 @@ Generating a chunk with its roads waits for every road that could reach it, and 
 
 # Checking
 
-- **Tests** with fixture data (`TestRoads`): neighbors are joined and only they; paths go to the nearest site; beds keep their grade; the road's blocks are laid under the bed; the same seed gives the same roads in any chunk order and on any threads; a chunk generated without its roads routes nothing, and once they are prepared comes out the same; a goal walled in close is given up quickly; tunnels are found and laid through a ridge; roads go around huts standing every 48 blocks; stops stand beside the road, off its bed, in the world, and come out the same in any order; toll houses stand by bridges.
+- **Tests** with fixture data (`TestRoads`): neighbors are joined and only they; paths go to the nearest site; beds keep their grade; the road's blocks are laid under the bed; the same seed gives the same roads in any chunk order and on any threads; a chunk generated without its roads routes nothing, and once they are prepared comes out the same; a goal walled in close is given up quickly; tunnels are found and laid through a ridge; roads go around huts standing every 48 blocks; stops stand beside the road, off its bed, in the world, and come out the same in any order; toll houses stand by bridges; stops at the ends stand by them; and, each on terrain made for it, a lake is bridged, a puddle forded, a slope too steep climbed by switchbacks, and sites with the sea between them left unjoined.
 - **The search** over made terrain (`TestRoadRouter`): a goal on an island too big for the first look backward is given up once the island is looked at, long before the plain around it. Work for squares runs best first (`TestOrderedExecutor`).
 - **The probe** (`TestStructureHeights`) finds the same ground as looking at every lattice position, also when it starts just above the ground beside a column, and bounds over a column hold every value down it (`TestDensity`).
 - **The server** (`TestServerWorld`, `TestWorldSaving`): a chunk comes without its roads and gets them, keeping a block changed first; a chunk saved before its roads gets them when loaded again.
-- **Still to test:** a lake bridged and a puddle forded, a too-steep ridge getting switchbacks, and the sea leaving two sites unjoined, each with a fixture terrain built for it.
 - **`worldgen roads`** in the seed 1 world for lengths, grades and failures.
 - **The check script** `checks/roads.iks` with pictures: a road leaving a town, a bridge, a track, a cutting, a tunnel and a waystation. Embankments and switchbacks still want pictures.
 
@@ -192,4 +192,4 @@ Steps 1 to 8 are built.
 
 - **Highways between cities** come with cities: wider, paved, gentler grades and longer bridges.
 - **Ferries and causeways** across sea gaps, once islands exist.
-- **Signposts at junctions,** naming where each road goes, would help players and are cheap once the network knows its ends.
+- **Signposts that name places:** once settlements have names, each could say where its road goes, and one could stand at junctions too.

@@ -1,0 +1,9 @@
+/* Savanna: mudstone and acacia under thatch */
+{biomes:[T;"lotomation:savanna"],
+ materials:[N;{from:"lotomation:timber_thatch", to:"lotomation:mud_thatch"},
+               {from:"lotomation:plank_barn", to:"lotomation:mud_thatch"},
+               {from:"lotomation:stone_tile", to:"lotomation:mud_thatch"}],
+ blocks:[N;{from:"lotomation:oak_planks", to:"lotomation:acacia_planks"},
+            {from:"lotomation:oak_log", to:"lotomation:acacia_log"},
+            {from:"lotomation:cobblestone", to:"lotomation:mudstone"},
+            {from:"lotomation:cobblestone_stairs", to:"lotomation:sandstone_stairs"}]}

@@ -47,6 +47,7 @@ Guiding rule: **the types are fixed in code, the configurations are data.** Ever
 | `worldgen/template/`       | Saved block arrangements          | none (raw data)                                              |
 | `worldgen/building/`       | Buildings put together from parts | one type                                                     |
 | `worldgen/material_set/`   | What a building is built of       | none (a block per role)                                      |
+| `worldgen/settlement_style/` | How settlements look, by biome  | one type                                                     |
 | `worldgen/room/`           | Kinds of room and their furniture | one type                                                     |
 | `worldgen/loot/`           | Container contents                | pool / entry types                                           |
 | `worldgen/world_type/`     | Ties it all together              | one type                                                     |
@@ -455,7 +456,7 @@ How structures are placed and fitted to the ground is in [Features and Structure
 - **Structures:**
   - `type` is `template`, built from one `template`; `building`, put together from a `building` ([Buildings](#buildings)); `group`, several structures placed together ([Groups](#groups)); or `village`, houses along lanes ([Villages](#villages)). `jigsaw` comes later.
   - `rotation` is `random`, a quarter turn rolled per instance, or `none`.
-  - **Anchor** (`anchor`): `min_air` (open blocks above the anchor, 4 by default) and `max_step` (how far any column's ground may be from the anchor's height, 3 by default). Terrain requirements that pick ground (`slope`, `height_span`) and anchor types other than the floor come later.
+  - **Anchor** (`anchor`): `min_air` (open blocks above the anchor, 4 by default) and `max_step` (how far any column's ground may be from the anchor's height, 3 by default). `height_span` is how far the ground under it must span from its lowest to its highest, least and most: `[I;0,1]` asks for flat ground, `[I;4,64]` for steep. A structure of one piece takes it, not a group or village. Anchor types other than the floor come later.
   - **Adaptation** (`adapt`):
     - `foundation`: `block` fills below down to the ground, at most `max_depth` (4 by default); without a block, gaps stay open.
     - `carve`: `max_height` clears the ground above the template, at most that high (4 by default).
@@ -469,6 +470,21 @@ How structures are placed and fitted to the ground is in [Features and Structure
   - `y_range` bounds the anchor's height (-64 to 320 by default); the search for the ground starts at its top.
   - `priority` (0 by default) orders the sets, low first, ties by ID. A structure whose footprint would overlap one an earlier set placed gives way, so villages, at priority -10, keep hamlets and lone places out, and a lone place never stands inside a hamlet.
 
+## Settlements Option
+
+The world option `settlements` (`none`, `sparse`, `normal`, `dense`; [Spacing](../People/Settlements.md#spacing)) changes the sets and roads that say how:
+
+```
+// structure_set: lotomation:villages
+{structures:[N;{id:"lotomation:village/village"}], spacing:3000, separation:700, ...,
+ settlements:{sparse:{spacing:5500, separation:1300}, dense:{spacing:2000, separation:600}}}
+```
+
+- **`settlements` on a structure set** marks it as places people live, even when empty (`{}`). `none` leaves out every marked set, and every road that needs one.
+- `sparse` and `dense` give their own `spacing`, `separation` and `chance`; what one leaves out stays as in `normal`, which is the set as written.
+- **On a road kind**, `sparse` and `dense` give their own `max_length` and `stop_spacing`.
+- Every level is checked when the data is compiled, not only the one the world uses. `worldgen` commands take `--settlements`.
+
 ## Groups
 
 A group places several structures together, such as a hamlet's houses, barn and fields around its well. Its middle piece is placed like any structure; the others stand in a ring around it, each turned so its front (the south side as written) faces the middle, and each fitted to its own ground, so a hamlet follows a slope instead of sitting on one slab.
@@ -479,7 +495,8 @@ A group places several structures together, such as a hamlet's houses, barn and 
  group:{center:"lotomation:lone/well", always:[T;"lotomation:hamlet/barn"],
         pieces:[N;{id:"lotomation:lone/cottage", weight:4}, {id:"lotomation:lone/farmhouse"},
                 {id:"lotomation:hamlet/field", weight:2}],
-        count:[I;4,7], radius:[I;14,34], gap:3, path:"lotomation:dirt_path", path_width:2},
+        count:[I;4,7], radius:[I;14,34], gap:3, path:"lotomation:dirt_path", path_width:2,
+        steps:"lotomation:cobblestone_stairs[facing=north,half=bottom,shape=straight]"},
  anchor:{max_step:8}, clearance:4}
 ```
 
@@ -487,7 +504,8 @@ A group places several structures together, such as a hamlet's houses, barn and 
 - `always` are placed once each, first, such as a hamlet's one trade; `pieces` (weighted, as in a structure set) fill the rest. `count` is how many stand around the middle, fewest and most (3 to 6 by default), counting the ones always placed; if fewer than the fewest fit, the cell holds nothing.
 - `radius` is how far each piece's middle is from the group's, nearest and farthest (10 to 30 by default). Each piece tries a dozen places in the ring and keeps `gap` blocks (3 by default) from every piece already placed; one that fits nowhere is left out.
 - Pieces keep their own `anchor` and `adapt`; the group's `anchor` `max_step` is how far a piece's anchor may be above or below the middle's. Its `clearance` keeps trees and plants out of the whole group, paths included, so a hamlet stands in a clearing.
-- `path` (optional) is the block laid on top of the ground from each piece's `door` anchor, or its middle if it has none, straight to the middle piece, `path_width` wide (2 by default, at most 4). Paths go around the pieces and stop at water or ground too far up or down.
+- `path` (optional) is the block laid on top of the ground from each piece's `door` anchor, or its middle if it has none, to the middle piece, `path_width` wide (2 by default, at most 4). It starts straight out of the door, takes the cheapest way around pieces, water and steep ground, and stops at the first path or piece it meets; where there is no way, it runs straight and stops at what is in its way.
+- `steps` (optional), stairs written rising to the north, are laid where a path climbs.
 - A group's pieces can't be groups or villages.
 
 ## Villages
@@ -498,7 +516,8 @@ A village is laid out along lanes. A middle piece stands on a green with public 
 // structure: lotomation:village/village
 {type:"village",
  village:{center:"lotomation:lone/well",
-          around:[T;"lotomation:village/tavern", "lotomation:village/shrine"], green:18,
+          around:[T;"lotomation:village/tavern", "lotomation:village/headman_house",
+                  "lotomation:village/shrine"], green:18,
           houses:[N;{id:"lotomation:village/cottage", weight:3},
                   {id:"lotomation:village/farmhouse", weight:2}],
           count:[I;40,90],
@@ -506,6 +525,9 @@ A village is laid out along lanes. A middle piece stands on a green with public 
           outskirts_count:[I;8,16],
           lanes:[I;3,5], length:[I;150,260], branches:[I;4,9], branch_length:[I;60,120],
           lane:"lotomation:dirt_path", lane_width:3, path:"lotomation:dirt_path", path_width:1,
+          works:{steps:"lotomation:cobblestone_stairs[facing=north,half=bottom,shape=straight]",
+                 fill:"lotomation:dirt", deck:"lotomation:oak_planks",
+                 railing:"lotomation:oak_fence[...]", max_bridge:24, max_cut:3},
           gap:2, setback:2},
  anchor:{max_step:24}, clearance:4}
 ```
@@ -513,9 +535,13 @@ A village is laid out along lanes. A middle piece stands on a green with public 
 - **Where it stands:** a village tries six sites in its cell, keeping the first where its `center` fits in one of the set's biomes and at least the fewest houses fit; otherwise the cell gives the reason from the site where most houses fit.
 - **The green:** `around` (optional) are public places, each placed once around the middle within about `green` blocks (16 by default) and facing it, before any lane. Houses keep out of the green.
 - **Lanes:** `lanes` run out from the middle, evenly spread with a little jitter, each `length` blocks long (80 to 160 by default); `branches` side lanes (2 to 6 by default) leave them past the green at right angles, `branch_length` long (30 to 80 by default). A lane walks out a point every 4 blocks, turning a little at each. Where water, ground more than 2 blocks up or down, a public place or another lane is in its way, it turns up to about 45 degrees to get around; if it still can't go on it ends there. It also ends where it strays more than the village's `anchor` `max_step` above or below the middle. `lane` is the block laid on top of the ground, `lane_width` wide (3 by default, at most 5).
+- **Lane works:** `works` (optional) builds lanes instead of only laying them on the ground.
+  - Between its points a lane runs at an even slope, climbing at most 2 blocks from one to the next. The ground is cut away or banked up with `fill` to meet it, by at most `max_cut` blocks (3 by default, at most 8), and `steps`, stairs written rising to the north, lie where it climbs.
+  - Where a lane can't turn aside from water or a drop, a level bridge of `deck` with `railing` along its sides goes straight on to the first dry ground within `max_bridge` blocks (24 by default, at most 64). `railing` is written with its joined sides as states, which are set to join along the bridge.
+  - Paths from doors to lanes use the same steps, and all paths find their way as a group's do ([Groups](#groups)).
 - **Houses:** `houses` (weighted) stand beside the lanes, `setback` blocks (1 by default) back from a lane's edge and `gap` blocks (3 by default) from every other piece, each turned so its front faces its lane and fitted to its own ground within its own `max_step` (plus 4) of the lane's height there. `count` is how many, fewest and most (40 to 80 by default); with fewer than the fewest, the site fails.
 - **Outskirts:** `outskirts` (weighted, optional) take the places farthest along the lanes first, before any house, `outskirts_count` of them (none by default).
-- `path` (optional) runs from each piece's `door` anchor to its lane, or to the middle for public places, `path_width` wide (1 by default).
+- `path` (optional) runs from each piece's `door` anchor to the nearest lane it meets, or to the middle for public places, `path_width` wide (1 by default).
 - **Footprints by parts:** trees and plants keep `clearance` away from each piece and each stretch of lane, not the whole village, so woods can stand between its houses. Later sets' structures keep out of the whole village's box.
 - A village's pieces can't be groups or villages.
 
@@ -532,9 +558,9 @@ A town is a village with three more things, all optional, so the same type lays 
           green:26, square:"lotomation:stone_bricks",
           square_steps:"lotomation:stone_brick_stairs[facing=north,half=bottom,shape=straight]",
           houses:[N;{id:"lotomation:village/cottage", weight:3}, {id:"lotomation:village/farmhouse"}],
-          count:[I;80,320],
-          core:[N;{id:"lotomation:town/stone_house"}], core_radius:150, core_gap:0,
-          lanes:[I;5,7], length:[I;240,360], branches:[I;10,18], branch_length:[I;70,140],
+          count:[I;300,640],
+          core:[N;{id:"lotomation:town/stone_house"}], core_radius:190, core_gap:0,
+          lanes:[I;6,8], length:[I;280,400], branches:[I;16,24], branch_length:[I;90,170],
           lane:"lotomation:cobblestone", lane_width:5,
           side_lane:"lotomation:dirt_path", side_lane_width:3, back_lanes:true, ...},
  anchor:{max_step:28}, clearance:4}
@@ -583,13 +609,34 @@ A building is put together from parts instead of drawn whole, so one file makes 
   - `rooms`: each storey splits into rooms with `subdivision`'s splitter, at least `min_size` and at most `max_size` across, a room's wall on one side included, and `split_chance` (0.6 by default). The door opens into a ground floor room of kind `first`; every other room picks from `kinds` by weight among those whose `area` fits, or stays empty.
   - `window_spacing` (3 by default; 0 for none) spaces windows along the outer walls, centered, one block above the floor's first, where nothing inside meets the wall.
   - `households` (0 by default) is how many households live in the whole building, and `households_per_storey` (0 by default) how many more live on each storey it was rolled: a cottage has one, a town house of three storeys one to each floor, a barn or a chapel none. [Population](../People/Population.md#households) puts a household in each. `worldgen structures` adds them up for each village and town.
+  - In `rooms`, a kind's `upper_weight` is its weight above the ground floor (its `weight` when not given), so bedrooms can be mostly upstairs and the kitchen always down; a weight of 0 keeps a kind off those floors.
+  - `roof` is `gable` (the default), `steep` (rising two blocks and one in turn, with eaves a block past the walls at its ends) or `flat` (a floor with a low wall around it). `raise` (0 by default) stands the building that many blocks above the ground on posts, with steps up to its door.
   - A building of more than one storey needs a `ladder`.
 - **Rooms:** `area` is the floor a kind fits, least and most (any by default). `items` are templates written with their back to the north, placed in order: `wall` against a wall, `corner` in a corner, `middle` away from the walls in a random turn, each `count` times (a range, 1 by default). A piece goes only where people can still reach the door, the ladder, every doorway and every piece already placed; one that fits nowhere is left out. Its anchors become the building's.
+  - An `open` room (false by default) on the top storey under a flat roof has beams over it instead of a roof, as a courtyard.
 - **What gets built:**
-  - The roof pitches east and west from the tops of the walls to a ridge: stairs, with a slab along the ridge over an odd width and gables at the ends.
+  - A `gable` roof pitches east and west from the tops of the walls to a ridge: stairs, with a slab along the ridge over an odd width and gables at the ends.
   - Walls between rooms are one block thick, with a doorway two blocks tall through enough of them to reach every room from the door, or upstairs from the ladder.
   - The ladder stands against an outer wall, through a hole in each upper floor, where every storey has room for it.
   - The door is in the south wall. The template keeps a row of yard behind the building and three in front, stepping up a block a row, so ground above the floor is cut away in steps up from the door.
+
+## Settlement Styles
+
+How places people live look in a group of biomes, with the same plans ([Cultures](../People/Settlements.md#cultures)).
+
+```
+// settlement_style: lotomation:jungle
+{biomes:[T;"lotomation:jungle", "lotomation:bamboo_forest", ...],
+ materials:[N;{from:"lotomation:timber_thatch", to:"lotomation:jungle_teak"},
+              {from:"lotomation:stone_tile", to:"lotomation:jungle_mahogany"}],
+ blocks:[N;{from:"lotomation:oak_planks", to:"lotomation:teak_planks"},
+           {from:"lotomation:oak_log", to:"lotomation:kapok_log"}],
+ raise:2}
+```
+
+- **The biome at a settlement's middle picks the style,** so a whole village has one. Only sets marked with `settlements` are styled; with no style for the biome, places are built as written. Two styles naming the same biome is an error.
+- **`materials`** swaps the material sets buildings use. **`blocks`** swaps blocks in templates, foundations, squares, lane works and steps, keeping their states; lanes, paths and furniture keep theirs.
+- **`roof`** and **`raise`** replace the building's own. **`rooms`** adds kinds of room to pick from, by weight.
 
 
 # Roads
@@ -607,14 +654,15 @@ Kinds of road between settlements; see [Roads](Roads.md). Each file is one kind.
  stops:{structures:[N;{id:"lotomation:road/inn", at:"crossing"},
                       {id:"lotomation:road/toll_house", at:"bridge"},
                       {id:"lotomation:road/fort", at:"pass"},
-                      {id:"lotomation:road/inn", weight:2}, {id:"lotomation:road/waystation"}],
+                      {id:"lotomation:road/inn", weight:2}, {id:"lotomation:road/waystation"},
+                      {id:"lotomation:road/signpost", at:"end"}],
         spacing:[I;2500,5000]},
  priority:0}
 
 // road: lotomation:path
 {sites:[T;"lotomation:hamlets"], link:"nearest", to:[T;"lotomation:villages", "lotomation:towns"],
  max_length:2500, width:2, surface:"lotomation:dirt_path", fill:"lotomation:dirt",
- max_grade:0.167, priority:20}
+ max_grade:0.167, stops:{structures:[N;{id:"lotomation:road/signpost", at:"end"}]}, priority:20}
 ```
 
 - **`sites`:** the structure sets whose placements it joins. A cell that holds no settlement is no site, so roads only run to settlements that fit.
@@ -636,8 +684,8 @@ Kinds of road between settlements; see [Roads](Roads.md). Each file is one kind.
   - `light_spacing`: how far apart along the road lights are, in blocks; 16 if left out.
 - **`stops`:** what stands beside the road along the way, such as inns ([Stops](Roads.md#stops)). None for nothing.
   - `structures`: what a stop can be, by `id` and `weight` as in a structure set. Each is a single structure, not a group or village; its front faces the road.
-  - `at` on a structure: the kind of place it stands at: `crossing` (where another road comes close), `bridge` (off a bridge's end), `pass` (the top of a climb) or `anywhere`, the default. A stop near such a place is one of the structures for it; elsewhere, one of those for `anywhere`. A road with none for `anywhere` has stops only at such places.
-  - `spacing`: how far apart along the road stops are, least and most, in blocks, counting the settlements at its ends as stops. A road shorter than twice the least has none.
+  - `at` on a structure: the kind of place it stands at: `crossing` (where another road comes close), `bridge` (off a bridge's end), `pass` (the top of a climb), `end` (beside each of the road's ends, whatever the spacing) or `anywhere`, the default. A stop near such a place is one of the structures for it; elsewhere, one of those for `anywhere`. A road with none for `anywhere` has stops only at such places.
+  - `spacing`: how far apart along the road stops are, least and most, in blocks, counting the settlements at its ends as stops. A road shorter than twice the least has none. Not needed when every stop is at an `end`.
 - **A world type takes every kind whose sets it places.**
 - **The route** is found over the terrain functions on a grid 16 blocks apart (32 for roads longer than 3 km), inside a corridor a quarter of the road's length wide (at least 384 blocks) around the straight line. Its costs are in code for now.
 

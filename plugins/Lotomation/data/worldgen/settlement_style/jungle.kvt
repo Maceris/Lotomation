@@ -1,0 +1,8 @@
+/* Jungle: teak and mahogany houses on posts above the damp */
+{biomes:[T;"lotomation:jungle", "lotomation:bamboo_forest", "lotomation:mahogany_forest", "lotomation:teak_forest"],
+ materials:[N;{from:"lotomation:timber_thatch", to:"lotomation:jungle_teak"},
+               {from:"lotomation:plank_barn", to:"lotomation:jungle_teak"},
+               {from:"lotomation:stone_tile", to:"lotomation:jungle_mahogany"}],
+ blocks:[N;{from:"lotomation:oak_planks", to:"lotomation:teak_planks"},
+            {from:"lotomation:oak_log", to:"lotomation:kapok_log"}],
+ raise:2}

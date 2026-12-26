@@ -1,0 +1,9 @@
+/* Mountain walls: cobblestone between pine posts, pine floors and gables, and a steep tiled
+   roof that sheds snow. */
+{wall:"lotomation:cobblestone", frame:"lotomation:pine_log[axis=y]", sill:"lotomation:stone_bricks",
+ floor:"lotomation:pine_planks", inner_wall:"lotomation:pine_planks", gable:"lotomation:pine_planks",
+ roof_stairs:"lotomation:roof_tile_stairs[facing=east,half=bottom,shape=straight]",
+ roof_slab:"lotomation:roof_tile_slab[half=bottom]", roof:"lotomation:roof_tiles",
+ window:"lotomation:window[facing=north]",
+ door:"lotomation:oak_door[facing=north,half=lower,hinge=left,open=false]",
+ ladder:"lotomation:oak_ladder[facing=north]"}

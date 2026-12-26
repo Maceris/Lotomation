@@ -1,0 +1,10 @@
+/* High and cold country: stone under steep tiled roofs with deep eaves */
+{biomes:[T;"lotomation:mountains", "lotomation:alpine_meadow", "lotomation:snowy_peaks", "lotomation:caldera", "lotomation:tundra"],
+ materials:[N;{from:"lotomation:timber_thatch", to:"lotomation:mountain_stone"},
+               {from:"lotomation:plank_barn", to:"lotomation:mountain_stone"},
+               {from:"lotomation:stone_tile", to:"lotomation:mountain_brick"}],
+ blocks:[N;{from:"lotomation:oak_planks", to:"lotomation:pine_planks"},
+            {from:"lotomation:oak_log", to:"lotomation:pine_log"},
+            {from:"lotomation:thatch_stairs", to:"lotomation:roof_tile_stairs"},
+            {from:"lotomation:thatch_slab", to:"lotomation:roof_tile_slab"}],
+ roof:"steep"}

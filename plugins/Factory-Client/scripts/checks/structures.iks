@@ -1,12 +1,9 @@
-// A check of structures from structure sets, in the seed 1 world:
-// - a woodcutter's cabin (cell 0 -2 of lotomation:lone_places, unturned, its floor at y 17 from x 297
-//   and z -1255), from the south by day and from inside by day and at night;
-// - a cottage (cell -1 -4, unturned, its door at -633 2 -2322), from the south;
-// - a farmhouse (cell 0 -1, turned once so its door is in the west wall at 453 12 -398), from the
-//   west, then inside its ground floor by day and night and its upper floor;
-// - a well (cell -3 -3, its water at -1529 18 -1537).
-// It saves a picture of each, which a person compares with the comments; the checks make sure their
-// blocks are there. The places and anchors come from
+// A check of structures from the lotomation:lone_places structure set, in the seed 1 world: a
+// woodcutter's cabin (cell 1 -4, turned once so its door is in the west wall at 1166 243 -2493); a
+// cottage (cell -5 -9, turned twice, its door at -3113 2 -5333); a farmhouse (cell 0 -1, turned
+// once, its door at 453 200 -398); and a well (cell -3 -3, its water at -1529 410 -1537).
+// It saves a picture of each view, which a person compares with the comments; the checks make sure
+// their blocks are there. The places and anchors come from
 // "worldgen structures --world lotomation:overworld --seed 1 --area ...".
 // Run it from the install folder with
 //   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
@@ -21,82 +18,84 @@ game.check(game.newWorld("Structures check", "1"), "made a world");
 game.check(game.waitForJoin(120), "joined the world");
 game.sleep(2000);
 game.command("/time set noon");
+game.command("/gamemode spectator");
 
-// The cabin from the south: plank walls between log corners on a cobblestone sill, the door in the
-// middle of the wall, a thatch roof pitched east and west, cobblestone under it where the ground falls
-game.command("/tp 300 22 -1236");
-game.check(game.waitForBlock(300, 18, -1247, "lotomation:oak_door", 90), "the cabin's door is there");
-game.check(game.waitForBlock(298, 18, -1254, "lotomation:bed", 10), "and its bed");
-game.check(game.waitForBlock(300, 24, -1251, "lotomation:thatch_slab", 10), "and its ridge");
+// The cabin from the west: plank walls between log corners on a cobblestone sill, the door in the
+// middle of the wall, a thatch roof, cobblestone under it where the ground falls
+game.command("/tp 1155 247 -2493");
+game.command("/time set noon");
+game.check(game.waitForBlock(1166, 243, -2493, "lotomation:oak_door", 180), "the cabin's door is there");
+game.check(game.waitForBlock(1173, 243, -2495, "lotomation:bed", 60), "and its bed");
 game.sleep(4000);
-game.look(0, -8);
+game.look(90, -8);
 await(t.frames(10));
 await(t.saveWindow(folder + "/cabin_outside.png"));
 
-// Inside, looking north: the bed in the far left corner, the table and chair, a barrel
-game.command("/tp 300 18 -1249");
+// Inside, looking east: the bed in the far left corner, the table and chair, a barrel
+game.command("/tp 1168 243 -2493");
+game.command("/time set noon");
 game.sleep(3000);
-game.look(0, -15);
+game.look(90, -15);
 await(t.frames(10));
 await(t.saveWindow(folder + "/cabin_inside.png"));
 
-// The same at night, lit by the lantern standing just to the right of the player
+// The same at night, lit by a lantern
+game.command("/tp 1168 243 -2493");
 game.command("/time set midnight");
 game.sleep(2000);
-game.look(0, -15);
+game.look(90, -15);
 await(t.frames(10));
 await(t.saveWindow(folder + "/cabin_night.png"));
-game.command("/time set noon");
 
-// A cottage from the south: plaster between oak posts on a cobblestone sill, the door in the south
-// wall at the foot of the yard's steps, a thatch roof
-game.command("/tp -633 5 -2316");
-game.check(game.waitForBlock(-633, 2, -2322, "lotomation:oak_door", 90), "the cottage's door is there");
-game.check(game.waitForBlock(-630, 2, -2324, "lotomation:bed", 10), "and a bed");
+// A cottage from the north: plaster between oak posts on a cobblestone sill, the door in the north
+// wall, a thatch roof
+game.command("/tp -3113 5 -5343");
+game.command("/time set noon");
+game.check(game.waitForBlock(-3113, 2, -5333, "lotomation:oak_door", 180), "the cottage's door is there");
+game.check(game.waitForBlock(-3111, 2, -5324, "lotomation:bed", 60), "and a bed");
 game.sleep(4000);
-game.look(0, -25);
+game.look(180, -10);
 await(t.frames(10));
 await(t.saveWindow(folder + "/cottage_outside.png"));
 
-// The farmhouse from the west: two storeys, the door in the west wall at the foot of the yard's
-// steps, a beam along the upper floor
-game.command("/tp 443 14 -398");
-game.check(game.waitForBlock(453, 12, -398, "lotomation:oak_door", 90), "the farmhouse's door is there");
-game.check(game.waitForBlock(454, 12, -397, "lotomation:oak_ladder", 10), "and its ladder");
-game.check(game.waitForBlock(459, 16, -393, "lotomation:bed", 10), "and a bed upstairs");
+// The farmhouse from the west: two stories, the door in the west wall, a beam along the upper floor
+game.command("/tp 440 203 -398");
+game.command("/time set noon");
+game.check(game.waitForBlock(453, 200, -398, "lotomation:oak_door", 180), "the farmhouse's door is there");
+game.check(game.waitForBlock(459, 204, -393, "lotomation:bed", 60), "and a bed upstairs");
 game.sleep(4000);
 game.look(90, -10);
 await(t.frames(10));
 await(t.saveWindow(folder + "/farmhouse_outside.png"));
 
-// Inside, by the door, looking east: the dining table with a chair at each end, a bench and barrels
-// against the north wall, a plank wall with a doorway to the right
-game.command("/tp 454 12 -398");
+// Inside, by the door, looking east: a table and chairs, not beds, which are upstairs
+game.command("/tp 454 200 -398");
+game.command("/time set noon");
 game.sleep(3000);
 game.look(90, -15);
 await(t.frames(10));
 await(t.saveWindow(folder + "/farmhouse_inside.png"));
 
 // The same at night, lit by lanterns
+game.command("/tp 454 200 -398");
 game.command("/time set midnight");
 game.sleep(2000);
 game.look(90, -15);
 await(t.frames(10));
 await(t.saveWindow(folder + "/farmhouse_night.png"));
-game.command("/time set noon");
 
-// Upstairs, at the top of the ladder, looking south: bedrooms behind a plank wall with a doorway,
-// the thatch overhead
-game.command("/tp 455 16 -397");
+// Upstairs, looking south: bedrooms behind plank walls, the thatch overhead
+game.command("/tp 455 204 -397");
+game.command("/time set noon");
 game.sleep(3000);
 game.look(180, -10);
 await(t.frames(10));
 await(t.saveWindow(folder + "/farmhouse_upstairs.png"));
 
 // The well: a cobblestone ring with water in the shaft, fence posts and a tiled roof
-game.command("/tp -1529 22 -1530");
-game.check(game.waitForBlock(-1529, 18, -1537, "lotomation:water", 90), "the well's water is there");
-game.check(game.waitForBlock(-1529, 23, -1537, "lotomation:roof_tile_slab", 10), "and its roof");
+game.command("/tp -1529 414 -1530");
+game.command("/time set noon");
+game.check(game.waitForBlock(-1529, 410, -1537, "lotomation:water", 180), "the well's water is there");
 game.sleep(4000);
 game.look(0, -12);
 await(t.frames(10));

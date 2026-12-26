@@ -1,0 +1,9 @@
+/* The one big room over a shop, where its keeper lives: a bed, a table to eat at and stores. */
+{area:[I;20,200],
+ items:[N;
+  {template:"lotomation:furniture/bed", place:"wall", count:[I;1,2]},
+  {template:"lotomation:furniture/table_and_chair", place:"wall", count:[I;1,2]},
+  {template:"lotomation:furniture/crate", place:"corner", count:[I;1,2]},
+  {template:"lotomation:furniture/barrel", place:"corner"},
+  {template:"lotomation:furniture/lantern", place:"corner"},
+  {template:"lotomation:furniture/wall_lantern", place:"wall", count:[I;1,2]}]}

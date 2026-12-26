@@ -1,0 +1,10 @@
+/* Canyon walls: red sandstone with mudstone corners, acacia floors and a flat roof inside
+   a low wall. */
+{wall:"lotomation:red_sandstone", frame:"lotomation:mudstone", sill:"lotomation:sandstone",
+ floor:"lotomation:acacia_planks", inner_wall:"lotomation:mudstone", gable:"lotomation:red_sandstone",
+ roof_stairs:"lotomation:red_sandstone_stairs[facing=east,half=bottom,shape=straight]",
+ roof_slab:"lotomation:red_sandstone_slab[half=bottom]", roof:"lotomation:mudstone",
+ parapet:"lotomation:red_sandstone_slab[half=bottom]",
+ window:"lotomation:window[facing=north]",
+ door:"lotomation:oak_door[facing=north,half=lower,hinge=left,open=false]",
+ ladder:"lotomation:oak_ladder[facing=north]"}

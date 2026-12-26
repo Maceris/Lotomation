@@ -1,0 +1,9 @@
+/* A headman's house: the biggest home in a village, two storeys of timber and thatch with a long hall
+   where people meet, a kitchen and an office below, and bedrooms above, joined by a ladder. */
+{width:[I;11,13], depth:[I;14,17], storeys:[I;2,2], storey_height:4,
+ materials:"lotomation:timber_thatch", window_spacing:3, households:1,
+ rooms:{min_size:5, max_size:8, split_chance:0.7, first:"lotomation:meeting_hall",
+        kinds:[N;{id:"lotomation:bedroom", weight:0, upper_weight:3},
+               {id:"lotomation:office", weight:2, upper_weight:0},
+               {id:"lotomation:kitchen", weight:2, upper_weight:0},
+               {id:"lotomation:storeroom", weight:1, upper_weight:1}]}}

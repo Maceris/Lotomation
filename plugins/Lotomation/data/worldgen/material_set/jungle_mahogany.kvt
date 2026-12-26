@@ -1,0 +1,10 @@
+/* A jungle town's walls: plaster between mahogany posts, a mahogany floor on posts above
+   the damp and a tiled roof. */
+{wall:"lotomation:plaster", frame:"lotomation:mahogany_log[axis=y]", sill:"lotomation:cobblestone",
+ floor:"lotomation:mahogany_planks", inner_wall:"lotomation:mahogany_planks", gable:"lotomation:mahogany_planks",
+ roof_stairs:"lotomation:roof_tile_stairs[facing=east,half=bottom,shape=straight]",
+ roof_slab:"lotomation:roof_tile_slab[half=bottom]", roof:"lotomation:roof_tiles",
+ steps:"lotomation:oak_stairs[facing=north,half=bottom,shape=straight]",
+ window:"lotomation:window[facing=north]",
+ door:"lotomation:oak_door[facing=north,half=lower,hinge=left,open=false]",
+ ladder:"lotomation:oak_ladder[facing=north]"}

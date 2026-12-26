@@ -1,0 +1,5 @@
+/* A signpost: a fence post under two boards pointing each way along the road, its front south. */
+{palette:[N;
+  {key:"f", block:"lotomation:oak_fence"},
+  {key:"s", block:"lotomation:oak_signpost[facing=south]"}],
+ layers:[N;{rows:[T;"f"]}, {rows:[T;"s"]}]}

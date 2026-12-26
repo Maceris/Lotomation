@@ -1,0 +1,10 @@
+/* A desert town's stone: pale sandstone on a red sandstone sill, acacia floors and a
+   flat roof inside a low wall. */
+{wall:"lotomation:pale_sandstone", frame:"lotomation:sandstone", sill:"lotomation:red_sandstone",
+ floor:"lotomation:acacia_planks", inner_wall:"lotomation:plaster", gable:"lotomation:pale_sandstone",
+ roof_stairs:"lotomation:sandstone_stairs[facing=east,half=bottom,shape=straight]",
+ roof_slab:"lotomation:sandstone_slab[half=bottom]", roof:"lotomation:mudstone",
+ parapet:"lotomation:sandstone_slab[half=bottom]",
+ window:"lotomation:window[facing=north]",
+ door:"lotomation:oak_door[facing=north,half=lower,hinge=left,open=false]",
+ ladder:"lotomation:oak_ladder[facing=north]"}

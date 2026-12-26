@@ -1,0 +1,6 @@
+/* A signpost beside a road, track or path where it leaves a settlement */
+{type:"template", template:"lotomation:road/signpost", rotation:"random",
+ anchor:{min_air:3, max_step:1},
+ adapt:{foundation:{block:"lotomation:dirt", max_depth:2}, carve:{max_height:3},
+        budget:{cut:6, fill:6}},
+ clearance:1}

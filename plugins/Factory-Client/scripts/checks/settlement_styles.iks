@@ -1,0 +1,67 @@
+// A check of the styles settlements are built in, by the biome they stand in, in the seed 1 world:
+// villages in the canyons (cell -2 -3), the jungle (cell -2 -1), the mountains (cell 0 -1) and the
+// northern woods (cell 1 0), and a town in the jungle (cell -1 -1).
+// It saves a picture of each view, which a person compares with the comments; the checks make sure
+// their blocks are there. The places and anchors come from
+// "worldgen structures --world lotomation:overworld --seed 1 --area ...".
+// Run it from the install folder with
+//   bin/runGame -Dikala.headless=true -Dikala.home=<a scratch folder>
+//       -Dikala.test.exitAfterScript=true -Dikala.test.script=plugins/Factory-Client/scripts/checks/settlement_styles.iks
+//       -Dikala.test.scriptArgs=<a folder for pictures of the screen>
+// Each check logs "Check passed: ..." or "Check failed: ..."; the run exits with 1 if any failed.
+// The last line is "Script: done".
+Object t = ui.test();
+string folder = (string) args;
+
+game.check(game.newWorld("Settlement styles check", "1"), "made a world");
+game.check(game.waitForJoin(120), "joined the world");
+game.sleep(2000);
+game.command("/time set noon");
+game.command("/gamemode spectator");
+
+// The canyon village's green from above, in the south: red sandstone walls under flat roofs with
+// low walls around them, and red stairs in the lanes
+game.command("/tp -4668 105 -7768");
+game.command("/time set noon");
+game.check(game.waitForBlock(-4646, 78, -7802, "lotomation:oak_door", 180), "the canyon tavern's door");
+game.sleep(9000);
+game.look(5, -40);
+await(t.frames(10));
+await(t.saveWindow(folder + "/style_canyon.png"));
+
+// The jungle village's green: teak walls between kapok posts, raised on posts, with steps up to the
+// doors
+game.command("/tp -4785 42 -2070");
+game.command("/time set noon");
+game.check(game.waitForBlock(-4757, 29, -2076, "lotomation:oak_door", 180), "the jungle tavern's door");
+game.sleep(9000);
+game.look(40, -15);
+await(t.frames(10));
+await(t.saveWindow(folder + "/style_jungle.png"));
+
+// The mountain village's green: stone walls under steep tiled roofs
+game.command("/tp 1574 1192 -1250");
+game.command("/time set noon");
+game.check(game.waitForBlock(1581, 1174, -1278, "lotomation:oak_door", 180), "the mountain tavern's door");
+game.sleep(9000);
+game.look(15, -15);
+await(t.frames(10));
+await(t.saveWindow(folder + "/style_mountain.png"));
+
+// The northern village's green: pine log walls under steep thatch
+game.command("/tp 4735 130 1690");
+game.command("/time set noon");
+game.check(game.waitForBlock(4755, 118, 1636, "lotomation:oak_door", 180), "the northern tavern's door");
+game.sleep(9000);
+game.look(10, -20);
+await(t.frames(10));
+await(t.saveWindow(folder + "/style_northern.png"));
+
+// The jungle town from above: its flat square, with tall raised houses around it
+game.command("/tp -3755 125 -4750");
+game.command("/time set noon");
+game.check(game.waitForBlock(-3755, 92, -4801, "lotomation:lantern", 180), "the jungle town's fountain");
+game.sleep(45000);
+game.look(0, -35);
+await(t.frames(10));
+await(t.saveWindow(folder + "/style_jungle_town.png"));
