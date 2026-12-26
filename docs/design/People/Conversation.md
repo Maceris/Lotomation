@@ -226,7 +226,7 @@ Arcanum kept a second column for every line addressed to a woman. That is one ca
 
 # Barks
 
-Any line can be floated over a person's head instead of spoken in a conversation, as Arcanum did; when it is floated, its actions don't run. Barks come from the same tests as greetings (a comment on the player's odd hat as they pass) and from what the person is doing (a merchant calling out wares, guards talking about the bandits). They are the cheapest way to make a town feel aware.
+Any line can be floated over a person's head instead of spoken in a conversation, as Arcanum did; when it is floated, its actions don't run. Barks come from the same tests as greetings (a comment on the player's odd hat as they pass) and from what the person is doing (a merchant calling out wares, guards talking about the bandits). They are the cheapest way to make a town feel aware. Barks about what a player just did are rules on action events, shared with text commands ([Shared With Text Commands](People.md#shared-with-text-commands)).
 
 # Conversations in Play
 

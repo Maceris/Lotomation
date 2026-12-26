@@ -91,6 +91,38 @@ People are optional, like combat. A world's settings decide:
 
 `settlements: none` keeps the premise of being alone on the planet. [Story](../Story.md#a-native-civilization)'s middle grounds map onto these: "few and far" is `sparse`, with no cities at all, or `normal`, whose cities are hours apart on foot, and "met late" could hold settlements back until the Veil reaches them, by making them appear only past a distance or a tier.
 
+# Shared With Text Commands
+
+A text-command interface is planned separately: the player types what they want ("open that chest", "light the scraps with the torch", "Bob, bring me 20 copper ingots"), a parser turns it into an intent, and data rules keyed on tags, materials and states decide what happens. To make sense of a command it has to ask the world much of what people need to ask to notice and react to a player, so both should sit on **one layer of world queries** in Factory, settled before either is built.
+
+| Query | For text commands | For people |
+| --- | --- | --- |
+| **Perception:** can this actor see, hear or smell that, by distance, line of sight, light, and what sight, sound and smell pass through | What the player can refer to | Who witnesses a crime ([Crime](Factions%20and%20Hostility.md#crime)), whether a guard hears a smash around the corner, what a greeting or bark can comment on. A dark alley hides a theft the same way it hides a noun |
+| **Who an event reaches** | The scope for reactions | The witness list, for crimes and for barks |
+| **Ownership** | "his sword", "Gorm's mug" | Theft and vandalism; settlement plots already know whose each block is ([When Players Change a Settlement](Settlements.md#when-players-change-a-settlement)) |
+| **Effective tags, materials and states** | Adjectives ("the lit lamp"), whether an action makes sense | Greeting tests (soot, heavy armor, a drawn weapon), what someone dislikes, barks about something burning |
+| **What is held and worn** | "my", "take all" | What the player wears and carries ([The Greeting](Conversation.md#the-greeting)) |
+| **Value** | Trade | A merchant noticing a fine sword, a bandit picking a target |
+| **Knowledge:** what an actor knows, and whose name they know | Hiding unknown things; naming someone only once their name is learned | The reverse: a person calls the player "stranger" until introduced. Talking about absent things ("ask the bartender about the stolen ring") is the **Ask about** menu ([What the Player Says](Conversation.md#what-the-player-says)), filled from the Journal |
+| **Salience:** last mentioned, touched or moved | Pronouns, breaking ties | What a bark is about: the thing the player just picked up, broke or put down |
+| **Known places and descriptions** ("the nearest furnace", a landmark) | Places to go, things to find | Directions and map marks ([What People Know About Places](Knowledge%20and%20News.md#what-people-know-about-places)), from the same registry of named places |
+| **Out of place:** a thing that doesn't belong where it is | Layers of an `examine` description | A bark or a greeting about it |
+
+## What Else Is Shared
+
+- **One stream of action events.** Every action a player takes, clicked or typed, emits a structured event: the action, who and what it involved, what happened, where and when, with a loudness and a manner. Each reaches the active people who can perceive it, who may bark, react or become witnesses, and a notable one becomes a fact ([Facts](Knowledge%20and%20News.md#facts)).
+- **Barks and reactions are rules in the same engine.** A rule matches an event by action, by the tags, material or owner of what was acted on, and by the speaker's traits and job, and the most specific rule wins: "Hey! That's mine!" for breaking something the speaker owns, a smith's own line over a townsperson's, a townsperson's over the default. Writers add jokes keyed on pairs of tags as data.
+- **Manner feeds noticing.** Smashing is loud and reaches farther; sneaking is a Stealth check against each person's passive Perception, deciding who becomes a witness.
+- **One intent format.** The social intents (ask about, tell about, give, show, insult, persuade, intimidate, each with its 5e skill) are the conversation's intents, so picking from a menu and typing build the same thing. Orders to people ("orc, take the axe", "Bob, wait here") are the follower commands ([AI](Daily%20Life.md#ai)), and the person's own rules decide whether to obey.
+- **One message format,** with the same register, forms and agreement ([Forms and Agreement](Conversation.md#forms-and-agreement)).
+
+## Where They Differ
+
+- **The parser runs on the client,** against the player's own view (the crosshair is "that"), and sends the server an intent. The server checks it, then drives the player's character through it with ordinary inputs, the way it drives a [bot](../Simulation/Command%20Frames.md#fake-players), until it is done or the player presses a key to take back control. People's perception runs only on the server and must be deterministic. So the layer is one interface with a server implementation that the check, the driving and people all use.
+- **A player's command is always obeyed if it can be; a person's may be refused.** Both then run through the same planner (walk, chop, collect) and the same navigation, so a job a player can give their own character is one a follower can do.
+- **The player's knowledge is stored, people's is mostly computed** ([Who Knows What](Knowledge%20and%20News.md#who-knows-what)). One query answers both: from the Journal for a player, from a person's short stored list plus how far a fact has spread for a person.
+- **Cost:** people's perception runs only for the active people ([Simulation Levels](Daily%20Life.md#simulation-levels)), and only when an event happens near them. Nothing polls every person against every thing.
+
 # Where the Code Lives
 
 Following [The Base Game](../User%20Data/Mods.md#the-base-game): the mechanisms (population generation, schedules, the dialog engine, facts, factions, trade) are engine, in Factory-Core and Factory-Server or a plugin of their own beside them, with no names, lines or buildings. Cultures, banks, dialog files, templates, stat blocks and quest templates are content in the Lotomation plugin's data, so a mod can add a culture or replace the people entirely.
