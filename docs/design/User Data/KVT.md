@@ -4,7 +4,7 @@ status: implemented
 
 Key Value Trees (KVT) are key value pairs that store named information. A tree has a text format, for data files people write, and a binary format, for saves and the network.
 
-The code lives in Factory-Core, in `com.ikalagaming.factory.kvt`. The grammar is in `Factory-Core/docs/KVTLexer.g4` and `KVTParser.g4`.
+The code lives in Ikala-Content, in `com.ikalagaming.content.kvt`. The grammar is in `Ikala-Content/docs/KVTLexer.g4` and `KVTParser.g4`.
 
 # Node Types
 
