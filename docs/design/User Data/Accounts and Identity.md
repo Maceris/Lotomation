@@ -94,7 +94,7 @@ What anyone may do is decided by permission nodes in the style of Bukkit's, from
 - **Operators** are owners and operators. They have the `op` defaults; everyone else has the `not op` ones.
 - **Groups** in the save's `permissions.yml` set nodes and wildcards (`lotomation.command.*`, `*`) to true or false, and inherit other groups. Each role is in a group: `default` for players, `operator` (inheriting `default`) and `owner` (inheriting `operator`), so an operator can grant all operators something by editing one group.
 - **Players** can be put in more groups and given their own settings in the same file, by account id.
-- **Working it out:** every node's default first, then the player's groups, each after the groups it inherits, then their own settings; within one layer, wildcards before exact nodes. Undeclared nodes fall back to the last wildcard that matches, else false.
+- **Working it out:** every node's default first, then the player's groups, each after the groups it inherits, then their own settings; within one layer, wildcards before exact nodes, and parents before their children, so a node set by name wins over what a parent set in the same layer gives it. A parent that is on by default wins over its child's own default. Undeclared nodes fall back to the last wildcard that matches, else false.
 - The server console may do anything.
 
 Lotomation's nodes are in Factory-Server's `permissions.yml`: `lotomation.chat` (true) and the commands, `lotomation.command.help` (true), `.gamemode`, `.gamemode.others`, `.op`, `.deop`, `.accept` and `.say` (op), all children of `lotomation.admin`.
