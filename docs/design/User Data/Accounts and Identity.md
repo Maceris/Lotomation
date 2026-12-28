@@ -21,7 +21,7 @@ How players and servers prove who they are with no central login service. Anyone
 
 - Each save has a **server id** (a random 256-bit value made with the save, never changed) and an Ed25519 **host key**, both in `<save>/host/`: `server.id` holds the id in hex, and `host.key` the line `lotomation-host-key-v1` and then the private and public keys in Base64. They move with the save, so a world opened to friends and the same world later run as a dedicated server are the same server to its players.
 - The server presents its id signed by its host key.
-- On first connect, the client records the host key for that server id in `<home>/known_hosts.kvt` and pins it in `servers.kvt`.
+- On first connect, the client records the host key for that server id in `<home>/known_hosts.kvt` and pins it in `servers.kvt`. If that file is damaged it is renamed to end in `.broken`, and every server counts as new.
 
 ## Replacing a Host Key
 

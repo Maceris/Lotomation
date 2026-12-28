@@ -56,9 +56,11 @@ Each account has a random account id, a username, the public key it signs in wit
 
 Keys: `version`, and `accounts`, a tree by account id, each with `username`, `publicKey` (X.509, Base64), `role`, `banned`, `pending` and `registered` (milliseconds since the epoch).
 
+A save whose `accounts.kvt` is damaged doesn't open: going on without it would make whoever joins first the owner. One damaged account in it is left out but kept in the file.
+
 ## permissions.yml
 
-YAML, so operators can edit it by hand: `groups`, each with `inherits` and `permissions`, and `players` by account id, each with `name` (only to make the file readable), `groups` and `permissions`. The `default`, `operator` and `owner` groups are added when missing. See [Accounts and Identity](Accounts%20and%20Identity.md#roles-and-permissions).
+YAML, so operators can edit it by hand: `groups`, each with `inherits` and `permissions`, and `players` by account id, each with `name` (only to make the file readable), `groups` and `permissions`. The `default`, `operator` and `owner` groups are added when missing. A file that can't be read is left alone, with only those groups in use, and is renamed to end in `.broken` once something has to be saved. See [Accounts and Identity](Accounts%20and%20Identity.md#roles-and-permissions).
 
 # Names, Not Numeric Ids
 
@@ -95,6 +97,8 @@ A world has three sets of region files with the same layout, so each can be load
 - **Changed chunks** are saved when they are dropped (no player has been near for 30 s), every 30 s while loaded, and when the world closes. A chunk is saved only if it changed since it was last saved, and a saved chunk loads instead of being generated.
 - **Item entities** are saved with the chunk they lie in, at the same times. A chunk's saved items appear once it loads, and dropping it saves its items and removes them. Items that end up in a chunk that was never loaded, such as one thrown past the loaded world, wait in memory and are added to that chunk's saved items when the world closes.
 - **Writing is in the background.** The tick thread encodes a chunk's node; one thread per folder compresses and writes them in order. Reading a chunk whose write is still waiting gets what was written, so a chunk dropped and loaded again at once comes back as it was.
+- **A write that fails**, as when the disk is full, is tried again every 30 s and once more when the world closes. Until then the chunk still reads as it was written.
+- **Players, the time and the weather** are saved every 30 s too, also in the background, so a crash can't keep an item out of both the world and the player's file.
 - **A save that can't be read** (a broken record, a newer format, a compression type the game doesn't read) is logged, the chunk is generated instead, and it is never saved over, so the file is kept for repair.
 
 Factory-Core's `RegionFile` reads and writes one region file, `ChunkStore` holds a folder of them with the background writer, `ChunkCodec` encodes block chunks and `EntityChunks` encodes entity chunks.
@@ -207,7 +211,7 @@ A chunk in `entities/` is `{version:<Integer>, entities:[N;...]}`, holding the e
 
 - **Item entities** have `id` `lotomation:item`, `vel` in meters a second and `rot` zero. Their `data` is `{item, count, despawnIn, pickupIn, onGround, resting}`, the two times in world frames left, so they don't depend on the world's frame count. Their `uuid` is new at each save, since nothing refers to an item by its id yet.
 
-Players are not entities on disk; they have their own files.
+Players are not entities on disk; they have their own files. A damaged player file is renamed to end in `.broken`, and the player starts over.
 
 ## Factory Store
 
@@ -250,6 +254,6 @@ Players are not entities on disk; they have their own files.
 
 # Crash Safety
 
-- **KVT files** (`save.kvt`, players, teams, world and mod data) are written to a temporary file and then renamed over the old one. The previous `save.kvt` is kept as `save.kvt.old`.
+- **KVT files** (`save.kvt`, players, teams, world and mod data) are written to a temporary file, forced to disk and then renamed over the old one. The previous `save.kvt` is kept as `save.kvt.old`.
 - **Region files are copy-on-write.** A changed chunk is written to free sectors first, and its header entry is updated only after the data is on disk. A crash leaves either the old chunk or the new one, never half of each. The old chunk's sectors are freed afterwards.
 - **Chunks and the factory store are written in the same save cycle.** If they disagree after a crash, the factory store wins (see [Factory Network](../Simulation/Factory%20Network.md#storage)).

@@ -66,7 +66,7 @@ Every message is a `Request`, as today, even on a local connection.
 # Time
 
 - A world's clock counts ticks from its first midnight; a day is 24,000 ticks, 20 minutes at 20 ticks a second (`WorldTime` in Factory-Core). New worlds start at 11:00 on day 0.
-- The server ticks the clock, saves it in `world.kvt` as `time` when the world closes, and sends `TimeUpdate` when a player joins and every 5 seconds. The client moves it on between updates, so the sun moves smoothly.
+- The server ticks the clock, saves it in `world.kvt` as `time` every 30 seconds and when the world closes, and sends `TimeUpdate` when a player joins and every 5 seconds. The client moves it on between updates, so the sun moves smoothly.
 - The sun rises in the east at 6, is highest at noon and sets in the west at 18, on a path leaning 30 degrees south so shadows always have some length. Its light fades out at the horizon; at night only the sky's own light is left.
 
 # Player
