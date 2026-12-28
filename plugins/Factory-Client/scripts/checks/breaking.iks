@@ -17,6 +17,7 @@ string air = "factory:air";
 
 game.check(game.newWorld("Breaking check", "1"), "made a world");
 game.check(game.waitForJoin(120), "joined the world");
+game.check(game.waitForChunks((int) game.playerX(), (int) game.playerY(), (int) game.playerZ(), 10, 120), "the ground loaded");
 game.sleep(2000);
 
 // Dirt three blocks north at eye height, with the two cells before it cleared
@@ -31,9 +32,9 @@ game.check(game.waitForBlock(x, y + 1, z - 4, steel, 5), "/setblock made the wal
 game.look(0, 0);
 game.sleep(500);
 
-// Half the time, then letting go: still there
+// Well under the time, as saving the picture takes a while too, then letting go: still there
 t.holdKey("mouse_left");
-game.sleep(450);
+game.sleep(250);
 await(t.saveWindow(folder + "/cracking.png"));
 t.releaseKey("mouse_left");
 game.sleep(300);

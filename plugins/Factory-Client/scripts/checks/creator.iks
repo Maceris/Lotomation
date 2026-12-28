@@ -32,6 +32,7 @@ await(t.frames(30));
 // A game, where the player wears it
 game.check(game.newWorld("Creator check", "1"), "made a world");
 game.check(game.waitForJoin(120), "joined the world");
+game.check(game.waitForChunks((int) game.playerX(), (int) game.playerY(), (int) game.playerZ(), 10, 120), "the ground loaded");
 game.command("/gamemode spectator");
 game.sleep(1000);
 game.command("/time set noon");

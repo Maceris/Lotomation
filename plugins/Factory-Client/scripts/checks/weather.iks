@@ -11,6 +11,7 @@ string folder = (string) args;
 
 game.check(game.newWorld("Weather check", "1"), "made a world");
 game.check(game.waitForJoin(120), "joined the world");
+game.check(game.waitForChunks((int) game.playerX(), (int) game.playerY(), (int) game.playerZ(), 10, 120), "the ground loaded");
 game.sleep(3000);
 game.command("/gamemode creative");
 game.command("/time set noon");
@@ -95,6 +96,19 @@ while (!cold && attempt < 4) {
 game.check(cold, "landed on cold ground");
 game.log("Biome at the feet: " + game.biomeAt(x, y, z) + ", standing on " + game.blockAt(x, y - 1, z));
 
+// The landing may be a steep roof or a tree, which holds no snow and leaves no room to walk, so a
+// stone floor over it, under the open sky, takes the snow and the footprints
+int floorY = y + 12;
+for (int i = -6; i <= 6; i = i + 1) {
+    for (int j = -6; j <= 6; j = j + 1) {
+        game.command("/setblock " + (x + i) + " " + floorY + " " + (z + j) + " lotomation:stone");
+    }
+}
+game.check(game.waitForBlock(x + 6, floorY, z + 6, "lotomation:stone", 10), "built a floor for the snow");
+y = floorY + 1;
+game.command("/tp " + x + " " + y + " " + z);
+game.sleep(1000);
+
 // Snow settles where the server first sweeps; give the sweeps time to reach the landing place
 int snow = 0;
 int waited = 0;
@@ -119,7 +133,7 @@ await(t.saveWindow(folder + "/taiga_clear.png"));
 // A low sun, so prints cast shadows
 game.command("/time set 16:30");
 game.sleep(1500);
-// Walk a few steps, trying each way until one isn't blocked, and look back at the footprints
+// Walk a few steps, staying on the floor, trying each way until one isn't blocked, and look back at the footprints
 int printsBefore = game.footprints();
 int heading = 0;
 int turns = 0;
@@ -127,7 +141,7 @@ while (game.footprints() < printsBefore + 3 && turns < 4) {
     heading = turns * 90;
     game.look(heading, 0);
     t.holdKey("w");
-    game.sleep(2500);
+    game.sleep(1000);
     t.releaseKey("w");
     game.sleep(500);
     turns = turns + 1;

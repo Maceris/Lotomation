@@ -12,6 +12,7 @@ string folder = (string) args;
 
 game.check(game.newWorld("Teleport check", "1"), "made a world");
 game.check(game.waitForJoin(120), "joined the world");
+game.check(game.waitForChunks((int) game.playerX(), (int) game.playerY(), (int) game.playerZ(), 10, 120), "the ground loaded");
 game.sleep(2000);
 
 // A short hop along x, keeping the height
@@ -38,15 +39,17 @@ while (Math.abs(game.playerX() - 2000.5) > 0.01 && waited < 50) {
 }
 game.check(Math.abs(game.playerX() - 2000.5) < 0.01 && Math.abs(game.playerZ() - 2000.5) < 0.01, "/tp 2000 200 2000 went to the middle of the cell, at " + game.playerX() + ", " + game.playerZ());
 
-// Wait for the ground: the height stops changing below where the jump left the player
+// Wait for the ground: the height stops changing below where the jump left the player, on a block,
+// as the player also stops above land that hasn't arrived yet
 double lastY = game.playerY();
 int still = 0;
 waited = 0;
-while (still < 10 && waited < 600) {
+while (still < 10 && waited < 1200) {
     game.sleep(100);
     waited = waited + 1;
     double nowY = game.playerY();
-    if (Math.abs(nowY - lastY) < 0.001 && nowY < 199.9) {
+    string under = game.blockAt((int) Math.floor(game.playerX()), (int) Math.floor(nowY + 0.01) - 1, (int) Math.floor(game.playerZ()));
+    if (Math.abs(nowY - lastY) < 0.001 && nowY < 199.9 && under != "" && under != "factory:air") {
         still = still + 1;
     } else {
         still = 0;
@@ -57,11 +60,19 @@ game.check(still >= 10, "came to rest on the ground, feet at " + game.playerY() 
 int feetX = (int) Math.floor(game.playerX());
 int feetY = (int) Math.floor(game.playerY() + 0.01);
 int feetZ = (int) Math.floor(game.playerZ());
-game.check(game.blockAt(feetX, feetY - 1, feetZ) != "lotomation:air", "standing on " + game.blockAt(feetX, feetY - 1, feetZ));
+game.log("Standing on " + game.blockAt(feetX, feetY - 1, feetZ));
+game.check(game.waitForChunks(feetX, feetY, feetZ, 10, 120), "the ground around loaded");
 game.sleep(2000);
 await(t.saveWindow(folder + "/landed.png"));
 
-// Walking still works where the player landed
+// Walking still works where the player landed, with the way north cleared, as that may be in a tree
+game.look(0, 0);
+for (int i = 1; i <= 3; i = i + 1) {
+    game.command("/setblock " + feetX + " " + feetY + " " + (feetZ - i) + " air");
+    game.command("/setblock " + feetX + " " + (feetY + 1) + " " + (feetZ - i) + " air");
+}
+game.check(game.waitForBlock(feetX, feetY + 1, feetZ - 3, "factory:air", 5), "cleared the way north");
+game.sleep(500);
 double beforeZ = game.playerZ();
 double beforeX = game.playerX();
 t.holdKey("w");

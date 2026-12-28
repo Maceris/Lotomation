@@ -52,6 +52,7 @@ game.check(game.leaveWorld(30), "left to the main menu");
 game.sleep(1000);
 game.check(game.openWorld(name), "found the save");
 game.check(game.waitForJoin(120), "joined it again");
+game.check(game.waitForChunks(x, y, z, 10, 120), "its ground loaded");
 game.check(game.waitForBlock(x, y + 2, z - 6, stone, 30), "the pillar's top is still there");
 game.check(game.blockAt(x, y + 1, z - 6) == air, "its middle is still gone");
 game.check(game.blockAt(x, y, z - 6) == stone, "its bottom is still there");

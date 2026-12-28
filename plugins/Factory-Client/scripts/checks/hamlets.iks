@@ -18,6 +18,7 @@ string folder = (string) args;
 
 game.check(game.newWorld("Hamlets check", "1"), "made a world");
 game.check(game.waitForJoin(120), "joined the world");
+game.check(game.waitForChunks((int) game.playerX(), (int) game.playerY(), (int) game.playerZ(), 10, 120), "the ground loaded");
 game.sleep(2000);
 game.command("/time set noon");
 game.command("/gamemode spectator");

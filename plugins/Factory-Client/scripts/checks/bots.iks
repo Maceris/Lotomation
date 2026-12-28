@@ -9,6 +9,7 @@ Object t = ui.test();
 // A fixed seed, so every run starts in the same place
 game.check(game.newWorld("Bot check", "1"), "made a world");
 game.check(game.waitForJoin(120), "joined the world");
+game.check(game.waitForChunks((int) game.playerX(), (int) game.playerY(), (int) game.playerZ(), 10, 120), "the ground loaded");
 // Hovering keeps the bots, who copy the player's game mode, off slopes and out of trees
 game.command("/gamemode spectator");
 game.sleep(1000);

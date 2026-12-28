@@ -13,6 +13,7 @@ string folder = (string) args;
 
 game.check(game.newWorld("Looks check", "1"), "made a world");
 game.check(game.waitForJoin(120), "joined the world");
+game.check(game.waitForChunks((int) game.playerX(), (int) game.playerY(), (int) game.playerZ(), 10, 120), "the ground loaded");
 game.sleep(2000);
 
 // A flat stone floor in front of the player, cleared above

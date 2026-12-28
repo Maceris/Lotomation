@@ -17,6 +17,7 @@ string air = "factory:air";
 
 game.check(game.newWorld("Support check", "1"), "made a world");
 game.check(game.waitForJoin(120), "joined the world");
+game.check(game.waitForChunks((int) game.playerX(), (int) game.playerY(), (int) game.playerZ(), 10, 120), "the ground loaded");
 game.sleep(2000);
 
 // A stone wall two high, three blocks north, the cells before it and beside it cleared, on a

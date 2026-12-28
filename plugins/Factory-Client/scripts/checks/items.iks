@@ -15,6 +15,7 @@ string air = "factory:air";
 
 game.check(game.newWorld("Items check", "1"), "made a world");
 game.check(game.waitForJoin(120), "joined the world");
+game.check(game.waitForChunks((int) game.playerX(), (int) game.playerY(), (int) game.playerZ(), 10, 120), "the ground loaded");
 game.sleep(2000);
 
 // Dirt on a stone shelf just north, at eye height
@@ -27,6 +28,10 @@ for (int i = 2; i <= 6; i = i + 1) {
     game.command("/setblock " + x + " " + (y + 1) + " " + (z - i) + " air");
     game.command("/setblock " + x + " " + y + " " + (z - i) + " air");
 }
+// Stone behind and beside the dirt, or its item can be tossed off the shelf, out of reach
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 2) + " " + stone);
+game.command("/setblock " + (x - 1) + " " + (y + 1) + " " + (z - 1) + " " + stone);
+game.command("/setblock " + (x + 1) + " " + (y + 1) + " " + (z - 1) + " " + stone);
 game.check(game.waitForBlock(x, y + 1, z - 1, dirt, 5), "/setblock made the dirt");
 game.look(0, 0);
 game.sleep(500);
@@ -48,6 +53,9 @@ game.sleep(500);
 game.check(game.itemEntities() == 0, "nothing left lying, items " + game.itemEntities());
 
 // Q throws one; it lands out of reach and stays, on open ground with the stone gone
+game.command("/setblock " + x + " " + (y + 1) + " " + (z - 2) + " air");
+game.command("/setblock " + (x - 1) + " " + (y + 1) + " " + (z - 1) + " air");
+game.command("/setblock " + (x + 1) + " " + (y + 1) + " " + (z - 1) + " air");
 game.command("/setblock " + x + " " + y + " " + (z - 1) + " air");
 game.check(game.waitForBlock(x, y, z - 1, air, 5), "took the stone away");
 game.command("/give " + dirt + " 4");

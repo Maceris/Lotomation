@@ -14,6 +14,7 @@ string air = "factory:air";
 
 game.check(game.newWorld("Outlines check", "1"), "made a world");
 game.check(game.waitForJoin(120), "joined the world");
+game.check(game.waitForChunks((int) game.playerX(), (int) game.playerY(), (int) game.playerZ(), 10, 120), "the ground loaded");
 game.sleep(2000);
 
 // A tuft on dirt two blocks north at the feet, with the cells before and above it cleared
