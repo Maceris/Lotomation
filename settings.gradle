@@ -5,6 +5,8 @@ project(':Ikala-Core').projectDir = new File(coreFolder)
 
 include ':Ikala-Content'
 project(':Ikala-Content').projectDir = new File(pluginFolder + '/Ikala-Content')
+include ':Ikala-Networking'
+project(':Ikala-Networking').projectDir = new File(pluginFolder + '/Ikala-Networking')
 include ':Factory-Core'
 project(':Factory-Core').projectDir = new File(pluginFolder + '/Factory-Core')
 include ':Factory-Client'

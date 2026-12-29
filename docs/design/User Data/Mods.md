@@ -22,12 +22,12 @@ Mods are always plugins, so they have everything the game is built on: the event
 
 The base game is split the same way a mod with code would be: an engine and its content.
 
-- **The engine** is Factory-Core (block and item registries, worlds, chunks, the worldgen engine, networking, the content loader), Factory-Server and Factory-Client, on top of Ikala-Content, which reads content folders, tags, materials and KVT for any game. They ship no content. Their data folders hold only what the engine itself uses, such as Factory-Client's interface images.
+- **The engine** is Factory-Core (block and item registries, worlds, chunks, the worldgen engine, network messages, the content loader), Factory-Server and Factory-Client, on top of Ikala-Content, which reads content folders, tags, materials and KVT for any game, and Ikala-Networking, which has the connections and sign-in keys. They ship no content. Their data folders hold only what the engine itself uses, such as Factory-Client's interface images.
 - **The content** is the `Lotomation` plugin: a jar with no code that depends on Factory-Core, and a data folder with the blocks, items, worldgen, looks and everything else that makes up the world. It loads through the same path as every mod, just first, since everything depends on it. Its namespace is `lotomation`.
 
 | Runs | Plugins |
 | --- | --- |
-| Dedicated server | Ikala-Core, EntityComponentSystem, Ikala-Content, Factory-Core, Factory-Server, Lotomation |
+| Dedicated server | Ikala-Core, EntityComponentSystem, Ikala-Content, Ikala-Networking, Factory-Core, Factory-Server, Lotomation |
 | Client | the same, plus Ikala-Graphics and Factory-Client |
 
 The same Lotomation folder serves both: the server never reads its client-only folders, and a server download may leave them out.

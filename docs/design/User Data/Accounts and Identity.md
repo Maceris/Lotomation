@@ -38,6 +38,8 @@ A fake server that copies a real server's id learns the public key a player uses
 3. The client checks the signature and the pinned key, derives its key for the server id, and sends `SignIn`: a username, its public key, and its signature over both nonces, the server id, the host key, the username and its key.
 4. The server checks the signature and finds the account by key, or registers one (see below), then the player joins. Otherwise it sends `Disconnect` with a reason the client shows on the main menu.
 
+`ClientSignIn` and `ServerSignIn` in Ikala-Networking make and check the proofs. Accounts, and the words a player sees when turned away, are Lotomation's.
+
 Every proof starts with its purpose and puts each field after its length, so a signature for one purpose, server or connection can't be reused for another. Because the player's signature covers the host key and the server's nonce, a fake server can't pass a real server's challenge through and sign in as them.
 
 A username is 3 to 16 letters, digits and underscores, and unique on the server in any case. An account already signed in can't sign in twice.
