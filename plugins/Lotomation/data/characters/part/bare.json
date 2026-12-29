@@ -453,14 +453,14 @@
     ],
     "form": "padded",
     "standoff": {
-      "foot.L": 0.03
+      "foot.L": 0.031
     },
     "standoffSides": {
       "foot.L": {
-        "ventral": 0.03,
-        "dorsal": 0.03,
-        "lateral": 0.03,
-        "medial": 0.03
+        "ventral": 0.031,
+        "dorsal": 0.031,
+        "lateral": 0.031,
+        "medial": 0.031
       }
     },
     "pair": "lotomation:part/bare/slim/foot.r"
@@ -493,14 +493,14 @@
     ],
     "form": "padded",
     "standoff": {
-      "foot.R": 0.03
+      "foot.R": 0.031
     },
     "standoffSides": {
       "foot.R": {
-        "ventral": 0.03,
-        "dorsal": 0.03,
-        "lateral": 0.03,
-        "medial": 0.03
+        "ventral": 0.031,
+        "dorsal": 0.031,
+        "lateral": 0.031,
+        "medial": 0.031
       }
     },
     "pair": "lotomation:part/bare/slim/foot.l"
@@ -538,7 +538,7 @@
     "standoffSides": {
       "hand.L": {
         "ventral": 0.006,
-        "dorsal": 0.005,
+        "dorsal": 0.006,
         "lateral": 0.005,
         "medial": 0.006
       }
@@ -578,7 +578,7 @@
     "standoffSides": {
       "hand.R": {
         "ventral": 0.006,
-        "dorsal": 0.005,
+        "dorsal": 0.006,
         "lateral": 0.005,
         "medial": 0.006
       }
@@ -739,14 +739,14 @@
     ],
     "form": "padded",
     "standoff": {
-      "lowerLeg.L": 0.067
+      "lowerLeg.L": 0.068
     },
     "standoffSides": {
       "lowerLeg.L": {
-        "ventral": 0.067,
-        "dorsal": 0.067,
-        "lateral": 0.067,
-        "medial": 0.067
+        "ventral": 0.068,
+        "dorsal": 0.068,
+        "lateral": 0.068,
+        "medial": 0.068
       }
     },
     "pair": "lotomation:part/bare/slim/lowerleg.r"
@@ -779,14 +779,14 @@
     ],
     "form": "padded",
     "standoff": {
-      "lowerLeg.R": 0.067
+      "lowerLeg.R": 0.068
     },
     "standoffSides": {
       "lowerLeg.R": {
-        "ventral": 0.067,
-        "dorsal": 0.067,
-        "lateral": 0.067,
-        "medial": 0.067
+        "ventral": 0.068,
+        "dorsal": 0.068,
+        "lateral": 0.068,
+        "medial": 0.068
       }
     },
     "pair": "lotomation:part/bare/slim/lowerleg.l"
@@ -1057,14 +1057,14 @@
     ],
     "form": "padded",
     "standoff": {
-      "foot.L": 0.047
+      "foot.L": 0.048
     },
     "standoffSides": {
       "foot.L": {
-        "ventral": 0.047,
-        "dorsal": 0.047,
-        "lateral": 0.047,
-        "medial": 0.047
+        "ventral": 0.048,
+        "dorsal": 0.048,
+        "lateral": 0.048,
+        "medial": 0.048
       }
     },
     "pair": "lotomation:part/bare/muscular/foot.r"
@@ -1097,14 +1097,14 @@
     ],
     "form": "padded",
     "standoff": {
-      "foot.R": 0.047
+      "foot.R": 0.048
     },
     "standoffSides": {
       "foot.R": {
-        "ventral": 0.047,
-        "dorsal": 0.047,
-        "lateral": 0.047,
-        "medial": 0.047
+        "ventral": 0.048,
+        "dorsal": 0.048,
+        "lateral": 0.048,
+        "medial": 0.048
       }
     },
     "pair": "lotomation:part/bare/muscular/foot.l"
@@ -1143,7 +1143,7 @@
       "hand.L": {
         "ventral": 0.012,
         "dorsal": 0.016,
-        "lateral": 0.03,
+        "lateral": 0.031,
         "medial": 0.016
       }
     },
@@ -1183,7 +1183,7 @@
       "hand.R": {
         "ventral": 0.012,
         "dorsal": 0.016,
-        "lateral": 0.03,
+        "lateral": 0.031,
         "medial": 0.016
       }
     },
@@ -1343,14 +1343,14 @@
     ],
     "form": "armored",
     "standoff": {
-      "lowerLeg.L": 0.114
+      "lowerLeg.L": 0.116
     },
     "standoffSides": {
       "lowerLeg.L": {
-        "ventral": 0.114,
-        "dorsal": 0.114,
-        "lateral": 0.114,
-        "medial": 0.114
+        "ventral": 0.116,
+        "dorsal": 0.116,
+        "lateral": 0.116,
+        "medial": 0.116
       }
     },
     "pair": "lotomation:part/bare/muscular/lowerleg.r"
@@ -1383,14 +1383,14 @@
     ],
     "form": "armored",
     "standoff": {
-      "lowerLeg.R": 0.114
+      "lowerLeg.R": 0.116
     },
     "standoffSides": {
       "lowerLeg.R": {
-        "ventral": 0.114,
-        "dorsal": 0.114,
-        "lateral": 0.114,
-        "medial": 0.114
+        "ventral": 0.116,
+        "dorsal": 0.116,
+        "lateral": 0.116,
+        "medial": 0.116
       }
     },
     "pair": "lotomation:part/bare/muscular/lowerleg.l"
@@ -1423,14 +1423,14 @@
     ],
     "form": "padded",
     "standoff": {
-      "pelvis": 0.09
+      "pelvis": 0.091
     },
     "standoffSides": {
       "pelvis": {
         "ventral": 0.03,
         "dorsal": 0.03,
-        "left": 0.086,
-        "right": 0.086
+        "left": 0.087,
+        "right": 0.087
       }
     }
   },
@@ -1466,7 +1466,7 @@
     },
     "standoffSides": {
       "torso": {
-        "ventral": 0.098,
+        "ventral": 0.099,
         "dorsal": 0.084,
         "left": 0.072,
         "right": 0.072
@@ -1746,7 +1746,7 @@
     "standoffSides": {
       "hand.L": {
         "ventral": 0.025,
-        "dorsal": 0.054,
+        "dorsal": 0.055,
         "lateral": 0.059,
         "medial": 0.057
       }
@@ -1786,7 +1786,7 @@
     "standoffSides": {
       "hand.R": {
         "ventral": 0.025,
-        "dorsal": 0.054,
+        "dorsal": 0.055,
         "lateral": 0.059,
         "medial": 0.057
       }
@@ -1832,10 +1832,10 @@
     },
     "standoffSides": {
       "head": {
-        "ventral": 0.007,
+        "ventral": 0.008,
         "dorsal": 0.016,
-        "left": 0.007,
-        "right": 0.007
+        "left": 0.008,
+        "right": 0.008
       }
     }
   },
@@ -2027,12 +2027,12 @@
     ],
     "form": "armored",
     "standoff": {
-      "pelvis": 0.149
+      "pelvis": 0.15
     },
     "standoffSides": {
       "pelvis": {
-        "ventral": 0.148,
-        "dorsal": 0.148,
+        "ventral": 0.147,
+        "dorsal": 0.147,
         "left": 0.148,
         "right": 0.148
       }
@@ -2070,8 +2070,8 @@
     },
     "standoffSides": {
       "torso": {
-        "ventral": 0.12,
-        "dorsal": 0.137,
+        "ventral": 0.119,
+        "dorsal": 0.136,
         "left": 0.18,
         "right": 0.18
       }
@@ -2305,14 +2305,14 @@
     ],
     "form": "armored",
     "standoff": {
-      "foot.R": 0.213
+      "foot.R": 0.212
     },
     "standoffSides": {
       "foot.R": {
-        "ventral": 0.213,
-        "dorsal": 0.213,
-        "lateral": 0.213,
-        "medial": 0.213
+        "ventral": 0.212,
+        "dorsal": 0.212,
+        "lateral": 0.212,
+        "medial": 0.212
       }
     },
     "pair": "lotomation:part/bare/older/foot.l"
@@ -2349,7 +2349,7 @@
     },
     "standoffSides": {
       "hand.L": {
-        "ventral": 0.148,
+        "ventral": 0.149,
         "dorsal": 0.134,
         "lateral": 0.149,
         "medial": 0.145
@@ -2389,7 +2389,7 @@
     },
     "standoffSides": {
       "hand.R": {
-        "ventral": 0.148,
+        "ventral": 0.149,
         "dorsal": 0.143,
         "lateral": 0.149,
         "medial": 0.145
@@ -2438,8 +2438,8 @@
       "head": {
         "ventral": 0.076,
         "dorsal": 0.059,
-        "left": 0.059,
-        "right": 0.059
+        "left": 0.058,
+        "right": 0.058
       }
     }
   },
@@ -2551,14 +2551,14 @@
     ],
     "form": "padded",
     "standoff": {
-      "lowerLeg.L": 0.069
+      "lowerLeg.L": 0.07
     },
     "standoffSides": {
       "lowerLeg.L": {
-        "ventral": 0.069,
-        "dorsal": 0.069,
-        "lateral": 0.069,
-        "medial": 0.069
+        "ventral": 0.07,
+        "dorsal": 0.07,
+        "lateral": 0.07,
+        "medial": 0.07
       }
     },
     "pair": "lotomation:part/bare/older/lowerleg.r"
@@ -2631,14 +2631,14 @@
     ],
     "form": "padded",
     "standoff": {
-      "pelvis": 0.093
+      "pelvis": 0.095
     },
     "standoffSides": {
       "pelvis": {
-        "ventral": 0.093,
-        "dorsal": 0.093,
-        "left": 0.093,
-        "right": 0.093
+        "ventral": 0.095,
+        "dorsal": 0.095,
+        "left": 0.095,
+        "right": 0.095
       }
     }
   },
@@ -2670,14 +2670,14 @@
     ],
     "form": "armored",
     "standoff": {
-      "torso": 0.144
+      "torso": 0.143
     },
     "standoffSides": {
       "torso": {
         "ventral": 0.056,
         "dorsal": 0.172,
-        "left": 0.079,
-        "right": 0.079
+        "left": 0.078,
+        "right": 0.078
       }
     }
   },
@@ -2789,14 +2789,14 @@
     ],
     "form": "padded",
     "standoff": {
-      "upperLeg.L": 0.062
+      "upperLeg.L": 0.061
     },
     "standoffSides": {
       "upperLeg.L": {
-        "ventral": 0.062,
-        "dorsal": 0.062,
-        "lateral": 0.062,
-        "medial": 0.062
+        "ventral": 0.061,
+        "dorsal": 0.061,
+        "lateral": 0.061,
+        "medial": 0.061
       }
     },
     "pair": "lotomation:part/bare/older/upperleg.r"
@@ -2829,14 +2829,14 @@
     ],
     "form": "padded",
     "standoff": {
-      "upperLeg.R": 0.062
+      "upperLeg.R": 0.061
     },
     "standoffSides": {
       "upperLeg.R": {
-        "ventral": 0.062,
-        "dorsal": 0.062,
-        "lateral": 0.062,
-        "medial": 0.062
+        "ventral": 0.061,
+        "dorsal": 0.061,
+        "lateral": 0.061,
+        "medial": 0.061
       }
     },
     "pair": "lotomation:part/bare/older/upperleg.l"
@@ -2880,10 +2880,10 @@
     },
     "standoffSides": {
       "head": {
-        "ventral": 0.163,
+        "ventral": 0.16,
         "dorsal": 0.234,
-        "left": 0.158,
-        "right": 0.158
+        "left": 0.159,
+        "right": 0.159
       }
     }
   },
@@ -2926,8 +2926,8 @@
     },
     "standoffSides": {
       "head": {
-        "ventral": 0.074,
-        "dorsal": 0.131,
+        "ventral": 0.072,
+        "dorsal": 0.132,
         "left": 0.201,
         "right": 0.201
       }
@@ -2968,12 +2968,12 @@
     ],
     "form": "armored",
     "standoff": {
-      "head": 0.233
+      "head": 0.23
     },
     "standoffSides": {
       "head": {
-        "ventral": 0.203,
-        "dorsal": 0.219,
+        "ventral": 0.196,
+        "dorsal": 0.221,
         "left": 0.263,
         "right": 0.263
       }
@@ -3014,7 +3014,7 @@
     ],
     "form": "armored",
     "standoff": {
-      "head": 0.141
+      "head": 0.14
     },
     "standoffSides": {
       "head": {
@@ -3060,14 +3060,14 @@
     ],
     "form": "bulky",
     "standoff": {
-      "head": 0.505
+      "head": 0.504
     },
     "standoffSides": {
       "head": {
-        "ventral": 0.07,
-        "dorsal": 0.546,
-        "left": 0.154,
-        "right": 0.154
+        "ventral": 0.071,
+        "dorsal": 0.545,
+        "left": 0.153,
+        "right": 0.153
       }
     }
   },
@@ -3110,10 +3110,10 @@
     },
     "standoffSides": {
       "head": {
-        "ventral": 0.094,
-        "dorsal": 0.134,
-        "left": 0.202,
-        "right": 0.202
+        "ventral": 0.098,
+        "dorsal": 0.137,
+        "left": 0.201,
+        "right": 0.201
       }
     }
   }
