@@ -106,15 +106,16 @@ Rollback only works if the client and server compute exactly the same result fro
 # Inputs
 
 - **One input per frame:** a bitmask of buttons (forward, back, left, right, jump, sprint, sneak, fly, place, ability), the look (yaw and pitch) and the selected hotbar slot. The ability button leaps and glides for creatures that can ([Special Moves](Creatures.md#special-moves)); a player's keys don't press it yet, until players have abilities.
-- **Held buttons and presses:** most buttons say what is held. Use, which breaks, is held like movement. Place is a press instead, set only in the frames where a place happens ([Block States: Placing and Breaking](Block%20States.md#placing-and-breaking)). When a frame's input never reaches the server, it repeats the last input's held buttons but not its presses, so a lost input can't place twice. The keys behind the buttons are the player's bindings ([Game Interface](../Rendering/Game%20Interface.md#key-bindings)).
-- **Sampling:** the client samples the input once per command frame. Mouse look turns the camera at render rate, so aiming never waits for a frame. The input carries the look as it was at the moment the frame was sampled.
+- **Held buttons and presses:** most buttons say what is held. Use, which breaks, is held like movement. Place is a press instead, set only in the frames where a place happens ([Block States: Placing and Breaking](Block%20States.md#placing-and-breaking)). When a frame's input never reaches the server, it repeats the last input's held buttons but not its presses, so a lost input can't place twice; if the input comes later, its press still happens ([Server](#server)). The keys behind the buttons are the player's bindings ([Game Interface](../Rendering/Game%20Interface.md#key-bindings)).
+- **Sampling:** the client samples the input once per command frame. Mouse look turns the camera at render rate, so aiming never waits for a frame. The input carries the look as it was at the moment the frame was sampled. A click is remembered until a frame is sampled for it, so one shorter than a frame isn't missed. Holding place repeats by the frames sampled and by the time gone by, not by frame numbers, since a resync makes those jump and a hitch samples many frames at once.
 - **A sliding window:** every frame, the client sends all its inputs since the last frame the server acknowledged, run-length coded (a held key costs nothing extra). A lost packet's inputs arrive with the next one, so loss rarely causes a mispredict. The window is capped at 64 frames.
 
 # Server
 
 - **Input buffer:** each player has a buffer of inputs by frame. Each frame the server takes that frame's input. If none has arrived, it repeats the previous input and counts a miss.
-  - Inputs for frames already run are dropped.
-  - Inputs more than 32 frames ahead are dropped too. A client that runs fast (a speed hack) can't gain anything: the server still uses one input per frame.
+  - Inputs for frames already run are dropped, except for their clicks (place, throw, and a use the frame didn't hold), since the client has already shown those. They happen in the next frame, once however often the client sends them, from where the player is then, looking the way they clicked. A use only breaks what breaks within a frame. Clicks more than 64 frames late are dropped too.
+  - A new input for a frame replaces the one waiting for it, as when the client's frame number goes back after a hitch. A click in the replaced one still happens in that frame.
+  - Inputs 64 or more frames ahead are dropped too. A client that runs fast (a speed hack) can't gain anything: the server still uses one input per frame.
 - **Player state:** after each frame, the server sends each player a `PlayerState`:
   - the frame number and the last input frame it used;
   - the player's full simulated state, not just their position, so a stun or a knockback reaches the client with it;
